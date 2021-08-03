@@ -1,0 +1,31 @@
+package tj.abad.duobtms.service.impl;
+
+import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import tj.abad.duobtms.database.repository.UserRepository;
+import tj.abad.duobtms.dto.UserDto;
+import tj.abad.duobtms.mapper.UserMapper;
+import tj.abad.duobtms.service.UserService;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@RequiredArgsConstructor
+@Service
+public class UserServiceImpl implements UserService {
+
+    private final UserRepository userRepository;
+
+    @Override
+    public UserDto save(UserDto userDto) {
+        var user = userRepository.save(UserMapper.INSTANCE.userDtoToUser(userDto));
+        return UserMapper.INSTANCE.userToUserDto(user);
+    }
+
+    @Override
+    public List<UserDto> getAll() {
+        var users = userRepository.findAll();
+        return users.stream().map(UserMapper.INSTANCE::userToUserDto).collect(Collectors.toList());
+    }
+}
