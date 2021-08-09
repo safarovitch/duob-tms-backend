@@ -17,6 +17,8 @@ import java.util.Set;
 @Table(name = "users")
 public class User extends AbstractEntity {
     private String name;
+    @Column(unique = true)
+    private String username;
     private String email;
     private String password;
     @ManyToMany(mappedBy = "users", fetch = FetchType.EAGER, cascade = {CascadeType.MERGE, CascadeType.PERSIST})

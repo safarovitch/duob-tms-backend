@@ -1,0 +1,5 @@
+version: '2'
+services:
+  smart-sokhtmon-service:
+    image: 127.0.0.1:5000/smart-sokhtmon-service
+    build: .
