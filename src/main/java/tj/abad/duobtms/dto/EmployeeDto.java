@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Date;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -16,11 +17,13 @@ public class EmployeeDto extends AbstractDto {
     private String birthdate;
     private String phoneNumber;
     private String address;
+    private List<Long> rolesId;
     private String code;
+    private List<RoleDto> roles = List.of();
 
     @Builder(builderMethodName = "employeeDtoBuilder")
     public EmployeeDto(Long id, Date createDate, Date updateDate, String name, String username, String password, String birthdate,
-                       String phoneNumber, String address, String code) {
+                       String phoneNumber, String address, String code, List<Long> rolesId, List<RoleDto> roles) {
         super(id, createDate, updateDate);
         this.name = name;
         this.username = username;
@@ -29,5 +32,7 @@ public class EmployeeDto extends AbstractDto {
         this.phoneNumber = phoneNumber;
         this.address = address;
         this.code = code;
+        this.rolesId = rolesId;
+        this.roles = roles;
     }
 }

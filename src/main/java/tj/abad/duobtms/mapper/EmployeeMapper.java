@@ -1,16 +1,13 @@
 package tj.abad.duobtms.mapper;
 
-import org.hibernate.annotations.Source;
-import org.mapstruct.Context;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.properties.PropertyMapper;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import tj.abad.duobtms.database.model.Employee;
 import tj.abad.duobtms.dto.EmployeeDto;
+import tj.abad.duobtms.dto.RoleDto;
 
-import java.lang.annotation.Target;
+import java.util.stream.Collectors;
 
 
 @Mapper
@@ -33,6 +30,8 @@ public interface EmployeeMapper {
         employeeDto.code(employee.getCode());
         employeeDto.createDate(employee.getCreatedDate());
         employeeDto.updateDate(employee.getUpdatedDate());
+//        employeeDto.roles(employee.getRoles().stream().map(role ->
+//                new RoleDto(role.getId(), role.getName())).collect(Collectors.toList()));
         return employeeDto.build();
     }
 
@@ -57,4 +56,23 @@ public interface EmployeeMapper {
 
         return employee.build();
     }
+
+//    default Employee apply(Employee employee, EmployeeDto employeeDto, BCryptPasswordEncoder passwordEncoder) {
+//        if (employeeDto == null) {
+//            return null;
+//        }
+//        employee.setAddress(employeeDto.getAddress());
+//        employee.setBirthdate(employeeDto.getBirthdate());
+//        employee.setPhoneNumber(employeeDto.getPhoneNumber());
+//        employee.setUsername(employeeDto.getUsername());
+//        employee.setName(employeeDto.getName());
+//        employee.setCreatedDate(null);
+//        employee.setUpdatedDate(employeeDto.getUpdateDate());
+//        employee.setCode(employeeDto.getCode());
+//        if (employeeDto.getPassword() != null) {
+//            employee.setPassword(passwordEncoder.encode(employeeDto.getPassword()));
+//        }
+//
+//        return employee;
+//    }
 }
