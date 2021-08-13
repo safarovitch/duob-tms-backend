@@ -6,7 +6,6 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Employee;
-import tj.abad.duobtms.database.model.Role;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
 import tj.abad.duobtms.database.repository.RoleRepository;
 import tj.abad.duobtms.database.specification.EmployeeSpecification;
@@ -17,7 +16,6 @@ import tj.abad.duobtms.service.EmployeeService;
 
 import java.util.HashSet;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -37,7 +35,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         employee.setUsername(employeeDto.getUsername());
         employee.setName(employeeDto.getName());
         employee.setCreatedDate(null);
-        employee.setUpdatedDate(employeeDto.getUpdateDate());
+        employee.setUpdatedDate(employeeDto.getUpdatedDate());
         employee.setCode(employeeDto.getCode());
         if (employeeDto.getPassword() != null) {
             employee.setPassword(passwordEncoder.encode(employeeDto.getPassword()));
@@ -58,8 +56,6 @@ public class EmployeeServiceImpl implements EmployeeService {
         var oldEmployee = employeeRepository.findById(dto.getId());
         var employee = apply(oldEmployee.get(), dto, bCryptPasswordEncoder);
         var roles = roleRepository.findAllByIdIn(dto.getRolesId());
-//        employee.getRoles().clear();
-//        employee.getRoles().addAll(roles);
         employee.setRoles(new HashSet<>(roles));
         return EmployeeMapper.INSTANCE.employeeToEmployeeDto(employeeRepository.save(employee));
     }
