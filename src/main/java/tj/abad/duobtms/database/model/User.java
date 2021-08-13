@@ -1,28 +1,41 @@
 package tj.abad.duobtms.database.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import javax.persistence.*;
+import java.util.Date;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 @Entity
+@Inheritance(strategy = InheritanceType.JOINED)
 @Table(name = "users")
 public class User extends AbstractEntity {
     private String name;
     @Column(unique = true)
     private String username;
-    private String email;
+    private String code;
     private String password;
-    @ManyToMany(mappedBy = "users", fetch = FetchType.EAGER, cascade = {CascadeType.MERGE, CascadeType.PERSIST})
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "users_roles", joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id"))
     private Set<Role> roles = new HashSet<>();
+
+    @Builder(builderMethodName = "userBuilder")
+    public User(Long id, Boolean deleted, Date createdDate, Date updatedDate, String name, String username,
+                String code, String password, Set<Role> roles) {
+        super(id, deleted, createdDate, updatedDate);
+        this.name = name;
+        this.username = username;
+        this.code = code;
+        this.password = password;
+        this.roles = roles;
+    }
 
     public void addRole(Role role) {
         this.roles.add(role);
@@ -34,4 +47,20 @@ public class User extends AbstractEntity {
         role.getUsers().remove(this);
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        User user = (User) o;
+        return name.equals(user.name) &&
+                username.equals(user.username) &&
+                code.equals(user.code) &&
+                password.equals(user.password);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), name, username, code, password);
+    }
 }

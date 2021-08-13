@@ -1,0 +1,12 @@
+package tj.abad.duobtms.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@AllArgsConstructor
+@Data
+public class RoleDto {
+    private Long id;
+    private String name;
+
+}

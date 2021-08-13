@@ -16,7 +16,7 @@ pipeline {
         stage('boot build image') {
             steps {
                 sh 'docker-compose -f docker-compose-test.yml up -d'
-                sh './mvnw clean kotlin:kapt kotlin:compile install'
+                sh './mvnw clean install'
                 sh 'docker-compose -f docker-compose-test.yml down'
             }
         }
@@ -28,7 +28,7 @@ pipeline {
         }
         stage('docker stack deploy') {
             steps {
-                sh 'env profile=ci docker stack deploy --compose-file docker-swarm.yml smart-sokhtmon'
+                sh 'env profile=ci docker stack deploy --compose-file docker-swarm.yml duob-tms'
             }
         }
     }

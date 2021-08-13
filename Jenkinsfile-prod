@@ -23,7 +23,7 @@ pipeline {
         }
         stage('docker stack deploy') {
             steps {
-                sh 'env profile=prod docker stack deploy --compose-file docker-swarm.yml smart-sokhtmon'
+                sh 'env profile=prod docker stack deploy --compose-file docker-swarm.yml duob-tms'
             }
         }
     }
