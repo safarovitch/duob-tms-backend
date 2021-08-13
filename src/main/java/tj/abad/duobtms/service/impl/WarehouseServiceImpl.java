@@ -21,8 +21,13 @@ public class WarehouseServiceImpl implements WarehouseService {
     private final WarehouseMapper warehouseMapper;
 
     @Override
-    public Optional<WarehouseDto> getById(Long id) {
-        return warehouseRepository.findById(id).map(warehouseMapper::warehouseToWarehouseDto);
+    public Optional<WarehouseDto> getById(Long id, boolean isDeleted) {
+        Session session = entityManager.unwrap(Session.class);
+        Filter filter = session.enableFilter("deletedWarehouseFilter");
+        filter.setParameter("isDeleted", isDeleted);
+        var result = warehouseRepository.findById(id).map(warehouseMapper::warehouseToWarehouseDto);
+        session.disableFilter("deletedWarehouseFilter");
+        return result;
     }
 
     @Override

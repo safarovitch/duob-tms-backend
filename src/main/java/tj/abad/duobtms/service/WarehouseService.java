@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface WarehouseService {
-    Optional<WarehouseDto> getById(Long id);
+    Optional<WarehouseDto> getById(Long id,boolean isDeleted);
 
     void deleteById(Long id);
 
