@@ -1,6 +1,7 @@
 package tj.abad.duobtms.database.model;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -16,7 +17,7 @@ public abstract class AbstractEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Boolean deleted;
+    private Boolean deleted = false;
     private Date createdDate;
     private Date updatedDate;
 }

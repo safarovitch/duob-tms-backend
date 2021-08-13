@@ -16,4 +16,5 @@ public abstract class AbstractDto {
     private Date createDate;
     @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
     private Date updateDate;
+
 }

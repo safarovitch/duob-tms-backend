@@ -16,7 +16,7 @@ spring:
 server:
   servlet:
     context-path: /duobtms
-  port: 8888
+  port: 8080
 
 jwt:
   secret-key: secret

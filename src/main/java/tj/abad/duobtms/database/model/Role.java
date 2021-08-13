@@ -1,24 +1,38 @@
 package tj.abad.duobtms.database.model;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+@Getter
 @Entity
+@NoArgsConstructor
 @Table(name = "roles")
 public class Role extends AbstractEntity {
     private String name;
     private String description;
+
+  @Builder(builderMethodName = "roleBuilder")
+    public Role(Long id, Boolean deleted, Date createdDate, Date updatedDate,
+                String name, String description, Set<User> users) {
+        super(id, deleted, createdDate, updatedDate);
+        this.name = name;
+        this.description = description;
+        this.users = users;
+    }
+
     @ManyToMany
     @JoinTable(name = "role_user", joinColumns = @JoinColumn(name = "role_id"),
             inverseJoinColumns = @JoinColumn(name = "user_id"))
-    private Set<User> users=new HashSet<>();
+
+
+    private Set<User> users = new HashSet<>();
 
     public String getName() {
         return name;
