@@ -1,4 +1,4 @@
-package tj.abad.duobtms.ui.response;
+package tj.abad.duobtms.response;
 
 import lombok.*;
 

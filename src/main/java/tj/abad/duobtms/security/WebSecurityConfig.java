@@ -25,10 +25,10 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
-        http.csrf().disable();
-        http.authorizeRequests()
-                .antMatchers("/authenticate").permitAll()
-                .antMatchers("/users/**").hasAuthority("ADMIN")
+        http.csrf().disable()
+                .authorizeRequests()
+                .antMatchers("/authenticate", "/employees/**","/users/**").permitAll()
+//                .antMatchers("/users/**").hasAuthority("ADMIN")
                 .anyRequest().authenticated()
                 .and()
                 .exceptionHandling().accessDeniedHandler(accessDeniedHandler).

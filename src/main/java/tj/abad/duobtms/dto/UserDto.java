@@ -12,6 +12,5 @@ import lombok.NoArgsConstructor;
 public class UserDto extends AbstractDto {
     private String name;
     private String username;
-    private String email;
     private String password;
 }
