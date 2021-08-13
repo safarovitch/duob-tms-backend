@@ -49,30 +49,11 @@ public interface EmployeeMapper {
         employee.code(employeeDto.getCode());
         employee.password(passwordEncoder.encode(employeeDto.getPassword()));
         employee.phoneNumber(employeeDto.getPhoneNumber());
-        employee.createdDate(employeeDto.getCreateDate());
-        employee.updatedDate(employeeDto.getUpdateDate());
+        employee.createdDate(employeeDto.getCreatedDate());
+        employee.updatedDate(employeeDto.getUpdatedDate());
         employee.birthdate(employeeDto.getBirthdate());
         employee.address(employeeDto.getAddress());
 
         return employee.build();
     }
-
-//    default Employee apply(Employee employee, EmployeeDto employeeDto, BCryptPasswordEncoder passwordEncoder) {
-//        if (employeeDto == null) {
-//            return null;
-//        }
-//        employee.setAddress(employeeDto.getAddress());
-//        employee.setBirthdate(employeeDto.getBirthdate());
-//        employee.setPhoneNumber(employeeDto.getPhoneNumber());
-//        employee.setUsername(employeeDto.getUsername());
-//        employee.setName(employeeDto.getName());
-//        employee.setCreatedDate(null);
-//        employee.setUpdatedDate(employeeDto.getUpdateDate());
-//        employee.setCode(employeeDto.getCode());
-//        if (employeeDto.getPassword() != null) {
-//            employee.setPassword(passwordEncoder.encode(employeeDto.getPassword()));
-//        }
-//
-//        return employee;
-//    }
 }

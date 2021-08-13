@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.Set;
 
@@ -19,7 +20,7 @@ public class Employee extends User {
     private String address;
 
     @Builder(builderMethodName = "employeeBuilder")
-    public Employee(Long id, Boolean deleted, Date createdDate, Date updatedDate, String name, String username, String email, String code, String password,
+    public Employee(Long id, Boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String username, String email, String code, String password,
                     Set<Role> roles, String phoneNumber, String birthdate, String address) {
         super(id, deleted, createdDate, updatedDate, name, username, code, password, roles);
         this.phoneNumber = phoneNumber;
