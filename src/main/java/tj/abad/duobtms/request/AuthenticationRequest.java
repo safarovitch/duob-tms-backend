@@ -1,4 +1,4 @@
-package tj.abad.duobtms.ui.request;
+package tj.abad.duobtms.request;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

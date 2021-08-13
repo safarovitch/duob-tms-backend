@@ -1,4 +1,4 @@
-package tj.abad.duobtms.ui.controller;
+package tj.abad.duobtms.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +19,6 @@ public class UserController {
         return ResponseEntity.accepted().body(userService.save(userDto));
     }
 
-    //    @PreAuthorize("hasRole('ADMIN1')")
     @GetMapping("/all")
     public ResponseEntity<List<UserDto>> getAll() {
         return ResponseEntity.ok(userService.getAll());

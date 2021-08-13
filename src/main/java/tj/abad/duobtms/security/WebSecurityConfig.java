@@ -27,9 +27,15 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity http) throws Exception {
         http.csrf().disable();
         http.authorizeRequests()
-                .antMatchers("/authenticate").permitAll()
-                .antMatchers("/users/**").hasAuthority("ADMIN")
-                .anyRequest().authenticated()
+                .antMatchers("/v3/api-docs/**",
+                        "/configuration/**",
+                        "/swagger-ui*/**",
+                        "/authenticate",
+                        "/overhead-images/files/**"
+                        ).permitAll()
+//                .antMatchers("/users/**").hasAuthority("ADMIN")
+//                .anyRequest().authenticated()
+                .anyRequest().permitAll()
                 .and()
                 .exceptionHandling().accessDeniedHandler(accessDeniedHandler).
                 authenticationEntryPoint(authenticationEntryPoint)

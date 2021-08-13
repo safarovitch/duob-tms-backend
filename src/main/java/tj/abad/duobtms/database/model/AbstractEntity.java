@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 @Data
 @NoArgsConstructor
@@ -16,21 +16,21 @@ public abstract class AbstractEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Boolean deleted;
-    private Date createdDate;
-    private Date updatedDate;
+    private boolean deleted = Boolean.FALSE;
+    private LocalDateTime createdDate;
+    private LocalDateTime updatedDate;
 }
 
 class EntityToPersistListener {
     @PrePersist
     public void prePersist(AbstractEntity entity) {
-        entity.setCreatedDate(new Date());
-        entity.setUpdatedDate(new Date());
+        entity.setCreatedDate(LocalDateTime.now());
+        entity.setUpdatedDate(LocalDateTime.now());
     }
 
     @PreUpdate
     @PostUpdate
     public void preUpdate(AbstractEntity entity) {
-        entity.setUpdatedDate(new Date());
+        entity.setUpdatedDate(LocalDateTime.now());
     }
 }
