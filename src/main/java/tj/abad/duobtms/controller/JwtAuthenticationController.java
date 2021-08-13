@@ -7,9 +7,9 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-import tj.abad.duobtms.security.UserDetailsAdapter;
 import tj.abad.duobtms.request.AuthenticationRequest;
-import tj.abad.duobtms.ui.response.AuthenticationResponse;
+import tj.abad.duobtms.security.UserDetailsAdapter;
+import tj.abad.duobtms.response.AuthenticationResponse;
 import tj.abad.duobtms.utils.JwtTokenUtil;
 
 import javax.validation.Valid;
