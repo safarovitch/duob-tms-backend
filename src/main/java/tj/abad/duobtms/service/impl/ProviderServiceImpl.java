@@ -9,6 +9,7 @@ import tj.abad.duobtms.mapper.ProviderMapper;
 import tj.abad.duobtms.service.ProviderService;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -25,18 +26,18 @@ public class ProviderServiceImpl implements ProviderService {
     }
 
     @Override
-    public ProviderDto update(ProviderDto providerDto) {
-        Provider provider = providerRepository.getById(providerDto.getId());
-        apply(provider, providerDto);
-        providerRepository.save(provider);
-        return providerMapper.providerToProviderDto(provider);
+    public Optional<ProviderDto> update(Long id, ProviderDto newProviderDto) {
+
+        return providerRepository.findById(id)
+                .map(oldProvider->{
+                    oldProvider.apply(providerMapper.providerDtoToProvider(newProviderDto));
+                    return providerMapper.providerToProviderDto(providerRepository.save(oldProvider));
+                });
     }
 
     @Override
     public void delete(Long id) {
-        Provider provider = providerRepository.getById(id);
-        provider.setDeleted(true);
-        providerRepository.save(provider);
+        providerRepository.deleteById(id);
     }
 
     @Override
@@ -52,17 +53,8 @@ public class ProviderServiceImpl implements ProviderService {
     }
 
     @Override
-    public ProviderDto getById(Long id, boolean isDeleted) {
-        Provider provider = providerRepository.getById(id);
-
-        return (provider.isDeleted() ? null : providerMapper.providerToProviderDto(provider));
+    public Optional<ProviderDto> getById(Long id) {
+        return providerRepository.findById(id).map(providerMapper::providerToProviderDto);
     }
 
-    public void apply(Provider newProvider, ProviderDto providerDto) {
-        newProvider.setId(providerDto.getId());
-        newProvider.setName(providerDto.getName());
-        newProvider.setCode(providerDto.getCode());
-        newProvider.setAddress(providerDto.getAddress());
-        newProvider.setPhoneNumber(providerDto.getPhoneNumber());
-    }
 }
