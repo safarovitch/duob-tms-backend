@@ -28,7 +28,7 @@ public class JwtAuthenticationController {
                 new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword()));
         var user = (UserDetailsAdapter) authentication.getPrincipal();
         var jwt = jwtTokenUtil.generateToken(user);
-        return ResponseEntity.ok(new AuthenticationResponse(jwt, user.getUser().getId(), user.getUsername(),
+        return ResponseEntity.ok(new AuthenticationResponse(jwt, user.getUser().getId(), user.getUser().getName(),
                 user.getAuthorities().stream().map(e -> e.getAuthority()).collect(Collectors.toList())));
     }
 
