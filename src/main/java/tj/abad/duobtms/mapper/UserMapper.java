@@ -1,16 +1,16 @@
 package tj.abad.duobtms.mapper;
 
-import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
-import org.mapstruct.factory.Mappers;
 import tj.abad.duobtms.database.model.User;
 import tj.abad.duobtms.dto.UserDto;
 
-@Mapper
-public interface UserMapper {
-    public static final UserMapper INSTANCE = Mappers.getMapper(UserMapper.class);
+import java.util.List;
 
-    @InheritInverseConfiguration
+@Mapper(componentModel = "spring")
+public interface UserMapper {
     UserDto userToUserDto(User user);
+
+    List<UserDto> userToUserDtoList(List<User> users);
+
     User userDtoToUser(UserDto userDto);
 }

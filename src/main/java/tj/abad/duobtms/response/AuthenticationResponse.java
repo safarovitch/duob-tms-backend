@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
+import java.util.List;
 
 @Data
 @AllArgsConstructor
@@ -15,5 +16,6 @@ public class AuthenticationResponse implements Serializable {
 
     private String jwt;
     private Long userId;
-    private String userName;
+    private String username;
+    private List<String> roles;
 }
