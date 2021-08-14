@@ -18,17 +18,18 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
+    private final UserMapper userMapper;
 
     @Override
     public UserDto save(UserDto userDto) {
-        var user = userRepository.save(UserMapper.INSTANCE.userDtoToUser(userDto));
-        return UserMapper.INSTANCE.userToUserDto(user);
+        var user = userRepository.save(userMapper.userDtoToUser(userDto));
+        return userMapper.userToUserDto(user);
     }
 
     @Override
     public List<UserDto> getAll() {
         var users = userRepository.findAll();
-        return users.stream().map(UserMapper.INSTANCE::userToUserDto).collect(Collectors.toList());
+        return userMapper.userToUserDtoList(users);
     }
 
     @Override
