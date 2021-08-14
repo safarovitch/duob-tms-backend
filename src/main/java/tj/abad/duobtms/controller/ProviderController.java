@@ -2,10 +2,13 @@ package tj.abad.duobtms.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.database.model.Provider;
 import tj.abad.duobtms.dto.ProviderDto;
+import tj.abad.duobtms.security.UserDetailsAdapter;
 import tj.abad.duobtms.service.ProviderService;
 
 
@@ -46,11 +49,20 @@ public class ProviderController {
     }
 
     @GetMapping("/{providerId}")
-    public ResponseEntity getById(@PathVariable Long providerId) {
+    public ResponseEntity getById(@AuthenticationPrincipal UserDetailsAdapter currentUser,
+                                  @PathVariable Long providerId) {
+        if (currentUser != null) {
+        return (currentUser.getAuthorities().contains(new SimpleGrantedAuthority("ADMIN"))) ?
+                ((providerService.getById(providerId, false) == null) ?
+                        ResponseEntity.notFound().build() : ResponseEntity.ok().body(providerService.getById(providerId,false))):
+                ((providerService.getById(providerId, true) == null) ?
+                        ResponseEntity.notFound().build() : ResponseEntity.ok().body(providerService.getById(providerId,true)));
+        }
         if (providerService.getById(providerId, false) == null) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok().body(providerService.getById(providerId, false));
+        return (providerService.getById(providerId, false) == null) ?
+                ResponseEntity.notFound().build() : ResponseEntity.ok().body(providerService.getById(providerId,false));
     }
 
 
