@@ -17,7 +17,7 @@ public abstract class AbstractEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Boolean deleted = false;
+    private Boolean deleted = Boolean.FALSE;
     private Date createdDate;
     private Date updatedDate;
 }

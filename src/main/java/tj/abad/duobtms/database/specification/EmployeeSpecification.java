@@ -1,49 +1,37 @@
 package tj.abad.duobtms.database.specification;
 
 import org.springframework.data.jpa.domain.Specification;
-import tj.abad.duobtms.database.model.*;
+import tj.abad.duobtms.database.model.Employee;
+import tj.abad.duobtms.database.model.Employee_;
+import tj.abad.duobtms.database.model.Role;
+import tj.abad.duobtms.request.GetAllRequestParams;
 
-import javax.persistence.criteria.*;
-import java.util.Map;
+import javax.persistence.criteria.Join;
+import javax.persistence.criteria.JoinType;
+import javax.persistence.criteria.Predicate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class EmployeeSpecification {
 
-    public static Specification<Employee> isDeleted() {
-        return new Specification<Employee>() {
-            public Predicate toPredicate(Root<Employee> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-                return cb.isFalse(root.get(Employee_.DELETED));
-            }
-        };
-    }
+    public static Specification<Employee> getSpecification(GetAllRequestParams requestParams, List<Role> roles) {
 
-    public static Specification<Employee> likeName(String name) {
-        return new Specification<Employee>() {
-            public Predicate toPredicate(Root<Employee> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-                return cb.like(root.get(Employee_.NAME), "%$name%");
-            }
-        };
-    }
+        Specification<Employee> specification = (root, query, builder) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            predicates.add(builder.like(root.get(Employee_.NAME), "%" + requestParams.getSearch() + "%"));
 
-    public static Specification<Employee> role(Long roleId) {
-        return new Specification<Employee>() {
-            public Predicate toPredicate(Root<Employee> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-                query.distinct(true);
+            if (roles != null && !roles.isEmpty()) {
                 Join<Employee, Role> joinUserRole = root.joinSet(Employee_.ROLES, JoinType.INNER);
-                return joinUserRole.in(roleId);
+                predicates.add(joinUserRole.in(roles));
             }
-        };
-    }
 
-    public  static Specification<Employee> getSpecification(Map<String, String> params) {
-        Specification<Employee> specification = Specification.where(isDeleted());
-        if (params.isEmpty()) {
-            return specification;
-        }
-        for (Map.Entry<String, String> mp : params.entrySet()) {
-            if (mp.getKey() == "name") {
-                specification.and(likeName(mp.getValue()));
-            }
-        }
+
+            predicates.add(builder.isFalse(root.get(Employee_.DELETED)));
+
+            return builder.and(predicates.toArray(new Predicate[0]));
+        };
+
+
         return specification;
     }
 }
