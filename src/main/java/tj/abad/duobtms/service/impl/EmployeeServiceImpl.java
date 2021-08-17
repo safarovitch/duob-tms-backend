@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Employee;
+import tj.abad.duobtms.database.model.Role;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
 import tj.abad.duobtms.database.repository.RoleRepository;
 import tj.abad.duobtms.database.specification.EmployeeSpecification;
