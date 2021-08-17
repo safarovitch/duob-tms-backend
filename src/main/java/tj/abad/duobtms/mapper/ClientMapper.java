@@ -45,6 +45,7 @@ public interface ClientMapper {
         client.birthDate(clientDto.getBirthDate());
         client.address(clientDto.getAddress());
         client.phoneNumber(clientDto.getPhoneNumber());
+        client.deleted(false);
         if (clientDto.getPassword() != null) {
             client.password(passwordEncoder.encode(clientDto.getPassword()));
         }

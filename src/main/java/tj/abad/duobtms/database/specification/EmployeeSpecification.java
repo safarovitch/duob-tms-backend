@@ -25,9 +25,6 @@ public class EmployeeSpecification {
                 predicates.add(joinUserRole.in(roles));
             }
 
-
-            predicates.add(builder.isFalse(root.get(Employee_.DELETED)));
-
             return builder.and(predicates.toArray(new Predicate[0]));
         };
 

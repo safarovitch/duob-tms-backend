@@ -17,12 +17,12 @@ public class EmployeeController {
     private final EmployeeService employeeService;
 
     @PostMapping("")
-    public ResponseEntity<EmployeeDto> create(@RequestBody EmployeeDto employeeDto) {
+    public ResponseEntity<EmployeeDto> create(@Valid @RequestBody EmployeeDto employeeDto) {
         return ResponseEntity.accepted().body(employeeService.save(employeeDto));
     }
 
     @PutMapping("")
-    public ResponseEntity<EmployeeDto> update(@RequestBody EmployeeDto employeeDto) {
+    public ResponseEntity<EmployeeDto> update(@Valid @RequestBody EmployeeDto employeeDto) {
         return ResponseEntity.accepted().body(employeeService.update(employeeDto));
     }
 
