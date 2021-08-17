@@ -3,6 +3,7 @@ package tj.abad.duobtms.database.model;
 import lombok.*;
 
 import javax.persistence.*;
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.Objects;
@@ -29,7 +30,7 @@ public class User extends AbstractEntity {
     private Set<Role> roles = new HashSet<>();
 
     @Builder(builderMethodName = "userBuilder")
-    public User(Long id, Boolean deleted, Date createdDate, Date updatedDate, String name, String username,
+    public User(Long id, Boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String username,
                 String code, String password, Set<Role> roles) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;

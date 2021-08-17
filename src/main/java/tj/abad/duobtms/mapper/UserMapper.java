@@ -1,13 +1,16 @@
 package tj.abad.duobtms.mapper;
 
 import org.mapstruct.Mapper;
-import org.mapstruct.factory.Mappers;
 import tj.abad.duobtms.database.model.User;
 import tj.abad.duobtms.dto.UserDto;
 
-@Mapper
+import java.util.List;
+
+@Mapper(componentModel = "spring")
 public interface UserMapper {
-    public static final UserMapper INSTANCE = Mappers.getMapper(UserMapper.class);
     UserDto userToUserDto(User user);
+
+    List<UserDto> userToUserDtoList(List<User> users);
+
     User userDtoToUser(UserDto userDto);
 }

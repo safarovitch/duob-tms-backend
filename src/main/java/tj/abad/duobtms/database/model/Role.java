@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.Objects;
@@ -19,7 +20,7 @@ public class Role extends AbstractEntity {
     private String description;
 
     @Builder(builderMethodName = "roleBuilder")
-    public Role(Long id, Boolean deleted, Date createdDate, Date updatedDate,
+    public Role(Long id, Boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
                 String name, String description, Set<User> users) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;

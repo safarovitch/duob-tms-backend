@@ -7,12 +7,13 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-import tj.abad.duobtms.security.UserDetailsAdapter;
 import tj.abad.duobtms.request.AuthenticationRequest;
 import tj.abad.duobtms.response.AuthenticationResponse;
+import tj.abad.duobtms.security.UserDetailsAdapter;
 import tj.abad.duobtms.utils.JwtTokenUtil;
 
 import javax.validation.Valid;
+import java.util.stream.Collectors;
 
 @RestController
 @RequiredArgsConstructor
@@ -27,7 +28,8 @@ public class JwtAuthenticationController {
                 new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword()));
         var user = (UserDetailsAdapter) authentication.getPrincipal();
         var jwt = jwtTokenUtil.generateToken(user);
-        return ResponseEntity.ok(new AuthenticationResponse(jwt, user.getUser().getId(), user.getUsername()));
+        return ResponseEntity.ok(new AuthenticationResponse(jwt, user.getUser().getId(), user.getUser().getName(),
+                user.getAuthorities().stream().map(e -> e.getAuthority()).collect(Collectors.toList())));
     }
 
 }

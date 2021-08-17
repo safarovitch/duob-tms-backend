@@ -20,7 +20,6 @@ public class UserController {
         return ResponseEntity.accepted().body(userService.save(userDto));
     }
 
-    //    @PreAuthorize("hasRole('ADMIN1')")
     @GetMapping("/all")
     public ResponseEntity<List<UserDto>> getAll() {
         return ResponseEntity.ok(userService.getAll());

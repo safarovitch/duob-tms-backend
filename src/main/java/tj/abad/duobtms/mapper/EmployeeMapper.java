@@ -48,8 +48,8 @@ public interface EmployeeMapper {
         employee.code(employeeDto.getCode());
         employee.password(passwordEncoder.encode(employeeDto.getPassword()));
         employee.phoneNumber(employeeDto.getPhoneNumber());
-        employee.createdDate(employeeDto.getCreateDate());
-        employee.updatedDate(employeeDto.getUpdateDate());
+        employee.createdDate(employeeDto.getCreatedDate());
+        employee.updatedDate(employeeDto.getUpdatedDate());
         employee.birthdate(employeeDto.getBirthdate());
         employee.address(employeeDto.getAddress());
 

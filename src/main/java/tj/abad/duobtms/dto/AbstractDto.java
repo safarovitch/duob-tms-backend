@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @Data
@@ -13,8 +15,7 @@ import java.util.Date;
 public abstract class AbstractDto {
     private Long id;
     @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
-    private Date createDate;
+    private LocalDateTime createdDate;
     @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
-    private Date updateDate;
-
+    private LocalDateTime updatedDate;
 }
