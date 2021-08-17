@@ -30,8 +30,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers("/v3/api-docs/**",
                         "/configuration/**",
                         "/swagger-ui*/**",
-                        "/authenticate",
-                        "/overhead-images/files/**"
+                        "/authenticate"
                         ).permitAll()
 //                .antMatchers("/users/**").hasAuthority("ADMIN")
 //                .anyRequest().authenticated()

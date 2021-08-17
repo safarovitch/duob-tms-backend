@@ -13,7 +13,8 @@ public class GetAllRequestParams {
     int page = 1;
     List<String> sort = List.of("id,desc");
     String projection = null;
-    LinkedHashMap<String, String> extraParams = new LinkedHashMap();
+    String search = "";
+    List<Long> rolesId = List.of();
 
     public PageRequest page() {
         return PageRequest.of(page - 1, size);

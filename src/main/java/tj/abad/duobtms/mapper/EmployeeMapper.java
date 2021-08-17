@@ -10,9 +10,8 @@ import tj.abad.duobtms.dto.RoleDto;
 import java.util.stream.Collectors;
 
 
-@Mapper
+@Mapper(componentModel = "spring")
 public interface EmployeeMapper {
-    public static final EmployeeMapper INSTANCE = Mappers.getMapper(EmployeeMapper.class);
 
     default EmployeeDto employeeToEmployeeDto(Employee employee) {
         if (employee == null) {
@@ -30,8 +29,8 @@ public interface EmployeeMapper {
         employeeDto.code(employee.getCode());
         employeeDto.createDate(employee.getCreatedDate());
         employeeDto.updateDate(employee.getUpdatedDate());
-//        employeeDto.roles(employee.getRoles().stream().map(role ->
-//                new RoleDto(role.getId(), role.getName())).collect(Collectors.toList()));
+        employeeDto.roles(employee.getRoles().stream().map(role ->
+                new RoleDto(role.getId(), role.getName())).collect(Collectors.toList()));
         return employeeDto.build();
     }
 
