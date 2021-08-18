@@ -3,11 +3,6 @@
 pipeline {
     agent any
     stages {
-//        stage('Run kotlin:kapt') {
-//            steps {
-//                sh './mvnw kotlin:kapt'
-//            }
-//        }
         stage('stop docker-compose for test if it still running'){
             steps {
                 sh 'docker-compose -f docker-compose-test.yml down'
@@ -28,7 +23,7 @@ pipeline {
         }
         stage('docker stack deploy') {
             steps {
-                sh 'env profile=ci docker stack deploy --compose-file docker-swarm.yml duob-tms'
+                sh 'env profile= docker stack deploy --compose-file docker-swarm.yml duob-tms'
             }
         }
     }
