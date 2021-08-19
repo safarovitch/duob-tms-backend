@@ -1,31 +1,29 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import tj.abad.duobtms.database.model.Warehouse;
+import tj.abad.duobtms.database.model.Warehouse_;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.mapper.WarehouseMapper;
+import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
 
-import javax.persistence.EntityManager;
-import java.util.List;
 import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class WarehouseServiceImpl implements WarehouseService {
     private final WarehouseRepository warehouseRepository;
-    private final EntityManager entityManager;
     private final WarehouseMapper warehouseMapper;
 
     @Override
-    public Optional<WarehouseDto> getById(Long id) {
-        return warehouseRepository.findById(id).map(warehouseMapper::warehouseToWarehouseDto);
-    }
-
-    @Override
-    public void deleteById(Long id) {
-        warehouseRepository.deleteById(id);
+    public WarehouseDto create(WarehouseDto warehouseDto) {
+        var warehouse = warehouseRepository.save(warehouseMapper.warehouseDtoToWarehouse(warehouseDto));
+        return warehouseMapper.warehouseToWarehouseDto(warehouse);
     }
 
     @Override
@@ -39,14 +37,20 @@ public class WarehouseServiceImpl implements WarehouseService {
     }
 
     @Override
-    public WarehouseDto create(WarehouseDto warehouseDto) {
-        var warehouse = warehouseRepository.save(warehouseMapper.warehouseDtoToWarehouse(warehouseDto));
-        return warehouseMapper.warehouseToWarehouseDto(warehouse);
+    public Page<WarehouseDto> getAll(GetAllRequestParams requestParams) {
+        return warehouseRepository.findAll((Specification<Warehouse>)
+                (root, cq, cb) -> cb.like(root.get(Warehouse_.NAME), "%" + requestParams.getSearch() + "%"), requestParams.page())
+                .map(warehouseMapper::warehouseToWarehouseDto);
     }
 
     @Override
-    public List<WarehouseDto> getAll() {
-        return warehouseMapper.warehouseToWarehouseDtoList(warehouseRepository.findAll());
+    public Optional<WarehouseDto> getById(Long id) {
+        return warehouseRepository.findById(id).map(warehouseMapper::warehouseToWarehouseDto);
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        warehouseRepository.deleteById(id);
     }
 }
 
