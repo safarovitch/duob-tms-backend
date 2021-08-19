@@ -1,0 +1,40 @@
+package tj.abad.duobtms.service.impl;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.stereotype.Service;
+import tj.abad.duobtms.database.repository.CargoTypeRepository;
+import tj.abad.duobtms.dto.CargoTypeDto;
+import tj.abad.duobtms.mapper.CargoTypeMapper;
+import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.service.CargoTypeService;
+
+@RequiredArgsConstructor
+@Service
+public class CargoTypeServiceImpl implements CargoTypeService {
+    private final CargoTypeRepository cargoTypeRepository;
+    private final CargoTypeMapper cargoTypeMapper;
+
+    @Override
+    public CargoTypeDto save(CargoTypeDto dto) {
+        var cargoType = cargoTypeMapper.cargoTypeDtoToCargoType(dto);
+        return cargoTypeMapper.cargoTypeToCargoTypeDto(cargoTypeRepository.save(cargoType));
+    }
+
+    @Override
+    public CargoTypeDto update(CargoTypeDto dto) {
+        var cargoType = cargoTypeMapper.cargoTypeDtoToCargoType(dto);
+        return cargoTypeMapper.cargoTypeToCargoTypeDto(cargoTypeRepository.save(cargoType));
+    }
+
+    @Override
+    public void delete(Long cargoTypeId) {
+        cargoTypeRepository.deleteById(cargoTypeId);
+    }
+
+    @Override
+    public Page<CargoTypeDto> getAll(GetAllRequestParams requestParams) {
+        var customCode = cargoTypeRepository.findAll(requestParams.page());
+        return customCode.map(cargoTypeMapper::cargoTypeToCargoTypeDto);
+    }
+}
