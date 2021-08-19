@@ -1,11 +1,11 @@
 package tj.abad.duobtms.database.specification;
 
 import org.springframework.data.jpa.domain.Specification;
-import tj.abad.duobtms.database.model.Employee_;
 import tj.abad.duobtms.database.model.Tariff;
 import tj.abad.duobtms.database.model.Tariff_;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
+import javax.persistence.criteria.JoinType;
 import javax.persistence.criteria.Predicate;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,12 +16,16 @@ public class TariffSpecification {
 
         Specification<Tariff> specification = (root, query, builder) -> {
             List<Predicate> predicates = new ArrayList<>();
-            predicates.add(builder.like(root.get(Tariff_.NAME), "%" + requestParams.getSearch() + "%"));
 
+            var warehouse = root.join(Tariff_.WAREHOUSE, JoinType.INNER);
+            var cargoType = root.join(Tariff_.CARGO_TYPE, JoinType.INNER);
+            query.distinct(true);
+            predicates.add(builder.like(root.get("name"), "%" + requestParams.getSearch() + "%"));
+            predicates.add(builder.like(warehouse.get("name"), "%" + requestParams.getSearch() + "%"));
+            predicates.add(builder.like(cargoType.get("name"), "%" + requestParams.getSearch() + "%"));
 
-            return builder.and(predicates.toArray(new Predicate[0]));
+            return builder.or(predicates.toArray(new Predicate[0]));
         };
-
 
         return specification;
     }
