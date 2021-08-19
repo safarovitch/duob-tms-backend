@@ -1,19 +1,19 @@
 package tj.abad.duobtms.service;
 
+import org.springframework.data.domain.Page;
 import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
-import java.util.List;
 import java.util.Optional;
 
 public interface WarehouseService {
-    Optional<WarehouseDto> getById(Long id);
-
-    void deleteById(Long id);
+    WarehouseDto create(WarehouseDto warehouseDto);
 
     Optional<WarehouseDto> update(Long id, WarehouseDto warehouseDto);
 
-    WarehouseDto create(WarehouseDto warehouseDto);
+    Optional<WarehouseDto> getById(Long id);
 
-    List<WarehouseDto> getAll();
+    Page getAll(GetAllRequestParams requestParams);
+
+    void deleteById(Long id);
 }
