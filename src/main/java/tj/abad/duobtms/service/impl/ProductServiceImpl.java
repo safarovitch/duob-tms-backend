@@ -2,7 +2,10 @@ package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import tj.abad.duobtms.database.model.Product;
+import tj.abad.duobtms.database.model.Product_;
 import tj.abad.duobtms.database.repository.ProductRepository;
 import tj.abad.duobtms.dto.ProductDto;
 import tj.abad.duobtms.mapper.ProductMapper;
@@ -37,7 +40,8 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Page<ProductDto> getAll(GetAllRequestParams requestParams) {
-        return productRepository.findAll(requestParams.page()).map(productMapper::productToProductDto);
+        return productRepository.findAll((Specification<Product>)
+                (root, cq, cb) -> cb.like(root.get(Product_.NAME), "%" + requestParams.getSearch() + "%"), requestParams.page()).map(productMapper::productToProductDto);
     }
 
     @Override

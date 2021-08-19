@@ -2,7 +2,10 @@ package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import tj.abad.duobtms.database.model.CargoType;
+import tj.abad.duobtms.database.model.CargoType_;
 import tj.abad.duobtms.database.repository.CargoTypeRepository;
 import tj.abad.duobtms.dto.CargoTypeDto;
 import tj.abad.duobtms.mapper.CargoTypeMapper;
@@ -34,7 +37,8 @@ public class CargoTypeServiceImpl implements CargoTypeService {
 
     @Override
     public Page<CargoTypeDto> getAll(GetAllRequestParams requestParams) {
-        var customCode = cargoTypeRepository.findAll(requestParams.page());
+        var customCode = cargoTypeRepository.findAll((Specification<CargoType>)
+                (root, cq, cb) -> cb.like(root.get(CargoType_.NAME), "%" + requestParams.getSearch() + "%"), requestParams.page());
         return customCode.map(cargoTypeMapper::cargoTypeToCargoTypeDto);
     }
 }
