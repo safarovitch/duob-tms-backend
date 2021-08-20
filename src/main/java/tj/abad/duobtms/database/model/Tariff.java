@@ -31,6 +31,7 @@ public class Tariff extends AbstractEntity {
     private double kgNormInCube;
     private double maxRoadMassInCube;
     private double maxRoadCube;
+    private double maxRoadMass;
     private double totalMass;
     private double totalCube;
     private double totalPrice;
@@ -48,7 +49,7 @@ public class Tariff extends AbstractEntity {
     public Tariff(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String description, double cubedPrice,
                   double kgNegotiatedPrice, double kgPrice, double bottomMassInCube, double middleMassInCube, double topMassInCube, double bottomDiscount,
                   double middleDiscount, double kgNormInCube, double maxRoadMassInCube, double maxRoadCube, double totalMass, double totalCube,
-                  double totalPrice, Warehouse warehouse, CargoType cargoType) {
+                  double totalPrice, double maxRoadMass, Warehouse warehouse, CargoType cargoType) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.description = description;
@@ -66,6 +67,7 @@ public class Tariff extends AbstractEntity {
         this.totalMass = totalMass;
         this.totalCube = totalCube;
         this.totalPrice = totalPrice;
+        this.maxRoadMass = maxRoadMass;
         this.warehouse = warehouse;
         this.cargoType = cargoType;
     }

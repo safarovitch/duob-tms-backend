@@ -32,7 +32,8 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                         "/swagger-ui*/**",
                         "/authenticate",
                         "/customs-codes/**",
-                        "/tariffs/**"
+                        "/tariffs/**",
+                        "/employees/image/**"
                         ).permitAll()
 //                .antMatchers("/users/**").hasAuthority("ADMIN")
                 .anyRequest().authenticated()
