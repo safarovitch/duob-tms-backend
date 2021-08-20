@@ -31,6 +31,8 @@ public class TariffServiceImpl implements TariffService {
     @Override
     public TariffDto update(TariffDto dto) {
         var product = tariffMapper.tariffDtoToTariff(dto);
+        tariff.setWarehouse(warehouseRepository.getById(dto.getWarehouseId()));
+        tariff.setCargoType(cargoTypeRepository.getById(dto.getCargoTypeId()));
         return tariffMapper.tariffToTariffDto(tariffRepository.save(product));
     }
 
