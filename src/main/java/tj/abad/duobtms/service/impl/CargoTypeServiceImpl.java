@@ -12,6 +12,9 @@ import tj.abad.duobtms.mapper.CargoTypeMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.CargoTypeService;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @RequiredArgsConstructor
 @Service
 public class CargoTypeServiceImpl implements CargoTypeService {
@@ -40,5 +43,10 @@ public class CargoTypeServiceImpl implements CargoTypeService {
         var customCode = cargoTypeRepository.findAll((Specification<CargoType>)
                 (root, cq, cb) -> cb.like(root.get(CargoType_.NAME), "%" + requestParams.getSearch() + "%"), requestParams.page());
         return customCode.map(cargoTypeMapper::cargoTypeToCargoTypeDto);
+    }
+
+    @Override
+    public List<CargoTypeDto> getAll() {
+        return cargoTypeRepository.findAll().stream().map(cargoTypeMapper::cargoTypeToCargoTypeDto).collect(Collectors.toList());
     }
 }
