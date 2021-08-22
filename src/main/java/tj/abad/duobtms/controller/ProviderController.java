@@ -1,15 +1,13 @@
 package tj.abad.duobtms.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.database.model.Provider;
 import tj.abad.duobtms.dto.ProviderDto;
-import tj.abad.duobtms.dto.WarehouseDto;
-import tj.abad.duobtms.security.UserDetailsAdapter;
+import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ProviderService;
 
 
@@ -24,8 +22,8 @@ public class ProviderController {
     private final ProviderService providerService;
 
     @GetMapping("")
-    public ResponseEntity<List<Provider>> getAll() {
-        return ResponseEntity.ok(providerService.getAll());
+    public ResponseEntity<Page<ProviderDto>> getAll(@Valid GetAllRequestParams requestParams) {
+        return ResponseEntity.accepted().body(providerService.getAll(requestParams));
     }
 
     @DeleteMapping("{providerId}")
@@ -45,9 +43,9 @@ public class ProviderController {
         return ResponseEntity.created(location).body(providerReturned);
     }
 
-    @PutMapping("")
-    public ResponseEntity update(@PathVariable Long id, @Valid @RequestBody ProviderDto providerDto) {
-        return ResponseEntity.of(providerService.update(id, providerDto));
+    @PutMapping("/{providerId}")
+    public ResponseEntity update(@PathVariable Long providerId, @Valid @RequestBody ProviderDto providerDto) {
+        return ResponseEntity.of(providerService.update(providerId, providerDto));
     }
 
     @GetMapping("/{providerId}")

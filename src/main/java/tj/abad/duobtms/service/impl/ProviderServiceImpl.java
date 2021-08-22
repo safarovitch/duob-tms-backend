@@ -1,11 +1,17 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Provider;
+import tj.abad.duobtms.database.model.Role;
 import tj.abad.duobtms.database.repository.ProviderRepository;
+import tj.abad.duobtms.database.repository.RoleRepository;
+import tj.abad.duobtms.database.specification.EmployeeSpecification;
+import tj.abad.duobtms.database.specification.ProviderSpecification;
 import tj.abad.duobtms.dto.ProviderDto;
 import tj.abad.duobtms.mapper.ProviderMapper;
+import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ProviderService;
 
 import java.util.List;
@@ -41,15 +47,11 @@ public class ProviderServiceImpl implements ProviderService {
     }
 
     @Override
-    public List<Provider> getAll() {
+    public Page<ProviderDto> getAll(GetAllRequestParams requestParams) {
 
-        List<Provider> allProviders = providerRepository.findAll();
 
-        List<Provider> result = allProviders.stream()
-                .filter(el -> !el.isDeleted())
-                .collect(Collectors.toList());
-
-        return result;
+        var providers = providerRepository.findAll(ProviderSpecification.getSpecification(requestParams), requestParams.page());
+        return providers.map(providerMapper::providerToProviderDto);
     }
 
     @Override

@@ -1,7 +1,8 @@
 package tj.abad.duobtms.service;
 
-import tj.abad.duobtms.database.model.Provider;
+import org.springframework.data.domain.Page;
 import tj.abad.duobtms.dto.ProviderDto;
+import tj.abad.duobtms.request.GetAllRequestParams;
 
 import java.util.List;
 import java.util.Optional;
@@ -16,5 +17,5 @@ public interface ProviderService {
 
     Optional<ProviderDto> getById(Long id);
 
-    List<Provider> getAll();
+    Page<ProviderDto> getAll(GetAllRequestParams requestParams);
 }
