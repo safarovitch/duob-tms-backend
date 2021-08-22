@@ -80,6 +80,7 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
 
     @Test
     void findAll() {
+        repository.deleteAll();
         createPage().getContent().forEach(entityManager::persist);
         var expectedProvider = createPage();
         var actualProvider = repository.findAll((Specification<Provider>)
