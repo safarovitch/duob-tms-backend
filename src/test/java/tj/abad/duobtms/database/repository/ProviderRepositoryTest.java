@@ -29,7 +29,7 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
 
     @Test
     @Rollback(value = false)
-    void test_create() {
+    void create() {
         var actualProvider = Provider.providerBuilder().id(1L)
                 .name("Test")
                 .code("t0001")
@@ -42,7 +42,7 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
 
     @Test
     @Rollback(value = false)
-    void test_update_by_id() {
+    void update_by_id() {
         var provider1 = Provider.providerBuilder()
                 .name("Te")
                 .code("t0001")
@@ -66,7 +66,7 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
     }
 
     @Test
-    void test_find_by_id() {
+    void find_by_id() {
         var expectedProvider = Provider.providerBuilder()
                 .name("Te")
                 .code("t0001")
@@ -79,7 +79,7 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
     }
 
     @Test
-    void test_findAll() {
+    void findAll() {
         createPage().getContent().forEach(entityManager::persist);
         var expectedProvider = createPage();
         var actualProvider = repository.findAll((Specification<Provider>)
@@ -89,7 +89,7 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
     }
 
     @Test
-    void test_delete_by_id() {
+    void delete_by_id() {
         repository.deleteAll();
         var provider1 =Provider.providerBuilder()
                 .name("Test1")

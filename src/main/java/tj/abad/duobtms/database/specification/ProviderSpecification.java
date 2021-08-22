@@ -17,11 +17,6 @@ public class ProviderSpecification {
             List<Predicate> predicates = new ArrayList<>();
             predicates.add(builder.like(root.get(Provider_.NAME), "%" + requestParams.getSearch() + "%"));
 
-//            if (roles != null && !roles.isEmpty()) {
-//                Join<Provider, Role> joinUserRole = root.joinSet(Provider_.ROLES, JoinType.INNER);
-//                predicates.add(joinUserRole.in(roles));
-//            }
-
             return builder.and(predicates.toArray(new Predicate[0]));
         };
 
