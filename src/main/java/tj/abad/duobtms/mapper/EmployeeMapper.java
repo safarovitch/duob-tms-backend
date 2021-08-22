@@ -1,7 +1,6 @@
 package tj.abad.duobtms.mapper;
 
 import org.mapstruct.Mapper;
-import org.mapstruct.factory.Mappers;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import tj.abad.duobtms.database.model.Employee;
 import tj.abad.duobtms.dto.EmployeeDto;
@@ -26,6 +25,7 @@ public interface EmployeeMapper {
         employeeDto.birthdate(employee.getBirthdate());
         employeeDto.phoneNumber(employee.getPhoneNumber());
         employeeDto.address(employee.getAddress());
+        employeeDto.avatar(employee.getAvatar());
         employeeDto.code(employee.getCode());
         employeeDto.createDate(employee.getCreatedDate());
         employeeDto.updateDate(employee.getUpdatedDate());

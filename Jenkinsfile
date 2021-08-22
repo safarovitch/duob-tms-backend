@@ -23,7 +23,7 @@ pipeline {
         }
         stage('docker stack deploy') {
             steps {
-                sh 'env profile= docker stack deploy --compose-file docker-swarm.yml duob-tms'
+                sh 'env profile=ci docker stack deploy --compose-file docker-swarm.yml duob-tms'
             }
         }
     }

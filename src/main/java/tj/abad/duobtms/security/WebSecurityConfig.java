@@ -30,11 +30,14 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers("/v3/api-docs/**",
                         "/configuration/**",
                         "/swagger-ui*/**",
-                        "/authenticate"
+                        "/authenticate",
+                        "/customs-codes/**",
+                        "/tariffs/**",
+                        "/employees/image/**"
                         ).permitAll()
 //                .antMatchers("/users/**").hasAuthority("ADMIN")
-//                .anyRequest().authenticated()
-                .anyRequest().permitAll()
+                .anyRequest().authenticated()
+//                .anyRequest().permitAll()
                 .and()
                 .exceptionHandling().accessDeniedHandler(accessDeniedHandler).
                 authenticationEntryPoint(authenticationEntryPoint)

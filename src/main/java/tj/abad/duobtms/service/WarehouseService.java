@@ -4,6 +4,7 @@ import org.springframework.data.domain.Page;
 import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface WarehouseService {
@@ -16,4 +17,6 @@ public interface WarehouseService {
     Page getAll(GetAllRequestParams requestParams);
 
     void deleteById(Long id);
+
+    List<WarehouseDto> getAll();
 }
