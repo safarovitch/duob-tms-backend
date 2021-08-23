@@ -5,10 +5,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.CargoTypeDto;
+import tj.abad.duobtms.dto.ProductDto;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.CargoTypeService;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -35,5 +37,10 @@ public class CargoTypeController {
     @GetMapping("")
     public ResponseEntity<Page<CargoTypeDto>> getAll(@Valid GetAllRequestParams requestParams) {
         return ResponseEntity.accepted().body(cargoTypeService.getAll(requestParams));
+    }
+
+    @GetMapping("all")
+    public ResponseEntity<List<CargoTypeDto>> getAll() {
+        return ResponseEntity.accepted().body(cargoTypeService.getAll());
     }
 }

@@ -12,7 +12,9 @@ import tj.abad.duobtms.mapper.WarehouseMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -51,6 +53,11 @@ public class WarehouseServiceImpl implements WarehouseService {
     @Override
     public void deleteById(Long id) {
         warehouseRepository.deleteById(id);
+    }
+
+    @Override
+    public List<WarehouseDto> getAll() {
+        return warehouseRepository.findAll().stream().map(warehouseMapper::warehouseToWarehouseDto).collect(Collectors.toList());
     }
 }
 

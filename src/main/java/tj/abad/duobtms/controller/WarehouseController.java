@@ -5,12 +5,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import tj.abad.duobtms.dto.CargoTypeDto;
 import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
 
 import javax.validation.Valid;
 import java.net.URI;
+import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -36,6 +38,11 @@ public class WarehouseController {
     @GetMapping("")
     public ResponseEntity<Page<WarehouseDto>> getAll(GetAllRequestParams requestParams) {
         return ResponseEntity.ok(warehouseService.getAll(requestParams));
+    }
+
+    @GetMapping("all")
+    public ResponseEntity<List<WarehouseDto>> getAll() {
+        return ResponseEntity.accepted().body(warehouseService.getAll());
     }
 
     @GetMapping("/{id}")

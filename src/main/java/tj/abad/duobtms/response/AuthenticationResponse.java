@@ -17,5 +17,6 @@ public class AuthenticationResponse implements Serializable {
     private String jwt;
     private Long userId;
     private String name;
+    private String avatar;
     private List<String> roles;
 }

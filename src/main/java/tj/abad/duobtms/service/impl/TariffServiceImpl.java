@@ -3,7 +3,9 @@ package tj.abad.duobtms.service.impl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
+import tj.abad.duobtms.database.repository.CargoTypeRepository;
 import tj.abad.duobtms.database.repository.TariffRepository;
+import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.database.specification.TariffSpecification;
 import tj.abad.duobtms.dto.TariffDto;
 import tj.abad.duobtms.mapper.TariffMapper;
@@ -15,17 +17,23 @@ import tj.abad.duobtms.service.TariffService;
 public class TariffServiceImpl implements TariffService {
     private final TariffRepository tariffRepository;
     private final TariffMapper tariffMapper;
+    private final WarehouseRepository warehouseRepository;
+    private final CargoTypeRepository cargoTypeRepository;
 
     @Override
     public TariffDto save(TariffDto dto) {
-        var product = tariffMapper.tariffDtoToTariff(dto);
-        return tariffMapper.tariffToTariffDto(tariffRepository.save(product));
+        var tariff = tariffMapper.tariffDtoToTariff(dto);
+        tariff.setWarehouse(warehouseRepository.getById(dto.getWarehouseId()));
+        tariff.setCargoType(cargoTypeRepository.getById(dto.getCargoTypeId()));
+        return tariffMapper.tariffToTariffDto(tariffRepository.save(tariff));
     }
 
     @Override
     public TariffDto update(TariffDto dto) {
-        var product = tariffMapper.tariffDtoToTariff(dto);
-        return tariffMapper.tariffToTariffDto(tariffRepository.save(product));
+        var tariff = tariffMapper.tariffDtoToTariff(dto);
+        tariff.setWarehouse(warehouseRepository.getById(dto.getWarehouseId()));
+        tariff.setCargoType(cargoTypeRepository.getById(dto.getCargoTypeId()));
+        return tariffMapper.tariffToTariffDto(tariffRepository.save(tariff));
     }
 
     @Override

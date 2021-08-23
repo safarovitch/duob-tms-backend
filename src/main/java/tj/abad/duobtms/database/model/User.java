@@ -1,14 +1,13 @@
 package tj.abad.duobtms.database.model;
 
 import lombok.*;
+import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
-import org.hibernate.annotations.Where;
 
 @Getter
 @Setter
@@ -24,6 +23,7 @@ public class User extends AbstractEntity {
     private String username;
     private String code;
     private String password;
+    private String avatar;
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "users_roles", joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id"))
@@ -31,12 +31,13 @@ public class User extends AbstractEntity {
 
     @Builder(builderMethodName = "userBuilder")
     public User(Long id, Boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String username,
-                String code, String password, Set<Role> roles) {
+                String code, String password, String avatar, Set<Role> roles) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.username = username;
         this.code = code;
         this.password = password;
+        this.avatar = avatar;
         this.roles = roles;
     }
 
