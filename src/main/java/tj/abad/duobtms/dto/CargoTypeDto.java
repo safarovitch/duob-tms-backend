@@ -10,14 +10,14 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class CargoTypeDto extends AbstractDto {
     private String name;
-    private Boolean manualPrice;
-    private Boolean negotiatedPrice;
-    private Boolean calculationRateWeight;
-    private Boolean discount;
+    private boolean manualPrice;
+    private boolean negotiatedPrice;
+    private boolean calculationRateWeight;
+    private boolean discount;
 
     @Builder(builderMethodName = "cargoTypeBuilder")
-    public CargoTypeDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate,
-                        String name, Boolean manualPrice, Boolean negotiatedPrice, Boolean calculationRateWeight, Boolean discount) {
+    public CargoTypeDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String name,
+                        boolean manualPrice, boolean negotiatedPrice, boolean calculationRateWeight, boolean discount) {
         super(id, createdDate, updatedDate);
         this.name = name;
         this.manualPrice = manualPrice;

@@ -7,7 +7,6 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 public interface ClientService {
     ClientDto save(ClientDto dto);
     ClientDto update(ClientDto dto);
-    void delete(Long clientId);
+    void deleteById(Long id);
     Page<ClientDto> getAll(GetAllRequestParams requestParams);
-
 }

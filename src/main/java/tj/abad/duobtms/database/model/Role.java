@@ -3,55 +3,34 @@ package tj.abad.duobtms.database.model;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+
+@Setter
 @Getter
 @Entity
 @NoArgsConstructor
 @Table(name = "roles")
+@SQLDelete(sql = "UPDATE roles SET deleted = true WHERE id=?")
+@Where(clause = "deleted = false")
 public class Role extends AbstractEntity {
     private String name;
     private String description;
-
-    @Builder(builderMethodName = "roleBuilder")
-    public Role(Long id, Boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
-                String name, String description, Set<User> users) {
-        super(id, deleted, createdDate, updatedDate);
-        this.name = name;
-        this.description = description;
-        this.users = users;
-    }
-
     @ManyToMany(mappedBy = "roles", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private Set<User> users = new HashSet<>();
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
+    @Builder(builderMethodName = "roleBuilder")
+    public Role(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String description) {
+        super(id, deleted, createdDate, updatedDate);
         this.name = name;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
         this.description = description;
-    }
-
-    public Set<User> getUsers() {
-        return users;
-    }
-
-    public void setUsers(Set<User> users) {
-        this.users = users;
     }
 
     @Override
@@ -60,7 +39,7 @@ public class Role extends AbstractEntity {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         Role role = (Role) o;
-        return Objects.equals(name, role.name) && Objects.equals(description, role.description) && Objects.equals(users, role.users);
+        return Objects.equals(name, role.name) && Objects.equals(description, role.description);
     }
 
     @Override

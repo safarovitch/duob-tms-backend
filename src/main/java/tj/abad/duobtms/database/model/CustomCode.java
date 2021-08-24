@@ -16,19 +16,19 @@ import java.time.LocalDateTime;
 @SQLDelete(sql = "UPDATE customs_codes SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class CustomCode extends AbstractEntity {
-    String code;
-    double price;
-    double baseRate;
-    double vat;
-    double totalRate;
+    private String code;
+    private double price;
+    private double baseRate;
+    private double vat;
+    private double totalRate;
     @Column(columnDefinition = "TEXT")
-    String description;
+    private String description;
     @Enumerated(EnumType.STRING)
-    Unit unit;
+    private Unit unit;
 
     @ManyToOne
     @JoinColumn(name = "product_id")
-    Product product;
+    private Product product;
 
     @Builder(builderMethodName = "customCodeBuilder")
     public CustomCode(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String code, double price,
