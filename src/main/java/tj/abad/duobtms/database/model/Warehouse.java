@@ -8,6 +8,7 @@ import org.hibernate.annotations.Where;
 import tj.abad.duobtms.dto.EmployeeDto;
 import tj.abad.duobtms.dto.WarehouseDto;
 
+import javax.persistence.Column;
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.OneToMany;
@@ -23,6 +24,7 @@ import java.util.List;
 @SQLDelete(sql = "UPDATE warehouses SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Warehouse extends AbstractEntity {
+    @Column(unique = true)
     private String name;
     @OneToMany(mappedBy = "warehouse")
     private List<Employee> employees = new ArrayList<>();
@@ -41,5 +43,4 @@ public class Warehouse extends AbstractEntity {
         setName(newWarehouse.getName());
         setEmployees(newWarehouse.getEmployees());
     }
-
 }

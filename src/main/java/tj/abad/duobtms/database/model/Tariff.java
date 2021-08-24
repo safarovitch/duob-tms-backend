@@ -16,6 +16,7 @@ import java.time.LocalDateTime;
 @SQLDelete(sql = "UPDATE tariffs SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Tariff extends AbstractEntity {
+    @Column(unique = true)
     private String name;
     @Column(columnDefinition = "TEXT")
     private String description;

@@ -14,6 +14,7 @@ import org.springframework.data.jpa.domain.Specification;
 import tj.abad.duobtms.database.model.Provider;
 import tj.abad.duobtms.database.repository.ProviderRepository;
 import tj.abad.duobtms.dto.ProviderDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.ProviderMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ProviderService;
@@ -41,7 +42,7 @@ class ProviderServiceImplTest {
     }
 
     @Test
-    void create() {
+    void create() throws DuplicateException {
         ProviderDto providerDto = ProviderDto.providerDtoBuilder()
                 .name("Test")
                 .code("t0001")
@@ -64,7 +65,7 @@ class ProviderServiceImplTest {
     }
 
     @Test
-    void update() {
+    void update() throws DuplicateException {
 
         ProviderDto providerDto = ProviderDto.providerDtoBuilder()
                 .name("Test2")

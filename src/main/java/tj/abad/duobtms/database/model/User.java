@@ -21,6 +21,7 @@ public class User extends AbstractEntity {
     private String name;
     @Column(unique = true)
     private String username;
+    @Column(unique = true)
     private String code;
     private String password;
     private String avatar;

@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.CargoTypeDto;
 import tj.abad.duobtms.dto.ProductDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.CargoTypeService;
 
@@ -19,12 +20,12 @@ public class CargoTypeController {
     private final CargoTypeService cargoTypeService;
 
     @PostMapping("")
-    public ResponseEntity<CargoTypeDto> create(@Valid @RequestBody CargoTypeDto cargoTypeDto) {
+    public ResponseEntity<CargoTypeDto> create(@Valid @RequestBody CargoTypeDto cargoTypeDto) throws DuplicateException {
         return ResponseEntity.accepted().body(cargoTypeService.save(cargoTypeDto));
     }
 
     @PutMapping("")
-    public ResponseEntity<CargoTypeDto> update(@Valid @RequestBody CargoTypeDto cargoTypeDto) {
+    public ResponseEntity<CargoTypeDto> update(@Valid @RequestBody CargoTypeDto cargoTypeDto) throws DuplicateException {
         return ResponseEntity.accepted().body(cargoTypeService.update(cargoTypeDto));
     }
 
