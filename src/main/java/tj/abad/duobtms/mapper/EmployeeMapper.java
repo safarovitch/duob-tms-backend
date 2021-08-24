@@ -1,5 +1,6 @@
 package tj.abad.duobtms.mapper;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 import tj.abad.duobtms.database.model.Employee;
@@ -11,14 +12,10 @@ import java.util.stream.Collectors;
 
 @Component
 public class EmployeeMapper {
-
-    private final WarehouseRepository warehouseRepository;
-    private final WarehouseMapper warehouseMapper;
-
-    public EmployeeMapper(WarehouseRepository warehouseRepository, WarehouseMapper warehouseMapper) {
-        this.warehouseRepository = warehouseRepository;
-        this.warehouseMapper = warehouseMapper;
-    }
+    @Autowired
+    private WarehouseRepository warehouseRepository;
+    @Autowired
+    private WarehouseMapper warehouseMapper;
 
     public EmployeeDto employeeToEmployeeDto(Employee employee) {
         if (employee == null) {
