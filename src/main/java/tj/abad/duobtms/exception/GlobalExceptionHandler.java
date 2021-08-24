@@ -1,5 +1,6 @@
 package tj.abad.duobtms.exception;
 
+import org.hibernate.engine.jdbc.spi.SqlExceptionHelper;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpHeaders;
@@ -14,6 +15,7 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import tj.abad.duobtms.response.ErrorResponse;
 
+import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -26,6 +28,27 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(
                 new ErrorResponse("errors/incorrect-user-pass",
                         "Username or password is incorrect", HttpStatus.FORBIDDEN.value(), exc.getMessage())
+        );
+    }
+
+    @ExceptionHandler(DuplicateException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateException(DuplicateException exc) {
+        StringBuilder st = new StringBuilder("");
+        if (exc.getUsername() != null) {
+            st.append("Логин " + exc.getUsername());
+        }
+        if (exc.getCode() != null) {
+            if (st.equals("")) st.append("или ");
+            st.append("Код " + exc.getCode());
+        }
+        if (exc.getName() != null) {
+            if (st.equals("")) st.append("или ");
+            st.append("Имя " + exc.getName());
+        }
+        st.append(" уже существует!");
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(
+                new ErrorResponse("duplicate/unique-constraint",
+                        st.toString(), HttpStatus.CONFLICT.value(), exc.getMessage())
         );
     }
 

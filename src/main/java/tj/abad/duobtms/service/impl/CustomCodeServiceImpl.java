@@ -7,6 +7,7 @@ import tj.abad.duobtms.database.repository.CustomCodeRepository;
 import tj.abad.duobtms.database.repository.ProductRepository;
 import tj.abad.duobtms.database.specification.CustomCodeSpecification;
 import tj.abad.duobtms.dto.CustomCodeDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.CustomCodeMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.CustomCodeService;
@@ -19,17 +20,25 @@ public class CustomCodeServiceImpl implements CustomCodeService {
     private final ProductRepository productRepository;
 
     @Override
-    public CustomCodeDto save(CustomCodeDto dto) {
+    public CustomCodeDto save(CustomCodeDto dto) throws DuplicateException {
         var customCode = customCodeMapper.customCodeDtoToCustomCode(dto);
         customCode.setProduct(productRepository.getById(dto.getProductId()));
-        return customCodeMapper.customCodeToCustomCodeDto(customCodeRepository.save(customCode));
+        try {
+            return customCodeMapper.customCodeToCustomCodeDto(customCodeRepository.save(customCode));
+        } catch (Exception e) {
+            throw new DuplicateException(null, dto.getCode(), null);
+        }
     }
 
     @Override
-    public CustomCodeDto update(CustomCodeDto dto) {
+    public CustomCodeDto update(CustomCodeDto dto) throws DuplicateException {
         var customCode = customCodeMapper.customCodeDtoToCustomCode(dto);
         customCode.setProduct(productRepository.getById(dto.getProductId()));
-        return customCodeMapper.customCodeToCustomCodeDto(customCodeRepository.save(customCode));
+        try {
+            return customCodeMapper.customCodeToCustomCodeDto(customCodeRepository.save(customCode));
+        } catch (Exception e) {
+            throw new DuplicateException(null, dto.getCode(), null);
+        }
     }
 
     @Override

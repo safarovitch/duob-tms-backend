@@ -16,10 +16,10 @@ public class CustomCodeSpecification {
 
         Specification<CustomCode> specification = (root, query, builder) -> {
             List<Predicate> predicates = new ArrayList<>();
-            predicates.add(builder.like(root.get(CustomCode_.CODE), "%" + requestParams.getSearch() + "%"));
-
+            predicates.add(builder.like(builder.upper(root.get(CustomCode_.CODE)), "%" + requestParams.getSearch().toUpperCase() + "%"));
+            query.distinct(true);
             var product = root.join(CustomCode_.PRODUCT, JoinType.INNER);
-            predicates.add(builder.like(product.get("name"), "%" + requestParams.getSearch() + "%"));
+            predicates.add(builder.like(builder.upper(product.get("name")), "%" + requestParams.getSearch().toUpperCase() + "%"));
 
             return builder.or(predicates.toArray(new Predicate[0]));
         };

@@ -2,14 +2,15 @@ package tj.abad.duobtms.service;
 
 import org.springframework.data.domain.Page;
 import tj.abad.duobtms.dto.ProductDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
 import java.util.List;
 
 public interface ProductService {
-    ProductDto save(ProductDto dto);
+    ProductDto save(ProductDto dto) throws DuplicateException;
 
-    ProductDto update(ProductDto dto);
+    ProductDto update(ProductDto dto) throws DuplicateException;
 
     void delete(Long productId);
 

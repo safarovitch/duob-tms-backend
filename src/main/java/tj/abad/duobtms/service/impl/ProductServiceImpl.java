@@ -8,6 +8,7 @@ import tj.abad.duobtms.database.model.Product;
 import tj.abad.duobtms.database.model.Product_;
 import tj.abad.duobtms.database.repository.ProductRepository;
 import tj.abad.duobtms.dto.ProductDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.ProductMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ProductService;
@@ -22,15 +23,23 @@ public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
 
     @Override
-    public ProductDto save(ProductDto dto) {
+    public ProductDto save(ProductDto dto) throws DuplicateException {
         var product = productMapper.productDtoToProduct(dto);
-        return productMapper.productToProductDto(productRepository.save(product));
+        try {
+            return productMapper.productToProductDto(productRepository.save(product));
+        } catch (Exception e) {
+            throw new DuplicateException(null, null, dto.getName());
+        }
     }
 
     @Override
-    public ProductDto update(ProductDto dto) {
+    public ProductDto update(ProductDto dto) throws DuplicateException {
         var product = productMapper.productDtoToProduct(dto);
-        return productMapper.productToProductDto(productRepository.save(product));
+        try {
+            return productMapper.productToProductDto(productRepository.save(product));
+        } catch (Exception e) {
+            throw new DuplicateException(null, null, dto.getName());
+        }
     }
 
     @Override

@@ -16,6 +16,7 @@ import java.time.LocalDateTime;
 @SQLDelete(sql = "UPDATE customs_codes SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class CustomCode extends AbstractEntity {
+    @Column(unique = true)
     String code;
     double price;
     double baseRate;

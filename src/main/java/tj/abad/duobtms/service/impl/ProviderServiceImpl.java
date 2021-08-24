@@ -4,19 +4,15 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Provider;
-import tj.abad.duobtms.database.model.Role;
 import tj.abad.duobtms.database.repository.ProviderRepository;
-import tj.abad.duobtms.database.repository.RoleRepository;
-import tj.abad.duobtms.database.specification.EmployeeSpecification;
 import tj.abad.duobtms.database.specification.ProviderSpecification;
 import tj.abad.duobtms.dto.ProviderDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.ProviderMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ProviderService;
 
-import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -25,20 +21,27 @@ public class ProviderServiceImpl implements ProviderService {
     private final ProviderMapper providerMapper;
 
     @Override
-    public ProviderDto create(ProviderDto providerDto) {
+    public ProviderDto create(ProviderDto providerDto) throws DuplicateException {
         Provider provider = providerMapper.providerDtoToProvider(providerDto);
-        providerRepository.save(provider);
-        return providerMapper.providerToProviderDto(provider);
+        try {
+            providerRepository.save(provider);
+            return providerMapper.providerToProviderDto(provider);
+        } catch (Exception e) {
+            throw new DuplicateException(null, providerDto.getCode(), null);
+        }
     }
 
     @Override
-    public Optional<ProviderDto> update(Long id, ProviderDto newProviderDto) {
-
-        return providerRepository.findById(id)
-                .map(oldProvider->{
-                    oldProvider.apply(providerMapper.providerDtoToProvider(newProviderDto));
-                    return providerMapper.providerToProviderDto(providerRepository.save(oldProvider));
-                });
+    public Optional<ProviderDto> update(Long id, ProviderDto newProviderDto) throws DuplicateException {
+        try {
+            return providerRepository.findById(id)
+                    .map(oldProvider -> {
+                        oldProvider.apply(providerMapper.providerDtoToProvider(newProviderDto));
+                        return providerMapper.providerToProviderDto(providerRepository.save(oldProvider));
+                    });
+        } catch (Exception e) {
+            throw new DuplicateException(null, newProviderDto.getCode(), null);
+        }
     }
 
     @Override

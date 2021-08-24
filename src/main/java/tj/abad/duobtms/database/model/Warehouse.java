@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import java.time.LocalDateTime;
@@ -17,6 +18,7 @@ import java.time.LocalDateTime;
 @SQLDelete(sql = "UPDATE warehouses SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Warehouse extends AbstractEntity {
+    @Column(unique = true)
     private String name;
 
     @Builder(builderMethodName = "warehouseBuilder")

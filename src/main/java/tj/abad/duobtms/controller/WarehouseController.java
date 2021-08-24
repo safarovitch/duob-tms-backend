@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.dto.CargoTypeDto;
 import tj.abad.duobtms.dto.WarehouseDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
 
@@ -21,7 +22,7 @@ public class WarehouseController {
     private final WarehouseService warehouseService;
 
     @PostMapping("")
-    public ResponseEntity<WarehouseDto> create(@Valid @RequestBody WarehouseDto warehouseDto) {
+    public ResponseEntity<WarehouseDto> create(@Valid @RequestBody WarehouseDto warehouseDto) throws DuplicateException {
         var warehouse = warehouseService.create(warehouseDto);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -31,7 +32,7 @@ public class WarehouseController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<WarehouseDto> update(@PathVariable Long id, @Valid @RequestBody WarehouseDto warehouseDto) {
+    public ResponseEntity<WarehouseDto> update(@PathVariable Long id, @Valid @RequestBody WarehouseDto warehouseDto) throws DuplicateException {
         return ResponseEntity.of(warehouseService.update(id, warehouseDto));
     }
 

@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.TariffDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TariffService;
 
@@ -17,12 +18,12 @@ public class TariffController {
     private final TariffService tariffService;
 
     @PostMapping("")
-    public ResponseEntity<TariffDto> create(@Valid @RequestBody TariffDto tariffDto) {
+    public ResponseEntity<TariffDto> create(@Valid @RequestBody TariffDto tariffDto) throws DuplicateException {
         return ResponseEntity.accepted().body(tariffService.save(tariffDto));
     }
 
     @PutMapping("")
-    public ResponseEntity<TariffDto> update(@Valid @RequestBody TariffDto tariffDto) {
+    public ResponseEntity<TariffDto> update(@Valid @RequestBody TariffDto tariffDto) throws DuplicateException {
         return ResponseEntity.accepted().body(tariffService.update(tariffDto));
     }
 

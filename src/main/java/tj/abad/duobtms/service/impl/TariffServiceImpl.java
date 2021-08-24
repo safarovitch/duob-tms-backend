@@ -8,6 +8,7 @@ import tj.abad.duobtms.database.repository.TariffRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.database.specification.TariffSpecification;
 import tj.abad.duobtms.dto.TariffDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.TariffMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TariffService;
@@ -21,19 +22,27 @@ public class TariffServiceImpl implements TariffService {
     private final CargoTypeRepository cargoTypeRepository;
 
     @Override
-    public TariffDto save(TariffDto dto) {
+    public TariffDto save(TariffDto dto) throws DuplicateException {
         var tariff = tariffMapper.tariffDtoToTariff(dto);
         tariff.setWarehouse(warehouseRepository.getById(dto.getWarehouseId()));
         tariff.setCargoType(cargoTypeRepository.getById(dto.getCargoTypeId()));
-        return tariffMapper.tariffToTariffDto(tariffRepository.save(tariff));
+        try {
+            return tariffMapper.tariffToTariffDto(tariffRepository.save(tariff));
+        } catch (Exception e) {
+            throw new DuplicateException(null, null, dto.getName());
+        }
     }
 
     @Override
-    public TariffDto update(TariffDto dto) {
+    public TariffDto update(TariffDto dto) throws DuplicateException {
         var tariff = tariffMapper.tariffDtoToTariff(dto);
         tariff.setWarehouse(warehouseRepository.getById(dto.getWarehouseId()));
         tariff.setCargoType(cargoTypeRepository.getById(dto.getCargoTypeId()));
-        return tariffMapper.tariffToTariffDto(tariffRepository.save(tariff));
+        try {
+            return tariffMapper.tariffToTariffDto(tariffRepository.save(tariff));
+        } catch (Exception e) {
+            throw new DuplicateException(null, null, dto.getName());
+        }
     }
 
     @Override

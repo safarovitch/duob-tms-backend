@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.ClientRepository;
 import tj.abad.duobtms.database.specification.ClientSpecification;
 import tj.abad.duobtms.dto.ClientDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.ClientMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ClientService;
@@ -19,15 +20,23 @@ public class ClientServiceImpl implements ClientService {
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
 
     @Override
-    public ClientDto save(ClientDto dto) {
+    public ClientDto save(ClientDto dto) throws DuplicateException {
         var client = clientMapper.clientDtoToClient(dto, bCryptPasswordEncoder);
-        return clientMapper.clientToClientDto(clientRepository.save(client));
+        try {
+            return clientMapper.clientToClientDto(clientRepository.save(client));
+        } catch (Exception e) {
+            throw new DuplicateException(dto.getUsername(), dto.getCode(), null);
+        }
     }
 
     @Override
-    public ClientDto update(ClientDto dto) {
+    public ClientDto update(ClientDto dto) throws DuplicateException {
         var client = clientMapper.clientDtoToClient(dto, bCryptPasswordEncoder);
-        return clientMapper.clientToClientDto(clientRepository.save(client));
+        try {
+            return clientMapper.clientToClientDto(clientRepository.save(client));
+        } catch (Exception e) {
+            throw new DuplicateException(dto.getUsername(), dto.getCode(), null);
+        }
     }
 
     @Override
