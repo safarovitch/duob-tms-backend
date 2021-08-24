@@ -12,6 +12,7 @@ import tj.abad.duobtms.database.model.Employee;
 import tj.abad.duobtms.database.model.Role;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
 import tj.abad.duobtms.database.repository.RoleRepository;
+import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.database.specification.EmployeeSpecification;
 import tj.abad.duobtms.dto.EmployeeDto;
 import tj.abad.duobtms.mapper.EmployeeMapper;
@@ -34,6 +35,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     private final RoleRepository roleRepository;
     private final EmployeeMapper employeeMapper;
     private final FileStorageService fileStorageService;
+    private final WarehouseRepository warehouseRepository;
 
     Employee apply(Employee employee, EmployeeDto employeeDto, BCryptPasswordEncoder passwordEncoder) {
         if (employeeDto == null) {
@@ -50,6 +52,8 @@ public class EmployeeServiceImpl implements EmployeeService {
         if (employeeDto.getPassword() != null) {
             employee.setPassword(passwordEncoder.encode(employeeDto.getPassword()));
         }
+        if (employeeDto.getWarehouseId() != null)
+            employee.setWarehouse(warehouseRepository.getById(employeeDto.getWarehouseId()));
 
         return employee;
     }

@@ -4,8 +4,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.time.LocalDateTime;
 import java.util.Set;
 
@@ -18,13 +17,18 @@ public class Employee extends User {
     private String birthdate;
     private String address;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "warehouse_id")
+    private Warehouse warehouse;
+
     @Builder(builderMethodName = "employeeBuilder")
-    public Employee(Long id, Boolean deleted, String avatar, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String username, String email, String code, String password,
-                    Set<Role> roles, String phoneNumber, String birthdate, String address) {
+    public Employee(Long id, Boolean deleted, String avatar, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String username, String code, String password,
+                    Set<Role> roles, String phoneNumber, String birthdate, String address, Warehouse warehouse) {
         super(id, deleted, createdDate, updatedDate, name, username, code, avatar, password, roles);
         this.phoneNumber = phoneNumber;
         this.birthdate = birthdate;
         this.address = address;
+        this.warehouse = warehouse;
     }
 
 }

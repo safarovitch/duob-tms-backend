@@ -1,18 +1,26 @@
 package tj.abad.duobtms.mapper;
 
-import org.mapstruct.Mapper;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Component;
 import tj.abad.duobtms.database.model.Employee;
+import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.dto.EmployeeDto;
 import tj.abad.duobtms.dto.RoleDto;
 
 import java.util.stream.Collectors;
 
+@Component
+public class EmployeeMapper {
 
-@Mapper(componentModel = "spring")
-public interface EmployeeMapper {
+    private final WarehouseRepository warehouseRepository;
+    private final WarehouseMapper warehouseMapper;
 
-    default EmployeeDto employeeToEmployeeDto(Employee employee) {
+    public EmployeeMapper(WarehouseRepository warehouseRepository, WarehouseMapper warehouseMapper) {
+        this.warehouseRepository = warehouseRepository;
+        this.warehouseMapper = warehouseMapper;
+    }
+
+    public EmployeeDto employeeToEmployeeDto(Employee employee) {
         if (employee == null) {
             return null;
         }
@@ -31,10 +39,12 @@ public interface EmployeeMapper {
         employeeDto.updateDate(employee.getUpdatedDate());
         employeeDto.roles(employee.getRoles().stream().map(role ->
                 new RoleDto(role.getId(), role.getName())).collect(Collectors.toList()));
+        if (employee.getWarehouse() != null)
+            employeeDto.warehouseDto(warehouseMapper.warehouseToWarehouseDto(employee.getWarehouse()));
         return employeeDto.build();
     }
 
-    default Employee employeeDtoToEmployee(EmployeeDto employeeDto, BCryptPasswordEncoder passwordEncoder) {
+    public Employee employeeDtoToEmployee(EmployeeDto employeeDto, BCryptPasswordEncoder passwordEncoder) {
         if (employeeDto == null) {
             return null;
         }
@@ -46,12 +56,15 @@ public interface EmployeeMapper {
         employee.name(employeeDto.getName());
         employee.username(employeeDto.getUsername());
         employee.code(employeeDto.getCode());
-        employee.password(passwordEncoder.encode(employeeDto.getPassword()));
+        if (employeeDto.getPassword() != null)
+            employee.password(passwordEncoder.encode(employeeDto.getPassword()));
         employee.phoneNumber(employeeDto.getPhoneNumber());
         employee.createdDate(employeeDto.getCreatedDate());
         employee.updatedDate(employeeDto.getUpdatedDate());
         employee.birthdate(employeeDto.getBirthdate());
         employee.address(employeeDto.getAddress());
+        if (employeeDto.getWarehouseId() != null)
+            employee.warehouse(warehouseRepository.getById(employeeDto.getWarehouseId()));
 
         return employee.build();
     }
