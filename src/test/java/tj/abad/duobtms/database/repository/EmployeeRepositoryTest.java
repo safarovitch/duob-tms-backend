@@ -1,6 +1,6 @@
 package tj.abad.duobtms.database.repository;
 
-import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
@@ -10,16 +10,16 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
-import tj.abad.duobtms.database.model.Client;
-import tj.abad.duobtms.database.model.Client_;
 import tj.abad.duobtms.database.model.Employee;
+import tj.abad.duobtms.database.model.Employee_;
+import tj.abad.duobtms.database.model.Role;
 
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+@TestMethodOrder(OrderAnnotation.class)
 class EmployeeRepositoryTest extends AbstractRepositoryTest {
     @Autowired
     private EmployeeRepository repository;
@@ -37,77 +37,92 @@ class EmployeeRepositoryTest extends AbstractRepositoryTest {
                 .username("dilovar")
                 .code("DM-6")
                 .build();
+        actual.addRole(Role.roleBuilder().name("MANAGER").description("Full role").build());
+        actual.addRole(Role.roleBuilder().name("WAREHOUSEMAN").description("Part role").build());
         var expected = repository.save(actual);
-
         assertNotNull(expected);
         assertThat(actual.getName()).isEqualTo(expected.getName());
+        assertThat(actual.getBirthdate()).isEqualTo(expected.getBirthdate());
+        assertThat(actual.getAddress()).isEqualTo(expected.getAddress());
+        assertThat(actual.getPhoneNumber()).isEqualTo(expected.getPhoneNumber());
+        assertThat(actual.getUsername()).isEqualTo(expected.getUsername());
+        assertThat(actual.getCode()).isEqualTo(expected.getCode());
+        assertThat(actual.getRoles()).contains(expected.getRoles().toArray(new Role[0]));
     }
 
-   /* @Order(1)
+    @Order(1)
     @Test
     void test_update_by_id() {
-        var c = Client.clientBuilder()
+        var emp = Employee.employeeBuilder()
+                .name("Dilo Mizrobov")
+                .birthdate("26-07-1994")
+                .address("Namat Qara 74/5")
+                .phoneNumber("915400325")
+                .username("dilo")
+                .code("DM-7")
+                .build();
+        emp.addRole(Role.roleBuilder().name("MANAG").description("Full role").build());
+        emp.addRole(Role.roleBuilder().name("WAREHOU").description("Part role").build());
+        entityManager.persist(emp);
+
+        var expected = Employee.employeeBuilder()
                 .name("Dilovar Mizrobov")
-                .balance(150_000)
-                .placeNumber(20)
-                .amount(60_000)
-                .birthDate("26-07-1994")
+                .birthdate("26-07-1994")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400323")
                 .username("dilovar")
-                .code("DM-6")
+                .code("DM-100")
                 .build();
-        entityManager.persist(c);
-        var expected = Client.clientBuilder()
-                .name("Dilovar Mizrobov")
-                .balance(250_000)
-                .placeNumber(25)
-                .amount(80_000)
-                .birthDate("26-07-1996")
-                .address("Namat Qara 74/5")
-                .phoneNumber("915400325")
-                .username("dilovar")
-                .code("DM-8")
-                .build();
-        var c2 = repository.findById(c.getId()).get();
+        expected.addRole(Role.roleBuilder().name("MANAGER").description("Full role").build());
+        expected.addRole(Role.roleBuilder().name("WAREHOUSEMAN").description("Part role").build());
+        var emp2 = repository.getById(emp.getId());
 
-        c2.setName(expected.getName());
-        c2.setBalance(expected.getBalance());
-        c2.setPlaceNumber(expected.getPlaceNumber());
-        c2.setAmount(expected.getAmount());
-        c2.setBirthDate(expected.getBirthDate());
-        repository.save(c2);
-        var actual = repository.findById(c.getId()).get();
+        emp2.setName(expected.getName());
+        emp2.setBirthdate(expected.getBirthdate());
+        emp2.setAddress(expected.getAddress());
+        emp2.setPhoneNumber(expected.getPhoneNumber());
+        emp2.setUsername(expected.getUsername());
+        emp2.setCode(expected.getCode());
+        emp2.setRoles(expected.getRoles());
+        repository.save(emp2);
+        var actual = repository.findById(emp.getId()).get();
 
-        assertThat(actual.getId()).isEqualTo(c.getId());
+        assertThat(actual.getId()).isEqualTo(emp.getId());
         assertThat(actual.getName()).isEqualTo(expected.getName());
-        assertThat(actual.getBalance()).isEqualTo(expected.getBalance());
-        assertThat(actual.getPlaceNumber()).isEqualTo(expected.getPlaceNumber());
-        assertThat(actual.getUpdatedDate()).isAfterOrEqualTo(c2.getUpdatedDate());
+        assertThat(actual.getBirthdate()).isEqualTo(expected.getBirthdate());
+        assertThat(actual.getAddress()).isEqualTo(expected.getAddress());
+        assertThat(actual.getPhoneNumber()).isEqualTo(expected.getPhoneNumber());
+        assertThat(actual.getUsername()).isEqualTo(expected.getUsername());
+        assertThat(actual.getCode()).isEqualTo(expected.getCode());
+        assertThat(actual.getRoles()).contains(expected.getRoles().toArray(new Role[0]));
+        assertThat(actual.getUpdatedDate()).isAfterOrEqualTo(emp2.getUpdatedDate());
     }
 
     @Order(2)
     @Test
     void test_find_by_id() {
-        var expected = Client.clientBuilder()
+        var expected = Employee.employeeBuilder()
                 .name("Dilovar Mizrobov")
-                .balance(250_000)
-                .placeNumber(25)
-                .amount(80_000)
-                .birthDate("26-07-1996")
+                .birthdate("26-07-1994")
                 .address("Namat Qara 74/5")
-                .phoneNumber("915400325")
+                .phoneNumber("915400323")
                 .username("dilovar")
-                .code("DM-8")
+                .code("DM-6")
                 .build();
+        expected.addRole(Role.roleBuilder().name("MANAGER").description("Full role").build());
+        expected.addRole(Role.roleBuilder().name("WAREHOUSEMAN").description("Part role").build());
+
         entityManager.persist(expected);
         var actual = repository.findById(expected.getId()).get();
 
         assertThat(actual.getId()).isEqualTo(expected.getId());
         assertThat(actual.getName()).isEqualTo(expected.getName());
-        assertThat(actual.getBalance()).isEqualTo(expected.getBalance());
-        assertThat(actual.getPlaceNumber()).isEqualTo(expected.getPlaceNumber());
-        assertThat(actual.getUpdatedDate()).isAfterOrEqualTo(expected.getUpdatedDate());
+        assertThat(actual.getBirthdate()).isEqualTo(expected.getBirthdate());
+        assertThat(actual.getAddress()).isEqualTo(expected.getAddress());
+        assertThat(actual.getPhoneNumber()).isEqualTo(expected.getPhoneNumber());
+        assertThat(actual.getUsername()).isEqualTo(expected.getUsername());
+        assertThat(actual.getCode()).isEqualTo(expected.getCode());
+        assertThat(actual.getRoles()).contains(expected.getRoles().toArray(new Role[0]));
     }
 
     @Order(3)
@@ -115,8 +130,8 @@ class EmployeeRepositoryTest extends AbstractRepositoryTest {
     void test_findAll() {
         createPage().getContent().forEach(entityManager::persist);
         var expected = createPage();
-        var actual = repository.findAll((Specification<Client>)
-                        (root, cq, cb) -> cb.like(root.get(Client_.NAME), "%Mizrobov%"),
+        var actual = repository.findAll((Specification<Employee>)
+                        (root, cq, cb) -> cb.like(root.get(Employee_.NAME), "%Mizr%"),
                 PageRequest.of(0, 10));
 
         assertThat(actual).hasSize(3).containsAll(expected.getContent());
@@ -125,83 +140,65 @@ class EmployeeRepositoryTest extends AbstractRepositoryTest {
     @Order(4)
     @Test
     void test_delete_by_id() {
-        var c = Client.clientBuilder()
-                .name("Dilovar Mizrobov2")
-                .balance(150_000)
-                .placeNumber(25)
-                .amount(50_000)
-                .birthDate("26-07-1996")
+        var emp = Employee.employeeBuilder()
+                .name("Ali Mizrobov")
+                .birthdate("26-07-1996")
                 .address("Namat Qara 74/5")
-                .phoneNumber("915400325")
-                .username("dilovar2")
-                .code("DM-8")
+                .phoneNumber("915400326")
+                .username("ali")
+                .code("DM-9")
                 .build();
-        entityManager.persistAndFlush(c);
-        var c2 = Client.clientBuilder()
-                .name("Dilovar Mizrobov")
-                .balance(250_000)
-                .placeNumber(25)
-                .amount(80_000)
-                .birthDate("26-07-1996")
-                .address("Namat Qara 74/5")
-                .phoneNumber("915400325")
-                .username("dilovar")
-                .code("DM-8")
-                .build();
-        entityManager.persistAndFlush(c2);
-        var c3 = Client.clientBuilder()
+        entityManager.persistAndFlush(emp);
+        var emp2 = Employee.employeeBuilder()
                 .name("Dilshod Mizrobov")
-                .balance(250_000)
-                .placeNumber(25)
-                .amount(80_000)
-                .birthDate("26-07-1996")
+                .birthdate("26-07-1994")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
                 .username("dilshod")
-                .code("DM-8")
+                .code("DM-10")
                 .build();
-        entityManager.persistAndFlush(c3);
-        repository.deleteById(c.getId());
+        entityManager.persistAndFlush(emp2);
+        var emp3 = Employee.employeeBuilder()
+                .name("Dilovar Mizrobov")
+                .birthdate("26-07-1994")
+                .address("Namat Qara 74/5")
+                .phoneNumber("915400323")
+                .username("dilovar")
+                .code("DM-6")
+                .build();
+        entityManager.persistAndFlush(emp3);
+        repository.deleteById(emp.getId());
         var actualWarehouse = repository.findAll();
 
-        assertThat(actualWarehouse).hasSize(2).contains(c2, c3);
+        assertThat(actualWarehouse).hasSize(2).contains(emp2, emp3);
     }
 
-    private Page<Client> createPage() {
+    private Page<Employee> createPage() {
         var content = List.of(
-                Client.clientBuilder()
-                        .name("Dilovar Mizrobov2")
-                        .balance(150_000)
-                        .placeNumber(25)
-                        .amount(50_000)
-                        .birthDate("26-07-1996")
-                        .address("Namat Qara 74/5")
-                        .phoneNumber("915400325")
-                        .username("dilovar2")
-                        .code("DM-8")
-                        .build(),
-                Client.clientBuilder()
+                Employee.employeeBuilder()
                         .name("Dilovar Mizrobov")
-                        .balance(250_000)
-                        .placeNumber(25)
-                        .amount(80_000)
-                        .birthDate("26-07-1996")
+                        .birthdate("26-07-1996")
                         .address("Namat Qara 74/5")
-                        .phoneNumber("915400325")
+                        .phoneNumber("915400326")
                         .username("dilovar")
-                        .code("DM-8")
+                        .code("DM-6")
                         .build(),
-                Client.clientBuilder()
+                Employee.employeeBuilder()
                         .name("Dilshod Mizrobov")
-                        .balance(250_000)
-                        .placeNumber(25)
-                        .amount(80_000)
-                        .birthDate("26-07-1996")
+                        .birthdate("26-07-1994")
                         .address("Namat Qara 74/5")
                         .phoneNumber("915400325")
                         .username("dilshod")
-                        .code("DM-8")
+                        .code("DM-10")
+                        .build(),
+                Employee.employeeBuilder()
+                        .name("Alijon Mizrobov")
+                        .birthdate("26-07-1996")
+                        .address("Namat Qara 74/5")
+                        .phoneNumber("915400329")
+                        .username("ali")
+                        .code("AA-6")
                         .build());
         return new PageImpl<>(content, PageRequest.of(1, 10), 10);
-    }*/
+    }
 }

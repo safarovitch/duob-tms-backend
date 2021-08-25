@@ -10,6 +10,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.test.annotation.Rollback;
 import tj.abad.duobtms.database.model.Client;
 import tj.abad.duobtms.database.model.Client_;
 
@@ -69,7 +70,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
                 .username("dilovar")
-                .code("DM-8")
+                .code("DM-11")
                 .build();
         var c2 = repository.findById(c.getId()).get();
 
@@ -100,7 +101,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
                 .username("dilovar")
-                .code("DM-8")
+                .code("DM-20")
                 .build();
         entityManager.persist(expected);
         var actual = repository.findById(expected.getId()).get();
@@ -148,7 +149,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
                 .username("dilovar")
-                .code("DM-8")
+                .code("DM-10")
                 .build();
         entityManager.persistAndFlush(c2);
         var c3 = Client.clientBuilder()
@@ -160,7 +161,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
                 .username("dilshod")
-                .code("DM-8")
+                .code("DM-12")
                 .build();
         entityManager.persistAndFlush(c3);
         repository.deleteById(c.getId());
@@ -180,7 +181,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                         .address("Namat Qara 74/5")
                         .phoneNumber("915400325")
                         .username("dilovar2")
-                        .code("DM-8")
+                        .code("DM-18")
                         .build(),
                 Client.clientBuilder()
                         .name("Dilovar Mizrobov")
@@ -191,7 +192,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                         .address("Namat Qara 74/5")
                         .phoneNumber("915400325")
                         .username("dilovar")
-                        .code("DM-8")
+                        .code("DM-51")
                         .build(),
                 Client.clientBuilder()
                         .name("Dilshod Mizrobov")
@@ -202,7 +203,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                         .address("Namat Qara 74/5")
                         .phoneNumber("915400325")
                         .username("dilshod")
-                        .code("DM-8")
+                        .code("DM-33")
                         .build());
         return new PageImpl<>(content, PageRequest.of(1, 10), 10);
     }

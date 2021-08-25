@@ -28,7 +28,6 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
     private TestEntityManager entityManager;
 
     @Test
-    @Rollback(value = false)
     void create() {
         var actualProvider = Provider.providerBuilder().id(1L)
                 .name("Test")
@@ -41,7 +40,6 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
     }
 
     @Test
-    @Rollback(value = false)
     void update_by_id() {
         var provider1 = Provider.providerBuilder()
                 .name("Te")
@@ -51,12 +49,13 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
         entityManager.persist(provider1);
         var expectedProvider = Provider.providerBuilder()
                 .name("Test")
-                .code("t0001")
+                .code("t0002")
                 .address("test01")
                 .phoneNumber("0101").build();
 
         var provider2 = repository.findById(provider1.getId()).get();
         provider2.setName(expectedProvider.getName());
+        provider2.setCode(expectedProvider.getCode());
         repository.save(provider2);
         var actualProvider = repository.findById(provider1.getId()).get();
 
@@ -91,7 +90,7 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
 
     @Test
     void delete_by_id() {
-        repository.deleteAll();
+
         var provider1 =Provider.providerBuilder()
                 .name("Test1")
                 .code("t0001")
@@ -100,13 +99,13 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
         entityManager.persistAndFlush(provider1);
         var provider2 = Provider.providerBuilder()
                 .name("Test2")
-                .code("t0001")
+                .code("t0002")
                 .address("test01")
                 .phoneNumber("0101").build();
         entityManager.persistAndFlush(provider2);
         var provider3 = Provider.providerBuilder()
                 .name("Test3")
-                .code("t0001")
+                .code("t0003")
                 .address("test01")
                 .phoneNumber("0101").build();
         entityManager.persistAndFlush(provider3);
@@ -125,12 +124,12 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
                 .phoneNumber("0101").build(),
         Provider.providerBuilder()
                 .name("Test2")
-                .code("t0001")
+                .code("t0002")
                 .address("test01")
                 .phoneNumber("0101").build(),
         Provider.providerBuilder()
                 .name("Test3")
-                .code("t0001")
+                .code("t0003")
                 .address("test01")
                 .phoneNumber("0101").build());
         return new PageImpl<>(content, PageRequest.of(1, 10), 10);

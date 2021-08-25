@@ -89,11 +89,11 @@ class ProductRepositoryTest extends AbstractRepositoryTest {
                 .build();
         entityManager.persistAndFlush(p);
         var p2 = Product.productBuilder()
-                .name("obyvi22")
+                .name("obyvi23")
                 .build();
         entityManager.persistAndFlush(p2);
         var p3 = Product.productBuilder()
-                .name("obyvi222")
+                .name("obyvi24")
                 .build();
         entityManager.persistAndFlush(p3);
         repository.deleteById(p.getId());
@@ -105,13 +105,13 @@ class ProductRepositoryTest extends AbstractRepositoryTest {
     private Page<Product> createPage() {
         var content = List.of(
                 Product.productBuilder()
-                        .name("obyvi22")
+                        .name("obyvi21")
                         .build(),
                 Product.productBuilder()
-                        .name("obyvi22")
+                        .name("obyvi28")
                         .build(),
                 Product.productBuilder()
-                        .name("obyvi222")
+                        .name("obyvi29")
                         .build());
         return new PageImpl<>(content, PageRequest.of(1, 10), 10);
     }

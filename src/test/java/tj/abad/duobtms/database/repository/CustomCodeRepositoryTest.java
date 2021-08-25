@@ -10,6 +10,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.test.annotation.Rollback;
 import tj.abad.duobtms.database.model.CustomCode;
 import tj.abad.duobtms.database.model.CustomCode_;
 import tj.abad.duobtms.database.model.Product;
@@ -154,6 +155,12 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
         var prod = entityManager.persist(Product.productBuilder()
                 .name("obivi")
                 .build());
+        var prod2 = entityManager.persist(Product.productBuilder()
+                .name("obivi2")
+                .build());
+        var prod3 = entityManager.persist(Product.productBuilder()
+                .name("obivi3")
+                .build());
         var cl = CustomCode.customCodeBuilder()
                 .code("OB-230")
                 .price(36)
@@ -173,7 +180,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                 .totalRate(36)
                 .description("Tamozheni kod dlya krasofky")
                 .unit(Unit.THING)
-                .product(prod)
+                .product(prod2)
                 .build();
         entityManager.persistAndFlush(cl2);
         var cl3 = CustomCode.customCodeBuilder()
@@ -184,7 +191,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                 .totalRate(150)
                 .description("Tamozheni kod dlya obivi")
                 .unit(Unit.THING)
-                .product(prod)
+                .product(prod3)
                 .build();
         entityManager.persistAndFlush(cl3);
         repository.deleteById(cl.getId());
@@ -193,9 +200,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
     }
 
     private Page<CustomCode> createPage() {
-        var prod = entityManager.persist(Product.productBuilder()
-                .name("obivi")
-                .build());
+
         var content = List.of(
                 CustomCode.customCodeBuilder()
                         .code("OB-230")
@@ -205,7 +210,6 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                         .totalRate(100)
                         .description("Tamozheni kod dlya tyfli")
                         .unit(Unit.THING)
-                        .product(prod)
                         .build(),
                 CustomCode.customCodeBuilder()
                         .code("OB-235")
@@ -215,7 +219,6 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                         .totalRate(36)
                         .description("Tamozheni kod dlya krasofky")
                         .unit(Unit.THING)
-                        .product(prod)
                         .build(),
                 CustomCode.customCodeBuilder()
                         .code("OB-239")
@@ -225,7 +228,6 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                         .totalRate(150)
                         .description("Tamozheni kod dlya obivi")
                         .unit(Unit.THING)
-                        .product(prod)
                         .build());
         return new PageImpl<>(content, PageRequest.of(1, 10), 10);
     }

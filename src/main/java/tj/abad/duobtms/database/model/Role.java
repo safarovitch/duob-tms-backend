@@ -21,6 +21,7 @@ import java.util.Set;
 @SQLDelete(sql = "UPDATE roles SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Role extends AbstractEntity {
+    @Column(unique = true)
     private String name;
     private String description;
     @ManyToMany(mappedBy = "roles", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
