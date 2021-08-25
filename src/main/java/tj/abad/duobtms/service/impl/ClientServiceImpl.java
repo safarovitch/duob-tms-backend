@@ -40,7 +40,7 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    public void deleteById(Long id) {
+    public void delete(Long id) {
         var client = clientRepository.getById(id);
         client.setDeleted(true);
         clientRepository.save(client);

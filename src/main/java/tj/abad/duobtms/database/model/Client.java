@@ -37,4 +37,16 @@ public class Client extends User {
         this.address = address;
         this.phoneNumber = phoneNumber;
     }
+
+    public Client(Long id, Boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name,
+                  String username, String code, String password, String avatar, Set<Role> roles, double balance,
+                  double placeNumber, double amount, String birthDate, String address, String phoneNumber) {
+        super(id, deleted, createdDate, updatedDate, name, username, code, password, avatar, roles);
+        this.balance = balance;
+        this.placeNumber = placeNumber;
+        this.amount = amount;
+        this.birthDate = birthDate;
+        this.address = address;
+        this.phoneNumber = phoneNumber;
+    }
 }

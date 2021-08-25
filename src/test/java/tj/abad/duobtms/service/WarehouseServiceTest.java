@@ -14,6 +14,7 @@ import org.springframework.data.jpa.domain.Specification;
 import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.dto.WarehouseDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.WarehouseMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.impl.WarehouseServiceImpl;
@@ -42,7 +43,7 @@ class WarehouseServiceTest {
     }
 
     @Test
-    void test_create_should_return_newWarehouse() {
+    void test_create_should_return_newWarehouse() throws DuplicateException {
         var warehouse = Warehouse.warehouseBuilder()
                 .id(1L)
                 .name("Skladi Dushanbe")
@@ -66,7 +67,7 @@ class WarehouseServiceTest {
     }
 
     @Test
-    void test_update_should_update_warehouse() {
+    void test_update_should_update_warehouse() throws DuplicateException {
         var expected = Optional.ofNullable(Warehouse.warehouseBuilder()
                 .id(1L)
                 .name("Skladi Xorug")
