@@ -15,9 +15,10 @@ public class ClientSpecification {
 
         Specification<Client> specification = (root, query, builder) -> {
             List<Predicate> predicates = new ArrayList<>();
-            predicates.add(builder.like(root.get(Client_.NAME), "%" + requestParams.getSearch() + "%"));
-            predicates.add(builder.like(root.get(Client_.CODE), "%" + requestParams.getSearch() + "%"));
-            predicates.add(builder.like(root.get(Client_.PHONE_NUMBER), "%" + requestParams.getSearch() + "%"));
+            query.distinct(true);
+            predicates.add(builder.like(builder.upper(root.get(Client_.NAME)), "%" + requestParams.getSearch().toUpperCase() + "%"));
+            predicates.add(builder.like(builder.upper(root.get(Client_.CODE)), "%" + requestParams.getSearch().toUpperCase() + "%"));
+            predicates.add(builder.like(builder.upper(root.get(Client_.PHONE_NUMBER)), "%" + requestParams.getSearch().toUpperCase() + "%"));
 
             return builder.or(predicates.toArray(new Predicate[0]));
         };

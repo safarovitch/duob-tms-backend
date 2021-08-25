@@ -17,6 +17,7 @@ import java.util.Set;
 @SQLDelete(sql = "UPDATE products SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Product extends AbstractEntity {
+    @Column(unique = true)
     String name;
 
     @OneToMany(mappedBy = "product", fetch = FetchType.LAZY, orphanRemoval = true, cascade = CascadeType.ALL)

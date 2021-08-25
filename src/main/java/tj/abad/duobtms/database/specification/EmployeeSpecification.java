@@ -18,8 +18,10 @@ public class EmployeeSpecification {
 
         Specification<Employee> specification = (root, query, builder) -> {
             List<Predicate> predicates = new ArrayList<>();
-            predicates.add(builder.like(root.get(Employee_.NAME), "%" + requestParams.getSearch() + "%"));
-
+            predicates.add(builder.like(builder.upper(root.get(Employee_.NAME)), "%" + requestParams.getSearch().toUpperCase() + "%"));
+            predicates.add(builder.like(builder.upper(root.get(Employee_.CODE)), "%" + requestParams.getSearch().toUpperCase() + "%"));
+            predicates.add(builder.like(builder.upper(root.get(Employee_.PHONE_NUMBER)), "%" + requestParams.getSearch().toUpperCase() + "%"));
+            query.distinct(true);
             if (roles != null && !roles.isEmpty()) {
                 Join<Employee, Role> joinUserRole = root.joinSet(Employee_.ROLES, JoinType.INNER);
                 predicates.add(joinUserRole.in(roles));

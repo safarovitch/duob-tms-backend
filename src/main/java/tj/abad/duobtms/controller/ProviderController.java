@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.database.model.Provider;
 import tj.abad.duobtms.dto.ProviderDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ProviderService;
 
@@ -33,7 +34,7 @@ public class ProviderController {
     }
 
     @PostMapping("")
-    public ResponseEntity create(@Valid @RequestBody ProviderDto providerDto) {
+    public ResponseEntity create(@Valid @RequestBody ProviderDto providerDto) throws DuplicateException {
         ProviderDto providerReturned = providerService.create(providerDto);
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
@@ -44,7 +45,7 @@ public class ProviderController {
     }
 
     @PutMapping("/{providerId}")
-    public ResponseEntity update(@PathVariable Long providerId, @Valid @RequestBody ProviderDto providerDto) {
+    public ResponseEntity update(@PathVariable Long providerId, @Valid @RequestBody ProviderDto providerDto) throws DuplicateException {
         return ResponseEntity.of(providerService.update(providerId, providerDto));
     }
 

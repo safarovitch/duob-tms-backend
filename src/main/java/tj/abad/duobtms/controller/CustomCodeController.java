@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.CustomCodeDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.CustomCodeService;
 
@@ -17,12 +18,12 @@ public class CustomCodeController {
     private final CustomCodeService customCodeService;
 
     @PostMapping("")
-    public ResponseEntity<CustomCodeDto> create(@Valid @RequestBody CustomCodeDto customCodeDto) {
+    public ResponseEntity<CustomCodeDto> create(@Valid @RequestBody CustomCodeDto customCodeDto) throws DuplicateException {
         return ResponseEntity.accepted().body(customCodeService.save(customCodeDto));
     }
 
     @PutMapping("")
-    public ResponseEntity<CustomCodeDto> update(@Valid @RequestBody CustomCodeDto customCodeDto) {
+    public ResponseEntity<CustomCodeDto> update(@Valid @RequestBody CustomCodeDto customCodeDto) throws DuplicateException {
         return ResponseEntity.accepted().body(customCodeService.update(customCodeDto));
     }
 

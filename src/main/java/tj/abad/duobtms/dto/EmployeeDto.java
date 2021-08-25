@@ -1,6 +1,5 @@
 package tj.abad.duobtms.dto;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -8,7 +7,6 @@ import lombok.NoArgsConstructor;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
 import java.time.LocalDateTime;
-import java.util.Date;
 import java.util.List;
 
 @Data
@@ -23,13 +21,16 @@ public class EmployeeDto extends AbstractDto {
     private String birthdate;
     private String phoneNumber;
     private String address;
+    private Long warehouseId;
+    private WarehouseDto warehouseDto;
     private List<Long> rolesId;
     private String code;
     private List<RoleDto> roles = List.of();
 
     @Builder(builderMethodName = "employeeDtoBuilder")
     public EmployeeDto(Long id, LocalDateTime createDate, LocalDateTime updateDate, String name, String username, String password, String birthdate,
-                       String phoneNumber, String address, String code, String avatar, List<Long> rolesId, List<RoleDto> roles) {
+                       String phoneNumber, String address, String code, String avatar,
+                       List<Long> rolesId, List<RoleDto> roles, Long warehouseId, WarehouseDto warehouseDto) {
         super(id, createDate, updateDate);
         this.name = name;
         this.username = username;
@@ -41,5 +42,7 @@ public class EmployeeDto extends AbstractDto {
         this.avatar = avatar;
         this.rolesId = rolesId;
         this.roles = roles;
+        this.warehouseId = warehouseId;
+        this.warehouseDto = warehouseDto;
     }
 }

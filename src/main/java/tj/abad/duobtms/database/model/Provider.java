@@ -18,8 +18,8 @@ import java.time.LocalDateTime;
 @SQLDelete(sql = "UPDATE providers SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Provider extends AbstractEntity {
-
     private String name;
+    @Column(unique = true)
     private String code;
     private String address;
     private String phoneNumber;

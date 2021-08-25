@@ -8,6 +8,7 @@ import tj.abad.duobtms.database.model.CargoType;
 import tj.abad.duobtms.database.model.CargoType_;
 import tj.abad.duobtms.database.repository.CargoTypeRepository;
 import tj.abad.duobtms.dto.CargoTypeDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.CargoTypeMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.CargoTypeService;
@@ -22,15 +23,23 @@ public class CargoTypeServiceImpl implements CargoTypeService {
     private final CargoTypeMapper cargoTypeMapper;
 
     @Override
-    public CargoTypeDto save(CargoTypeDto dto) {
+    public CargoTypeDto save(CargoTypeDto dto) throws DuplicateException {
         var cargoType = cargoTypeMapper.cargoTypeDtoToCargoType(dto);
-        return cargoTypeMapper.cargoTypeToCargoTypeDto(cargoTypeRepository.save(cargoType));
+        try {
+            return cargoTypeMapper.cargoTypeToCargoTypeDto(cargoTypeRepository.save(cargoType));
+        } catch (Exception e) {
+            throw new DuplicateException(null, null, dto.getName());
+        }
     }
 
     @Override
-    public CargoTypeDto update(CargoTypeDto dto) {
+    public CargoTypeDto update(CargoTypeDto dto) throws DuplicateException {
         var cargoType = cargoTypeMapper.cargoTypeDtoToCargoType(dto);
-        return cargoTypeMapper.cargoTypeToCargoTypeDto(cargoTypeRepository.save(cargoType));
+        try {
+            return cargoTypeMapper.cargoTypeToCargoTypeDto(cargoTypeRepository.save(cargoType));
+        } catch (Exception e) {
+            throw new DuplicateException(null, null, dto.getName());
+        }
     }
 
     @Override

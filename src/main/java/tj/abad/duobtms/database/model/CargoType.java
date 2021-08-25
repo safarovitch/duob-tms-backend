@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import java.time.LocalDateTime;
@@ -17,6 +18,7 @@ import java.time.LocalDateTime;
 @SQLDelete(sql = "UPDATE cargos_types SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class CargoType extends AbstractEntity {
+    @Column(unique = true)
     private String name;
     private boolean manualPrice = false;
     private boolean negotiatedPrice = false;

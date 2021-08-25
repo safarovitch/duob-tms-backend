@@ -8,6 +8,7 @@ import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.model.Warehouse_;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.dto.WarehouseDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.WarehouseMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
@@ -23,19 +24,26 @@ public class WarehouseServiceImpl implements WarehouseService {
     private final WarehouseMapper warehouseMapper;
 
     @Override
-    public WarehouseDto create(WarehouseDto warehouseDto) {
-        var warehouse = warehouseRepository.save(warehouseMapper.warehouseDtoToWarehouse(warehouseDto));
-        return warehouseMapper.warehouseToWarehouseDto(warehouse);
+    public WarehouseDto create(WarehouseDto warehouseDto) throws DuplicateException {
+        try {
+            var warehouse = warehouseRepository.save(warehouseMapper.warehouseDtoToWarehouse(warehouseDto));
+            return warehouseMapper.warehouseToWarehouseDto(warehouse);
+        } catch (Exception e) {
+            throw new DuplicateException(null, null, warehouseDto.getName());
+        }
     }
 
     @Override
-    public Optional<WarehouseDto> update(Long id, WarehouseDto newWarehouse) {
-
-        return warehouseRepository.findById(id)
-                .map(oldWarehouse -> {
-                    oldWarehouse.apply(warehouseMapper.warehouseDtoToWarehouse(newWarehouse));
-                    return warehouseMapper.warehouseToWarehouseDto(warehouseRepository.save(oldWarehouse));
-                });
+    public Optional<WarehouseDto> update(Long id, WarehouseDto newWarehouse) throws DuplicateException {
+        try {
+            return warehouseRepository.findById(id)
+                    .map(oldWarehouse -> {
+                        oldWarehouse.apply(warehouseMapper.warehouseDtoToWarehouse(newWarehouse));
+                        return warehouseMapper.warehouseToWarehouseDto(warehouseRepository.save(oldWarehouse));
+                    });
+        } catch (Exception e) {
+            throw new DuplicateException(null, null, newWarehouse.getName());
+        }
     }
 
     @Override

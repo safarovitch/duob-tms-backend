@@ -6,6 +6,7 @@ import tj.abad.duobtms.database.repository.RoleRepository;
 import tj.abad.duobtms.database.repository.UserRepository;
 import tj.abad.duobtms.dto.RoleDto;
 import tj.abad.duobtms.dto.UserDto;
+import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.UserMapper;
 import tj.abad.duobtms.service.UserService;
 
@@ -21,9 +22,13 @@ public class UserServiceImpl implements UserService {
     private final UserMapper userMapper;
 
     @Override
-    public UserDto save(UserDto userDto) {
-        var user = userRepository.save(userMapper.userDtoToUser(userDto));
-        return userMapper.userToUserDto(user);
+    public UserDto save(UserDto userDto) throws DuplicateException {
+        try {
+            var user = userRepository.save(userMapper.userDtoToUser(userDto));
+            return userMapper.userToUserDto(user);
+        } catch (Exception e) {
+            throw new DuplicateException(userDto.getUsername(), null, null);
+        }
     }
 
     @Override
