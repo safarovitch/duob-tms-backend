@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.ClientRepository;
+import tj.abad.duobtms.database.repository.UserRepository;
 import tj.abad.duobtms.database.specification.ClientSpecification;
 import tj.abad.duobtms.dto.ClientDto;
 import tj.abad.duobtms.exception.DuplicateException;
@@ -19,15 +20,16 @@ import java.util.List;
 public class ClientServiceImpl implements ClientService {
     private final ClientRepository clientRepository;
     private final ClientMapper clientMapper;
+    private final UserRepository userRepository;
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
 
     @Override
     public ClientDto save(ClientDto dto) throws DuplicateException {
         var client = clientMapper.clientDtoToClient(dto, bCryptPasswordEncoder);
-        if (clientRepository.findByUsername(dto.getUsername()) != null) {
+        if (userRepository.findByUsername(dto.getUsername()) != null) {
             throw new DuplicateException(dto.getUsername(), null, null);
         }
-        if (clientRepository.findByCode(dto.getCode()) != null) {
+        if (userRepository.findByCode(dto.getCode()) != null) {
             throw new DuplicateException(null, dto.getCode(), null);
         }
         return clientMapper.clientToClientDto(clientRepository.save(client));
@@ -36,10 +38,10 @@ public class ClientServiceImpl implements ClientService {
     @Override
     public ClientDto update(ClientDto dto) throws DuplicateException {
         var client = clientMapper.clientDtoToClient(dto, bCryptPasswordEncoder);
-        if (clientRepository.findByUsernameAndIdNotIn(dto.getUsername(), List.of(dto.getId())) != null) {
+        if (userRepository.findByUsernameAndIdNotIn(dto.getUsername(), List.of(dto.getId())) != null) {
             throw new DuplicateException(dto.getUsername(), null, null);
         }
-        if (clientRepository.findByCodeAndIdNotIn(dto.getCode(), List.of(dto.getId())) != null) {
+        if (userRepository.findByCodeAndIdNotIn(dto.getCode(), List.of(dto.getId())) != null) {
             throw new DuplicateException(null, dto.getCode(), null);
         }
         return clientMapper.clientToClientDto(clientRepository.save(client));

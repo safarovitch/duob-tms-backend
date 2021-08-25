@@ -12,6 +12,7 @@ import tj.abad.duobtms.database.model.Employee;
 import tj.abad.duobtms.database.model.Role;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
 import tj.abad.duobtms.database.repository.RoleRepository;
+import tj.abad.duobtms.database.repository.UserRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.database.specification.EmployeeSpecification;
 import tj.abad.duobtms.dto.EmployeeDto;
@@ -37,6 +38,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     private final EmployeeMapper employeeMapper;
     private final FileStorageService fileStorageService;
     private final WarehouseRepository warehouseRepository;
+    private final UserRepository userRepository;
 
     Employee apply(Employee employee, EmployeeDto employeeDto, BCryptPasswordEncoder passwordEncoder) {
         if (employeeDto == null) {
@@ -63,10 +65,10 @@ public class EmployeeServiceImpl implements EmployeeService {
     public EmployeeDto save(EmployeeDto dto) throws DuplicateException {
         var employee = employeeMapper.employeeDtoToEmployee(dto, bCryptPasswordEncoder);
 
-        if (employeeRepository.findByUsername(dto.getUsername()) != null) {
+        if (userRepository.findByUsername(dto.getUsername()) != null) {
             throw new DuplicateException(dto.getUsername(), null, null);
         }
-        if (employeeRepository.findByCode(dto.getCode()) != null) {
+        if (userRepository.findByCode(dto.getCode()) != null) {
             throw new DuplicateException(null, dto.getCode(), null);
         }
         employee.setRoles(Set.copyOf(roleRepository.findAllByIdIn(dto.getRolesId())));
@@ -77,10 +79,10 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public EmployeeDto update(EmployeeDto dto) throws DuplicateException {
         var oldEmployee = employeeRepository.findById(dto.getId());
-        if (employeeRepository.findByUsernameAndIdNotIn(dto.getUsername(), List.of(dto.getId())) != null) {
+        if (userRepository.findByUsernameAndIdNotIn(dto.getUsername(), List.of(dto.getId())) != null) {
             throw new DuplicateException(dto.getUsername(), null, null);
         }
-        if (employeeRepository.findByCodeAndIdNotIn(dto.getCode(), List.of(dto.getId())) != null) {
+        if (userRepository.findByCodeAndIdNotIn(dto.getCode(), List.of(dto.getId())) != null) {
             throw new DuplicateException(null, dto.getCode(), null);
         }
         var employee = apply(oldEmployee.get(), dto, bCryptPasswordEncoder);
