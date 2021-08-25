@@ -50,7 +50,7 @@ public class CargoTypeServiceImpl implements CargoTypeService {
     @Override
     public Page<CargoTypeDto> getAll(GetAllRequestParams requestParams) {
         var customCode = cargoTypeRepository.findAll((Specification<CargoType>)
-                (root, cq, cb) -> cb.like(root.get(CargoType_.NAME), "%" + requestParams.getSearch() + "%"), requestParams.page());
+                (root, cq, cb) -> cb.like(cb.upper(root.get(CargoType_.NAME)), "%" + requestParams.getSearch().toUpperCase() + "%"), requestParams.page());
         return customCode.map(cargoTypeMapper::cargoTypeToCargoTypeDto);
     }
 

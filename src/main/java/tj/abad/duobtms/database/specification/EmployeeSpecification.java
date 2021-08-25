@@ -18,16 +18,21 @@ public class EmployeeSpecification {
 
         Specification<Employee> specification = (root, query, builder) -> {
             List<Predicate> predicates = new ArrayList<>();
-            predicates.add(builder.like(builder.upper(root.get(Employee_.NAME)), "%" + requestParams.getSearch().toUpperCase() + "%"));
-            predicates.add(builder.like(builder.upper(root.get(Employee_.CODE)), "%" + requestParams.getSearch().toUpperCase() + "%"));
-            predicates.add(builder.like(builder.upper(root.get(Employee_.PHONE_NUMBER)), "%" + requestParams.getSearch().toUpperCase() + "%"));
+            var name = builder.like(builder.upper(root.get(Employee_.NAME)), "%" + requestParams.getSearch().toUpperCase() + "%");
+            var code = builder.like(builder.upper(root.get(Employee_.CODE)), "%" + requestParams.getSearch().toUpperCase() + "%");
+            var phoneNumber = builder.like(builder.upper(root.get(Employee_.PHONE_NUMBER)), "%" + requestParams.getSearch().toUpperCase() + "%");
             query.distinct(true);
+            Predicate userRoles = null;
             if (roles != null && !roles.isEmpty()) {
                 Join<Employee, Role> joinUserRole = root.joinSet(Employee_.ROLES, JoinType.INNER);
-                predicates.add(joinUserRole.in(roles));
+                userRoles = joinUserRole.in(roles);
             }
 
-            return builder.and(predicates.toArray(new Predicate[0]));
+
+            if (roles != null && !roles.isEmpty())
+                return builder.and(userRoles, builder.or(name, builder.or(code, phoneNumber)));
+            else
+                return builder.or(builder.or(name, builder.or(code, phoneNumber)));
         };
 
 

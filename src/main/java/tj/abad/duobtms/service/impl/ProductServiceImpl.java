@@ -50,7 +50,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public Page<ProductDto> getAll(GetAllRequestParams requestParams) {
         return productRepository.findAll((Specification<Product>)
-                (root, cq, cb) -> cb.like(root.get(Product_.NAME), "%" + requestParams.getSearch() + "%"), requestParams.page()).map(productMapper::productToProductDto);
+                (root, cq, cb) -> cb.like(cb.upper(root.get(Product_.NAME)), "%" + requestParams.getSearch().toUpperCase() + "%"), requestParams.page()).map(productMapper::productToProductDto);
     }
 
     @Override

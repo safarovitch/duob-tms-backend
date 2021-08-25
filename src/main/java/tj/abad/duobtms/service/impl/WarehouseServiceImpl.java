@@ -55,7 +55,7 @@ public class WarehouseServiceImpl implements WarehouseService {
     @Override
     public Page<WarehouseDto> getAll(GetAllRequestParams requestParams) {
         return warehouseRepository.findAll((Specification<Warehouse>)
-                (root, cq, cb) -> cb.like(root.get(Warehouse_.NAME), "%" + requestParams.getSearch() + "%"), requestParams.page())
+                (root, cq, cb) -> cb.like(cb.upper(root.get(Warehouse_.NAME)), "%" + requestParams.getSearch().toUpperCase() + "%"), requestParams.page())
                 .map(warehouseMapper::warehouseToWarehouseDto);
     }
 
