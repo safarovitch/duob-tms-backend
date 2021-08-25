@@ -30,9 +30,8 @@ public class User extends AbstractEntity {
             inverseJoinColumns = @JoinColumn(name = "role_id"))
     private Set<Role> roles = new HashSet<>();
 
-    @Builder(builderMethodName = "userBuilder")
-    public User(Long id, Boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String username,
-                String code, String password, String avatar, Set<Role> roles) {
+    public User(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
+                String name, String username, String code, String password, String avatar, Set<Role> roles) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.username = username;
@@ -41,6 +40,9 @@ public class User extends AbstractEntity {
         this.avatar = avatar;
         this.roles = roles;
     }
+
+    @Builder(builderMethodName = "userBuilder")
+
 
     public void addRole(Role role) {
         this.roles.add(role);

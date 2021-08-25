@@ -62,25 +62,32 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public EmployeeDto save(EmployeeDto dto) throws DuplicateException {
         var employee = employeeMapper.employeeDtoToEmployee(dto, bCryptPasswordEncoder);
-        employee.setRoles(Set.copyOf(roleRepository.findAllByIdIn(dto.getRolesId())));
-        try {
-            return employeeMapper.employeeToEmployeeDto(employeeRepository.save(employee));
-        } catch (Exception e) {
-            throw new DuplicateException(dto.getUsername(), dto.getCode(), null);
+
+        if (employeeRepository.findByUsername(dto.getUsername()) != null) {
+            throw new DuplicateException(dto.getUsername(), null, null);
         }
+        if (employeeRepository.findByCode(dto.getCode()) != null) {
+            throw new DuplicateException(null, dto.getCode(), null);
+        }
+        employee.setRoles(Set.copyOf(roleRepository.findAllByIdIn(dto.getRolesId())));
+        return employeeMapper.employeeToEmployeeDto(employeeRepository.save(employee));
+
     }
 
     @Override
     public EmployeeDto update(EmployeeDto dto) throws DuplicateException {
         var oldEmployee = employeeRepository.findById(dto.getId());
+        if (employeeRepository.findByUsernameAndIdNotIn(dto.getUsername(), List.of(dto.getId())) != null) {
+            throw new DuplicateException(dto.getUsername(), null, null);
+        }
+        if (employeeRepository.findByCodeAndIdNotIn(dto.getCode(), List.of(dto.getId())) != null) {
+            throw new DuplicateException(null, dto.getCode(), null);
+        }
         var employee = apply(oldEmployee.get(), dto, bCryptPasswordEncoder);
         var roles = roleRepository.findAllByIdIn(dto.getRolesId());
         employee.setRoles(new HashSet<>(roles));
-        try {
-            return employeeMapper.employeeToEmployeeDto(employeeRepository.save(employee));
-        } catch (Exception e) {
-            throw new DuplicateException(dto.getUsername(), dto.getCode(), null);
-        }
+        return employeeMapper.employeeToEmployeeDto(employeeRepository.save(employee));
+
     }
 
     @Override

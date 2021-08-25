@@ -32,8 +32,8 @@ public class EmployeeMapper {
         employeeDto.address(employee.getAddress());
         employeeDto.avatar(employee.getAvatar());
         employeeDto.code(employee.getCode());
-        employeeDto.createDate(employee.getCreatedDate());
-        employeeDto.updateDate(employee.getUpdatedDate());
+        employeeDto.createdDate(employee.getCreatedDate());
+        employeeDto.updatedDate(employee.getUpdatedDate());
         employeeDto.roles(employee.getRoles().stream().map(role ->
                 new RoleDto(role.getId(), role.getName())).collect(Collectors.toList()));
         if (employee.getWarehouse() != null)
@@ -53,8 +53,7 @@ public class EmployeeMapper {
         employee.name(employeeDto.getName());
         employee.username(employeeDto.getUsername());
         employee.code(employeeDto.getCode());
-        if (employeeDto.getPassword() != null)
-            employee.password(passwordEncoder.encode(employeeDto.getPassword()));
+        employee.password(passwordEncoder.encode(employeeDto.getPassword()));
         employee.phoneNumber(employeeDto.getPhoneNumber());
         employee.createdDate(employeeDto.getCreatedDate());
         employee.updatedDate(employeeDto.getUpdatedDate());

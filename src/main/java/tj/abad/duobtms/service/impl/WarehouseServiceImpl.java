@@ -1,6 +1,8 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.hibernate.engine.jdbc.spi.SqlExceptionHelper;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -13,6 +15,8 @@ import tj.abad.duobtms.mapper.WarehouseMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
 
+import javax.validation.ConstraintViolationException;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -28,7 +32,9 @@ public class WarehouseServiceImpl implements WarehouseService {
         try {
             var warehouse = warehouseRepository.save(warehouseMapper.warehouseDtoToWarehouse(warehouseDto));
             return warehouseMapper.warehouseToWarehouseDto(warehouse);
-        } catch (Exception e) {
+        }
+        catch (DataIntegrityViolationException e) {
+            System.out.println(e.getCause());
             throw new DuplicateException(null, null, warehouseDto.getName());
         }
     }

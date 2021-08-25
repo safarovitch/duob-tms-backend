@@ -24,7 +24,7 @@ public class Employee extends User {
     @Builder(builderMethodName = "employeeBuilder")
     public Employee(Long id, Boolean deleted, String avatar, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String username, String code, String password,
                     Set<Role> roles, String phoneNumber, String birthdate, String address, Warehouse warehouse) {
-        super(id, deleted, createdDate, updatedDate, name, username, code, avatar, password, roles);
+        super(id, deleted, createdDate, updatedDate, name, username, code, password, avatar, roles);
         this.phoneNumber = phoneNumber;
         this.birthdate = birthdate;
         this.address = address;

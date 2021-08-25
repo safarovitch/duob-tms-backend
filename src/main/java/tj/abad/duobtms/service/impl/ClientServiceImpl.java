@@ -12,6 +12,8 @@ import tj.abad.duobtms.mapper.ClientMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ClientService;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ClientServiceImpl implements ClientService {
@@ -22,21 +24,26 @@ public class ClientServiceImpl implements ClientService {
     @Override
     public ClientDto save(ClientDto dto) throws DuplicateException {
         var client = clientMapper.clientDtoToClient(dto, bCryptPasswordEncoder);
-        try {
-            return clientMapper.clientToClientDto(clientRepository.save(client));
-        } catch (Exception e) {
-            throw new DuplicateException(dto.getUsername(), dto.getCode(), null);
+        if (clientRepository.findByUsername(dto.getUsername()) != null) {
+            throw new DuplicateException(dto.getUsername(), null, null);
         }
+        if (clientRepository.findByCode(dto.getCode()) != null) {
+            throw new DuplicateException(null, dto.getCode(), null);
+        }
+        return clientMapper.clientToClientDto(clientRepository.save(client));
     }
 
     @Override
     public ClientDto update(ClientDto dto) throws DuplicateException {
         var client = clientMapper.clientDtoToClient(dto, bCryptPasswordEncoder);
-        try {
-            return clientMapper.clientToClientDto(clientRepository.save(client));
-        } catch (Exception e) {
-            throw new DuplicateException(dto.getUsername(), dto.getCode(), null);
+        if (clientRepository.findByUsernameAndIdNotIn(dto.getUsername(), List.of(dto.getId())) != null) {
+            throw new DuplicateException(dto.getUsername(), null, null);
         }
+        if (clientRepository.findByCodeAndIdNotIn(dto.getCode(), List.of(dto.getId())) != null) {
+            throw new DuplicateException(null, dto.getCode(), null);
+        }
+        return clientMapper.clientToClientDto(clientRepository.save(client));
+
     }
 
     @Override

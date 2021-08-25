@@ -28,21 +28,21 @@ public class EmployeeDto extends AbstractDto {
     private List<RoleDto> roles = List.of();
 
     @Builder(builderMethodName = "employeeDtoBuilder")
-    public EmployeeDto(Long id, LocalDateTime createDate, LocalDateTime updateDate, String name, String username, String password, String birthdate,
-                       String phoneNumber, String address, String code, String avatar,
-                       List<Long> rolesId, List<RoleDto> roles, Long warehouseId, WarehouseDto warehouseDto) {
-        super(id, createDate, updateDate);
+    public EmployeeDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, @NotBlank @Size(max = 255, message = "Size must not be bigger than 255") String name,
+                       String username, String password, String avatar, String birthdate, String phoneNumber, String address,
+                       Long warehouseId, WarehouseDto warehouseDto, List<Long> rolesId, String code, List<RoleDto> roles) {
+        super(id, createdDate, updatedDate);
         this.name = name;
         this.username = username;
         this.password = password;
+        this.avatar = avatar;
         this.birthdate = birthdate;
         this.phoneNumber = phoneNumber;
         this.address = address;
-        this.code = code;
-        this.avatar = avatar;
-        this.rolesId = rolesId;
-        this.roles = roles;
         this.warehouseId = warehouseId;
         this.warehouseDto = warehouseDto;
+        this.rolesId = rolesId;
+        this.code = code;
+        this.roles = roles;
     }
 }
