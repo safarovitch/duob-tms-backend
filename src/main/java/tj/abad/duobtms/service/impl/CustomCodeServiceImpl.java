@@ -23,11 +23,11 @@ public class CustomCodeServiceImpl implements CustomCodeService {
     public CustomCodeDto save(CustomCodeDto dto) throws DuplicateException {
         var customCode = customCodeMapper.customCodeDtoToCustomCode(dto);
         customCode.setProduct(productRepository.getById(dto.getProductId()));
-        try {
+//        try {
             return customCodeMapper.customCodeToCustomCodeDto(customCodeRepository.save(customCode));
-        } catch (Exception e) {
-            throw new DuplicateException(null, dto.getCode(), null);
-        }
+//        } catch (Exception e) {
+//            throw new DuplicateException(null, dto.getCode(), null);
+//        }
     }
 
     @Override

@@ -86,8 +86,6 @@ class ProviderServiceImplTest {
 
         ProviderDto expected = optionalProviderDto.get();
 
-        System.out.println(expected.getName());
-
         assertThat(expected.getName()).isEqualTo(provider.getName());
 
     }
