@@ -126,19 +126,24 @@ class WarehouseControllerTest {
 
     }
 
-    private Page<Warehouse> createPage() {
-        var content = List.of(Warehouse.warehouseBuilder()
+    private Page<WarehouseDto> createPage() {
+        var content = List.of(
+                WarehouseDto.warehouseDtoBuilder()
+                        .id(1L)
                         .name("Skladi Toshend")
-                        .id(1L).createdDate(LocalDateTime.now())
+                        .createdDate(LocalDateTime.now())
                         .updatedDate(LocalDateTime.now())
                         .build(),
-                Warehouse.warehouseBuilder()
+                WarehouseDto.warehouseDtoBuilder()
+                        .id(2L)
                         .name("Skladi Kulob")
-                        .id(2L).createdDate(LocalDateTime.now())
+                        .createdDate(LocalDateTime.now())
                         .updatedDate(LocalDateTime.now())
                         .build(),
-                Warehouse.warehouseBuilder().name("Skladi Kulob")
-                        .id(3L).createdDate(LocalDateTime.now())
+                WarehouseDto.warehouseDtoBuilder()
+                        .id(3L)
+                        .name("Skladi Kulob222")
+                        .createdDate(LocalDateTime.now())
                         .updatedDate(LocalDateTime.now())
                         .build());
         return new PageImpl<>(content, PageRequest.of(1, 10), 10);

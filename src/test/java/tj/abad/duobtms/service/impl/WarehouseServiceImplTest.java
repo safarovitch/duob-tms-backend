@@ -1,4 +1,4 @@
-package tj.abad.duobtms.service;
+package tj.abad.duobtms.service.impl;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -30,7 +30,7 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verify;
 
 @ExtendWith({MockitoExtension.class})
-class WarehouseServiceTest {
+class WarehouseServiceImplTest {
 
     private final WarehouseMapper mapper = Mappers.getMapper(WarehouseMapper.class);
     private WarehouseServiceImpl service;

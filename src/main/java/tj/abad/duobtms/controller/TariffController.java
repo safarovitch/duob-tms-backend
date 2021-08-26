@@ -30,11 +30,11 @@ public class TariffController {
     @DeleteMapping("{tariffId}")
     public ResponseEntity delete(@PathVariable Long tariffId) {
         tariffService.delete(tariffId);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("")
     public ResponseEntity<Page<TariffDto>> getAll(@Valid GetAllRequestParams requestParams) {
-        return ResponseEntity.accepted().body(tariffService.getAll(requestParams));
+        return ResponseEntity.ok(tariffService.getAll(requestParams));
     }
 }

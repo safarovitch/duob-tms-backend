@@ -15,7 +15,7 @@ public interface WarehouseService {
 
     Optional<WarehouseDto> getById(Long id);
 
-    Page getAll(GetAllRequestParams requestParams);
+    Page<WarehouseDto> getAll(GetAllRequestParams requestParams);
 
     void deleteById(Long id);
 
