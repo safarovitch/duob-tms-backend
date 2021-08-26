@@ -60,13 +60,10 @@ class ProviderServiceImplTest {
         var actual = providerService.create(providerDto);
 
         assertThat(actual.getName()).isEqualTo(provider.getName());
-
-
     }
 
     @Test
     void update() throws DuplicateException {
-
         ProviderDto providerDto = ProviderDto.providerDtoBuilder()
                 .name("Test2")
                 .code("t0001")
@@ -83,7 +80,6 @@ class ProviderServiceImplTest {
         when(providerRepository.save(any(Provider.class))).thenReturn(provider);
 
         Optional<ProviderDto> optionalProviderDto = providerService.update(1L, providerDto);
-
         ProviderDto expected = optionalProviderDto.get();
 
         assertThat(expected.getName()).isEqualTo(provider.getName());
@@ -92,16 +88,13 @@ class ProviderServiceImplTest {
 
     @Test
     void delete() {
-
         providerService.delete(1L);
         verify(providerRepository, times(1)).deleteById(1L);
     }
 
     @Test
     void getAll() {
-
         var expected = createPage();
-
         when(providerRepository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(expected);
         var actual = providerService.getAll(new GetAllRequestParams());
 
@@ -111,7 +104,6 @@ class ProviderServiceImplTest {
 
     @Test
     void getById() {
-
         Provider provider = Provider.providerBuilder()
                 .name("Test")
                 .code("t0001")
@@ -123,8 +115,8 @@ class ProviderServiceImplTest {
         ProviderDto expected = providerService.getById(1L).get();
 
         assertThat(expected.getName()).isEqualTo(provider.getName());
-
     }
+
 
 
     private Page<Provider> createPage() {

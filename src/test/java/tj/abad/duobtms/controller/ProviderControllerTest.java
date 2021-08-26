@@ -1,6 +1,5 @@
 package tj.abad.duobtms.controller;
 
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,18 +26,19 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(value = ProviderController.class, excludeFilters = {@ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE,
         value = {JwtRequestFilter.class, WebSecurityConfigurer.class})},
         excludeAutoConfiguration = {SecurityAutoConfiguration.class, SecurityFilterAutoConfiguration.class})
 @AutoConfigureMockMvc(addFilters = true)
+
 class ProviderControllerTest {
 
     private final String URL = "/providers";
@@ -52,20 +52,17 @@ class ProviderControllerTest {
     @Autowired
     private ObjectMapper mapper;
 
-
     @Test
     void getAll() throws Exception {
 
         var params = new GetAllRequestParams();
         params.setSearch("Test");
         when(providerService.getAll(params)).thenReturn(createPage());
-        mockMvc.perform(get(URL).queryParam("search", "Test")
+        mockMvc.perform(get(URL).queryParam("search", "%Tes%")
                 .contentType(MediaType.APPLICATION_JSON_VALUE))
                 .andDo(print())
                 .andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.content[*].id").isNotEmpty());
-
-
     }
 
     @Test
@@ -77,7 +74,6 @@ class ProviderControllerTest {
 
     @Test
     void create() throws Exception {
-
         ProviderDto providerDto = ProviderDto.providerDtoBuilder()
                 .name("Test")
                 .code("t0001")
@@ -102,8 +98,6 @@ class ProviderControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.name").value("Test"));
-
-
     }
 
     @Test
@@ -154,14 +148,14 @@ class ProviderControllerTest {
                         .phoneNumber("0101").build(),
                 ProviderDto.providerDtoBuilder().id(2L)
                         .name("Test2")
-                        .code("t0001")
-                        .address("test01")
-                        .phoneNumber("0101").build(),
+                        .code("t0002")
+                        .address("test02")
+                        .phoneNumber("0102").build(),
                 ProviderDto.providerDtoBuilder().id(3L)
                         .name("Test3")
-                        .code("t0001")
-                        .address("test01")
-                        .phoneNumber("0101").build());
+                        .code("t0003")
+                        .address("test03")
+                        .phoneNumber("0103").build());
         return new PageImpl<>(content, PageRequest.of(1, 10), 10);
     }
 }
