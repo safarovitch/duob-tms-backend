@@ -1,6 +1,7 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Provider;
@@ -26,7 +27,7 @@ public class ProviderServiceImpl implements ProviderService {
         try {
             providerRepository.save(provider);
             return providerMapper.providerToProviderDto(provider);
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, providerDto.getCode(), null);
         }
     }
@@ -39,7 +40,7 @@ public class ProviderServiceImpl implements ProviderService {
                         oldProvider.apply(providerMapper.providerDtoToProvider(newProviderDto));
                         return providerMapper.providerToProviderDto(providerRepository.save(oldProvider));
                     });
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, newProviderDto.getCode(), null);
         }
     }

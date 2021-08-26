@@ -25,7 +25,10 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     public ClientDto save(ClientDto dto) throws DuplicateException {
-        var client = clientMapper.clientDtoToClient(dto, bCryptPasswordEncoder);
+        var client = clientMapper.clientDtoToClient(dto);
+        if (dto.getPassword() != null) {
+            client.setPassword(bCryptPasswordEncoder.encode(dto.getPassword()));
+        }
         if (userRepository.findByUsername(dto.getUsername()) != null) {
             throw new DuplicateException(dto.getUsername(), null, null);
         }
@@ -37,7 +40,10 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     public ClientDto update(ClientDto dto) throws DuplicateException {
-        var client = clientMapper.clientDtoToClient(dto, bCryptPasswordEncoder);
+        var client = clientMapper.clientDtoToClient(dto);
+        if (dto.getPassword() != null) {
+            client.setPassword(bCryptPasswordEncoder.encode(dto.getPassword()));
+        }
         if (userRepository.findByUsernameAndIdNotIn(dto.getUsername(), List.of(dto.getId())) != null) {
             throw new DuplicateException(dto.getUsername(), null, null);
         }

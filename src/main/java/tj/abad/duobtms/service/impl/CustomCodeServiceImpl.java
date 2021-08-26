@@ -1,6 +1,7 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.CustomCodeRepository;
@@ -25,7 +26,7 @@ public class CustomCodeServiceImpl implements CustomCodeService {
         customCode.setProduct(productRepository.getById(dto.getProductId()));
         try {
             return customCodeMapper.customCodeToCustomCodeDto(customCodeRepository.save(customCode));
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, dto.getCode(), null);
         }
     }
@@ -36,7 +37,7 @@ public class CustomCodeServiceImpl implements CustomCodeService {
         customCode.setProduct(productRepository.getById(dto.getProductId()));
         try {
             return customCodeMapper.customCodeToCustomCodeDto(customCodeRepository.save(customCode));
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, dto.getCode(), null);
         }
     }

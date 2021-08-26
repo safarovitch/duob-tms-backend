@@ -41,7 +41,7 @@ public class EmployeeMapper {
         return employeeDto.build();
     }
 
-    public Employee employeeDtoToEmployee(EmployeeDto employeeDto, BCryptPasswordEncoder passwordEncoder) {
+    public Employee employeeDtoToEmployee(EmployeeDto employeeDto) {
         if (employeeDto == null) {
             return null;
         }
@@ -53,7 +53,6 @@ public class EmployeeMapper {
         employee.name(employeeDto.getName());
         employee.username(employeeDto.getUsername());
         employee.code(employeeDto.getCode());
-        employee.password(passwordEncoder.encode(employeeDto.getPassword()));
         employee.phoneNumber(employeeDto.getPhoneNumber());
         employee.createdDate(employeeDto.getCreatedDate());
         employee.updatedDate(employeeDto.getUpdatedDate());

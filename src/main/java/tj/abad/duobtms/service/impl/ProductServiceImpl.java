@@ -1,6 +1,7 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -27,7 +28,7 @@ public class ProductServiceImpl implements ProductService {
         var product = productMapper.productDtoToProduct(dto);
         try {
             return productMapper.productToProductDto(productRepository.save(product));
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, null, dto.getName());
         }
     }
@@ -37,7 +38,7 @@ public class ProductServiceImpl implements ProductService {
         var product = productMapper.productDtoToProduct(dto);
         try {
             return productMapper.productToProductDto(productRepository.save(product));
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, null, dto.getName());
         }
     }

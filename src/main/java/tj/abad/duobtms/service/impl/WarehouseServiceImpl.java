@@ -34,7 +34,6 @@ public class WarehouseServiceImpl implements WarehouseService {
             return warehouseMapper.warehouseToWarehouseDto(warehouse);
         }
         catch (DataIntegrityViolationException e) {
-            System.out.println(e.getCause());
             throw new DuplicateException(null, null, warehouseDto.getName());
         }
     }
@@ -47,7 +46,7 @@ public class WarehouseServiceImpl implements WarehouseService {
                         oldWarehouse.apply(warehouseMapper.warehouseDtoToWarehouse(newWarehouse));
                         return warehouseMapper.warehouseToWarehouseDto(warehouseRepository.save(oldWarehouse));
                     });
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, null, newWarehouse.getName());
         }
     }
