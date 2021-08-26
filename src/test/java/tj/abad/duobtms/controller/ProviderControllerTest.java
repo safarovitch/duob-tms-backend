@@ -54,11 +54,10 @@ class ProviderControllerTest {
 
     @Test
     void getAll() throws Exception {
-
         var params = new GetAllRequestParams();
-        params.setSearch("Test");
+        params.setSearch("Tes");
         when(providerService.getAll(params)).thenReturn(createPage());
-        mockMvc.perform(get(URL).queryParam("search", "%Tes%")
+        mockMvc.perform(get(URL).queryParam("search", "Tes")
                 .contentType(MediaType.APPLICATION_JSON_VALUE))
                 .andDo(print())
                 .andExpect(status().isAccepted())
