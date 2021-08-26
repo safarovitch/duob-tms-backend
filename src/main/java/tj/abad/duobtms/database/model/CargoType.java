@@ -20,14 +20,14 @@ import java.time.LocalDateTime;
 public class CargoType extends AbstractEntity {
     @Column(unique = true)
     private String name;
-    private Boolean manualPrice;
-    private Boolean negotiatedPrice;
-    private Boolean calculationRateWeight;
-    private Boolean discount;
+    private boolean manualPrice = false;
+    private boolean negotiatedPrice = false;
+    private boolean calculationRateWeight = false;
+    private boolean discount = false;
 
     @Builder(builderMethodName = "cargoTypeBuilder")
-    public CargoType(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
-                     String name, Boolean manualPrice, Boolean negotiatedPrice, Boolean calculationRateWeight, Boolean discount) {
+    public CargoType(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name,
+                     boolean manualPrice, boolean negotiatedPrice, boolean calculationRateWeight, boolean discount) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.manualPrice = manualPrice;

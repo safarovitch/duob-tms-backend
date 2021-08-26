@@ -1,6 +1,5 @@
 package tj.abad.duobtms.exception;
 
-import org.hibernate.engine.jdbc.spi.SqlExceptionHelper;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpHeaders;
@@ -15,7 +14,6 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import tj.abad.duobtms.response.ErrorResponse;
 
-import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 

@@ -12,16 +12,16 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 public class CustomCodeDto extends AbstractDto {
-    String code;
-    double price;
-    double baseRate;
-    double vat;
-    double totalRate;
-    String description;
+    private String code;
+    private double price;
+    private double baseRate;
+    private double vat;
+    private double totalRate;
+    private String description;
     @Enumerated(EnumType.STRING)
-    Unit unit;
-    Long productId;
-    ProductDto productDto = null;
+    private Unit unit;
+    private Long productId;
+    private ProductDto productDto = null;
 
     @Builder(builderMethodName = "customCodeDtoBuilder")
     public CustomCodeDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String code,
