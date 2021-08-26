@@ -31,7 +31,7 @@ public interface ClientMapper {
         return clientDto.build();
     }
 
-    default Client clientDtoToClient(ClientDto clientDto, BCryptPasswordEncoder passwordEncoder) {
+    default Client clientDtoToClient(ClientDto clientDto) {
         if (clientDto == null) {
             return null;
         }
@@ -46,9 +46,6 @@ public interface ClientMapper {
         client.address(clientDto.getAddress());
         client.phoneNumber(clientDto.getPhoneNumber());
         client.deleted(false);
-        if (clientDto.getPassword() != null) {
-            client.password(passwordEncoder.encode(clientDto.getPassword()));
-        }
         client.balance(clientDto.getBalance());
 
         return client.build();

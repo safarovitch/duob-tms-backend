@@ -1,6 +1,7 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -27,7 +28,7 @@ public class CargoTypeServiceImpl implements CargoTypeService {
         var cargoType = cargoTypeMapper.cargoTypeDtoToCargoType(dto);
         try {
             return cargoTypeMapper.cargoTypeToCargoTypeDto(cargoTypeRepository.save(cargoType));
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, null, dto.getName());
         }
     }
@@ -37,7 +38,7 @@ public class CargoTypeServiceImpl implements CargoTypeService {
         var cargoType = cargoTypeMapper.cargoTypeDtoToCargoType(dto);
         try {
             return cargoTypeMapper.cargoTypeToCargoTypeDto(cargoTypeRepository.save(cargoType));
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, null, dto.getName());
         }
     }
@@ -50,7 +51,7 @@ public class CargoTypeServiceImpl implements CargoTypeService {
     @Override
     public Page<CargoTypeDto> getAll(GetAllRequestParams requestParams) {
         var customCode = cargoTypeRepository.findAll((Specification<CargoType>)
-                (root, cq, cb) -> cb.like(root.get(CargoType_.NAME), "%" + requestParams.getSearch() + "%"), requestParams.page());
+                (root, cq, cb) -> cb.like(cb.upper(root.get(CargoType_.NAME)), "%" + requestParams.getSearch().toUpperCase() + "%"), requestParams.page());
         return customCode.map(cargoTypeMapper::cargoTypeToCargoTypeDto);
     }
 

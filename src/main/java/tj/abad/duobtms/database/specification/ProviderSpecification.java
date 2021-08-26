@@ -19,7 +19,7 @@ public class ProviderSpecification {
             predicates.add(builder.like(builder.upper(root.get(Provider_.ADDRESS)), "%" + requestParams.getSearch().toUpperCase() + "%"));
             predicates.add(builder.like(builder.upper(root.get(Provider_.CODE)), "%" + requestParams.getSearch().toUpperCase() + "%"));
             query.distinct(true);
-            return builder.and(predicates.toArray(new Predicate[0]));
+            return builder.or(predicates.toArray(new Predicate[0]));
         };
 
 

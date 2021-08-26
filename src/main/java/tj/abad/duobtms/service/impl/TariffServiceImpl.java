@@ -1,6 +1,7 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.CargoTypeRepository;
@@ -28,7 +29,7 @@ public class TariffServiceImpl implements TariffService {
         tariff.setCargoType(cargoTypeRepository.getById(dto.getCargoTypeId()));
         try {
             return tariffMapper.tariffToTariffDto(tariffRepository.save(tariff));
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, null, dto.getName());
         }
     }
@@ -40,7 +41,7 @@ public class TariffServiceImpl implements TariffService {
         tariff.setCargoType(cargoTypeRepository.getById(dto.getCargoTypeId()));
         try {
             return tariffMapper.tariffToTariffDto(tariffRepository.save(tariff));
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, null, dto.getName());
         }
     }

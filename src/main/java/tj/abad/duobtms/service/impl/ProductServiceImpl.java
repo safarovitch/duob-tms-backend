@@ -1,6 +1,7 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -27,7 +28,7 @@ public class ProductServiceImpl implements ProductService {
         var product = productMapper.productDtoToProduct(dto);
         try {
             return productMapper.productToProductDto(productRepository.save(product));
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, null, dto.getName());
         }
     }
@@ -37,7 +38,7 @@ public class ProductServiceImpl implements ProductService {
         var product = productMapper.productDtoToProduct(dto);
         try {
             return productMapper.productToProductDto(productRepository.save(product));
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, null, dto.getName());
         }
     }
@@ -50,7 +51,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public Page<ProductDto> getAll(GetAllRequestParams requestParams) {
         return productRepository.findAll((Specification<Product>)
-                (root, cq, cb) -> cb.like(root.get(Product_.NAME), "%" + requestParams.getSearch() + "%"), requestParams.page()).map(productMapper::productToProductDto);
+                (root, cq, cb) -> cb.like(cb.upper(root.get(Product_.NAME)), "%" + requestParams.getSearch().toUpperCase() + "%"), requestParams.page()).map(productMapper::productToProductDto);
     }
 
     @Override

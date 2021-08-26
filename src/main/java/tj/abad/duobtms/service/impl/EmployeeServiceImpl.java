@@ -12,6 +12,7 @@ import tj.abad.duobtms.database.model.Employee;
 import tj.abad.duobtms.database.model.Role;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
 import tj.abad.duobtms.database.repository.RoleRepository;
+import tj.abad.duobtms.database.repository.UserRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.database.specification.EmployeeSpecification;
 import tj.abad.duobtms.dto.EmployeeDto;
@@ -37,8 +38,9 @@ public class EmployeeServiceImpl implements EmployeeService {
     private final EmployeeMapper employeeMapper;
     private final FileStorageService fileStorageService;
     private final WarehouseRepository warehouseRepository;
+    private final UserRepository userRepository;
 
-    Employee apply(Employee employee, EmployeeDto employeeDto, BCryptPasswordEncoder passwordEncoder) {
+    Employee apply(Employee employee, EmployeeDto employeeDto) {
         if (employeeDto == null) {
             return null;
         }
@@ -51,7 +53,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         employee.setUpdatedDate(employeeDto.getUpdatedDate());
         employee.setCode(employeeDto.getCode());
         if (employeeDto.getPassword() != null) {
-            employee.setPassword(passwordEncoder.encode(employeeDto.getPassword()));
+            employee.setPassword(bCryptPasswordEncoder.encode(employeeDto.getPassword()));
         }
         if (employeeDto.getWarehouseId() != null)
             employee.setWarehouse(warehouseRepository.getById(employeeDto.getWarehouseId()));
@@ -61,26 +63,35 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public EmployeeDto save(EmployeeDto dto) throws DuplicateException {
-        var employee = employeeMapper.employeeDtoToEmployee(dto, bCryptPasswordEncoder);
-        employee.setRoles(Set.copyOf(roleRepository.findAllByIdIn(dto.getRolesId())));
-        try {
-            return employeeMapper.employeeToEmployeeDto(employeeRepository.save(employee));
-        } catch (Exception e) {
-            throw new DuplicateException(dto.getUsername(), dto.getCode(), null);
+        var employee = employeeMapper.employeeDtoToEmployee(dto);
+        employee.setPassword(bCryptPasswordEncoder.encode(dto.getPassword()));
+
+        if (userRepository.findByUsername(dto.getUsername()) != null) {
+            throw new DuplicateException(dto.getUsername(), null, null);
         }
+        if (userRepository.findByCode(dto.getCode()) != null) {
+            throw new DuplicateException(null, dto.getCode(), null);
+        }
+        employee.setRoles(Set.copyOf(roleRepository.findAllByIdIn(dto.getRolesId())));
+        return employeeMapper.employeeToEmployeeDto(employeeRepository.save(employee));
+
     }
 
     @Override
     public EmployeeDto update(EmployeeDto dto) throws DuplicateException {
         var oldEmployee = employeeRepository.findById(dto.getId());
-        var employee = apply(oldEmployee.get(), dto, bCryptPasswordEncoder);
+
+        if (userRepository.findByUsernameAndIdNotIn(dto.getUsername(), List.of(dto.getId())) != null) {
+            throw new DuplicateException(dto.getUsername(), null, null);
+        }
+        if (userRepository.findByCodeAndIdNotIn(dto.getCode(), List.of(dto.getId())) != null) {
+            throw new DuplicateException(null, dto.getCode(), null);
+        }
+        var employee = apply(oldEmployee.get(), dto);
         var roles = roleRepository.findAllByIdIn(dto.getRolesId());
         employee.setRoles(new HashSet<>(roles));
-        try {
-            return employeeMapper.employeeToEmployeeDto(employeeRepository.save(employee));
-        } catch (Exception e) {
-            throw new DuplicateException(dto.getUsername(), dto.getCode(), null);
-        }
+        return employeeMapper.employeeToEmployeeDto(employeeRepository.save(employee));
+
     }
 
     @Override

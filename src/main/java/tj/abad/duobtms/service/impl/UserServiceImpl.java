@@ -1,6 +1,7 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.RoleRepository;
 import tj.abad.duobtms.database.repository.UserRepository;
@@ -26,7 +27,7 @@ public class UserServiceImpl implements UserService {
         try {
             var user = userRepository.save(userMapper.userDtoToUser(userDto));
             return userMapper.userToUserDto(user);
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(userDto.getUsername(), null, null);
         }
     }
