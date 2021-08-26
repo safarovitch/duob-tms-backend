@@ -17,7 +17,6 @@ import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.WarehouseMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
-import tj.abad.duobtms.service.impl.WarehouseServiceImpl;
 
 import java.time.LocalDateTime;
 import java.util.List;

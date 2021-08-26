@@ -9,14 +9,13 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.test.annotation.Rollback;
 import tj.abad.duobtms.database.model.Provider;
 import tj.abad.duobtms.database.model.Provider_;
 
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -91,7 +90,7 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
     @Test
     void delete_by_id() {
 
-        var provider1 =Provider.providerBuilder()
+        var provider1 = Provider.providerBuilder()
                 .name("Test1")
                 .code("t0001")
                 .address("test01")
@@ -118,20 +117,20 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
 
     private Page<Provider> createPage() {
         var content = List.of(Provider.providerBuilder()
-                .name("Test1")
-                .code("t0001")
-                .address("test01")
-                .phoneNumber("0101").build(),
-        Provider.providerBuilder()
-                .name("Test2")
-                .code("t0002")
-                .address("test01")
-                .phoneNumber("0101").build(),
-        Provider.providerBuilder()
-                .name("Test3")
-                .code("t0003")
-                .address("test01")
-                .phoneNumber("0101").build());
+                        .name("Test1")
+                        .code("t0001")
+                        .address("test01")
+                        .phoneNumber("0101").build(),
+                Provider.providerBuilder()
+                        .name("Test2")
+                        .code("t0002")
+                        .address("test01")
+                        .phoneNumber("0101").build(),
+                Provider.providerBuilder()
+                        .name("Test3")
+                        .code("t0003")
+                        .address("test01")
+                        .phoneNumber("0101").build());
         return new PageImpl<>(content, PageRequest.of(1, 10), 10);
     }
 }

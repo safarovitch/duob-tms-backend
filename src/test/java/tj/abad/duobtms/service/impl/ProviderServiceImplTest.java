@@ -127,7 +127,6 @@ class ProviderServiceImplTest {
     }
 
 
-
     private Page<Provider> createPage() {
         var content = List.of(
                 Provider.providerBuilder()

@@ -10,7 +10,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.test.annotation.Rollback;
 import tj.abad.duobtms.database.model.CustomCode;
 import tj.abad.duobtms.database.model.CustomCode_;
 import tj.abad.duobtms.database.model.Product;

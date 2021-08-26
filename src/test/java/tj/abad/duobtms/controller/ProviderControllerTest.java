@@ -1,7 +1,6 @@
 package tj.abad.duobtms.controller;
 
 
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,19 +27,18 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(value = ProviderController.class, excludeFilters = {@ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE,
         value = {JwtRequestFilter.class, WebSecurityConfigurer.class})},
         excludeAutoConfiguration = {SecurityAutoConfiguration.class, SecurityFilterAutoConfiguration.class})
 @AutoConfigureMockMvc(addFilters = true)
-
 class ProviderControllerTest {
 
     private final String URL = "/providers";
@@ -62,7 +60,7 @@ class ProviderControllerTest {
         params.setSearch("Test");
         when(providerService.getAll(params)).thenReturn(createPage());
         mockMvc.perform(get(URL).queryParam("search", "Test")
-                        .contentType(MediaType.APPLICATION_JSON_VALUE))
+                .contentType(MediaType.APPLICATION_JSON_VALUE))
                 .andDo(print())
                 .andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.content[*].id").isNotEmpty());
@@ -97,14 +95,13 @@ class ProviderControllerTest {
         when(providerService.create(providerDto)).thenReturn(expected);
 
         mockMvc.perform(post(URL)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .accept(MediaType.APPLICATION_JSON)
-                        .content(mapper.writeValueAsString(providerDto)))
+                .contentType(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString(providerDto)))
                 .andDo(print())
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.name").value("Test"));
-
 
 
     }
@@ -120,9 +117,9 @@ class ProviderControllerTest {
         when(providerService.update(anyLong(), any(ProviderDto.class))).thenReturn(Optional.of(expected));
 
         mockMvc.perform(put(URL + "/{id}", 1L)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .accept(MediaType.APPLICATION_JSON)
-                        .content(mapper.writeValueAsString(expected)))
+                .contentType(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString(expected)))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Test"));
@@ -140,7 +137,7 @@ class ProviderControllerTest {
         when(providerService.getById(1L)).thenReturn(Optional.of(providerDto));
 
         mockMvc.perform(get(URL + "/{id}", 1)
-                        .contentType(MediaType.APPLICATION_JSON))
+                .contentType(MediaType.APPLICATION_JSON))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(1L))

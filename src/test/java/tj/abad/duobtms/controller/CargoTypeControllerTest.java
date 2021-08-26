@@ -70,8 +70,8 @@ class CargoTypeControllerTest {
         when(cargoTypeService.save(actual)).thenReturn(expected);
 
         mockMvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON)
-                        .accept(MediaType.APPLICATION_JSON)
-                        .content(mapper.writeValueAsString(actual)))
+                .accept(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString(actual)))
                 .andDo(print())
                 .andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.id").exists())
@@ -92,9 +92,9 @@ class CargoTypeControllerTest {
         when(cargoTypeService.update(any(CargoTypeDto.class))).thenReturn(expected);
 
         mockMvc.perform(put(URL)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .accept(MediaType.APPLICATION_JSON)
-                        .content(mapper.writeValueAsString(expected)))
+                .contentType(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString(expected)))
                 .andDo(print())
                 .andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.name").value("Test"));

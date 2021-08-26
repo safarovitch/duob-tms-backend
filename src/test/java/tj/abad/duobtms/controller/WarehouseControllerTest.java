@@ -18,7 +18,6 @@ import org.springframework.http.MediaType;
 import org.springframework.security.config.annotation.web.WebSecurityConfigurer;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
-import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.security.JwtRequestFilter;

@@ -94,6 +94,7 @@ class ProductServiceImplTest {
         assertThat(actual).isNotEmpty();
         assertThat(actual).hasSize(3);
     }
+
     private Page<Product> createPage() {
         var content = List.of(
                 Product.productBuilder()

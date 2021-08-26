@@ -1,9 +1,7 @@
 package tj.abad.duobtms.controller;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration;
 import org.springframework.boot.autoconfigure.security.servlet.SecurityFilterAutoConfiguration;
@@ -19,19 +17,14 @@ import org.springframework.http.MediaType;
 import org.springframework.security.config.annotation.web.WebSecurityConfigurer;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
-import tj.abad.duobtms.database.model.Employee;
-import tj.abad.duobtms.dto.ClientDto;
 import tj.abad.duobtms.dto.EmployeeDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.security.JwtRequestFilter;
 import tj.abad.duobtms.service.EmployeeService;
 
 import java.util.List;
-import java.util.Optional;
 
 import static org.hamcrest.Matchers.containsInAnyOrder;
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -82,18 +75,14 @@ class EmployeeControllerTest {
         when(employeeService.save(actual)).thenReturn(expected);
 
         mockMvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON)
-                        .accept(MediaType.APPLICATION_JSON)
-                        .content(mapper.writeValueAsString(actual)))
+                .accept(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString(actual)))
                 .andDo(print())
                 .andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.name").value("Test"));
 
     }
-
-//    @Test
-//    void update() {
-//    }
 
     @Test
     void delete() throws Exception {
@@ -106,7 +95,6 @@ class EmployeeControllerTest {
 
     @Test
     void getAll() throws Exception {
-
         var params = new GetAllRequestParams();
         params.setSearch("Test");
         when(employeeService.getAll(params)).thenReturn(createPage());
@@ -115,45 +103,6 @@ class EmployeeControllerTest {
                 .andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.content[*].id", containsInAnyOrder(1, 2, 3)));
 
-    }
-
-    @Test
-    void uploadImage() {
-    }
-
-    @Test
-    void getById() throws Exception {
-
-        var actual = EmployeeDto.employeeDtoBuilder().id(1L)
-                .name("Test")
-                .birthdate("26-07-1994")
-                .address("Namat Qara 74/5")
-                .phoneNumber("915400323")
-                .username("dilovar")
-                .password("12345")
-                .code("DM-6")
-                .build();
-
-        when(employeeService.getById(1L)).thenReturn(actual);
-
-        mockMvc.perform(get(URL + "/{id}", 1)
-                        .contentType(MediaType.APPLICATION_JSON))
-                .andDo(print())
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(1L))
-                .andExpect(jsonPath("$.name").value("Test"));
-    }
-
-    @Test
-    void deleteProfileImage() {
-    }
-
-    @Test
-    void loadProfileImage() {
-    }
-
-    @Test
-    void changePassword() {
     }
 
     private Page<EmployeeDto> createPage() {

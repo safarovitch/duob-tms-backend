@@ -12,7 +12,6 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
-import tj.abad.duobtms.database.model.CargoType;
 import tj.abad.duobtms.database.model.CustomCode;
 import tj.abad.duobtms.database.model.Product;
 import tj.abad.duobtms.database.model.Unit;
@@ -24,23 +23,19 @@ import tj.abad.duobtms.mapper.CustomCodeMapper;
 import tj.abad.duobtms.mapper.CustomCodeMapperImpl;
 import tj.abad.duobtms.mapper.ProductMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
-import tj.abad.duobtms.service.CustomCodeService;
 
 import java.util.List;
-import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.*;
-import static org.hamcrest.Matchers.*;
 
 @ExtendWith(MockitoExtension.class)
 class CustomCodeServiceImplTest {
 
-    private final ProductMapper productMapper=Mappers.getMapper(ProductMapper.class);
+    private final ProductMapper productMapper = Mappers.getMapper(ProductMapper.class);
     private final CustomCodeMapper customCodeMapper = new CustomCodeMapperImpl(productMapper);
 
     private CustomCodeServiceImpl customCodeService;
@@ -151,7 +146,6 @@ class CustomCodeServiceImplTest {
         var a = actual.getContent();
 
         assertThat(actual.getContent(), hasSize(3));
-
 
 
     }

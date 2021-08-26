@@ -1,9 +1,7 @@
 package tj.abad.duobtms.controller;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration;
 import org.springframework.boot.autoconfigure.security.servlet.SecurityFilterAutoConfiguration;
@@ -19,14 +17,8 @@ import org.springframework.http.MediaType;
 import org.springframework.security.config.annotation.web.WebSecurityConfigurer;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
-import tj.abad.duobtms.database.model.CustomCode;
-import tj.abad.duobtms.database.model.CustomCode_;
-import tj.abad.duobtms.database.model.Product;
 import tj.abad.duobtms.database.model.Unit;
-import tj.abad.duobtms.dto.CargoTypeDto;
 import tj.abad.duobtms.dto.CustomCodeDto;
-import tj.abad.duobtms.exception.DuplicateException;
-import tj.abad.duobtms.mapper.CustomCodeMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.security.JwtRequestFilter;
 import tj.abad.duobtms.service.CustomCodeService;
@@ -34,7 +26,6 @@ import tj.abad.duobtms.service.CustomCodeService;
 import java.util.List;
 
 import static org.hamcrest.Matchers.containsInAnyOrder;
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -64,7 +55,6 @@ class CustomCodeControllerTest {
     void create() throws Exception {
 
 
-
         var actualDto = CustomCodeDto.customCodeDtoBuilder()
                 .code("test01")
                 .price(100)
@@ -86,8 +76,8 @@ class CustomCodeControllerTest {
         when(customCodeService.save(actualDto)).thenReturn(expectedDto);
 
         mockMvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON)
-                        .accept(MediaType.APPLICATION_JSON)
-                        .content(mapper.writeValueAsString(actualDto)))
+                .accept(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString(actualDto)))
                 .andDo(print())
                 .andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.id").exists())
@@ -111,9 +101,9 @@ class CustomCodeControllerTest {
         when(customCodeService.update(any(CustomCodeDto.class))).thenReturn(expectedDto);
 
         mockMvc.perform(put(URL)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .accept(MediaType.APPLICATION_JSON)
-                        .content(mapper.writeValueAsString(expectedDto)))
+                .contentType(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString(expectedDto)))
                 .andDo(print())
                 .andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.code").value("test01"));
