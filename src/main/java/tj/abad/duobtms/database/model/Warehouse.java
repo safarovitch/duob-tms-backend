@@ -25,6 +25,8 @@ public class Warehouse extends AbstractEntity {
     private String name;
     @OneToMany(mappedBy = "warehouse")
     private List<Employee> employees = new ArrayList<>();
+    @OneToMany(mappedBy = "warehouse")
+    private List<IncomeCargo> incomeCargos = new ArrayList<>();
 
     @Builder(builderMethodName = "warehouseBuilder")
     public Warehouse(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
