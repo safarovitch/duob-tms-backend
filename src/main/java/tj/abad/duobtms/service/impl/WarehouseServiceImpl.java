@@ -1,7 +1,6 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
-import org.hibernate.engine.jdbc.spi.SqlExceptionHelper;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
@@ -10,13 +9,12 @@ import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.model.Warehouse_;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.dto.WarehouseDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.WarehouseMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
 
-import javax.validation.ConstraintViolationException;
-import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -32,8 +30,7 @@ public class WarehouseServiceImpl implements WarehouseService {
         try {
             var warehouse = warehouseRepository.save(warehouseMapper.warehouseDtoToWarehouse(warehouseDto));
             return warehouseMapper.warehouseToWarehouseDto(warehouse);
-        }
-        catch (DataIntegrityViolationException e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, null, warehouseDto.getName());
         }
     }
@@ -64,7 +61,10 @@ public class WarehouseServiceImpl implements WarehouseService {
     }
 
     @Override
-    public void deleteById(Long id) {
+    public void deleteById(Long id) throws ConflictToDeleteException {
+        var warehouse = warehouseRepository.getById(id);
+        if (!warehouse.getTariffs().isEmpty()) throw new ConflictToDeleteException("Склад", warehouse.getName());
+        if (!warehouse.getEmployees().isEmpty()) throw new ConflictToDeleteException("Склад", warehouse.getName());
         warehouseRepository.deleteById(id);
     }
 

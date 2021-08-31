@@ -14,6 +14,7 @@ import org.springframework.data.jpa.domain.Specification;
 import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.dto.WarehouseDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.WarehouseMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
@@ -123,7 +124,7 @@ class WarehouseServiceImplTest {
     }
 
     @Test
-    void test_deleteById_should_deleted() {
+    void test_deleteById_should_deleted() throws ConflictToDeleteException {
         var id = 1L;
         service.deleteById(id);
         verify(repository).deleteById(id);

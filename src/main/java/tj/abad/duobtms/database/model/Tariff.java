@@ -37,7 +37,6 @@ public class Tariff extends AbstractEntity {
     private double totalCube;
     private double totalPrice;
 
-
     @ManyToOne
     @JoinColumn(name = "warehouse_id")
     Warehouse warehouse;

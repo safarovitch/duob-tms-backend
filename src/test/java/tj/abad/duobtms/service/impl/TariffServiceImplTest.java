@@ -18,6 +18,7 @@ import tj.abad.duobtms.database.repository.CargoTypeRepository;
 import tj.abad.duobtms.database.repository.TariffRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.dto.TariffDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.CargoTypeMapper;
 import tj.abad.duobtms.mapper.TariffMapper;
@@ -172,7 +173,7 @@ class TariffServiceImplTest {
     }*/
 
     @Test
-    void delete() {
+    void delete() throws ConflictToDeleteException {
         var id = 1L;
         service.delete(id);
         verify(repository).deleteById(id);

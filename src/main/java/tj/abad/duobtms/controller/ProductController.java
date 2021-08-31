@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.ProductDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ProductService;
@@ -29,7 +30,7 @@ public class ProductController {
     }
 
     @DeleteMapping("{productId}")
-    public ResponseEntity delete(@PathVariable Long productId) {
+    public ResponseEntity delete(@PathVariable Long productId) throws ConflictToDeleteException {
         productService.delete(productId);
         return ResponseEntity.ok().build();
     }

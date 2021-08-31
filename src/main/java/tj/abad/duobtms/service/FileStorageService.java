@@ -7,7 +7,9 @@ import java.io.IOException;
 
 public interface FileStorageService {
     void upload(MultipartFile file, String fileName) throws IOException;
+
     void delete(String fileName);
+
     Resource load(String fileName);
 
 }

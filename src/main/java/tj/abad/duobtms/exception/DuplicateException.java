@@ -1,6 +1,5 @@
 package tj.abad.duobtms.exception;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 

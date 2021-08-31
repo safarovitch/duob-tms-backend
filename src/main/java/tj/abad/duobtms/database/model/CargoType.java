@@ -8,8 +8,11 @@ import org.hibernate.annotations.Where;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -25,14 +28,18 @@ public class CargoType extends AbstractEntity {
     private boolean calculationRateWeight = false;
     private boolean discount = false;
 
+    @OneToMany(mappedBy = "warehouse")
+    private List<Tariff> tariffs = new ArrayList<>();
+
     @Builder(builderMethodName = "cargoTypeBuilder")
     public CargoType(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name,
-                     boolean manualPrice, boolean negotiatedPrice, boolean calculationRateWeight, boolean discount) {
+                     boolean manualPrice, boolean negotiatedPrice, boolean calculationRateWeight, boolean discount, List<Tariff> tariffs) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.manualPrice = manualPrice;
         this.negotiatedPrice = negotiatedPrice;
         this.calculationRateWeight = calculationRateWeight;
         this.discount = discount;
+        this.tariffs = tariffs;
     }
 }

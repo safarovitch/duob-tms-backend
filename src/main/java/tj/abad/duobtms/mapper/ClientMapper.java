@@ -1,7 +1,6 @@
 package tj.abad.duobtms.mapper;
 
 import org.mapstruct.Mapper;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import tj.abad.duobtms.database.model.Client;
 import tj.abad.duobtms.dto.ClientDto;
 
@@ -19,7 +18,7 @@ public interface ClientMapper {
         clientDto.name(client.getName());
         clientDto.code(client.getCode());
         clientDto.balance(client.getBalance());
-        clientDto.birthDate(client.getBirthDate());
+        clientDto.birthdate(client.getBirthdate());
         clientDto.address(client.getAddress());
         clientDto.createDate(client.getCreatedDate());
         clientDto.updateDate(client.getUpdatedDate());
@@ -42,7 +41,7 @@ public interface ClientMapper {
         client.name(clientDto.getName());
         client.username(clientDto.getUsername());
         client.code(clientDto.getCode());
-        client.birthDate(clientDto.getBirthDate());
+        client.birthdate(clientDto.getBirthdate());
         client.address(clientDto.getAddress());
         client.phoneNumber(clientDto.getPhoneNumber());
         client.deleted(false);

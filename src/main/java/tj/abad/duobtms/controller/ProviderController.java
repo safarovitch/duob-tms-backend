@@ -5,16 +5,13 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import tj.abad.duobtms.database.model.Provider;
 import tj.abad.duobtms.dto.ProviderDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ProviderService;
 
-
 import javax.validation.Valid;
 import java.net.URI;
-import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -53,9 +50,6 @@ public class ProviderController {
     public ResponseEntity getById(@PathVariable Long providerId) {
         return ResponseEntity.of(providerService.getById(providerId));
     }
-
-
-
 
 
 }

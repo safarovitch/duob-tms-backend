@@ -96,9 +96,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public void delete(Long employeeId) {
-        var employee = employeeRepository.getById(employeeId);
-        employee.setDeleted(true);
-        employeeRepository.save(employee);
+        employeeRepository.deleteById(employeeId);
     }
 
     @Override

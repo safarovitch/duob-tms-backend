@@ -9,6 +9,7 @@ import tj.abad.duobtms.database.model.Product;
 import tj.abad.duobtms.database.model.Product_;
 import tj.abad.duobtms.database.repository.ProductRepository;
 import tj.abad.duobtms.dto.ProductDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.ProductMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
@@ -44,7 +45,10 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public void delete(Long productId) {
+    public void delete(Long productId) throws ConflictToDeleteException {
+        var product = productRepository.getById(productId);
+        if (!product.getCustomCodes().isEmpty())
+            throw new ConflictToDeleteException("Наименование груза", product.getName());
         productRepository.deleteById(productId);
     }
 
