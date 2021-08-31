@@ -46,8 +46,9 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public void delete(Long productId) throws ConflictToDeleteException {
-        var product= productRepository.getById(productId);
-        if(!product.getCustomCodes().isEmpty()) throw new ConflictToDeleteException("Наименование груза", product.getName());
+        var product = productRepository.getById(productId);
+        if (!product.getCustomCodes().isEmpty())
+            throw new ConflictToDeleteException("Наименование груза", product.getName());
         productRepository.deleteById(productId);
     }
 

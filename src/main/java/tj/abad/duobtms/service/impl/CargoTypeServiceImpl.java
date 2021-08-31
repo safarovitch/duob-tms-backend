@@ -47,7 +47,7 @@ public class CargoTypeServiceImpl implements CargoTypeService {
     @Override
     public void delete(Long cargoTypeId) throws ConflictToDeleteException {
         var cargoType = cargoTypeRepository.getById(cargoTypeId);
-        if(!cargoType.getTariffs().isEmpty()) throw new ConflictToDeleteException("Вид груза", cargoType.getName());
+        if (!cargoType.getTariffs().isEmpty()) throw new ConflictToDeleteException("Вид груза", cargoType.getName());
         cargoTypeRepository.deleteById(cargoTypeId);
     }
 

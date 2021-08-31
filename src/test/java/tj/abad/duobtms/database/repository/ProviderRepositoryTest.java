@@ -15,7 +15,7 @@ import tj.abad.duobtms.database.model.Provider_;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class ProviderRepositoryTest extends AbstractRepositoryTest {
@@ -88,7 +88,7 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
     @Test
     void delete_by_id() {
         repository.deleteAll();
-        var provider1 =Provider.providerBuilder()
+        var provider1 = Provider.providerBuilder()
                 .name("Test1")
                 .code("t0001")
                 .address("test01")
@@ -114,20 +114,20 @@ class ProviderRepositoryTest extends AbstractRepositoryTest {
 
     private Page<Provider> createPage() {
         var content = List.of(Provider.providerBuilder()
-                .name("Test1")
-                .code("t0001")
-                .address("test01")
-                .phoneNumber("0101").build(),
-        Provider.providerBuilder()
-                .name("Test2")
-                .code("t0002")
-                .address("test02")
-                .phoneNumber("0102").build(),
-        Provider.providerBuilder()
-                .name("Test3")
-                .code("t0003")
-                .address("test03")
-                .phoneNumber("0103").build());
+                        .name("Test1")
+                        .code("t0001")
+                        .address("test01")
+                        .phoneNumber("0101").build(),
+                Provider.providerBuilder()
+                        .name("Test2")
+                        .code("t0002")
+                        .address("test02")
+                        .phoneNumber("0102").build(),
+                Provider.providerBuilder()
+                        .name("Test3")
+                        .code("t0003")
+                        .address("test03")
+                        .phoneNumber("0103").build());
         return new PageImpl<>(content, PageRequest.of(1, 10), 10);
     }
 }

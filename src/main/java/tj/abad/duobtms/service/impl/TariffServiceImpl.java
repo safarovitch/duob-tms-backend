@@ -9,7 +9,6 @@ import tj.abad.duobtms.database.repository.TariffRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.database.specification.TariffSpecification;
 import tj.abad.duobtms.dto.TariffDto;
-import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.TariffMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
