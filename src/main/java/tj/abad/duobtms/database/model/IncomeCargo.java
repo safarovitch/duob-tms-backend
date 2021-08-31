@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Objects;
 
 @NoArgsConstructor
@@ -56,6 +57,9 @@ public class IncomeCargo extends AbstractEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "tariff_id")
     private Tariff tariff;
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "incomeCargo")
+    private List<Cargo> cargos;
 
     @Builder(builderMethodName = "incomeCargoBuilder")
     public IncomeCargo(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, double cWeight,

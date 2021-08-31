@@ -18,6 +18,9 @@ public class Cargo extends AbstractEntity {
     @Column(unique = true)
     private String barcode;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "income_cargo_id")
+    private IncomeCargo incomeCargo;
     @Builder(builderMethodName = "cargoBuilder")
     public Cargo(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String barcode) {
         super(id, deleted, createdDate, updatedDate);
