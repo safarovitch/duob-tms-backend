@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.TariffDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TariffService;
@@ -28,7 +29,7 @@ public class TariffController {
     }
 
     @DeleteMapping("{tariffId}")
-    public ResponseEntity delete(@PathVariable Long tariffId) {
+    public ResponseEntity delete(@PathVariable Long tariffId) throws ConflictToDeleteException {
         tariffService.delete(tariffId);
         return ResponseEntity.noContent().build();
     }

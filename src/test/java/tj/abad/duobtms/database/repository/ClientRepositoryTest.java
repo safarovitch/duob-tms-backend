@@ -33,7 +33,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                 .balance(150_000)
                 .placeNumber(20)
                 .amount(60_000)
-                .birthDate("26-07-1994")
+                .birthdate("26-07-1994")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400323")
                 .username("dilovar")
@@ -53,7 +53,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                 .balance(150_000)
                 .placeNumber(20)
                 .amount(60_000)
-                .birthDate("26-07-1994")
+                .birthdate("26-07-1994")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400323")
                 .username("dilovar")
@@ -65,7 +65,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                 .balance(250_000)
                 .placeNumber(25)
                 .amount(80_000)
-                .birthDate("26-07-1996")
+                .birthdate("26-07-1996")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
                 .username("dilovar")
@@ -77,7 +77,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
         c2.setBalance(expected.getBalance());
         c2.setPlaceNumber(expected.getPlaceNumber());
         c2.setAmount(expected.getAmount());
-        c2.setBirthDate(expected.getBirthDate());
+        c2.setBirthdate(expected.getBirthdate());
         repository.save(c2);
         var actual = repository.findById(c.getId()).get();
 
@@ -96,7 +96,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                 .balance(250_000)
                 .placeNumber(25)
                 .amount(80_000)
-                .birthDate("26-07-1996")
+                .birthdate("26-07-1996")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
                 .username("dilovar")
@@ -132,7 +132,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                 .balance(150_000)
                 .placeNumber(25)
                 .amount(50_000)
-                .birthDate("26-07-1996")
+                .birthdate("26-07-1996")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
                 .username("dilovar2")
@@ -144,7 +144,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                 .balance(250_000)
                 .placeNumber(25)
                 .amount(80_000)
-                .birthDate("26-07-1996")
+                .birthdate("26-07-1996")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
                 .username("dilovar")
@@ -156,7 +156,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                 .balance(250_000)
                 .placeNumber(25)
                 .amount(80_000)
-                .birthDate("26-07-1996")
+                .birthdate("26-07-1996")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
                 .username("dilshod")
@@ -176,7 +176,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                         .balance(150_000)
                         .placeNumber(25)
                         .amount(50_000)
-                        .birthDate("26-07-1996")
+                        .birthdate("26-07-1996")
                         .address("Namat Qara 74/5")
                         .phoneNumber("915400325")
                         .username("dilovar2")
@@ -187,7 +187,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                         .balance(250_000)
                         .placeNumber(25)
                         .amount(80_000)
-                        .birthDate("26-07-1996")
+                        .birthdate("26-07-1996")
                         .address("Namat Qara 74/5")
                         .phoneNumber("915400325")
                         .username("dilovar")
@@ -198,7 +198,7 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                         .balance(250_000)
                         .placeNumber(25)
                         .amount(80_000)
-                        .birthDate("26-07-1996")
+                        .birthdate("26-07-1996")
                         .address("Namat Qara 74/5")
                         .phoneNumber("915400325")
                         .username("dilshod")

@@ -14,6 +14,7 @@ import org.springframework.data.jpa.domain.Specification;
 import tj.abad.duobtms.database.model.CargoType;
 import tj.abad.duobtms.database.repository.CargoTypeRepository;
 import tj.abad.duobtms.dto.CargoTypeDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.CargoTypeMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
@@ -87,7 +88,7 @@ class CargoTypeServiceImplTest {
     }
 
     @Test
-    void delete() {
+    void delete() throws ConflictToDeleteException {
 
         cargoTypeService.delete(1L);
         verify(cargoTypeRepository, times(1)).deleteById(1L);

@@ -8,4 +8,6 @@ import java.util.Set;
 
 public interface RoleRepository extends JpaRepository<Role, Long> {
     List<Role> findAllByIdIn(List<Long> ids);
+
+    List<Role> findByName(String name);
 }

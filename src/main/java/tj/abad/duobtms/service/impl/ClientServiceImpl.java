@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.ClientRepository;
+import tj.abad.duobtms.database.repository.RoleRepository;
 import tj.abad.duobtms.database.repository.UserRepository;
 import tj.abad.duobtms.database.specification.ClientSpecification;
 import tj.abad.duobtms.dto.ClientDto;
@@ -14,6 +15,7 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ClientService;
 
 import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -22,6 +24,7 @@ public class ClientServiceImpl implements ClientService {
     private final ClientMapper clientMapper;
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
+    private final RoleRepository roleRepository;
 
     @Override
     public ClientDto save(ClientDto dto) throws DuplicateException {
@@ -35,6 +38,7 @@ public class ClientServiceImpl implements ClientService {
         if (userRepository.findByCode(dto.getCode()) != null) {
             throw new DuplicateException(null, dto.getCode(), null);
         }
+        client.setRoles(Set.copyOf(roleRepository.findByName("CLIENT")));
         return clientMapper.clientToClientDto(clientRepository.save(client));
     }
 
@@ -56,9 +60,7 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     public void delete(Long id) {
-        var client = clientRepository.getById(id);
-        client.setDeleted(true);
-        clientRepository.save(client);
+        clientRepository.deleteById(id);
     }
 
     @Override

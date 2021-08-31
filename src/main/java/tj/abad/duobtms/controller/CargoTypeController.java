@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.CargoTypeDto;
 import tj.abad.duobtms.dto.ProductDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.CargoTypeService;
@@ -30,7 +31,7 @@ public class CargoTypeController {
     }
 
     @DeleteMapping("{cargoTypeId}")
-    public ResponseEntity delete(@PathVariable Long cargoTypeId) {
+    public ResponseEntity delete(@PathVariable Long cargoTypeId) throws ConflictToDeleteException {
         cargoTypeService.delete(cargoTypeId);
         return ResponseEntity.ok().build();
     }

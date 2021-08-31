@@ -8,6 +8,7 @@ import tj.abad.duobtms.database.repository.CustomCodeRepository;
 import tj.abad.duobtms.database.repository.ProductRepository;
 import tj.abad.duobtms.database.specification.CustomCodeSpecification;
 import tj.abad.duobtms.dto.CustomCodeDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.CustomCodeMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;

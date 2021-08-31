@@ -9,6 +9,7 @@ import tj.abad.duobtms.database.model.CargoType;
 import tj.abad.duobtms.database.model.CargoType_;
 import tj.abad.duobtms.database.repository.CargoTypeRepository;
 import tj.abad.duobtms.dto.CargoTypeDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.CargoTypeMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
@@ -44,7 +45,9 @@ public class CargoTypeServiceImpl implements CargoTypeService {
     }
 
     @Override
-    public void delete(Long cargoTypeId) {
+    public void delete(Long cargoTypeId) throws ConflictToDeleteException {
+        var cargoType = cargoTypeRepository.getById(cargoTypeId);
+        if(!cargoType.getTariffs().isEmpty()) throw new ConflictToDeleteException("Вид груза", cargoType.getName());
         cargoTypeRepository.deleteById(cargoTypeId);
     }
 

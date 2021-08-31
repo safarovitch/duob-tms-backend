@@ -6,6 +6,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mapstruct.factory.Mappers;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -14,6 +15,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import tj.abad.duobtms.database.model.Client;
 import tj.abad.duobtms.database.repository.ClientRepository;
+import tj.abad.duobtms.database.repository.RoleRepository;
 import tj.abad.duobtms.database.repository.UserRepository;
 import tj.abad.duobtms.dto.ClientDto;
 import tj.abad.duobtms.exception.DuplicateException;
@@ -44,9 +46,12 @@ class ClientServiceImplTest {
     @Mock
     private UserRepository userRepository;
 
+    @Mock
+    private RoleRepository roleRepository;
+
     @BeforeEach
     void setUp() {
-        clientService = new ClientServiceImpl(clientRepository, clientMapper, userRepository, bCryptPasswordEncoder);
+        clientService = new ClientServiceImpl(clientRepository, clientMapper, userRepository, bCryptPasswordEncoder, roleRepository);
     }
 
     @Test
@@ -60,7 +65,7 @@ class ClientServiceImplTest {
                 .balance(1000)
                 .placeNumber(100)
                 .amount(10)
-                .birthDate("10.10.1996")
+                .birthdate("10.10.1996")
                 .address("Dushanbe")
                 .phoneNumber("987654321").build();
 
@@ -72,7 +77,7 @@ class ClientServiceImplTest {
                 .balance(1000)
                 .placeNumber(100)
                 .amount(10)
-                .birthDate("10.10.1996")
+                .birthdate("10.10.1996")
                 .address("Dushanbe")
                 .phoneNumber("987654321").build();
 
@@ -138,7 +143,7 @@ class ClientServiceImplTest {
                 .balance(1000)
                 .placeNumber(100)
                 .amount(10)
-                .birthDate("10.10.1996")
+                .birthdate("10.10.1996")
                 .address("Dushanbe")
                 .phoneNumber("987654321").build();
 
@@ -174,7 +179,7 @@ class ClientServiceImplTest {
                         .balance(1000)
                         .placeNumber(100)
                         .amount(10)
-                        .birthDate("10.10.1996")
+                        .birthdate("10.10.1996")
                         .address("Dushanbe")
                         .phoneNumber("987654321").build(),
                 Client.clientBuilder()
@@ -185,7 +190,7 @@ class ClientServiceImplTest {
                         .balance(1000)
                         .placeNumber(100)
                         .amount(10)
-                        .birthDate("10.10.1996")
+                        .birthdate("10.10.1996")
                         .address("Dushanbe")
                         .phoneNumber("987654321").build(),
                 Client.clientBuilder()
@@ -196,7 +201,7 @@ class ClientServiceImplTest {
                         .balance(1000)
                         .placeNumber(100)
                         .amount(10)
-                        .birthDate("10.10.1996")
+                        .birthdate("10.10.1996")
                         .address("Dushanbe")
                         .phoneNumber("987654321").build());
         return new PageImpl<>(content, PageRequest.of(1, 10), 10);
