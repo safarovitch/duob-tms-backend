@@ -134,25 +134,8 @@ class ClientServiceImplTest {
     @Test
     void delete() {
 
-        var expected = Client.clientBuilder()
-                .name("TestClient")
-                .username("clientUsername")
-                .code("cl001")
-                .password("12345")
-                .balance(1000)
-                .placeNumber(100)
-                .amount(10)
-                .birthdate("10.10.1996")
-                .address("Dushanbe")
-                .phoneNumber("987654321").build();
-
-        when(clientRepository.getById(1L)).thenReturn(expected);
-        when(clientRepository.save(expected)).thenReturn(expected);
-
         clientService.delete(1L);
-
-        verify(clientRepository, times(1)).getById(1L);
-        verify(clientRepository, times(1)).save(expected);
+        verify(clientRepository, times(1)).deleteById(1L);
 
     }
 
