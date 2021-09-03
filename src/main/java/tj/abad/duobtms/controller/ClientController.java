@@ -5,11 +5,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.ClientDto;
-import tj.abad.duobtms.dto.EmployeeDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ClientService;
-import tj.abad.duobtms.service.EmployeeService;
 
 import javax.validation.Valid;
 

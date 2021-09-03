@@ -2,6 +2,7 @@ package tj.abad.duobtms.service;
 
 import org.springframework.data.domain.Page;
 import tj.abad.duobtms.dto.WarehouseDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
@@ -17,7 +18,7 @@ public interface WarehouseService {
 
     Page<WarehouseDto> getAll(GetAllRequestParams requestParams);
 
-    void deleteById(Long id);
+    void deleteById(Long id) throws ConflictToDeleteException;
 
     List<WarehouseDto> getAll();
 }

@@ -101,22 +101,9 @@ class EmployeeServiceImplTest {
 
     @Test
     void delete() {
-        var expected = Employee.employeeBuilder()
-                .name("Test")
-                .birthdate("26-07-1994")
-                .address("Namat Qara 74/5")
-                .phoneNumber("915400323")
-                .username("dilovar")
-                .code("DM-6")
-                .build();
-
-        when(employeeRepository.getById(1L)).thenReturn(expected);
-        when(employeeRepository.save(expected)).thenReturn(expected);
 
         employeeService.delete(1L);
-
-        verify(employeeRepository, times(1)).getById(1L);
-        verify(employeeRepository, times(1)).save(expected);
+        verify(employeeRepository, times(1)).deleteById(1L);
 
 
     }

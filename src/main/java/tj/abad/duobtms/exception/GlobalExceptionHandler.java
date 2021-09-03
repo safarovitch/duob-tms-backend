@@ -29,19 +29,27 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         );
     }
 
+    @ExceptionHandler(ConflictToDeleteException.class)
+    public ResponseEntity<ErrorResponse> handleConflictToDeleteException(ConflictToDeleteException exc) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(
+                new ErrorResponse("delete/multi-relations",
+                        "Невозможно удалить " + exc.attribute + " " + exc.attributeName + "!", HttpStatus.CONFLICT.value(), exc.getMessage())
+        );
+    }
+
     @ExceptionHandler(DuplicateException.class)
     public ResponseEntity<ErrorResponse> handleDuplicateException(DuplicateException exc) {
         StringBuilder st = new StringBuilder("");
         if (exc.getUsername() != null) {
-            st.append("Логин " + exc.getUsername());
+            st.append("Логин ").append(exc.getUsername());
         }
         if (exc.getCode() != null) {
             if (st.equals("")) st.append("или ");
-            st.append("Код " + exc.getCode());
+            st.append("Код ").append(exc.getCode());
         }
         if (exc.getName() != null) {
             if (st.equals("")) st.append("или ");
-            st.append("Имя " + exc.getName());
+            st.append("Имя ").append(exc.getName());
         }
         st.append(" уже существует!");
         return ResponseEntity.status(HttpStatus.CONFLICT).body(

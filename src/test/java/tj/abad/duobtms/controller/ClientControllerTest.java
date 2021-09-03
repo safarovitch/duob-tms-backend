@@ -61,7 +61,7 @@ class ClientControllerTest {
                 .balance(1000)
                 .placeNumber(100)
                 .amount(10)
-                .birthDate("10.10.1996")
+                .birthdate("10.10.1996")
                 .address("Dushanbe")
                 .phoneNumber("987654321").build();
 
@@ -73,7 +73,7 @@ class ClientControllerTest {
                 .balance(1000)
                 .placeNumber(100)
                 .amount(10)
-                .birthDate("10.10.1996")
+                .birthdate("10.10.1996")
                 .address("Dushanbe")
                 .phoneNumber("987654321").build();
 
@@ -124,7 +124,7 @@ class ClientControllerTest {
                         .balance(1000)
                         .placeNumber(100)
                         .amount(10)
-                        .birthDate("10.10.1996")
+                        .birthdate("10.10.1996")
                         .address("Dushanbe")
                         .phoneNumber("987654321").build(),
                 ClientDto.clientDtoBuilder().id(2L)
@@ -135,7 +135,7 @@ class ClientControllerTest {
                         .balance(1000)
                         .placeNumber(100)
                         .amount(10)
-                        .birthDate("10.10.1996")
+                        .birthdate("10.10.1996")
                         .address("Dushanbe")
                         .phoneNumber("987654321").build(),
                 ClientDto.clientDtoBuilder().id(3L)
@@ -146,7 +146,7 @@ class ClientControllerTest {
                         .balance(1000)
                         .placeNumber(100)
                         .amount(10)
-                        .birthDate("10.10.1996")
+                        .birthdate("10.10.1996")
                         .address("Dushanbe")
                         .phoneNumber("987654321").build());
         return new PageImpl<>(content, PageRequest.of(1, 10), 10);

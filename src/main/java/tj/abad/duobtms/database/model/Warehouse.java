@@ -1,8 +1,9 @@
 package tj.abad.duobtms.database.model;
 
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
@@ -14,7 +15,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-@Data
+//@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "warehouses")
@@ -23,17 +26,22 @@ import java.util.List;
 public class Warehouse extends AbstractEntity {
     @Column(unique = true)
     private String name;
+
     @OneToMany(mappedBy = "warehouse")
     private List<Employee> employees = new ArrayList<>();
     @OneToMany(mappedBy = "warehouse")
     private List<IncomeCargo> incomeCargos = new ArrayList<>();
 
+    @OneToMany(mappedBy = "warehouse")
+    private List<Tariff> tariffs = new ArrayList<>();
+
     @Builder(builderMethodName = "warehouseBuilder")
     public Warehouse(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
-                     String name, List<Employee> employees) {
+                     String name, List<Employee> employees, List<Tariff> tariffs) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.employees = employees;
+        this.tariffs = tariffs;
 
     }
 
@@ -41,5 +49,6 @@ public class Warehouse extends AbstractEntity {
         setId(newWarehouse.getId());
         setName(newWarehouse.getName());
         setEmployees(newWarehouse.getEmployees());
+        setTariffs(newWarehouse.getTariffs());
     }
 }

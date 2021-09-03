@@ -7,8 +7,11 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 
 public interface ClientService {
     ClientDto save(ClientDto dto) throws DuplicateException;
+
     ClientDto update(ClientDto dto) throws DuplicateException;
+
     void delete(Long clientId);
+
     Page<ClientDto> getAll(GetAllRequestParams requestParams);
 
 }

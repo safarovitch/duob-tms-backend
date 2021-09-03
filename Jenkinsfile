@@ -3,7 +3,7 @@
 pipeline {
     agent any
     stages {
-        stage('stop docker-compose for test if it still running'){
+        stage('stop docker-compose for test if it still running') {
             steps {
                 sh 'docker-compose -f docker-compose-test.yml down'
             }

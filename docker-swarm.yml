@@ -6,10 +6,10 @@ services:
       - SPRING_PROFILES_ACTIVE=${profile}
     ports:
       - 8085:8080
-#    volumes:
-#      - type: bind
-#        source: /home/duob-tms/documents/
-#        target: /documents/
+    #    volumes:
+    #      - type: bind
+    #        source: /home/duob-tms/documents/
+    #        target: /documents/
     deploy:
       replicas: 1
       restart_policy:
