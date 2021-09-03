@@ -21,7 +21,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name = "warehouses")
-@SQLDelete(sql = "UPDATE warehouses SET deleted = true WHERE id=?")
+@SQLDelete(sql = "UPDATE warehouses SET deleted = true, updated_date= now() WHERE id=?")
 @Where(clause = "deleted = false")
 public class Warehouse extends AbstractEntity {
     @Column(unique = true)
