@@ -68,4 +68,9 @@ public class ClientServiceImpl implements ClientService {
         var clients = clientRepository.findAll(ClientSpecification.getSpecification(requestParams), requestParams.page());
         return clients.map(clientMapper::clientToClientDto);
     }
+
+    @Override
+    public ClientDto getById(Long clientId) {
+        return clientMapper.clientToClientDto(clientRepository.getById(clientId));
+    }
 }

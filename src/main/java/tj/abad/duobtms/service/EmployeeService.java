@@ -18,12 +18,4 @@ public interface EmployeeService {
     Page<EmployeeDto> getAll(GetAllRequestParams requestParams);
 
     EmployeeDto getById(Long employeeId);
-
-    void uploadProfileImage(MultipartFile file, Long employeeId);
-
-    void deleteProfileImage(String fileName, Long employeeId);
-
-    Resource loadProfileImage(String fileName);
-
-    void changePassword(ChangePasswordRequest changePasswordRequest, Long employeeId);
 }

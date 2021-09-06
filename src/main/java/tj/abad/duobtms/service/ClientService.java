@@ -14,4 +14,5 @@ public interface ClientService {
 
     Page<ClientDto> getAll(GetAllRequestParams requestParams);
 
+    ClientDto getById(Long clientId);
 }

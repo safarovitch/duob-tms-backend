@@ -29,7 +29,7 @@ public class IncomeCargo extends AbstractEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "createdBy")
-    private User createdBy;
+    private Employee createdBy;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id")
@@ -44,7 +44,7 @@ public class IncomeCargo extends AbstractEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id")
-    private User client;
+    private Client client;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "provider_id")
@@ -65,8 +65,8 @@ public class IncomeCargo extends AbstractEntity {
     public IncomeCargo(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, double cWeight,
                        double cLength, double cWidth, double height, boolean groupCargo, int qtyInGroup,
                        String typeCalculation, double priceOne, double totalWeight, double amount, double priceOneVolume,
-                       double totalVolume, User createdBy, Product product, CustomCode customCode, Warehouse warehouse,
-                       User client, Provider provider, CargoType cargoType, Tariff tariff) {
+                       double totalVolume, Employee createdBy, Product product, CustomCode customCode, Warehouse warehouse,
+                       Client client, Provider provider, CargoType cargoType, Tariff tariff) {
         super(id, deleted, createdDate, updatedDate);
         this.cWeight = cWeight;
         this.cLength = cLength;

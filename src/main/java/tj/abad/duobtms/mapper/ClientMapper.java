@@ -26,6 +26,7 @@ public interface ClientMapper {
         clientDto.phoneNumber(client.getPhoneNumber());
         clientDto.amount(client.getAmount());
         clientDto.placeNumber(client.getPlaceNumber());
+        clientDto.avatar(client.getAvatar());
 
         return clientDto.build();
     }

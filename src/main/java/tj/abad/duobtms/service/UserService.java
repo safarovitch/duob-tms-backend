@@ -1,8 +1,11 @@
 package tj.abad.duobtms.service;
 
+import org.springframework.core.io.Resource;
+import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.dto.RoleDto;
 import tj.abad.duobtms.dto.UserDto;
 import tj.abad.duobtms.exception.DuplicateException;
+import tj.abad.duobtms.request.ChangePasswordRequest;
 
 import java.util.List;
 
@@ -12,4 +15,12 @@ public interface UserService {
     List<UserDto> getAll();
 
     List<RoleDto> getAllRoles();
+
+    void uploadProfileImage(MultipartFile file, Long userId);
+
+    void deleteProfileImage(String fileName, Long userId);
+
+    Resource loadProfileImage(String fileName);
+
+    void changePassword(ChangePasswordRequest changePasswordRequest, Long userId);
 }

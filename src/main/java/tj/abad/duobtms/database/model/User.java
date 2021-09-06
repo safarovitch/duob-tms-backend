@@ -25,27 +25,24 @@ public class User extends AbstractEntity {
     private String code;
     private String password;
     private String avatar;
+
     @ManyToMany(fetch = FetchType.EAGER, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(name = "users_roles", joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id"))
     private Set<Role> roles = new HashSet<>();
 
-    @OneToMany(mappedBy = "client")
-    private List<IncomeCargo> clientIncomeCargos = new ArrayList<>();
-
-    @OneToMany(mappedBy = "createdBy")
-    private List<IncomeCargo> employeeIncomeCargos = new ArrayList<>();
-
     @Builder(builderMethodName = "userBuilder")
-    public User(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name,
-                String username, String code, String password, String avatar) {
+    public User(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
+                String name, String username, String code, String password, String avatar, Set<Role> roles) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.username = username;
         this.code = code;
         this.password = password;
         this.avatar = avatar;
+        this.roles = roles;
     }
+
 
     public void addRole(Role role) {
         this.roles.add(role);
