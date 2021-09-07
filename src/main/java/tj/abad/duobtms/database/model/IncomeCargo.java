@@ -75,6 +75,7 @@ public class IncomeCargo {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "incomeCargo")
     private List<Cargo> cargos;
 
+    @Builder(builderMethodName = "incomeCargoBuilder")
     public IncomeCargo(String id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
                        Long syncDate, double cWeight, double cLength, double cWidth, double cHeight, boolean groupCargo,
                        int qtyInGroup, String typeCalculation, double priceOne, double totalWeight, double amount,
@@ -108,9 +109,6 @@ public class IncomeCargo {
         this.tariff = tariff;
     }
 
-    @Builder(builderMethodName = "incomeCargoBuilder")
-
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -126,6 +124,7 @@ public class IncomeCargo {
         return Objects.hash(super.hashCode(), cWeight, cLength, cWidth, cHeight);
     }
 }
+
 class IncomeCargoToPersistListener {
     @PrePersist
     public void prePersist(IncomeCargo entity) {
@@ -136,7 +135,6 @@ class IncomeCargoToPersistListener {
     @PostUpdate
     public void preUpdate(IncomeCargo entity) {
         entity.setSyncDate(Instant.now().toEpochMilli());
-
     }
 
     @PreRemove

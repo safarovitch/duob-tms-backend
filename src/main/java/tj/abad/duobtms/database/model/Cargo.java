@@ -8,7 +8,6 @@ import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Getter
@@ -63,7 +62,6 @@ class CargoToPersistListener {
     @PostUpdate
     public void preUpdate(Cargo entity) {
         entity.setSyncDate(Instant.now().toEpochMilli());
-
     }
 
     @PreRemove
