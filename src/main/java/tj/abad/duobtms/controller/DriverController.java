@@ -52,7 +52,7 @@ public class DriverController {
     @GetMapping("")
     public ResponseEntity<Page<DriverDto>> getAll(GetAllRequestParams requestParams) {
         var drivers = driverService.getAll(requestParams);
-        return ResponseEntity.accepted().body(drivers);
+        return ResponseEntity.ok().body(drivers);
     }
 
 }
