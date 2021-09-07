@@ -3,17 +3,31 @@ package tj.abad.duobtms.database.model;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 
 @NoArgsConstructor
 @Getter
+@Setter
+@EntityListeners(IncomeCargoToPersistListener.class)
 @Entity
 @Table(name = "income_cargos")
-public class IncomeCargo extends AbstractEntity {
+public class IncomeCargo {
+    @Id
+    @GenericGenerator(name = "uuid2", strategy = "uuid2")
+    @GeneratedValue(strategy = GenerationType.IDENTITY, generator = "uuid2")
+    @Column(length = 36, nullable = false, updatable = false)
+    private String id;
+    private boolean deleted = Boolean.FALSE;
+    private LocalDateTime createdDate;
+    private LocalDateTime updatedDate;
+    private Long syncDate;
     private double cWeight;
     private double cLength;
     private double cWidth;
@@ -61,17 +75,21 @@ public class IncomeCargo extends AbstractEntity {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "incomeCargo")
     private List<Cargo> cargos;
 
-    @Builder(builderMethodName = "incomeCargoBuilder")
-    public IncomeCargo(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, double cWeight,
-                       double cLength, double cWidth, double height, boolean groupCargo, int qtyInGroup,
-                       String typeCalculation, double priceOne, double totalWeight, double amount, double priceOneVolume,
-                       double totalVolume, User createdBy, Product product, CustomCode customCode, Warehouse warehouse,
-                       User client, Provider provider, CargoType cargoType, Tariff tariff) {
-        super(id, deleted, createdDate, updatedDate);
+    public IncomeCargo(String id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
+                       Long syncDate, double cWeight, double cLength, double cWidth, double cHeight, boolean groupCargo,
+                       int qtyInGroup, String typeCalculation, double priceOne, double totalWeight, double amount,
+                       double priceOneVolume, double totalVolume, User createdBy, Product product,
+                       CustomCode customCode, Warehouse warehouse, User client, Provider provider,
+                       CargoType cargoType, Tariff tariff) {
+        this.id = id;
+        this.deleted = deleted;
+        this.createdDate = createdDate;
+        this.updatedDate = updatedDate;
+        this.syncDate = syncDate;
         this.cWeight = cWeight;
         this.cLength = cLength;
         this.cWidth = cWidth;
-        this.cHeight = height;
+        this.cHeight = cHeight;
         this.groupCargo = groupCargo;
         this.qtyInGroup = qtyInGroup;
         this.typeCalculation = typeCalculation;
@@ -90,6 +108,9 @@ public class IncomeCargo extends AbstractEntity {
         this.tariff = tariff;
     }
 
+    @Builder(builderMethodName = "incomeCargoBuilder")
+
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -103,5 +124,24 @@ public class IncomeCargo extends AbstractEntity {
     @Override
     public int hashCode() {
         return Objects.hash(super.hashCode(), cWeight, cLength, cWidth, cHeight);
+    }
+}
+class IncomeCargoToPersistListener {
+    @PrePersist
+    public void prePersist(IncomeCargo entity) {
+        entity.setSyncDate(Instant.now().toEpochMilli());
+    }
+
+    @PreUpdate
+    @PostUpdate
+    public void preUpdate(IncomeCargo entity) {
+        entity.setSyncDate(Instant.now().toEpochMilli());
+
+    }
+
+    @PreRemove
+    @PostRemove
+    public void preDelete(IncomeCargo entity) {
+        entity.setSyncDate(Instant.now().toEpochMilli());
     }
 }

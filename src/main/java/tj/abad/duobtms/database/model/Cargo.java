@@ -4,8 +4,10 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
@@ -14,17 +16,26 @@ import java.util.Objects;
 @NoArgsConstructor
 @Entity
 @Table(name = "cargos")
-public class Cargo extends AbstractEntity {
+@EntityListeners(CargoToPersistListener.class)
+public class Cargo {
+    @Id
+    @GenericGenerator(name = "uuid2", strategy = "uuid2")
+    @GeneratedValue(strategy = GenerationType.IDENTITY, generator = "uuid2")
+    @Column(length = 36, nullable = false, updatable = false)
+    private String id;
     @Column(unique = true)
     private String barcode;
-
+    private Long syncDate;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "income_cargo_id")
     private IncomeCargo incomeCargo;
+
     @Builder(builderMethodName = "cargoBuilder")
-    public Cargo(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String barcode) {
-        super(id, deleted, createdDate, updatedDate);
+    public Cargo(String id, String barcode, Long syncDate, IncomeCargo incomeCargo) {
+        this.id = id;
         this.barcode = barcode;
+        this.syncDate = syncDate;
+        this.incomeCargo = incomeCargo;
     }
 
     @Override
@@ -39,5 +50,25 @@ public class Cargo extends AbstractEntity {
     @Override
     public int hashCode() {
         return Objects.hash(super.hashCode(), barcode);
+    }
+}
+
+class CargoToPersistListener {
+    @PrePersist
+    public void prePersist(Cargo entity) {
+        entity.setSyncDate(Instant.now().toEpochMilli());
+    }
+
+    @PreUpdate
+    @PostUpdate
+    public void preUpdate(Cargo entity) {
+        entity.setSyncDate(Instant.now().toEpochMilli());
+
+    }
+
+    @PreRemove
+    @PostRemove
+    public void preDelete(Cargo entity) {
+        entity.setSyncDate(Instant.now().toEpochMilli());
     }
 }

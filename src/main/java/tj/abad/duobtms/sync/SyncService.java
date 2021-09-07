@@ -5,7 +5,9 @@ import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.sync.projection.*;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -27,42 +29,49 @@ public class SyncService {
 
     private final ClientRepository clientRepository;
 
-//    private final IncomeCargoRepository incomeCargoRepository;
+    private final IncomeCargoRepository incomeCargoRepository;
 
-    public List<InfoTable> getInfoTables() {
-        return infoTableRepository.findAll();
+    private final CargoRepository cargoRepository;
+
+    public List<WarehouseProjection> getAllNewWarehouses(Long lastPoint) {
+        return warehouseRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
-    public List<WarehouseProjection> getAllNewWarehouses(LocalDateTime updated) {
-        return warehouseRepository.findAllByUpdatedDateAfter(updated);
+    public List<ProviderProjection> getAllNewProviders(Long lastPoint) {
+        return providerRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
-    public List<ProviderProjection> getAllNewProviders(LocalDateTime updated) {
-        return providerRepository.findAllByUpdatedDateAfter(updated);
+
+    public List<ProductProjection> getAllNewProducts(Long lastPoint) {
+        return productRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
-    public List<ProductProjection> getAllNewProducts(LocalDateTime updated) {
-        return productRepository.findAllByUpdatedDateAfter(updated);
+    public List<CargoTypeProjection> getAllNewCargoTypes(Long lastPoint) {
+        return cargoTypeRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
-    public List<CargoTypeProjection> getAllNewCargoTypes(LocalDateTime updated) {
-        return cargoTypeRepository.findAllByUpdatedDateAfter(updated);
+    public List<CustomsCodeProjection> getAllNewCustomsCodes(Long lastPoint) {
+        return customCodeRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
-    public List<CustomsCodeProjection> getAllNewCustomsCodes(LocalDateTime updated) {
-        return customCodeRepository.findAllByUpdatedDateAfter(updated);
+    public List<TariffProjection> getAllNewTariffs(Long lastPoint) {
+        return tariffRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
-    public List<TariffProjection> getAllNewTariffs(LocalDateTime updated) {
-        return tariffRepository.findAllByUpdatedDateAfter(updated);
+    public List<ClientProjection> getAllNewClients(Long lastPoint) {
+        return clientRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
-    public List<ClientProjection> getAllNewClients(LocalDateTime updated) {
-        return clientRepository.findAllByUpdatedDateAfter(updated);
+    public List<IncomeCargoProjection> getAllIncomeCargos(Long lastPoint) {
+        return incomeCargoRepository.findAllBySyncDateIsGreaterThan(lastPoint);
     }
 
-//    public List<IncomeCargoProjection> getAllNewClients(LocalDateTime updated) {
-//        return clientRepository.findAllByUpdatedDateAfter(updated);
-//    }
+    public List<CargoProjection> getAllNewCargos(Long lastPoint) {
+        return cargoRepository.findAllBySyncDateIsGreaterThan(lastPoint);
+    }
+
+    private LocalDateTime convertToLocalDateTime(Long lastPoint) {
+        return Instant.ofEpochMilli(lastPoint).atZone(ZoneId.systemDefault()).toLocalDateTime();
+    }
 
 }
