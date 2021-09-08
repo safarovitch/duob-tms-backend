@@ -60,12 +60,10 @@ class DriverControllerTest {
 
     @Test
     void create() throws Exception {
-
         var driverDto = DriverDto.driverBuilder()
                 .name("Test")
                 .address("test01")
                 .phoneNumber("0101").build();
-
         var expected = DriverDto.driverBuilder().id(1L)
                 .createdDate(LocalDateTime.now())
                 .updatedDate(LocalDateTime.now())
@@ -107,11 +105,9 @@ class DriverControllerTest {
 
     @Test
     void delete() throws Exception {
-
         mockMvc.perform(MockMvcRequestBuilders.delete(URL + "/{id}", 1))
                 .andDo(print())
                 .andExpect(status().isNoContent());
-
     }
 
     @Test
@@ -123,8 +119,7 @@ class DriverControllerTest {
 
         when(driverService.getById(1L)).thenReturn(Optional.of(driverDto));
 
-        mockMvc.perform(get(URL + "/{id}", 1)
-                        .contentType(MediaType.APPLICATION_JSON))
+        mockMvc.perform(get(URL + "/{id}", 1).contentType(MediaType.APPLICATION_JSON))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(1L))
@@ -134,17 +129,16 @@ class DriverControllerTest {
 
     @Test
     void getAll() throws Exception {
-
         var params = new GetAllRequestParams();
         params.setSearch("Tes");
+
         when(driverService.getAll(params)).thenReturn(createPage());
-        mockMvc.perform(get(URL).queryParam("search", "Tes")
-                        .contentType(MediaType.APPLICATION_JSON_VALUE))
+
+        mockMvc.perform(get(URL).queryParam("search", "Tes").contentType(MediaType.APPLICATION_JSON_VALUE))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content[*].id").isNotEmpty());
     }
-
 
     private Page<DriverDto> createPage() {
         var content = List.of(DriverDto.driverBuilder().id(1L)

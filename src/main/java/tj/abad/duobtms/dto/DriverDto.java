@@ -18,7 +18,6 @@ public class DriverDto extends AbstractDto{
     private String phoneNumber;
     private String address;
 
-
     @Builder(builderMethodName = "driverBuilder")
     public DriverDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String phoneNumber, String address) {
         super(id, createdDate, updatedDate);
