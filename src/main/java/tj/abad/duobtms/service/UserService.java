@@ -6,6 +6,7 @@ import tj.abad.duobtms.dto.RoleDto;
 import tj.abad.duobtms.dto.UserDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.ChangePasswordRequest;
+import tj.abad.duobtms.response.ImageResponse;
 
 import java.util.List;
 
@@ -16,7 +17,7 @@ public interface UserService {
 
     List<RoleDto> getAllRoles();
 
-    void uploadProfileImage(MultipartFile file, Long userId);
+    ImageResponse uploadProfileImage(MultipartFile file, Long userId);
 
     void deleteProfileImage(String fileName, Long userId);
 

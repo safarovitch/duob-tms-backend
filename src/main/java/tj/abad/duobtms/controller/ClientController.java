@@ -13,6 +13,7 @@ import tj.abad.duobtms.dto.EmployeeDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.ChangePasswordRequest;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.ImageResponse;
 import tj.abad.duobtms.security.UserDetailsAdapter;
 import tj.abad.duobtms.service.ClientService;
 import tj.abad.duobtms.service.UserService;
@@ -53,9 +54,8 @@ public class ClientController {
     }
 
     @PutMapping("avatar")
-    public ResponseEntity uploadImage(@RequestParam("file") MultipartFile file, @AuthenticationPrincipal UserDetailsAdapter userDetails) {
-        userService.uploadProfileImage(file, userDetails.getUser().getId());
-        return ResponseEntity.ok().build();
+    public ResponseEntity<ImageResponse> uploadImage(@RequestParam("file") MultipartFile file, @AuthenticationPrincipal UserDetailsAdapter userDetails) {
+        return ResponseEntity.ok(userService.uploadProfileImage(file, userDetails.getUser().getId()));
     }
 
     @DeleteMapping("avatar/{fileName}")

@@ -15,6 +15,7 @@ import tj.abad.duobtms.dto.UserDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.UserMapper;
 import tj.abad.duobtms.request.ChangePasswordRequest;
+import tj.abad.duobtms.response.ImageResponse;
 import tj.abad.duobtms.service.FileStorageService;
 import tj.abad.duobtms.service.UserService;
 
@@ -54,7 +55,7 @@ public class UserServiceImpl implements UserService {
                 new RoleDto(role.getId(), role.getName())).collect(Collectors.toList());
     }
     @Override
-    public void uploadProfileImage(MultipartFile file, Long userId) {
+    public ImageResponse uploadProfileImage(MultipartFile file, Long userId) {
         var user = userRepository.getById(userId);
         var fileName = RandomStringUtils.random(10, true, true);
         try {
@@ -64,6 +65,7 @@ public class UserServiceImpl implements UserService {
         }
         user.setAvatar(fileName);
         userRepository.save(user);
+        return new ImageResponse(fileName);
     }
 
     @Override
