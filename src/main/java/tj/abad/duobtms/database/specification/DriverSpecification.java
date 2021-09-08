@@ -9,7 +9,7 @@ import javax.persistence.criteria.Predicate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DriverSpacification {
+public class DriverSpecification {
     public static Specification<Driver> getSpecification(GetAllRequestParams requestParams) {
 
         Specification<Driver> specification = (root, query, builder) -> {
