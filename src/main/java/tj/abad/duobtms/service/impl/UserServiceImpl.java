@@ -54,6 +54,7 @@ public class UserServiceImpl implements UserService {
         return roleRepository.findAll().stream().map(role ->
                 new RoleDto(role.getId(), role.getName())).collect(Collectors.toList());
     }
+
     @Override
     public ImageResponse uploadProfileImage(MultipartFile file, Long userId) {
         var user = userRepository.getById(userId);

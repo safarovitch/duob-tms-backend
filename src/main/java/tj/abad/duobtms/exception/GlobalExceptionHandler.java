@@ -39,7 +39,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(DuplicateException.class)
     public ResponseEntity<ErrorResponse> handleDuplicateException(DuplicateException exc) {
-        StringBuilder st = new StringBuilder("");
+        StringBuilder st = new StringBuilder();
         if (exc.getUsername() != null) {
             st.append("Логин ").append(exc.getUsername());
         }

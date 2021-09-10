@@ -1,6 +1,10 @@
 package tj.abad.duobtms.database.model;
 
-import lombok.*;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import javax.persistence.Entity;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
@@ -25,7 +29,7 @@ public class Client extends User {
 
     @OneToMany(mappedBy = "client")
     private List<IncomeCargo> clientIncomeCargos = new ArrayList<>();
-    
+
     @Builder(builderMethodName = "clientBuilder")
     public Client(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String username,
                   String code, String password, String avatar, Set<Role> roles, double balance, double placeNumber, double amount,

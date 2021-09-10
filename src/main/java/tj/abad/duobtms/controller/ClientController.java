@@ -9,7 +9,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.dto.ClientDto;
-import tj.abad.duobtms.dto.EmployeeDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.ChangePasswordRequest;
 import tj.abad.duobtms.request.GetAllRequestParams;
@@ -78,5 +77,10 @@ public class ClientController {
                                          @AuthenticationPrincipal UserDetailsAdapter userDetails) {
         userService.changePassword(changePasswordRequest, userDetails.getUser().getId());
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("{id}")
+    public ResponseEntity<ClientDto> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(clientService.getById(id));
     }
 }

@@ -54,7 +54,7 @@ public class EmployeeController {
 
     @PutMapping("avatar")
     public ResponseEntity<ImageResponse> uploadImage(@RequestParam("file") MultipartFile file, @AuthenticationPrincipal UserDetailsAdapter userDetails) {
-        return ResponseEntity.ok( userService.uploadProfileImage(file, userDetails.getUser().getId()));
+        return ResponseEntity.ok(userService.uploadProfileImage(file, userDetails.getUser().getId()));
     }
 
     @DeleteMapping("avatar/{fileName}")

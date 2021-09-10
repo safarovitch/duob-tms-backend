@@ -1,11 +1,8 @@
 package tj.abad.duobtms.service;
 
-import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
-import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.dto.EmployeeDto;
 import tj.abad.duobtms.exception.DuplicateException;
-import tj.abad.duobtms.request.ChangePasswordRequest;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
 public interface EmployeeService {
