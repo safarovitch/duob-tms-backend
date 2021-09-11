@@ -1,11 +1,11 @@
 package tj.abad.duobtms.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import tj.abad.duobtms.request.AuthenticationRequest;
 import tj.abad.duobtms.response.AuthenticationResponse;
@@ -22,8 +22,8 @@ public class JwtAuthenticationController {
     private final AuthenticationManager authenticationManager;
     private final JwtTokenUtil jwtTokenUtil;
 
-    @PostMapping("authenticate")
-    public ResponseEntity<AuthenticationResponse> authentication(@Valid @RequestBody AuthenticationRequest authRequest) {
+    @PostMapping(value = "authenticate", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
+    public ResponseEntity<AuthenticationResponse> authentication(@Valid AuthenticationRequest authRequest) {
         var authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword()));
         var user = (UserDetailsAdapter) authentication.getPrincipal();

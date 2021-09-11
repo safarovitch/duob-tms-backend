@@ -1,15 +1,15 @@
 package tj.abad.duobtms.database.model;
 
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
+import java.util.Objects;
 
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
 @Entity
 @Table(name = "customs_codes")
@@ -43,5 +43,26 @@ public class CustomCode extends AbstractEntity {
         this.description = description;
         this.unit = unit;
         this.product = product;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        CustomCode that = (CustomCode) o;
+        return code.equals(that.code);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), code);
+    }
+
+    @Override
+    public String toString() {
+        return "CustomCode{" +
+                "code='" + code + '\'' +
+                '}';
     }
 }

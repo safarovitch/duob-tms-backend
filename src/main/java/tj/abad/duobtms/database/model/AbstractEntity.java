@@ -33,4 +33,10 @@ class EntityToPersistListener {
     public void preUpdate(AbstractEntity entity) {
         entity.setUpdatedDate(LocalDateTime.now());
     }
+
+    @PreRemove
+    @PostRemove
+    public void preDelete(AbstractEntity entity) {
+        entity.setUpdatedDate(LocalDateTime.now());
+    }
 }
