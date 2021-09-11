@@ -7,6 +7,6 @@ import tj.abad.duobtms.sync.projection.CargoProjection;
 
 import java.util.List;
 
-public interface CargoRepository extends JpaRepository<Cargo, String>, JpaSpecificationExecutor<Cargo> {
+public interface CargoRepository extends JpaRepository<Cargo, Long>, JpaSpecificationExecutor<Cargo> {
     List<CargoProjection> findAllBySyncDateIsGreaterThan(Long lastPoint);
 }

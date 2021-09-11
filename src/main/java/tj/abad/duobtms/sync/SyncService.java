@@ -2,18 +2,24 @@ package tj.abad.duobtms.sync;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tj.abad.duobtms.database.repository.*;
+import tj.abad.duobtms.dto.IncomeCargoDto;
+import tj.abad.duobtms.mapper.IncomeCargoMapper;
 import tj.abad.duobtms.sync.projection.*;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @Service
 public class SyncService {
-    private final InfoTableRepository infoTableRepository;
+
+    private final IncomeCargoMapper incomeCargoMapper;
 
     private final WarehouseRepository warehouseRepository;
 
@@ -74,4 +80,17 @@ public class SyncService {
         return Instant.ofEpochMilli(lastPoint).atZone(ZoneId.systemDefault()).toLocalDateTime();
     }
 
+    @Transactional()
+    public List<IncomeCargoResponse> saveNewIncomeCargos(List<IncomeCargoDto> icDtos) {
+        var icResponses = new ArrayList<IncomeCargoResponse>();
+        for (IncomeCargoDto icDto : icDtos) {
+            var entity = incomeCargoMapper.toEntity(icDto);
+            var tepm = incomeCargoRepository.save(entity);
+            icResponses.add(incomeCargoMapper.toDto(tepm));
+        }
+        return icResponses;
+//        return icDtos.stream()
+//                .map(icDto -> incomeCargoRepository.save(incomeCargoMapper.toEntity(icDto)))
+//                .map(icEntity -> incomeCargoMapper.toDto(icEntity)).collect(Collectors.toList());
+    }
 }

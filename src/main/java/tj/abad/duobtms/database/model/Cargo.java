@@ -18,10 +18,9 @@ import java.util.Objects;
 @EntityListeners(CargoToPersistListener.class)
 public class Cargo {
     @Id
-    @GenericGenerator(name = "uuid2", strategy = "uuid2")
-    @GeneratedValue(strategy = GenerationType.IDENTITY, generator = "uuid2")
-    @Column(length = 36, nullable = false, updatable = false)
-    private String id;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
+    private String syncId;
     @Column(unique = true)
     private String barcode;
     private Long syncDate;
@@ -30,8 +29,9 @@ public class Cargo {
     private IncomeCargo incomeCargo;
 
     @Builder(builderMethodName = "cargoBuilder")
-    public Cargo(String id, String barcode, Long syncDate, IncomeCargo incomeCargo) {
+    public Cargo(Long id,String syncId, String barcode, Long syncDate, IncomeCargo incomeCargo) {
         this.id = id;
+        this.syncId = syncId;
         this.barcode = barcode;
         this.syncDate = syncDate;
         this.incomeCargo = incomeCargo;

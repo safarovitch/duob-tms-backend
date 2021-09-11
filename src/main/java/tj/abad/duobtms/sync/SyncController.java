@@ -2,12 +2,11 @@ package tj.abad.duobtms.sync;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import tj.abad.duobtms.dto.IncomeCargoDto;
 import tj.abad.duobtms.sync.projection.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -71,4 +70,9 @@ public class SyncController {
         return ResponseEntity.ok(result);
     }
 
+    @PostMapping("/income-cargos")
+    public ResponseEntity<List<IncomeCargoResponse>> incomeCargoInsert(@Valid @RequestBody List<IncomeCargoDto> icDtos) {
+        var result = service.saveNewIncomeCargos(icDtos);
+        return ResponseEntity.ok(result);
+    }
 }
