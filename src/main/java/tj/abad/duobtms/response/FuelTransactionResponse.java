@@ -11,7 +11,7 @@ public class FuelTransactionResponse {
     private String date;
     private String roles;
     private double volume;
-    private String fromTrack;
-    private String toTrack;
+    private String fromTruck;
+    private String toTruck;
     private String description;
 }
