@@ -1,0 +1,78 @@
+package tj.abad.duobtms.sync;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import tj.abad.duobtms.dto.IncomeCargoDto;
+import tj.abad.duobtms.sync.projection.*;
+
+import javax.validation.Valid;
+import java.util.List;
+
+@RequiredArgsConstructor
+@RestController
+@RequestMapping("sync")
+public class SyncController {
+
+    private final SyncService service;
+
+    @GetMapping("/warehouses")
+    public ResponseEntity<List<WarehouseProjection>> getAllWarehouses(@RequestParam Long lastPoint) {
+        var result = service.getAllNewWarehouses(lastPoint);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/providers")
+    public ResponseEntity<List<ProviderProjection>> getAllProvides(@RequestParam Long lastPoint) {
+        var result = service.getAllNewProviders(lastPoint);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/products")
+    public ResponseEntity<List<ProductProjection>> getAllProducts(@RequestParam Long lastPoint) {
+        var result = service.getAllNewProducts(lastPoint);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/cargo-types")
+    public ResponseEntity<List<CargoTypeProjection>> getAllCargoTypes(@RequestParam Long lastPoint) {
+        var result = service.getAllNewCargoTypes(lastPoint);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/customs-codes")
+    public ResponseEntity<List<CustomsCodeProjection>> getAllCustomsCodes(@RequestParam Long lastPoint) {
+        var result = service.getAllNewCustomsCodes(lastPoint);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/clients")
+    public ResponseEntity<List<ClientProjection>> getAllClients(@RequestParam Long lastPoint) {
+        var result = service.getAllNewClients(lastPoint);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/tariffs")
+    public ResponseEntity<List<TariffProjection>> getAllTariffs(@RequestParam Long lastPoint) {
+        var result = service.getAllNewTariffs(lastPoint);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/income-cargos")
+    public ResponseEntity<List<IncomeCargoProjection>> getAllIncomeCargos(@RequestParam Long lastPoint) {
+        var result = service.getAllIncomeCargos(lastPoint);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/cargos")
+    public ResponseEntity<List<CargoProjection>> getAllCargos(@RequestParam Long lastPoint) {
+        var result = service.getAllNewCargos(lastPoint);
+        return ResponseEntity.ok(result);
+    }
+
+    @PostMapping("/income-cargos")
+    public ResponseEntity<List<IncomeCargoResponse>> incomeCargoInsert(@Valid @RequestBody List<IncomeCargoDto> icDtos) {
+        var result = service.saveNewIncomeCargos(icDtos);
+        return ResponseEntity.ok(result);
+    }
+}

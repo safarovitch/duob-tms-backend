@@ -40,7 +40,7 @@ public class Role extends AbstractEntity {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         Role role = (Role) o;
-        return Objects.equals(name, role.name) && Objects.equals(description, role.description);
+        return Objects.equals(name, role.name);
     }
 
     @Override
