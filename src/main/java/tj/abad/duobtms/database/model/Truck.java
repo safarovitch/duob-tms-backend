@@ -16,16 +16,18 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Entity
 @Table(name = "trucks")
-@SQLDelete(sql = "UPDATE drivers SET deleted = true WHERE id=?")
+@SQLDelete(sql = "UPDATE trucks SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Truck extends AbstractEntity{
 
     private String truckType;
     private Double tankCapacity;
     private Double liftingCapacity;
+    @Column(unique = true)
     private String truckNumber;
     private Double totalBodyCapacity;
-    private Double residueOfTank = 0.0;
+//    @Column(columnDefinition="float8 default 0.0", nullable = false)
+    private double residueOfTank;
 
     @Builder(builderMethodName = "truckBuilder")
     public Truck(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String truckType, Double tankCapacity, Double liftingCapacity, String truckNumber, Double totalBodyCapacity, Double residueOfTank) {
@@ -35,7 +37,6 @@ public class Truck extends AbstractEntity{
         this.liftingCapacity = liftingCapacity;
         this.truckNumber = truckNumber;
         this.totalBodyCapacity = totalBodyCapacity;
-        this.residueOfTank = residueOfTank;
     }
 
     public void apply(TruckDto truck) {
