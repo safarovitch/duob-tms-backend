@@ -12,6 +12,7 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TruckService;
 
 import java.net.URI;
+import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -53,6 +54,12 @@ public class TruckController {
     @GetMapping("")
     public ResponseEntity<Page<TruckGetDto>> getAll(GetAllRequestParams requestParams) {
         var trucks = truckService.getAll(requestParams);
+        return ResponseEntity.ok(trucks);
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<TruckGetDto>> getAll() {
+        var trucks = truckService.getAll();
         return ResponseEntity.ok(trucks);
     }
 }
