@@ -18,8 +18,8 @@ import java.time.LocalDateTime;
 @Where(clause = "deleted = false")
 public class Truck extends AbstractEntity{
 
-    @OneToOne
-    @JoinColumn(name = "typeId")
+    @ManyToOne
+    @JoinColumn(name = "type_id")
     private TruckType type;
     private Double tankCapacity;
     private Double liftingCapacity;
