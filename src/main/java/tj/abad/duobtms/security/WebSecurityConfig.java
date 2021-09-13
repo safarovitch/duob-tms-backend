@@ -33,6 +33,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                         "/authenticate",
                         "/customs-codes/**",
                         "/tariffs/**",
+                        "/sync/**",
                         "/employees/image/**"
                 ).permitAll()
 //                .antMatchers("/users/**").hasAuthority("ADMIN")

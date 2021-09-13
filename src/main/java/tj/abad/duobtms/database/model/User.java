@@ -6,9 +6,7 @@ import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 @Getter
 @Setter
@@ -31,6 +29,12 @@ public class User extends AbstractEntity {
     @JoinTable(name = "users_roles", joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id"))
     private Set<Role> roles = new HashSet<>();
+
+    @OneToMany(mappedBy = "client")
+    private List<IncomeCargo> clientIncomeCargos = new ArrayList<>();
+
+    @OneToMany(mappedBy = "createdBy")
+    private List<IncomeCargo> employeeIncomeCargos = new ArrayList<>();
 
     @Builder(builderMethodName = "userBuilder")
     public User(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name,
@@ -59,14 +63,12 @@ public class User extends AbstractEntity {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         User user = (User) o;
-        return name.equals(user.name) &&
-                username.equals(user.username) &&
-                code.equals(user.code) &&
-                password.equals(user.password);
+        return username.equals(user.username) &&
+                code.equals(user.code);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), name, username, code, password);
+        return Objects.hash(super.hashCode(), username, code);
     }
 }
