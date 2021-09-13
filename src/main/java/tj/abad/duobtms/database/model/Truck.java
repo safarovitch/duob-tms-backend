@@ -7,9 +7,7 @@ import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 import tj.abad.duobtms.dto.TruckDto;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.time.LocalDateTime;
 
 @Data
@@ -20,30 +18,32 @@ import java.time.LocalDateTime;
 @Where(clause = "deleted = false")
 public class Truck extends AbstractEntity{
 
-    private String truckType;
+    @OneToOne
+    @JoinColumn(name = "typeId")
+    private TruckType type;
     private Double tankCapacity;
     private Double liftingCapacity;
     @Column(unique = true)
-    private String truckNumber;
+    private String number;
     private Double totalBodyCapacity;
-//    @Column(columnDefinition="float8 default 0.0", nullable = false)
     private double residueOfTank;
 
     @Builder(builderMethodName = "truckBuilder")
-    public Truck(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String truckType, Double tankCapacity, Double liftingCapacity, String truckNumber, Double totalBodyCapacity, Double residueOfTank) {
+    public Truck(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, TruckType type, Double tankCapacity, Double liftingCapacity, String number, Double totalBodyCapacity, double residueOfTank) {
         super(id, deleted, createdDate, updatedDate);
-        this.truckType = truckType;
+        this.type = type;
         this.tankCapacity = tankCapacity;
         this.liftingCapacity = liftingCapacity;
-        this.truckNumber = truckNumber;
+        this.number = number;
         this.totalBodyCapacity = totalBodyCapacity;
+        this.residueOfTank = residueOfTank;
+
     }
 
     public void apply(TruckDto truck) {
-        setTruckType(truck.getTruckType());
         setTankCapacity(truck.getTankCapacity());
         setLiftingCapacity(truck.getLiftingCapacity());
-        setTruckNumber(truck.getTruckNumber());
+        setNumber(truck.getNumber());
         setTotalBodyCapacity(truck.getTotalBodyCapacity());
     }
 }

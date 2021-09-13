@@ -15,7 +15,7 @@ public class TrailerSpecification {
 
         Specification<Trailer> specification = (root, query, builder) -> {
             List<Predicate> predicates = new ArrayList<>();
-            predicates.add(builder.like(builder.upper(root.get(Trailer_.TRAILER_NUMBER)), "%" + requestParams.getSearch().toUpperCase() + "%"));
+            predicates.add(builder.like(builder.upper(root.get(Trailer_.NUMBER)), "%" + requestParams.getSearch().toUpperCase() + "%"));
             query.distinct(true);
             return builder.or(predicates.toArray(new Predicate[0]));
         };

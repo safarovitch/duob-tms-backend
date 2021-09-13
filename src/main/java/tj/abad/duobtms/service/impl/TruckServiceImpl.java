@@ -5,6 +5,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.TruckRepository;
+import tj.abad.duobtms.database.repository.TruckTypeRepository;
 import tj.abad.duobtms.database.specification.TruckSpecification;
 import tj.abad.duobtms.dto.TruckDto;
 import tj.abad.duobtms.dto.TruckGetDto;
@@ -22,28 +23,32 @@ public class TruckServiceImpl implements TruckService {
 
     private final TruckRepository truckRepository;
     private final TruckMapper truckMapper;
+    private final TruckTypeRepository truckTypeRepository;
 
     @Override
     public TruckDto create(TruckDto truckDto) throws DuplicateException {
         var truck = truckMapper.truckDtoToTruck(truckDto);
-
+        var type = truckTypeRepository.getById(truckDto.getTypeId());
+        truck.setType(type);
         try {
             truckRepository.save(truck);
             return truckMapper.truckToTruckDto(truck);
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(null, truckDto.getTruckNumber(), null);
+            throw new DuplicateException(null, truckDto.getNumber(), null);
         }
     }
 
     @Override
     public Optional<TruckDto> update(Long id, TruckDto truckDto) throws DuplicateException {
+        var type = truckTypeRepository.getById(truckDto.getTypeId());
         try {
             return truckRepository.findById(id).map(truck -> {
                 truck.apply(truckDto);
+                truck.setType(type);
                 return truckMapper.truckToTruckDto(truckRepository.save(truck));
             });
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(null, truckDto.getTruckNumber(), null);
+            throw new DuplicateException(null, truckDto.getNumber(), null);
         }
     }
 

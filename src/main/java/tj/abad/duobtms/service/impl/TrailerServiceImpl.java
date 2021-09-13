@@ -29,7 +29,7 @@ public class TrailerServiceImpl implements TrailerService {
             trailerRepository.save(trailer);
             return trailerMapper.trailerToTrailerDto(trailer);
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(null, trailerDto.getTrailerNumber(), null);
+            throw new DuplicateException(null, trailerDto.getNumber(), null);
         }
     }
 
@@ -41,7 +41,7 @@ public class TrailerServiceImpl implements TrailerService {
                 return trailerMapper.trailerToTrailerDto(trailerRepository.save(trailer));
             });
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(null, trailerDto.getTrailerNumber(), null);
+            throw new DuplicateException(null, trailerDto.getNumber(), null);
         }
     }
 

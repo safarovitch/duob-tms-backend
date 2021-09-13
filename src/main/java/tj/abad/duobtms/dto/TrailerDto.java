@@ -12,14 +12,14 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class TrailerDto extends AbstractDto{
 
-    private String trailerNumber;
+    private String number;
     private Double liftingCapacity;
     private Double totalBodyCapacity;
 
     @Builder(builderMethodName = "trailerBuilder")
-    public TrailerDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String trailerNumber, Double liftingCapacity, Double totalBodyCapacity) {
+    public TrailerDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String number, Double liftingCapacity, Double totalBodyCapacity) {
         super(id, createdDate, updatedDate);
-        this.trailerNumber = trailerNumber;
+        this.number = number;
         this.liftingCapacity = liftingCapacity;
         this.totalBodyCapacity = totalBodyCapacity;
     }

@@ -10,21 +10,21 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class TruckDto extends AbstractDto{
+public class TruckDto extends AbstractDto {
 
-    private String truckType;
+    private Long typeId;
     private Double tankCapacity;
     private Double liftingCapacity;
-    private String truckNumber;
+    private String number;
     private Double totalBodyCapacity;
 
     @Builder(builderMethodName = "truckBuilder")
-    public TruckDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String truckType, Double tankCapacity, Double liftingCapacity, String truckNumber, Double totalBodyCapacity) {
+    public TruckDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long typeId, Double tankCapacity, Double liftingCapacity, String number, Double totalBodyCapacity) {
         super(id, createdDate, updatedDate);
-        this.truckType = truckType;
+        this.typeId = typeId;
         this.tankCapacity = tankCapacity;
         this.liftingCapacity = liftingCapacity;
-        this.truckNumber = truckNumber;
+        this.number = number;
         this.totalBodyCapacity = totalBodyCapacity;
     }
 }
