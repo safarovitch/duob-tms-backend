@@ -6,6 +6,7 @@ import tj.abad.duobtms.dto.TruckGetDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface TruckService {
@@ -19,4 +20,6 @@ public interface TruckService {
     void delete(Long id);
 
     Page<TruckGetDto> getAll(GetAllRequestParams requestParams);
+
+    List<TruckGetDto> getAll();
 }
