@@ -16,7 +16,6 @@ public class TruckSpecification {
         Specification<Truck> specification = (root, query, builder) -> {
             List<Predicate> predicates = new ArrayList<>();
             predicates.add(builder.like(builder.upper(root.get(Truck_.NUMBER)), "%" + requestParams.getSearch().toUpperCase() + "%"));
-            predicates.add(builder.like(builder.upper(root.get(Truck_.TYPE)), "%" + requestParams.getSearch().toUpperCase() + "%"));
             query.distinct(true);
             return builder.or(predicates.toArray(new Predicate[0]));
         };
