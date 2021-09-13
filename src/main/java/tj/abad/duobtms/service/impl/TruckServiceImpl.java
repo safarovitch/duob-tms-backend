@@ -14,7 +14,9 @@ import tj.abad.duobtms.mapper.TruckMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TruckService;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 
 @RequiredArgsConstructor
@@ -66,5 +68,14 @@ public class TruckServiceImpl implements TruckService {
     public Page<TruckGetDto> getAll(GetAllRequestParams requestParams) {
         var trucks = truckRepository.findAll(TruckSpecification.getSpecification(requestParams), requestParams.page());
         return trucks.map(truckMapper::truckToTruckGetDto);
+    }
+
+    @Override
+    public List<TruckGetDto> getAll() {
+        var trucks = truckRepository.findAll()
+                .stream()
+                .map(truck -> truckMapper.truckToTruckGetDto(truck))
+                .collect(Collectors.toList());
+        return trucks;
     }
 }
