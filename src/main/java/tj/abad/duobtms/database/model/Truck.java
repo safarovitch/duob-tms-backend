@@ -1,0 +1,49 @@
+package tj.abad.duobtms.database.model;
+
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
+import tj.abad.duobtms.dto.TruckDto;
+
+import javax.persistence.*;
+import java.time.LocalDateTime;
+
+@Data
+@NoArgsConstructor
+@Entity
+@Table(name = "trucks")
+@SQLDelete(sql = "UPDATE trucks SET deleted = true WHERE id=?")
+@Where(clause = "deleted = false")
+public class Truck extends AbstractEntity{
+
+    @ManyToOne
+    @JoinColumn(name = "type_id")
+    private TruckType type;
+    private Double tankCapacity;
+    private Double liftingCapacity;
+    @Column(unique = true)
+    private String number;
+    private Double totalBodyCapacity;
+    private double residueOfTank;
+
+    @Builder(builderMethodName = "truckBuilder")
+    public Truck(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, TruckType type, Double tankCapacity, Double liftingCapacity, String number, Double totalBodyCapacity, double residueOfTank) {
+        super(id, deleted, createdDate, updatedDate);
+        this.type = type;
+        this.tankCapacity = tankCapacity;
+        this.liftingCapacity = liftingCapacity;
+        this.number = number;
+        this.totalBodyCapacity = totalBodyCapacity;
+        this.residueOfTank = residueOfTank;
+
+    }
+
+    public void apply(TruckDto truck) {
+        setTankCapacity(truck.getTankCapacity());
+        setLiftingCapacity(truck.getLiftingCapacity());
+        setNumber(truck.getNumber());
+        setTotalBodyCapacity(truck.getTotalBodyCapacity());
+    }
+}

@@ -36,9 +36,9 @@ public class DriverServiceImpl implements DriverService {
     @Override
     public Optional<DriverDto> update(Long id, DriverDto driverDto) throws DuplicateException {
         try {
-            return driverRepository.findById(id).map(oldProvider -> {
-                oldProvider.apply(driverMapper.driverDtoToDriver(driverDto));
-                return driverMapper.driverToDriverDto(driverRepository.save(oldProvider));
+            return driverRepository.findById(id).map(driver -> {
+                driver.apply(driverMapper.driverDtoToDriver(driverDto));
+                return driverMapper.driverToDriverDto(driverRepository.save(driver));
             });
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, null, driverDto.getName());
