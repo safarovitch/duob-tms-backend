@@ -2,6 +2,7 @@ package tj.abad.duobtms.database.specification;
 
 import org.springframework.data.jpa.domain.Specification;
 import tj.abad.duobtms.database.model.Client;
+import tj.abad.duobtms.database.model.Client_;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
 import javax.persistence.criteria.Predicate;

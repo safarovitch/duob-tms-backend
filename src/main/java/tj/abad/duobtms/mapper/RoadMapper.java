@@ -27,11 +27,11 @@ public abstract class RoadMapper {
     protected TrailerRepository trailerRepository;
 
     @Mappings({@Mapping(target = "driver", expression = "java(driverRepository.findById(source.getDriverId()).orElseThrow(() " +
-            "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getDriverId() + \"not found\")))")})
-    @Mappings({@Mapping(target = "truck", expression = "java(truckRepository.findById(source.getTruckId()).orElseThrow(() " +
-            "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getTruckId() + \"not found\")))")})
-    @Mappings({@Mapping(target = "trailer", expression = "java(trailerRepository.findById(source.getTrailerId()).orElseThrow(() " +
-            "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getTrailerId() + \"not found\")))")})
+            "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getDriverId() + \"not found\")))"),
+            @Mapping(target = "truck", expression = "java(truckRepository.findById(source.getTruckId()).orElseThrow(() " +
+                    "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getTruckId() + \"not found\")))"),
+            @Mapping(target = "trailer", expression = "java(trailerRepository.findById(source.getTrailerId()).orElseThrow(() " +
+                    "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getTrailerId() + \"not found\")))")})
     public abstract Road roadDtoToRoad(RoadDto source);
 
     public abstract RoadDto roadToRoadDto(Road road);

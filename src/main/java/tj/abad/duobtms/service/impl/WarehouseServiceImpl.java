@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Warehouse;
+import tj.abad.duobtms.database.model.Warehouse_;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
