@@ -29,24 +29,19 @@ public class FuelTransaction extends AbstractEntity {
     private String description;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "warehouse_id")
-    private Warehouse warehouse;
-
-    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "employee_id")
     private User employee;
 
     @Builder(builderMethodName = "fuelTransactionBuilder")
     public FuelTransaction(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
                            TypeFuelTransaction type, double volume, Truck fromTruck, Truck toTruck, String description,
-                           Warehouse warehouse, User employee) {
+                           User employee) {
         super(id, deleted, createdDate, updatedDate);
         this.type = type;
         this.volume = volume;
         this.fromTruck = fromTruck;
         this.toTruck = toTruck;
         this.description = description;
-        this.warehouse = warehouse;
         this.employee = employee;
     }
 

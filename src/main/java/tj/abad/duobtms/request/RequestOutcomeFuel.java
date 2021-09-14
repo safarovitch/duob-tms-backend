@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class RequestOutcomeFuel {
-    private Long toTruck;
+    private Long toTruckId;
     private double volume;
     private String description;
 }

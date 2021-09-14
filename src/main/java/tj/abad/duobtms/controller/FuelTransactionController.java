@@ -1,6 +1,7 @@
 package tj.abad.duobtms.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -13,8 +14,6 @@ import tj.abad.duobtms.security.UserDetailsAdapter;
 import tj.abad.duobtms.service.FuelTransactionService;
 
 import javax.validation.Valid;
-import java.util.Collections;
-import java.util.List;
 
 @RestController
 @RequestMapping("fuels")
@@ -23,9 +22,9 @@ public class FuelTransactionController {
     private final FuelTransactionService fuelTransactionService;
 
     @GetMapping("/transactions")
-    public ResponseEntity<List<FuelTransactionResponse>> getAllTransactions(GetAllRequestParams requestParams,
+    public ResponseEntity<Page<FuelTransactionResponse>> getAllTransactions(GetAllRequestParams requestParams,
                                                                             @AuthenticationPrincipal UserDetailsAdapter userDetails) {
-        var result = fuelTransactionService.getFuelTransaction(requestParams, userDetails.getUser());
+        var result = fuelTransactionService.getFuelTransactions(requestParams, userDetails.getUser());
         return ResponseEntity.ok(result);
     }
 

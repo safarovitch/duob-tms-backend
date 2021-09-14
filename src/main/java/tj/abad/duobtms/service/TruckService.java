@@ -1,6 +1,7 @@
 package tj.abad.duobtms.service;
 
 import org.springframework.data.domain.Page;
+import tj.abad.duobtms.database.projectoin.TruckProjection;
 import tj.abad.duobtms.dto.TruckDto;
 import tj.abad.duobtms.dto.TruckGetDto;
 import tj.abad.duobtms.exception.DuplicateException;
@@ -21,5 +22,5 @@ public interface TruckService {
 
     Page<TruckGetDto> getAll(GetAllRequestParams requestParams);
 
-    List<TruckGetDto> getAll();
+    List<TruckProjection> getAll();
 }

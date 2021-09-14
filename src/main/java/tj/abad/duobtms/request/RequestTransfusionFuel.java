@@ -8,8 +8,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class RequestTransfusionFuel {
-    private Long fromTruck;
-    private Long toTruck;
+    private Long fromTruckId;
+    private Long toTruckId;
     private double volume;
     private String description;
 }
