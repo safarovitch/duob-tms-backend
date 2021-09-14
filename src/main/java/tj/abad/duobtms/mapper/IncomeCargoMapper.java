@@ -1,7 +1,9 @@
 package tj.abad.duobtms.mapper;
 
-import lombok.NoArgsConstructor;
-import org.mapstruct.*;
+import org.mapstruct.InjectionStrategy;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.Mappings;
 import org.springframework.beans.factory.annotation.Autowired;
 import tj.abad.duobtms.database.model.Cargo;
 import tj.abad.duobtms.database.model.IncomeCargo;

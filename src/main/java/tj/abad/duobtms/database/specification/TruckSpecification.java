@@ -1,7 +1,6 @@
 package tj.abad.duobtms.database.specification;
 
 import org.springframework.data.jpa.domain.Specification;
-import tj.abad.duobtms.database.model.Tariff_;
 import tj.abad.duobtms.database.model.Truck;
 import tj.abad.duobtms.database.model.Truck_;
 import tj.abad.duobtms.request.GetAllRequestParams;

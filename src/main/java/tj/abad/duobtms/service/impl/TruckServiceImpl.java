@@ -55,7 +55,7 @@ public class TruckServiceImpl implements TruckService {
     }
 
     @Override
-    public Optional<TruckGetDto> getById(Long id){
+    public Optional<TruckGetDto> getById(Long id) {
         return truckRepository.findById(id).map(truckMapper::truckToTruckGetDto);
     }
 

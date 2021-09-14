@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class TruckGetDto extends AbstractDto{
+public class TruckGetDto extends AbstractDto {
 
     private String type;
     private Double tankCapacity;

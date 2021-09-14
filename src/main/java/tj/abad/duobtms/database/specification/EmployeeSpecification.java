@@ -2,7 +2,6 @@ package tj.abad.duobtms.database.specification;
 
 import org.springframework.data.jpa.domain.Specification;
 import tj.abad.duobtms.database.model.Employee;
-import tj.abad.duobtms.database.model.Employee_;
 import tj.abad.duobtms.database.model.Role;
 import tj.abad.duobtms.request.GetAllRequestParams;
 

@@ -14,7 +14,6 @@ import org.springframework.data.jpa.domain.Specification;
 import tj.abad.duobtms.database.model.Product;
 import tj.abad.duobtms.database.repository.ProductRepository;
 import tj.abad.duobtms.dto.ProductDto;
-import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.ProductMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;

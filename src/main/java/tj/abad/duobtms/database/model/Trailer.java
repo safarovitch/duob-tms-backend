@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
 @Table(name = "trailers")
 @SQLDelete(sql = "UPDATE trailers SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
-public class Trailer extends AbstractEntity{
+public class Trailer extends AbstractEntity {
 
     @Column(unique = true)
     private String number;

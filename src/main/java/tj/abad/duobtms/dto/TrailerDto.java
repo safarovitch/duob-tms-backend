@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class TrailerDto extends AbstractDto{
+public class TrailerDto extends AbstractDto {
 
     private String number;
     private Double liftingCapacity;

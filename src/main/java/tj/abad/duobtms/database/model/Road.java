@@ -7,6 +7,8 @@ import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
 import javax.persistence.Entity;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import java.time.LocalDateTime;
 import java.util.Date;
@@ -19,9 +21,15 @@ import java.util.Date;
 @Where(clause = "deleted = false")
 public class Road extends AbstractEntity {
 
-    String truck;
-    String trailer;
-    String driver;
+    @ManyToOne
+    @JoinColumn(name = "truck_id")
+    Truck truck;
+    @ManyToOne
+    @JoinColumn(name = "trailer_id")
+    Trailer trailer;
+    @ManyToOne
+    @JoinColumn(name = "driver_id")
+    Driver driver;
     Date departureDate;
     Date arrivalDate;
     String road;
@@ -49,7 +57,7 @@ public class Road extends AbstractEntity {
     Double retentionTjs;
 
     @Builder(builderMethodName = "roadBuilder")
-    public Road(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String truck, String trailer, String driver, Date departureDate,
+    public Road(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck, Trailer trailer, Driver driver, Date departureDate,
                 Date arrivalDate, String road, String description, Double refuelingOnWay, Double refuelingOnBase, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture,
                 Double totalKmArrival, Double kmDepartureWithCargo, Double arrivalCargoWeight, Double departureCargoWeight, Double arrivalTrailerCargoWeight,
                 Double departureTrailerCargoWeight, Double contractPriceUsd, Double contractPriceTjs, Double driverPriceUsd, Double driverPriceTjs,

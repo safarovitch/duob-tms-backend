@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class DriverDto extends AbstractDto{
+public class DriverDto extends AbstractDto {
 
     @NotBlank(message = "Field must be filled")
     private String name;

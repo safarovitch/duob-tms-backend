@@ -12,7 +12,6 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 public class RoadDto extends AbstractDto {
-
     Long truckId;
     Long trailerId;
     Long driverId;
