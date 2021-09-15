@@ -3,9 +3,9 @@ package tj.abad.duobtms.service.impl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.TrailerRepository;
-import tj.abad.duobtms.database.specification.TrailerSpecification;
 import tj.abad.duobtms.dto.TrailerDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.TrailerMapper;
@@ -57,7 +57,7 @@ public class TrailerServiceImpl implements TrailerService {
 
     @Override
     public Page<TrailerDto> getAll(GetAllRequestParams requestParams) {
-        var trailers = trailerRepository.findAll(TrailerSpecification.getSpecification(requestParams), requestParams.page());
+        var trailers = trailerRepository.findAll(requestParams.page());
         return trailers.map(trailerMapper::trailerToTrailerDto);
     }
 }

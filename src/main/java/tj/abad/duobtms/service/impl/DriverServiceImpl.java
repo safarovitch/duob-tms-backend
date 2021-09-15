@@ -3,9 +3,11 @@ package tj.abad.duobtms.service.impl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.DriverRepository;
-import tj.abad.duobtms.database.specification.DriverSpecification;
 import tj.abad.duobtms.dto.DriverDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.DriverMapper;
@@ -13,6 +15,7 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.DriverService;
 
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @Service
@@ -57,7 +60,7 @@ public class DriverServiceImpl implements DriverService {
 
     @Override
     public Page<DriverDto> getAll(GetAllRequestParams requestParams) {
-        var drivers = driverRepository.findAll(DriverSpecification.getSpecification(requestParams), requestParams.page());
+        var drivers = driverRepository.findAll(requestParams.page());
         return drivers.map(driverMapper::driverToDriverDto);
     }
 }

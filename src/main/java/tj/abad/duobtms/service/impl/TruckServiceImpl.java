@@ -3,10 +3,10 @@ package tj.abad.duobtms.service.impl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.TruckRepository;
 import tj.abad.duobtms.database.repository.TruckTypeRepository;
-import tj.abad.duobtms.database.specification.TruckSpecification;
 import tj.abad.duobtms.dto.TruckDto;
 import tj.abad.duobtms.dto.TruckGetDto;
 import tj.abad.duobtms.exception.DuplicateException;
@@ -66,7 +66,7 @@ public class TruckServiceImpl implements TruckService {
 
     @Override
     public Page<TruckGetDto> getAll(GetAllRequestParams requestParams) {
-        var trucks = truckRepository.findAll(TruckSpecification.getSpecification(requestParams), requestParams.page());
+        var trucks = truckRepository.findAll(requestParams.page());
         return trucks.map(truckMapper::truckToTruckGetDto);
     }
 

@@ -1,6 +1,7 @@
 package tj.abad.duobtms.service;
 
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import tj.abad.duobtms.dto.TrailerDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
