@@ -15,8 +15,12 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.request.RequestIncomeFuel;
 import tj.abad.duobtms.request.RequestOutcomeFuel;
 import tj.abad.duobtms.request.RequestTransfusionFuel;
+import tj.abad.duobtms.response.FuelBalanceResponse;
 import tj.abad.duobtms.response.FuelTransactionResponse;
 import tj.abad.duobtms.service.FuelTransactionService;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 @Service
 @RequiredArgsConstructor
@@ -65,5 +69,18 @@ public class FuelTransactionServiceImpl implements FuelTransactionService {
     public Page<FuelTransactionResponse> getFuelTransactions(GetAllRequestParams requestParams, User employee) {
         return repository.findAll(FuelTransactionSpecification.findByRequestParams(requestParams),
                 requestParams.page()).map(entity -> mapper.toResponse(entity, employee));
+    }
+
+    @Override
+    public FuelBalanceResponse getTotalBalance() {
+        var fuelTrucks = BigDecimal.valueOf(truckRepository.sumResidueOfTank())
+                .setScale(2, RoundingMode.HALF_EVEN);
+        var fuelBalanceWarehouse = BigDecimal.valueOf(warehouseRepository.getById(1L).getFuelBalance())
+                .setScale(2, RoundingMode.HALF_EVEN);
+        return FuelBalanceResponse.builder()
+                .fuelTrucks(fuelTrucks.doubleValue())
+                .fuelBalanceWarehouse(fuelBalanceWarehouse.doubleValue())
+                .fuelTotal(fuelTrucks.add(fuelBalanceWarehouse).doubleValue())
+                .build();
     }
 }

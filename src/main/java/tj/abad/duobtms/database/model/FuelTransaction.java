@@ -17,6 +17,7 @@ import java.util.Objects;
 public class FuelTransaction extends AbstractEntity {
     @Enumerated(EnumType.STRING)
     private TypeFuelTransaction type;
+    @Column(columnDefinition = "numeric(10, 2)")
     private double volume;
 
     @ManyToOne(fetch = FetchType.LAZY)

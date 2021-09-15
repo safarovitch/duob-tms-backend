@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
 @Table(name = "trucks")
 @SQLDelete(sql = "UPDATE trucks SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
-public class Truck extends AbstractEntity{
+public class Truck extends AbstractEntity {
 
     @Fetch(FetchMode.JOIN)
     @ManyToOne(fetch = FetchType.LAZY)
@@ -29,6 +29,7 @@ public class Truck extends AbstractEntity{
     @Column(unique = true)
     private String number;
     private Double totalBodyCapacity;
+    @Column(columnDefinition = "numeric(10, 2)")
     private double residueOfTank;
 
     @Builder(builderMethodName = "truckBuilder")

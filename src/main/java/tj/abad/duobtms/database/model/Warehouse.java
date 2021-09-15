@@ -25,7 +25,7 @@ import java.util.List;
 public class Warehouse extends AbstractEntity {
     @Column(unique = true)
     private String name;
-    @Column(nullable = true, columnDefinition = "double precision default 0.0")
+    @Column(columnDefinition = "numeric(10, 2) default 0.00")
     private double fuelBalance;
 
     @OneToMany(mappedBy = "warehouse")
@@ -44,7 +44,6 @@ public class Warehouse extends AbstractEntity {
         this.name = name;
         this.employees = employees;
         this.tariffs = tariffs;
-
     }
 
     public void apply(Warehouse newWarehouse) {

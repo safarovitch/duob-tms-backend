@@ -6,6 +6,7 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.request.RequestIncomeFuel;
 import tj.abad.duobtms.request.RequestOutcomeFuel;
 import tj.abad.duobtms.request.RequestTransfusionFuel;
+import tj.abad.duobtms.response.FuelBalanceResponse;
 import tj.abad.duobtms.response.FuelTransactionResponse;
 
 public interface FuelTransactionService {
@@ -16,4 +17,6 @@ public interface FuelTransactionService {
     void transfusion(RequestTransfusionFuel transfusionFuel, User employee);
 
     Page<FuelTransactionResponse> getFuelTransactions(GetAllRequestParams requestParams, User employee);
+
+    FuelBalanceResponse getTotalBalance();
 }

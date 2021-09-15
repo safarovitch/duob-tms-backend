@@ -9,6 +9,7 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.request.RequestIncomeFuel;
 import tj.abad.duobtms.request.RequestOutcomeFuel;
 import tj.abad.duobtms.request.RequestTransfusionFuel;
+import tj.abad.duobtms.response.FuelBalanceResponse;
 import tj.abad.duobtms.response.FuelTransactionResponse;
 import tj.abad.duobtms.security.UserDetailsAdapter;
 import tj.abad.duobtms.service.FuelTransactionService;
@@ -47,5 +48,10 @@ public class FuelTransactionController {
                                    @AuthenticationPrincipal UserDetailsAdapter userDetails) {
         fuelTransactionService.outcome(outcomeFuel, userDetails.getUser());
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/total-balance")
+    private ResponseEntity<FuelBalanceResponse> totalBalance() {
+        return ResponseEntity.ok(fuelTransactionService.getTotalBalance());
     }
 }
