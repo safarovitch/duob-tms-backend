@@ -15,20 +15,22 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-//@Data
 @Getter
 @Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "warehouses")
-@SQLDelete(sql = "UPDATE warehouses SET deleted = true, updated_date= now() WHERE id=?")
+@SQLDelete(sql = "UPDATE warehouses SET deleted = true  WHERE id=?")
 @Where(clause = "deleted = false")
 public class Warehouse extends AbstractEntity {
     @Column(unique = true)
     private String name;
+    @Column(columnDefinition = "numeric(12, 2) default 0.00")
+    private double fuelBalance;
 
     @OneToMany(mappedBy = "warehouse")
     private List<Employee> employees = new ArrayList<>();
+
     @OneToMany(mappedBy = "warehouse")
     private List<IncomeCargo> incomeCargos = new ArrayList<>();
 
@@ -42,7 +44,6 @@ public class Warehouse extends AbstractEntity {
         this.name = name;
         this.employees = employees;
         this.tariffs = tariffs;
-
     }
 
     public void apply(Warehouse newWarehouse) {

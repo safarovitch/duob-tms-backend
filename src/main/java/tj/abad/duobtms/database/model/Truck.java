@@ -3,6 +3,8 @@ package tj.abad.duobtms.database.model;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 import tj.abad.duobtms.dto.TruckDto;
@@ -16,9 +18,10 @@ import java.time.LocalDateTime;
 @Table(name = "trucks")
 @SQLDelete(sql = "UPDATE trucks SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
-public class Truck extends AbstractEntity{
+public class Truck extends AbstractEntity {
 
-    @ManyToOne
+    @Fetch(FetchMode.JOIN)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "type_id")
     private TruckType type;
     private Double tankCapacity;
@@ -26,6 +29,7 @@ public class Truck extends AbstractEntity{
     @Column(unique = true)
     private String number;
     private Double totalBodyCapacity;
+    @Column(columnDefinition = "numeric(10, 2)")
     private double residueOfTank;
 
     @Builder(builderMethodName = "truckBuilder")

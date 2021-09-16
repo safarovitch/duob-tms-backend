@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
+import tj.abad.duobtms.database.projectoin.TruckProjection;
 import tj.abad.duobtms.database.repository.TruckRepository;
 import tj.abad.duobtms.database.repository.TruckTypeRepository;
 import tj.abad.duobtms.dto.TruckDto;
@@ -15,7 +16,6 @@ import tj.abad.duobtms.service.TruckService;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 
 @RequiredArgsConstructor
@@ -70,11 +70,7 @@ public class TruckServiceImpl implements TruckService {
     }
 
     @Override
-    public List<TruckGetDto> getAll() {
-        var trucks = truckRepository.findAll()
-                .stream()
-                .map(truck -> truckMapper.truckToTruckGetDto(truck))
-                .collect(Collectors.toList());
-        return trucks;
+    public List<TruckProjection> getAll() {
+        return truckRepository.getAll();
     }
 }
