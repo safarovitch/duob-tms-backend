@@ -3,7 +3,6 @@ package tj.abad.duobtms.service.impl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.TruckRepository;
 import tj.abad.duobtms.database.repository.TruckTypeRepository;
@@ -55,7 +54,7 @@ public class TruckServiceImpl implements TruckService {
     }
 
     @Override
-    public Optional<TruckGetDto> getById(Long id){
+    public Optional<TruckGetDto> getById(Long id) {
         return truckRepository.findById(id).map(truckMapper::truckToTruckGetDto);
     }
 

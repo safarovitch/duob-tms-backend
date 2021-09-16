@@ -3,9 +3,6 @@ package tj.abad.duobtms.service.impl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.DriverRepository;
 import tj.abad.duobtms.dto.DriverDto;
@@ -15,7 +12,6 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.DriverService;
 
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @Service

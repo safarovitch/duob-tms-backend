@@ -3,9 +3,9 @@ package tj.abad.duobtms.service.impl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.TrailerRepository;
+import tj.abad.duobtms.database.repository.TruckRepository;
 import tj.abad.duobtms.dto.TrailerDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.TrailerMapper;
@@ -18,6 +18,7 @@ import java.util.Optional;
 @Service
 public class TrailerServiceImpl implements TrailerService {
 
+    private final TruckRepository truckRepository;
     private final TrailerRepository trailerRepository;
     private final TrailerMapper trailerMapper;
 
@@ -25,6 +26,8 @@ public class TrailerServiceImpl implements TrailerService {
     public TrailerDto create(TrailerDto trailerDto) throws DuplicateException {
 
         var trailer = trailerMapper.trailerDtoToTrailer(trailerDto);
+        var truck = truckRepository.getById(trailerDto.getTruckId());
+        trailer.setTruck(truck);
         try {
             trailerRepository.save(trailer);
             return trailerMapper.trailerToTrailerDto(trailer);
@@ -35,9 +38,11 @@ public class TrailerServiceImpl implements TrailerService {
 
     @Override
     public Optional<TrailerDto> update(Long id, TrailerDto trailerDto) throws DuplicateException {
+        var truck = truckRepository.getById(trailerDto.getTruckId());
         try {
             return trailerRepository.findById(id).map(trailer -> {
                 trailer.apply(trailerDto);
+                trailer.setTruck(truck);
                 return trailerMapper.trailerToTrailerDto(trailerRepository.save(trailer));
             });
         } catch (DataIntegrityViolationException e) {
