@@ -1,7 +1,9 @@
 package tj.abad.duobtms.mapper;
 
-import lombok.NoArgsConstructor;
-import org.mapstruct.*;
+import org.mapstruct.InjectionStrategy;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.Mappings;
 import org.springframework.beans.factory.annotation.Autowired;
 import tj.abad.duobtms.database.model.Cargo;
 import tj.abad.duobtms.database.model.IncomeCargo;
@@ -43,22 +45,14 @@ public abstract class IncomeCargoMapper {
     protected TariffRepository tariffRepository;
 
     @Mappings({
-            @Mapping(target = "createdBy", expression = "java(employeeRepository.findById(source.getCreatedBy()).orElseThrow(() " +
-                    "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getCreatedBy() + \"not found\")))"),
-            @Mapping(target = "product", expression = "java(productRepository.findById(source.getProductId()).orElseThrow(() " +
-                    "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getProductId() + \"not found\")))"),
-            @Mapping(target = "customCode", expression = "java(customCodeRepository.findById(source.getCustomCodeId()).orElseThrow(() " +
-                    "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getCustomCodeId() + \"not found\")))"),
-            @Mapping(target = "warehouse", expression = "java(warehouseRepository.findById(source.getWarehouseId()).orElseThrow(() " +
-                    "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getWarehouseId() + \"not found\")))"),
-            @Mapping(target = "client", expression = "java(clientRepository.findById(source.getClientId()).orElseThrow(() " +
-                    "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getClientId() + \"not found\")))"),
-            @Mapping(target = "provider", expression = "java(providerRepository.findById(source.getProviderId()).orElseThrow(() " +
-                    "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getProviderId() + \"not found\")))"),
-            @Mapping(target = "cargoType", expression = "java(cargoTypeRepository.findById(source.getCargoTypeId()).orElseThrow(() " +
-                    "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getCargoTypeId() + \"not found\")))"),
-            @Mapping(target = "tariff", expression = "java(tariffRepository.findById(source.getTariffId()).orElseThrow(() " +
-                    "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getTariffId() + \"not found\")))"),
+            @Mapping(target = "createdBy", expression = "java(employeeRepository.getOne(source.getCreatedBy()))"),
+            @Mapping(target = "product", expression = "java(productRepository.getOne(source.getProductId()))"),
+            @Mapping(target = "customCode", expression = "java(customCodeRepository.getOne(source.getCustomCodeId()))"),
+            @Mapping(target = "warehouse", expression = "java(warehouseRepository.getOne(source.getWarehouseId()))"),
+            @Mapping(target = "client", expression = "java(clientRepository.getOne(source.getClientId()))"),
+            @Mapping(target = "provider", expression = "java(providerRepository.getOne(source.getProviderId()))"),
+            @Mapping(target = "cargoType", expression = "java(cargoTypeRepository.getOne(source.getCargoTypeId()))"),
+            @Mapping(target = "tariff", expression = "java(tariffRepository.getOne(source.getTariffId()))"),
             @Mapping(target = "cargos", expression = "java(toCargos(source.getCargoDtos()))"),
             @Mapping(target = "syncId", source = "id"),
             @Mapping(ignore = true, target = "id")

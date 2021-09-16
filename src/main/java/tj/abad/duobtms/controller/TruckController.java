@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import tj.abad.duobtms.database.projectoin.TruckProjection;
 import tj.abad.duobtms.dto.TruckDto;
 import tj.abad.duobtms.dto.TruckGetDto;
 import tj.abad.duobtms.exception.DuplicateException;
@@ -58,7 +59,7 @@ public class TruckController {
     }
 
     @GetMapping("/all")
-    public ResponseEntity<List<TruckGetDto>> getAll() {
+    public ResponseEntity<List<TruckProjection>> getAll() {
         var trucks = truckService.getAll();
         return ResponseEntity.ok(trucks);
     }
