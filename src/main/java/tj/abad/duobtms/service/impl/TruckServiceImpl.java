@@ -8,7 +8,7 @@ import tj.abad.duobtms.database.projectoin.TruckProjection;
 import tj.abad.duobtms.database.repository.TruckRepository;
 import tj.abad.duobtms.database.repository.TruckTypeRepository;
 import tj.abad.duobtms.dto.TruckDto;
-import tj.abad.duobtms.dto.TruckGetDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.TruckMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
@@ -54,19 +54,21 @@ public class TruckServiceImpl implements TruckService {
     }
 
     @Override
-    public Optional<TruckGetDto> getById(Long id) {
-        return truckRepository.findById(id).map(truckMapper::truckToTruckGetDto);
+    public Optional<TruckDto> getById(Long id) {
+        return truckRepository.findById(id).map(truckMapper::truckToTruckDto);
     }
 
     @Override
-    public void delete(Long id) {
+    public void delete(Long id) throws ConflictToDeleteException {
+        var truck = truckRepository.getById(id);
+        if (truck.getTrailer() != null) throw new ConflictToDeleteException("Машина", truck.getNumber());
         truckRepository.deleteById(id);
     }
 
     @Override
-    public Page<TruckGetDto> getAll(GetAllRequestParams requestParams) {
+    public Page<TruckDto> getAll(GetAllRequestParams requestParams) {
         var trucks = truckRepository.findAll(requestParams.page());
-        return trucks.map(truckMapper::truckToTruckGetDto);
+        return trucks.map(truckMapper::truckToTruckDto);
     }
 
     @Override

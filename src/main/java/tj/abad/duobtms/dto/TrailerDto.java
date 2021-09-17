@@ -1,6 +1,5 @@
 package tj.abad.duobtms.dto;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -11,7 +10,7 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class TrailerDto extends AbstractDto {
+public class TrailerDto extends AbstractDto{
 
     private Long truckId;
     private String truckNumber;
@@ -20,7 +19,8 @@ public class TrailerDto extends AbstractDto {
     private Double totalBodyCapacity;
 
     @Builder(builderMethodName = "trailerBuilder")
-    public TrailerDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long truckId, String truckNumber, String number, Double liftingCapacity, Double totalBodyCapacity) {
+    public TrailerDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long truckId, String truckNumber,
+                      String number, Double liftingCapacity, Double totalBodyCapacity) {
         super(id, createdDate, updatedDate);
         this.truckId = truckId;
         this.truckNumber = truckNumber;

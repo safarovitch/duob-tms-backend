@@ -11,6 +11,7 @@ import tj.abad.duobtms.dto.TruckDto;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -31,6 +32,8 @@ public class Truck extends AbstractEntity {
     private Double totalBodyCapacity;
     @Column(columnDefinition = "numeric(10, 2)")
     private double residueOfTank;
+    @OneToOne(mappedBy = "truck")
+    private Trailer trailer;
 
     @Builder(builderMethodName = "truckBuilder")
     public Truck(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, TruckType type, Double tankCapacity, Double liftingCapacity, String number, Double totalBodyCapacity, double residueOfTank) {

@@ -1,9 +1,13 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.TruckType;
 import tj.abad.duobtms.database.repository.TruckTypeRepository;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
+import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TruckTypeService;
 
 import java.util.List;
@@ -22,23 +26,26 @@ public class TruckTypeServiceImpl implements TruckTypeService {
 
     @Override
     public Optional<TruckType> update(Long id, TruckType truckType) {
-        var type = truckTypeRepository.getById(id);
-        type.setName(truckType.getName());
-        return Optional.of(truckTypeRepository.save(type));
+        return truckTypeRepository.findById(id).map(tt -> {
+            tt.apply(truckType);
+            return truckTypeRepository.save(tt);
+        });
     }
 
     @Override
-    public void delete(Long id) {
+    public void delete(Long id) throws ConflictToDeleteException {
+        var type = truckTypeRepository.getById(id);
+        if (!type.getTrucks().isEmpty()) throw new ConflictToDeleteException("Вид транспорта", type.getName());
         truckTypeRepository.deleteById(id);
     }
 
     @Override
     public Optional<TruckType> getById(Long id) {
-        return Optional.of(truckTypeRepository.getById(id));
+        return truckTypeRepository.findById(id);
     }
 
     @Override
-    public List<TruckType> getAll() {
-        return truckTypeRepository.findAll();
+    public Page<TruckType> getAll(GetAllRequestParams requestParams) {
+        return truckTypeRepository.findAll(requestParams.page());
     }
 }

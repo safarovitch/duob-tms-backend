@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.database.projectoin.TruckProjection;
 import tj.abad.duobtms.dto.TruckDto;
-import tj.abad.duobtms.dto.TruckGetDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TruckService;
@@ -47,13 +47,13 @@ public class TruckController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity delete(@PathVariable Long id) {
+    public ResponseEntity delete(@PathVariable Long id) throws ConflictToDeleteException {
         truckService.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("")
-    public ResponseEntity<Page<TruckGetDto>> getAll(GetAllRequestParams requestParams) {
+    public ResponseEntity<Page<TruckDto>> getAll(GetAllRequestParams requestParams) {
         var trucks = truckService.getAll(requestParams);
         return ResponseEntity.ok(trucks);
     }

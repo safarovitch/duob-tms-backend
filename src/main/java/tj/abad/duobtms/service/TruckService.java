@@ -3,7 +3,7 @@ package tj.abad.duobtms.service;
 import org.springframework.data.domain.Page;
 import tj.abad.duobtms.database.projectoin.TruckProjection;
 import tj.abad.duobtms.dto.TruckDto;
-import tj.abad.duobtms.dto.TruckGetDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
@@ -16,11 +16,11 @@ public interface TruckService {
 
     Optional<TruckDto> update(Long id, TruckDto truckDto) throws DuplicateException;
 
-    Optional<TruckGetDto> getById(Long id);
+    Optional<TruckDto> getById(Long id);
 
-    void delete(Long id);
+    void delete(Long id) throws ConflictToDeleteException;
 
-    Page<TruckGetDto> getAll(GetAllRequestParams requestParams);
+    Page<TruckDto> getAll(GetAllRequestParams requestParams);
 
     List<TruckProjection> getAll();
 }

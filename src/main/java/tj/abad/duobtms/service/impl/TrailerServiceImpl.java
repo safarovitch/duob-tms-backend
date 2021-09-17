@@ -18,13 +18,12 @@ import java.util.Optional;
 @Service
 public class TrailerServiceImpl implements TrailerService {
 
-    private final TruckRepository truckRepository;
     private final TrailerRepository trailerRepository;
     private final TrailerMapper trailerMapper;
+    private final TruckRepository truckRepository;
 
     @Override
     public TrailerDto create(TrailerDto trailerDto) throws DuplicateException {
-
         var trailer = trailerMapper.trailerDtoToTrailer(trailerDto);
         var truck = truckRepository.getById(trailerDto.getTruckId());
         trailer.setTruck(truck);
@@ -41,8 +40,8 @@ public class TrailerServiceImpl implements TrailerService {
         var truck = truckRepository.getById(trailerDto.getTruckId());
         try {
             return trailerRepository.findById(id).map(trailer -> {
-                trailer.apply(trailerDto);
                 trailer.setTruck(truck);
+                trailer.apply(trailerDto);
                 return trailerMapper.trailerToTrailerDto(trailerRepository.save(trailer));
             });
         } catch (DataIntegrityViolationException e) {

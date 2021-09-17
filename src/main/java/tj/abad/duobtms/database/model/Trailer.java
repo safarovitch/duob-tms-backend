@@ -16,9 +16,9 @@ import java.time.LocalDateTime;
 @Table(name = "trailers")
 @SQLDelete(sql = "UPDATE trailers SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
-public class Trailer extends AbstractEntity {
+public class Trailer extends AbstractEntity{
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "truck_id")
     private Truck truck;
     @Column(unique = true)
@@ -26,7 +26,8 @@ public class Trailer extends AbstractEntity {
     private Double liftingCapacity;
     private Double totalBodyCapacity;
 
-    public Trailer(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck, String number, Double liftingCapacity, Double totalBodyCapacity) {
+    public Trailer(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck,
+                   String number, Double liftingCapacity, Double totalBodyCapacity) {
         super(id, deleted, createdDate, updatedDate);
         this.truck = truck;
         this.number = number;
