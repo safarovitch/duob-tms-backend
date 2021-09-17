@@ -2,17 +2,22 @@ package tj.abad.duobtms.request;
 
 import lombok.Data;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.format.annotation.DateTimeFormat;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Data
 public class GetAllRequestParams {
-    int size = 10;
-    int page = 1;
-    List<String> sort = List.of("id,desc");
-    String projection = null;
-    String search = "";
-    List<Long> rolesId = List.of();
+    private int size = 10;
+    private int page = 1;
+    private List<String> sort = List.of("id,desc");
+    private String startDate;
+    private String endDate;
+    private String search = "";
+    private List<Long> rolesId = List.of();
 
     public PageRequest page() {
         return PageRequest.of(page - 1, size);
