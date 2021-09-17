@@ -15,6 +15,7 @@ public class RoadDto extends AbstractDto {
     Long truckId;
     Long trailerId;
     Long driverId;
+    boolean privateTruck;
     Date departureDate;
     Date arrivalDate;
     String road;
@@ -42,7 +43,7 @@ public class RoadDto extends AbstractDto {
     Double retentionTjs;
 
     @Builder(builderMethodName = "roadDtoBuilder")
-    public RoadDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long truckId, Long trailerId, Long driverId, Date departureDate, Date arrivalDate, String road,
+    public RoadDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long truckId, Long trailerId, Long driverId, boolean privateTruck, Date departureDate, Date arrivalDate, String road,
                    String description, Double refuelingOnWay, Double refuelingOnBase, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival,
                    Double kmDepartureWithCargo, Double arrivalCargoWeight, Double departureCargoWeight, Double arrivalTrailerCargoWeight, Double departureTrailerCargoWeight,
                    Double contractPriceUsd, Double contractPriceTjs, Double driverPriceUsd, Double driverPriceTjs, Double roadCostsUsd, Double roadCostsTjs, Double roadPriceUsd,
@@ -51,6 +52,7 @@ public class RoadDto extends AbstractDto {
         this.truckId = truckId;
         this.trailerId = trailerId;
         this.driverId = driverId;
+        this.privateTruck = privateTruck;
         this.departureDate = departureDate;
         this.arrivalDate = arrivalDate;
         this.road = road;
