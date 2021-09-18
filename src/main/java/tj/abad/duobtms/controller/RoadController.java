@@ -6,9 +6,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.RoadDto;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.RoadProjection;
 import tj.abad.duobtms.service.RoadService;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -33,7 +35,7 @@ public class RoadController {
     }
 
     @GetMapping("")
-    public ResponseEntity<Page<RoadDto>> getAll(@Valid GetAllRequestParams requestParams) {
+    public ResponseEntity<Page<RoadProjection>> getAll(@Valid GetAllRequestParams requestParams) {
         return ResponseEntity.ok(roadService.getAll(requestParams));
     }
 }

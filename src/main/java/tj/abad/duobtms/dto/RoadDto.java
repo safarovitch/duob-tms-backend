@@ -13,9 +13,10 @@ import java.util.Date;
 @NoArgsConstructor
 public class RoadDto extends AbstractDto {
     Long truckId;
-    Long trailerId;
+    boolean withTrailer;
     Long driverId;
     boolean privateTruck;
+    boolean status;
     Date departureDate;
     Date arrivalDate;
     String road;
@@ -43,16 +44,17 @@ public class RoadDto extends AbstractDto {
     Double retentionTjs;
 
     @Builder(builderMethodName = "roadDtoBuilder")
-    public RoadDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long truckId, Long trailerId, Long driverId, boolean privateTruck, Date departureDate, Date arrivalDate, String road,
-                   String description, Double refuelingOnWay, Double refuelingOnBase, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival,
-                   Double kmDepartureWithCargo, Double arrivalCargoWeight, Double departureCargoWeight, Double arrivalTrailerCargoWeight, Double departureTrailerCargoWeight,
-                   Double contractPriceUsd, Double contractPriceTjs, Double driverPriceUsd, Double driverPriceTjs, Double roadCostsUsd, Double roadCostsTjs, Double roadPriceUsd,
-                   Double roadPriceTjs, Double retentionUsd, Double retentionTjs) {
+    public RoadDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long truckId, boolean withTrailer, Long driverId, boolean privateTruck, boolean status, Date departureDate,
+                   Date arrivalDate, String road, String description, Double refuelingOnWay, Double refuelingOnBase, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture,
+                   Double totalKmArrival, Double kmDepartureWithCargo, Double arrivalCargoWeight, Double departureCargoWeight, Double arrivalTrailerCargoWeight, Double departureTrailerCargoWeight,
+                   Double contractPriceUsd, Double contractPriceTjs, Double driverPriceUsd, Double driverPriceTjs, Double roadCostsUsd, Double roadCostsTjs, Double roadPriceUsd, Double roadPriceTjs,
+                   Double retentionUsd, Double retentionTjs) {
         super(id, createdDate, updatedDate);
         this.truckId = truckId;
-        this.trailerId = trailerId;
+        this.withTrailer = withTrailer;
         this.driverId = driverId;
         this.privateTruck = privateTruck;
+        this.status = status;
         this.departureDate = departureDate;
         this.arrivalDate = arrivalDate;
         this.road = road;

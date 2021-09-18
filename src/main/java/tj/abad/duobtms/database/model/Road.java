@@ -25,12 +25,11 @@ public class Road extends AbstractEntity {
     @JoinColumn(name = "truck_id")
     Truck truck;
     @ManyToOne
-    @JoinColumn(name = "trailer_id")
-    Trailer trailer;
-    @ManyToOne
     @JoinColumn(name = "driver_id")
     Driver driver;
     boolean privateTruck;
+    boolean withTrailer;
+    boolean status;
     Date departureDate;
     Date arrivalDate;
     String road;
@@ -58,16 +57,19 @@ public class Road extends AbstractEntity {
     Double retentionTjs;
 
     @Builder(builderMethodName = "roadBuilder")
-    public Road(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck, Trailer trailer, Driver driver, boolean privateTruck,Date departureDate,
-                Date arrivalDate, String road, String description, Double refuelingOnWay, Double refuelingOnBase, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture,
-                Double totalKmArrival, Double kmDepartureWithCargo, Double arrivalCargoWeight, Double departureCargoWeight, Double arrivalTrailerCargoWeight,
-                Double departureTrailerCargoWeight, Double contractPriceUsd, Double contractPriceTjs, Double driverPriceUsd, Double driverPriceTjs,
-                Double roadCostsUsd, Double roadCostsTjs, Double roadPriceUsd, Double roadPriceTjs, Double retentionUsd, Double retentionTjs) {
+
+    public Road(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck, Driver driver, boolean privateTruck,
+                boolean withTrailer, boolean status, Date departureDate, Date arrivalDate, String road, String description, Double refuelingOnWay,
+                Double refuelingOnBase, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo,
+                Double arrivalCargoWeight, Double departureCargoWeight, Double arrivalTrailerCargoWeight, Double departureTrailerCargoWeight, Double contractPriceUsd, Double contractPriceTjs,
+                Double driverPriceUsd, Double driverPriceTjs, Double roadCostsUsd, Double roadCostsTjs, Double roadPriceUsd,
+                Double roadPriceTjs, Double retentionUsd, Double retentionTjs) {
         super(id, deleted, createdDate, updatedDate);
         this.truck = truck;
-        this.trailer = trailer;
         this.driver = driver;
         this.privateTruck = privateTruck;
+        this.withTrailer = withTrailer;
+        this.status = status;
         this.departureDate = departureDate;
         this.arrivalDate = arrivalDate;
         this.road = road;
