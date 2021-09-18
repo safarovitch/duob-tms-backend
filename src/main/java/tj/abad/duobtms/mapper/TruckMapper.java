@@ -2,19 +2,20 @@ package tj.abad.duobtms.mapper;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.Mappings;
 import tj.abad.duobtms.database.model.Truck;
 import tj.abad.duobtms.dto.TruckDto;
-import tj.abad.duobtms.dto.TruckGetDto;
 
 @Mapper(componentModel = "spring")
 
 public interface TruckMapper {
 
+    @Mapping(target = "type", ignore = true)
     Truck truckDtoToTruck(TruckDto truckDto);
 
-    @Mapping(target = "typeId", source = "type.id")
+    @Mappings({
+            @Mapping(target = "typeId", source = "type.id"),
+            @Mapping(target = "type", source = "type.name"),
+    })
     TruckDto truckToTruckDto(Truck truck);
-
-    @Mapping(target = "type", source = "type.name")
-    TruckGetDto truckToTruckGetDto(Truck truck);
 }

@@ -7,9 +7,7 @@ import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 import tj.abad.duobtms.dto.TrailerDto;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.time.LocalDateTime;
 
 @Data
@@ -20,18 +18,25 @@ import java.time.LocalDateTime;
 @Where(clause = "deleted = false")
 public class Trailer extends AbstractEntity {
 
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "truck_id")
+    private Truck truck;
     @Column(unique = true)
     private String number;
     private Double liftingCapacity;
     private Double totalBodyCapacity;
 
-    @Builder(builderMethodName = "trailerBuilder")
-    public Trailer(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String number, Double liftingCapacity, Double totalBodyCapacity) {
+    public Trailer(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck,
+                   String number, Double liftingCapacity, Double totalBodyCapacity) {
         super(id, deleted, createdDate, updatedDate);
+        this.truck = truck;
         this.number = number;
         this.liftingCapacity = liftingCapacity;
         this.totalBodyCapacity = totalBodyCapacity;
     }
+
+    @Builder(builderMethodName = "trailerBuilder")
+
 
     public void apply(TrailerDto trailerDto) {
         setNumber(trailerDto.getNumber());

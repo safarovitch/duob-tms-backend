@@ -1,10 +1,13 @@
 package tj.abad.duobtms.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.database.model.TruckType;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
+import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TruckTypeService;
 
 import java.net.URI;
@@ -12,7 +15,7 @@ import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("truckTypes")
+@RequestMapping("truck-types")
 public class TruckTypeController {
 
     private final TruckTypeService truckTypeService;
@@ -31,25 +34,22 @@ public class TruckTypeController {
 
     @PutMapping("/{id}")
     public ResponseEntity update(@PathVariable Long id, @RequestBody TruckType truckType) {
-        var type = truckTypeService.update(id, truckType);
-        return ResponseEntity.ok(type);
+        return ResponseEntity.of(truckTypeService.update(id, truckType));
     }
 
     @DeleteMapping("{id}")
-    public ResponseEntity delete(@PathVariable Long id) {
+    public ResponseEntity delete(@PathVariable Long id) throws ConflictToDeleteException {
         truckTypeService.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity getById(@PathVariable Long id) {
-        var type = truckTypeService.getById(id);
-        return ResponseEntity.ok(type);
+        return ResponseEntity.of(truckTypeService.getById(id));
     }
 
     @GetMapping("")
-    public ResponseEntity<List<TruckType>> getAll() {
-        var types = truckTypeService.getAll();
-        return ResponseEntity.ok(types);
+    public ResponseEntity<Page<TruckType>> getAll(GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(truckTypeService.getAll(requestParams));
     }
 }

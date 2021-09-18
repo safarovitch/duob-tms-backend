@@ -1,6 +1,9 @@
 package tj.abad.duobtms.service;
 
+import org.springframework.data.domain.Page;
 import tj.abad.duobtms.database.model.TruckType;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
+import tj.abad.duobtms.request.GetAllRequestParams;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,10 +14,10 @@ public interface TruckTypeService {
 
     Optional<TruckType> update(Long id, TruckType truckType);
 
-    void delete(Long id);
+    void delete(Long id) throws ConflictToDeleteException;
 
     Optional<TruckType> getById(Long id);
 
-    List<TruckType> getAll();
+    Page<TruckType> getAll(GetAllRequestParams requestParams);
 
 }
