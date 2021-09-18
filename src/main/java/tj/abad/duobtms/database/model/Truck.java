@@ -11,7 +11,6 @@ import tj.abad.duobtms.dto.TruckDto;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Data
 @NoArgsConstructor

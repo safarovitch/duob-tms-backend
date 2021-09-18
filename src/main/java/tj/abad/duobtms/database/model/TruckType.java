@@ -1,16 +1,14 @@
 package tj.abad.duobtms.database.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -35,7 +33,8 @@ public class TruckType extends AbstractEntity {
     private double returnNormWithCargo;
     @Column(columnDefinition = "numeric(8, 6)")
     private double returnNormTrailerWithCargo;
-    @OneToMany(mappedBy = "type")
+    @OneToMany(mappedBy = "type",fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<Truck> trucks = List.of();
 
 
