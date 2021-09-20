@@ -1,7 +1,6 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Road;
@@ -47,29 +46,29 @@ public class RoadServiceImpl implements RoadService {
             road.driver(null);
             road.truck(null);
         }
-        road.refuelingOnWay( roadDto.getRefuelingOnWay() );
-        road.refuelingOnBase( roadDto.getRefuelingOnBase() );
-        road.speedometerBefore( roadDto.getSpeedometerBefore() );
-        road.speedometerAfter( roadDto.getSpeedometerAfter() );
-        road.totalKmDeparture( roadDto.getTotalKmDeparture() );
-        road.totalKmArrival( roadDto.getTotalKmArrival() );
-        road.kmDepartureWithCargo( roadDto.getKmDepartureWithCargo() );
-        road.kmArrivalWithCargo( roadDto.getKmArrivalWithCargo() );
-        road.arrivalCargoWeight( roadDto.getArrivalCargoWeight() );
-        road.departureCargoWeight( roadDto.getDepartureCargoWeight() );
-        road.arrivalTrailerCargoWeight( roadDto.getArrivalTrailerCargoWeight() );
-        road.departureTrailerCargoWeight( roadDto.getDepartureTrailerCargoWeight() );
-        road.contractPriceUsd( roadDto.getContractPriceUsd() );
-        road.contractPriceTjs( roadDto.getContractPriceTjs() );
-        road.driverPriceUsd( roadDto.getDriverPriceUsd() );
-        road.driverPriceTjs( roadDto.getDriverPriceTjs() );
-        road.roadCostsUsd( roadDto.getRoadCostsUsd() );
-        road.roadCostsTjs( roadDto.getRoadCostsTjs() );
-        road.roadPriceUsd( roadDto.getRoadPriceUsd() );
-        road.roadPriceTjs( roadDto.getRoadPriceTjs() );
-        road.retentionUsd( roadDto.getRetentionUsd() );
-        road.retentionTjs( roadDto.getRetentionTjs() );
-        road.fuelBalanceBeforeDeparture( roadDto.getFuelBalanceBeforeDeparture() );
+        road.refuelingOnWay(roadDto.getRefuelingOnWay());
+        road.refuelingOnBase(roadDto.getRefuelingOnBase());
+        road.speedometerBefore(roadDto.getSpeedometerBefore());
+        road.speedometerAfter(roadDto.getSpeedometerAfter());
+        road.totalKmDeparture(roadDto.getTotalKmDeparture());
+        road.totalKmArrival(roadDto.getTotalKmArrival());
+        road.kmDepartureWithCargo(roadDto.getKmDepartureWithCargo());
+        road.kmArrivalWithCargo(roadDto.getKmArrivalWithCargo());
+        road.arrivalCargoWeight(roadDto.getArrivalCargoWeight());
+        road.departureCargoWeight(roadDto.getDepartureCargoWeight());
+        road.arrivalTrailerCargoWeight(roadDto.getArrivalTrailerCargoWeight());
+        road.departureTrailerCargoWeight(roadDto.getDepartureTrailerCargoWeight());
+        road.contractPriceUsd(roadDto.getContractPriceUsd());
+        road.contractPriceTjs(roadDto.getContractPriceTjs());
+        road.driverPriceUsd(roadDto.getDriverPriceUsd());
+        road.driverPriceTjs(roadDto.getDriverPriceTjs());
+        road.roadCostsUsd(roadDto.getRoadCostsUsd());
+        road.roadCostsTjs(roadDto.getRoadCostsTjs());
+        road.roadPriceUsd(roadDto.getRoadPriceUsd());
+        road.roadPriceTjs(roadDto.getRoadPriceTjs());
+        road.retentionUsd(roadDto.getRetentionUsd());
+        road.retentionTjs(roadDto.getRetentionTjs());
+        road.fuelBalanceBeforeDeparture(roadDto.getFuelBalanceBeforeDeparture());
         road.additionalFuelOutcome(roadDto.getAdditionalFuelOutcome());
 
         return road.build();
@@ -82,9 +81,25 @@ public class RoadServiceImpl implements RoadService {
     }
 
     @Override
-    public RoadDto update(RoadDto dto) {
-        var road = roadMapper.apply(dto, roadRepository.getById(dto.getId()));
-        return roadMapper.roadToRoadDto(roadRepository.save(road));
+    public RoadDto update(RoadDto dto, int part) {
+        var road = roadRepository.getById(dto.getId());
+        Road newRoad = null;
+        if (part == 1) {
+            newRoad = roadMapper.applyMainInfo(dto, road);
+        }
+        if (part == 2) {
+            newRoad = roadMapper.applyFuel(dto, road);
+        }
+        if (part == 3) {
+            newRoad = roadMapper.applyMoney(dto, road);
+        }
+        if (part == 4) {
+            newRoad = roadMapper.applyKm(dto, road);
+        }
+        if (part == 5) {
+            newRoad = roadMapper.applyCargo(dto, road);
+        }
+        return roadMapper.roadToRoadDto(roadRepository.save(newRoad));
     }
 
     @Override

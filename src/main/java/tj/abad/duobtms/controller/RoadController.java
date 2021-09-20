@@ -23,9 +23,9 @@ public class RoadController {
         return ResponseEntity.ok(roadService.save(roadDto));
     }
 
-    @PutMapping("")
-    public ResponseEntity<RoadDto> update(@RequestBody RoadDto roadDto) {
-        return ResponseEntity.ok(roadService.update(roadDto));
+    @PutMapping("{part}")
+    public ResponseEntity<RoadDto> update(@RequestBody RoadDto roadDto, @PathVariable int part) {
+        return ResponseEntity.ok(roadService.update(roadDto, part));
     }
 
     @DeleteMapping("{roadId}")

@@ -10,7 +10,7 @@ import java.util.List;
 public interface RoadService {
     RoadDto save(RoadDto dto);
 
-    RoadDto update(RoadDto dto);
+    RoadDto update(RoadDto dto, int part);
 
     void delete(Long roadId);
 
