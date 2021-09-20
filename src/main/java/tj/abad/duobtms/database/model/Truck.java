@@ -1,8 +1,6 @@
 package tj.abad.duobtms.database.model;
 
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
 import org.hibernate.annotations.SQLDelete;
@@ -10,10 +8,12 @@ import org.hibernate.annotations.Where;
 import tj.abad.duobtms.dto.TruckDto;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotEmpty;
 import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Objects;
 
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
 @Entity
 @Table(name = "trucks")
@@ -28,6 +28,7 @@ public class Truck extends AbstractEntity {
     private Double tankCapacity;
     private Double liftingCapacity;
     @Column(unique = true)
+    @NotEmpty
     private String number;
     private Double totalBodyCapacity;
     @Column(columnDefinition = "numeric(10, 2)")
@@ -52,5 +53,19 @@ public class Truck extends AbstractEntity {
         setLiftingCapacity(truck.getLiftingCapacity());
         setNumber(truck.getNumber());
         setTotalBodyCapacity(truck.getTotalBodyCapacity());
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        Truck truck = (Truck) o;
+        return number.equals(truck.number);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), number);
     }
 }
