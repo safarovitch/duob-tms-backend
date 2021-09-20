@@ -1,20 +1,19 @@
 package tj.abad.duobtms.database.model;
 
 
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.*;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
+import javax.persistence.*;
+import javax.validation.constraints.NotEmpty;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
 @Entity
 @Table(name = "truck_types")
@@ -22,6 +21,7 @@ import java.util.List;
 @Where(clause = "deleted = false")
 public class TruckType extends AbstractEntity {
 
+    @NotEmpty
     private String name;
     @Column(columnDefinition = "numeric(8, 6)")
     private double shippingNormWithoutCargo;
@@ -35,7 +35,8 @@ public class TruckType extends AbstractEntity {
     private double returnNormWithCargo;
     @Column(columnDefinition = "numeric(8, 6)")
     private double returnNormTrailerWithCargo;
-    @OneToMany(mappedBy = "type")
+    @OneToMany(mappedBy = "type",fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<Truck> trucks = List.of();
 
 
@@ -62,5 +63,19 @@ public class TruckType extends AbstractEntity {
         setReturnNormWithoutCargo(other.getReturnNormWithoutCargo());
         setReturnNormWithCargo(other.getReturnNormWithCargo());
         setReturnNormTrailerWithCargo(other.getReturnNormTrailerWithCargo());
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        TruckType truckType = (TruckType) o;
+        return name.equals(truckType.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), name);
     }
 }

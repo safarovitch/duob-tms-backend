@@ -4,10 +4,9 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Mappings;
 import tj.abad.duobtms.database.model.Trailer;
-import tj.abad.duobtms.database.model.Truck;
 import tj.abad.duobtms.dto.TrailerDto;
 
-@Mapper(componentModel = "spring", uses = {Truck.class})
+@Mapper(componentModel = "spring")
 public interface TrailerMapper {
     @Mappings({
             @Mapping(target = "truckId", source = "truck.id"),
@@ -15,6 +14,6 @@ public interface TrailerMapper {
     })
     TrailerDto trailerToTrailerDto(Trailer trailer);
 
-//    @Mapping(target = "truck", ignore = true)
+    @Mapping(target = "truck", ignore = true)
     Trailer trailerDtoToTrailer(TrailerDto trailerDto);
 }
