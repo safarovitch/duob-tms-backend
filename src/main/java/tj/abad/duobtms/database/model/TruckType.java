@@ -2,17 +2,18 @@ package tj.abad.duobtms.database.model;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotEmpty;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
 @Entity
 @Table(name = "truck_types")
@@ -20,6 +21,7 @@ import java.util.List;
 @Where(clause = "deleted = false")
 public class TruckType extends AbstractEntity {
 
+    @NotEmpty
     private String name;
     @Column(columnDefinition = "numeric(8, 6)")
     private double shippingNormWithoutCargo;
@@ -61,5 +63,19 @@ public class TruckType extends AbstractEntity {
         setReturnNormWithoutCargo(other.getReturnNormWithoutCargo());
         setReturnNormWithCargo(other.getReturnNormWithCargo());
         setReturnNormTrailerWithCargo(other.getReturnNormTrailerWithCargo());
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        TruckType truckType = (TruckType) o;
+        return Double.compare(truckType.shippingNormWithoutCargo, shippingNormWithoutCargo) == 0 && Double.compare(truckType.shippingNormWithCargo, shippingNormWithCargo) == 0 && Double.compare(truckType.shippingNormTrailer, shippingNormTrailer) == 0 && Double.compare(truckType.returnNormWithoutCargo, returnNormWithoutCargo) == 0 && Double.compare(truckType.returnNormWithCargo, returnNormWithCargo) == 0 && Double.compare(truckType.returnNormTrailerWithCargo, returnNormTrailerWithCargo) == 0 && name.equals(truckType.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), name);
     }
 }
