@@ -20,7 +20,6 @@ public class TruckDto extends AbstractDto {
     private Double totalBodyCapacity;
 
     @Builder(builderMethodName = "truckBuilder")
-
     public TruckDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long typeId, String type,
                     Double tankCapacity, Double liftingCapacity, String number, Double totalBodyCapacity) {
         super(id, createdDate, updatedDate);
