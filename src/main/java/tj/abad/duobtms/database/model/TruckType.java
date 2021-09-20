@@ -71,7 +71,7 @@ public class TruckType extends AbstractEntity {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         TruckType truckType = (TruckType) o;
-        return Double.compare(truckType.shippingNormWithoutCargo, shippingNormWithoutCargo) == 0 && Double.compare(truckType.shippingNormWithCargo, shippingNormWithCargo) == 0 && Double.compare(truckType.shippingNormTrailer, shippingNormTrailer) == 0 && Double.compare(truckType.returnNormWithoutCargo, returnNormWithoutCargo) == 0 && Double.compare(truckType.returnNormWithCargo, returnNormWithCargo) == 0 && Double.compare(truckType.returnNormTrailerWithCargo, returnNormTrailerWithCargo) == 0 && name.equals(truckType.name);
+        return name.equals(truckType.name);
     }
 
     @Override
