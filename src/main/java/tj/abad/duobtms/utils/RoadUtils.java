@@ -7,17 +7,17 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class RoadUtils {
 
-    public Double totalKmInFact(Double totalArrival, Double totalDeparture) {
+    public Double total(Double first, Double second) {
         var total = 0.0;
-        if (totalArrival != null) total += totalArrival;
-        if (totalDeparture != null) total += totalDeparture;
+        if (first != null) total += first;
+        if (second != null) total += second;
         return total;
     }
 
-    public Double totalKmInSpeedometer(Double speedometerBefore, Double speedometerAfter) {
+    public Double difference(Double first, Double second) {
         var total = 0.0;
-        if (speedometerAfter != null) total += speedometerAfter;
-        if (speedometerBefore != null) total += speedometerBefore;
+        if (first != null) total += first;
+        if (second != null) total -= second;
         return total;
     }
 
@@ -31,23 +31,32 @@ public class RoadUtils {
         return total;
     }
 
-    public Double totalRefueling(Double refuelingOnBase, Double refuelingOnWay) {
+    public Double totalRefueling(Double fuelBalanceBeforeDeparture, Double refuelingOnWay, Double refuelingOnBase) {
         var total = 0.0;
-        if(refuelingOnBase != null) total += refuelingOnBase;
-        if(refuelingOnWay != null) total += refuelingOnWay;
+        if (fuelBalanceBeforeDeparture != null) total += fuelBalanceBeforeDeparture;
+        if (refuelingOnBase != null) total += refuelingOnBase;
+        if (refuelingOnWay != null) total += refuelingOnWay;
         return total;
     }
 
-    public Double fuelOutcome(Double distance, Double coefficient) {
-        return distance * coefficient;
+    public Double fuelOutcome(Double distance, Double weight, Double coefficient) {
+        var answer = 1.0;
+        if (distance != null) answer *= distance;
+        if (coefficient != null) answer *= coefficient;
+        if (weight != null && weight != 0.0) answer *= weight / 1000;
+        return answer;
     }
 
-    public Double totalFuelOutcome(Double outcomeWithoutCargo, Double outcomeWithCargo, Double outcomeTrailer) {
+    public Double totalFuelOutcome(Double outcomeWithCargo, Double outcomeWithoutCargo, Double outcomeTrailer) {
         var total = 0.0;
-        if(outcomeWithoutCargo != null) total += outcomeWithoutCargo;
-        if(outcomeWithCargo != null) total += outcomeWithCargo;
-        if(outcomeTrailer != null) total += outcomeTrailer;
+        if (outcomeWithoutCargo != null) total += outcomeWithoutCargo;
+        if (outcomeWithCargo != null) total += outcomeWithCargo;
+        if (outcomeTrailer != null) total += outcomeTrailer;
         return total;
+    }
+
+    public Double tankBalanceAfterArrival(Double totalRefueling, Double totalFuelOutcome, Double additionalFuelOutcome) {
+        return totalRefueling - totalFuelOutcome - additionalFuelOutcome;
     }
 
 }

@@ -12,4 +12,6 @@ public interface RoadRepository extends JpaRepository<Road, Long>, JpaSpecificat
 
     @Query("SELECT r FROM Road r ORDER BY r.id desc")
     Page<RoadProjection> findAllRoads(Pageable pageable);
+
+    RoadProjection findRoadById(Long id);
 }

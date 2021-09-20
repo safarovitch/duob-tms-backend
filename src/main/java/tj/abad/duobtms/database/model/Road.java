@@ -41,6 +41,7 @@ public class Road extends AbstractEntity {
     Double totalKmDeparture;
     Double totalKmArrival;
     Double kmDepartureWithCargo;
+    Double kmArrivalWithCargo;
     Double arrivalCargoWeight;
     Double departureCargoWeight;
     Double arrivalTrailerCargoWeight;
@@ -55,15 +56,16 @@ public class Road extends AbstractEntity {
     Double roadPriceTjs;
     Double retentionUsd;
     Double retentionTjs;
+    Double fuelBalanceBeforeDeparture;
+    Double additionalFuelOutcome;
 
     @Builder(builderMethodName = "roadBuilder")
-
     public Road(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck, Driver driver, boolean privateTruck,
                 boolean withTrailer, boolean status, Date departureDate, Date arrivalDate, String road, String description, Double refuelingOnWay,
-                Double refuelingOnBase, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo,
+                Double refuelingOnBase, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo, Double kmArrivalWithCargo,
                 Double arrivalCargoWeight, Double departureCargoWeight, Double arrivalTrailerCargoWeight, Double departureTrailerCargoWeight, Double contractPriceUsd, Double contractPriceTjs,
-                Double driverPriceUsd, Double driverPriceTjs, Double roadCostsUsd, Double roadCostsTjs, Double roadPriceUsd,
-                Double roadPriceTjs, Double retentionUsd, Double retentionTjs) {
+                Double driverPriceUsd, Double driverPriceTjs, Double roadCostsUsd, Double roadCostsTjs, Double roadPriceUsd, Double roadPriceTjs, Double retentionUsd,
+                Double retentionTjs, Double fuelBalanceBeforeDeparture, Double additionalFuelOutcome, Double tankBalanceAfterArrival) {
         super(id, deleted, createdDate, updatedDate);
         this.truck = truck;
         this.driver = driver;
@@ -81,6 +83,7 @@ public class Road extends AbstractEntity {
         this.totalKmDeparture = totalKmDeparture;
         this.totalKmArrival = totalKmArrival;
         this.kmDepartureWithCargo = kmDepartureWithCargo;
+        this.kmArrivalWithCargo = kmArrivalWithCargo;
         this.arrivalCargoWeight = arrivalCargoWeight;
         this.departureCargoWeight = departureCargoWeight;
         this.arrivalTrailerCargoWeight = arrivalTrailerCargoWeight;
@@ -95,5 +98,7 @@ public class Road extends AbstractEntity {
         this.roadPriceTjs = roadPriceTjs;
         this.retentionUsd = retentionUsd;
         this.retentionTjs = retentionTjs;
+        this.fuelBalanceBeforeDeparture = fuelBalanceBeforeDeparture;
+        this.additionalFuelOutcome = additionalFuelOutcome;
     }
 }

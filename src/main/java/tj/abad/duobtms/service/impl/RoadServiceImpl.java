@@ -5,9 +5,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Road;
+import tj.abad.duobtms.database.repository.DriverRepository;
 import tj.abad.duobtms.database.repository.RoadRepository;
 import tj.abad.duobtms.database.repository.TruckRepository;
 import tj.abad.duobtms.dto.RoadDto;
+import tj.abad.duobtms.exception.EntityNotFoundException;
 import tj.abad.duobtms.mapper.RoadMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.RoadProjection;
@@ -16,57 +18,72 @@ import tj.abad.duobtms.service.RoadService;
 @Service
 @RequiredArgsConstructor
 public class RoadServiceImpl implements RoadService {
-    @Autowired
-    RoadMapper roadMapper;
-    @Autowired
-    RoadRepository roadRepository;
-    @Autowired
-    TruckRepository truckRepository;
+    final RoadMapper roadMapper;
+    final RoadRepository roadRepository;
+    final TruckRepository truckRepository;
+    final DriverRepository driverRepository;
 
-//    private Road apply(Road road, RoadDto roadDto) {
-//        var truck = truckRepository.getById(road.getTruck().getId());
-//
-//        road.setId(roadDto.getId());
-//        road.setCreatedDate(roadDto.getCreatedDate());
-//        road.setUpdatedDate(roadDto.getUpdatedDate());
-//        road.setPrivateTruck(roadDto.isPrivateTruck());
-//        road.setStatus(roadDto.isStatus());
-//        road.setRoad(roadDto.getRoad());
-//        road.setDescription(roadDto.getDescription());
-//        road.setRefuelingOnWay(roadDto.getRefuelingOnWay());
-//        road.setRefuelingOnBase(roadDto.getRefuelingOnBase());
-//        road.setSpeedometerBefore(roadDto.getSpeedometerBefore());
-//        road.setSpeedometerAfter(roadDto.getSpeedometerAfter());
-//        road.setTotalKmDeparture(roadDto.getTotalKmDeparture());
-//        road.setTotalKmArrival(roadDto.getTotalKmArrival());
-//        road.setKmDepartureWithCargo(roadDto.getKmDepartureWithCargo());
-//        road.setArrivalCargoWeight(roadDto.getArrivalCargoWeight());
-//        road.setDepartureCargoWeight(roadDto.getDepartureCargoWeight());
-//        road.setArrivalTrailerCargoWeight(roadDto.getArrivalTrailerCargoWeight());
-//        road.setDepartureTrailerCargoWeight(roadDto.getDepartureTrailerCargoWeight());
-//        road.setContractPriceUsd(roadDto.getContractPriceUsd());
-//        road.setContractPriceTjs(roadDto.getContractPriceTjs());
-//        road.setDriverPriceUsd(roadDto.getDriverPriceUsd());
-//        road.setDriverPriceTjs(roadDto.getDriverPriceTjs());
-//        road.setRoadCostsUsd(roadDto.getRoadCostsUsd());
-//        road.setRoadCostsTjs(roadDto.getRoadCostsTjs());
-//        road.setRoadPriceUsd(roadDto.getRoadPriceUsd());
-//        road.setRoadPriceTjs(roadDto.getRoadPriceTjs());
-//        road.setRetentionUsd(roadDto.getRetentionUsd());
-//        road.setRetentionTjs(roadDto.getRetentionTjs());
-//
-//        return road;
-//    }
+    private Road toEntity(RoadDto roadDto) {
+        Road.RoadBuilder road = Road.roadBuilder();
+
+        road.id(roadDto.getId());
+        road.createdDate(roadDto.getCreatedDate());
+        road.updatedDate(roadDto.getUpdatedDate());
+        road.privateTruck(roadDto.isPrivateTruck());
+        if (!roadDto.isPrivateTruck()) {
+            road.withTrailer(roadDto.isWithTrailer());
+        } else {
+            road.withTrailer(false);
+        }
+        road.status(roadDto.isStatus());
+        road.departureDate(roadDto.getDepartureDate());
+        road.arrivalDate(roadDto.getArrivalDate());
+        road.road(roadDto.getRoad());
+        road.description(roadDto.getDescription());
+        if (!roadDto.isPrivateTruck()) {
+            road.driver(driverRepository.findById(roadDto.getDriverId()).orElseThrow(() -> new EntityNotFoundException("Entity with " + roadDto.getDriverId() + "not found")));
+            road.truck(truckRepository.findById(roadDto.getTruckId()).orElseThrow(() -> new EntityNotFoundException("Entity with " + roadDto.getTruckId() + "not found")));
+        } else {
+            road.driver(null);
+            road.truck(null);
+        }
+        road.refuelingOnWay( roadDto.getRefuelingOnWay() );
+        road.refuelingOnBase( roadDto.getRefuelingOnBase() );
+        road.speedometerBefore( roadDto.getSpeedometerBefore() );
+        road.speedometerAfter( roadDto.getSpeedometerAfter() );
+        road.totalKmDeparture( roadDto.getTotalKmDeparture() );
+        road.totalKmArrival( roadDto.getTotalKmArrival() );
+        road.kmDepartureWithCargo( roadDto.getKmDepartureWithCargo() );
+        road.kmArrivalWithCargo( roadDto.getKmArrivalWithCargo() );
+        road.arrivalCargoWeight( roadDto.getArrivalCargoWeight() );
+        road.departureCargoWeight( roadDto.getDepartureCargoWeight() );
+        road.arrivalTrailerCargoWeight( roadDto.getArrivalTrailerCargoWeight() );
+        road.departureTrailerCargoWeight( roadDto.getDepartureTrailerCargoWeight() );
+        road.contractPriceUsd( roadDto.getContractPriceUsd() );
+        road.contractPriceTjs( roadDto.getContractPriceTjs() );
+        road.driverPriceUsd( roadDto.getDriverPriceUsd() );
+        road.driverPriceTjs( roadDto.getDriverPriceTjs() );
+        road.roadCostsUsd( roadDto.getRoadCostsUsd() );
+        road.roadCostsTjs( roadDto.getRoadCostsTjs() );
+        road.roadPriceUsd( roadDto.getRoadPriceUsd() );
+        road.roadPriceTjs( roadDto.getRoadPriceTjs() );
+        road.retentionUsd( roadDto.getRetentionUsd() );
+        road.retentionTjs( roadDto.getRetentionTjs() );
+        road.fuelBalanceBeforeDeparture( roadDto.getFuelBalanceBeforeDeparture() );
+        road.additionalFuelOutcome(roadDto.getAdditionalFuelOutcome());
+
+        return road.build();
+    }
 
     @Override
     public RoadDto save(RoadDto dto) {
-        var road = roadMapper.roadDtoToRoad(dto);
+        var road = toEntity(dto);
         return roadMapper.roadToRoadDto(roadRepository.save(road));
     }
 
     @Override
     public RoadDto update(RoadDto dto) {
-        var road = roadMapper.apply(dto);
+        var road = roadMapper.apply(dto, roadRepository.getById(dto.getId()));
         return roadMapper.roadToRoadDto(roadRepository.save(road));
     }
 
@@ -78,5 +95,10 @@ public class RoadServiceImpl implements RoadService {
     @Override
     public Page<RoadProjection> getAll(GetAllRequestParams requestParams) {
         return roadRepository.findAllRoads(requestParams.page());
+    }
+
+    @Override
+    public RoadProjection getById(Long id) {
+        return roadRepository.findRoadById(id);
     }
 }

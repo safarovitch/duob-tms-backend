@@ -15,4 +15,6 @@ public interface RoadService {
     void delete(Long roadId);
 
     Page<RoadProjection> getAll(GetAllRequestParams requestParams);
+
+    RoadProjection getById(Long id);
 }

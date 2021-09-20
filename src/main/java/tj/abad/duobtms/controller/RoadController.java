@@ -38,4 +38,9 @@ public class RoadController {
     public ResponseEntity<Page<RoadProjection>> getAll(@Valid GetAllRequestParams requestParams) {
         return ResponseEntity.ok(roadService.getAll(requestParams));
     }
+
+    @GetMapping("{id}")
+    public ResponseEntity<RoadProjection> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(roadService.getById(id));
+    }
 }
