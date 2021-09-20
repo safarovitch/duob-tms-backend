@@ -83,23 +83,22 @@ public class RoadServiceImpl implements RoadService {
     @Override
     public RoadDto update(RoadDto dto, int part) {
         var road = roadRepository.getById(dto.getId());
-        Road newRoad = null;
         if (part == 1) {
-            newRoad = roadMapper.applyMainInfo(dto, road);
+            return roadMapper.roadToRoadDto(roadRepository.save( roadMapper.applyMainInfo(dto, road)));
         }
         if (part == 2) {
-            newRoad = roadMapper.applyFuel(dto, road);
+            return roadMapper.roadToRoadDto(roadRepository.save( roadMapper.applyFuel(dto, road)));
         }
         if (part == 3) {
-            newRoad = roadMapper.applyMoney(dto, road);
+            return roadMapper.roadToRoadDto(roadRepository.save( roadMapper.applyMoney(dto, road)));
         }
         if (part == 4) {
-            newRoad = roadMapper.applyKm(dto, road);
+            return roadMapper.roadToRoadDto(roadRepository.save( roadMapper.applyKm(dto, road)));
         }
-        if (part == 5) {
-            newRoad = roadMapper.applyCargo(dto, road);
+        else {
+            return roadMapper.roadToRoadDto(roadRepository.save( roadMapper.applyCargo(dto, road)));
         }
-        return roadMapper.roadToRoadDto(roadRepository.save(newRoad));
+
     }
 
     @Override
