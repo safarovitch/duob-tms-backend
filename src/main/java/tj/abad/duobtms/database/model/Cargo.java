@@ -4,7 +4,6 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
 import java.time.Instant;
@@ -29,7 +28,7 @@ public class Cargo {
     private IncomeCargo incomeCargo;
 
     @Builder(builderMethodName = "cargoBuilder")
-    public Cargo(Long id,String syncId, String barcode, Long syncDate, IncomeCargo incomeCargo) {
+    public Cargo(Long id, String syncId, String barcode, Long syncDate, IncomeCargo incomeCargo) {
         this.id = id;
         this.syncId = syncId;
         this.barcode = barcode;

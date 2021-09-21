@@ -11,6 +11,7 @@ public class CargoDto {
     private String barcode;
     private Long syncDate;
     private String incomeCargoId;
+
     @Builder(builderMethodName = "cargoDtoBuilder")
     public CargoDto(String id, String barcode, Long syncDate, String incomeCargoId) {
         this.id = id;
