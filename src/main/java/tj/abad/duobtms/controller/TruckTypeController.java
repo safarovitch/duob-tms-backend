@@ -52,4 +52,9 @@ public class TruckTypeController {
     public ResponseEntity<Page<TruckType>> getAll(GetAllRequestParams requestParams) {
         return ResponseEntity.ok(truckTypeService.getAll(requestParams));
     }
+
+    @GetMapping("/all")
+    public ResponseEntity getAll() {
+        return ResponseEntity.ok(truckTypeService.getAll());
+    }
 }

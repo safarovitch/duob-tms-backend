@@ -2,6 +2,7 @@ package tj.abad.duobtms.service;
 
 import org.springframework.data.domain.Page;
 import tj.abad.duobtms.database.model.TruckType;
+import tj.abad.duobtms.database.projectoin.TruckTypeProjection;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
@@ -19,5 +20,7 @@ public interface TruckTypeService {
     Optional<TruckType> getById(Long id);
 
     Page<TruckType> getAll(GetAllRequestParams requestParams);
+
+    List<TruckTypeProjection> getAll();
 
 }
