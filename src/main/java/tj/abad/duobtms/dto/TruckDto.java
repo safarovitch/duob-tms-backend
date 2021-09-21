@@ -18,10 +18,12 @@ public class TruckDto extends AbstractDto {
     private Double liftingCapacity;
     private String number;
     private Double totalBodyCapacity;
+    private double residueOfTank;
 
     @Builder(builderMethodName = "truckBuilder")
     public TruckDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long typeId, String type,
-                    Double tankCapacity, Double liftingCapacity, String number, Double totalBodyCapacity) {
+                    Double tankCapacity, Double liftingCapacity, String number,
+                    Double totalBodyCapacity, double residueOfTank) {
         super(id, createdDate, updatedDate);
         this.typeId = typeId;
         this.type = type;
@@ -29,5 +31,6 @@ public class TruckDto extends AbstractDto {
         this.liftingCapacity = liftingCapacity;
         this.number = number;
         this.totalBodyCapacity = totalBodyCapacity;
+        this.residueOfTank = residueOfTank;
     }
 }

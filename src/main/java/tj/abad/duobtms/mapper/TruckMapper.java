@@ -11,6 +11,7 @@ import tj.abad.duobtms.dto.TruckDto;
 public interface TruckMapper {
 
     @Mapping(target = "type", ignore = true)
+    @Mapping(target = "residueOfTank", ignore = true)
     Truck truckDtoToTruck(TruckDto truckDto);
 
     @Mappings({

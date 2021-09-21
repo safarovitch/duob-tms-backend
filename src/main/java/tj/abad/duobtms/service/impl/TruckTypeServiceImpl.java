@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.TruckType;
+import tj.abad.duobtms.database.projectoin.TruckTypeProjection;
 import tj.abad.duobtms.database.repository.TruckTypeRepository;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.request.GetAllRequestParams;
@@ -47,5 +48,10 @@ public class TruckTypeServiceImpl implements TruckTypeService {
     @Override
     public Page<TruckType> getAll(GetAllRequestParams requestParams) {
         return truckTypeRepository.findAll(requestParams.page());
+    }
+
+    @Override
+    public List<TruckTypeProjection> getAll() {
+        return truckTypeRepository.getAll();
     }
 }
