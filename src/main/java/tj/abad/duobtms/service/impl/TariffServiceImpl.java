@@ -9,6 +9,7 @@ import tj.abad.duobtms.database.repository.TariffRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.database.specification.TariffSpecification;
 import tj.abad.duobtms.dto.TariffDto;
+import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.TariffMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
@@ -47,7 +48,10 @@ public class TariffServiceImpl implements TariffService {
     }
 
     @Override
-    public void delete(Long tariffId) {
+    public void delete(Long tariffId) throws ConflictToDeleteException {
+        var tariff = tariffRepository.getById(tariffId);
+        if(tariff.getCargoType() != null) throw new ConflictToDeleteException("Тариф", tariff.getName());
+        if(tariff.getWarehouse() != null) throw new ConflictToDeleteException("Тариф", tariff.getName());
         tariffRepository.deleteById(tariffId);
     }
 
