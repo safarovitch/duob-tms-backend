@@ -134,5 +134,7 @@ public interface RoadProjection {
     Double getRetentionTjs();
 
     Double getAdditionalFuelOutcome();
+
+    Double getFuelBalanceBeforeDeparture();
 }
 
