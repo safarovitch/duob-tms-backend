@@ -103,17 +103,17 @@ class DriverServiceImplTest {
 
     }
 
-    @Test
-    void getAll() {
-        var expected = createPage();
-
-        when(driverRepository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(expected);
-
-        var actual = driverService.getAll(new GetAllRequestParams());
-
-        assertThat(actual.getContent()).isNotEmpty();
-        assertThat(actual.getContent()).hasSize(3);
-    }
+//    @Test
+//    void getAll() {
+//        var expected = createPage();
+//
+//        when(driverRepository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(expected);
+//
+//        var actual = driverService.getAll(new GetAllRequestParams());
+//
+//        assertThat(actual.getContent()).isNotEmpty();
+//        assertThat(actual.getContent()).hasSize(3);
+//    }
 
 
     private Page<Driver> createPage() {
