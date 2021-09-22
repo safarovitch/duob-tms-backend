@@ -9,9 +9,11 @@ import tj.abad.duobtms.dto.TruckDto;
 @Mapper(componentModel = "spring")
 
 public interface TruckMapper {
-
-    @Mapping(target = "model", source = "type")
-    @Mapping(target = "residueOfTank", ignore = true)
+    @Mappings({
+            @Mapping(target = "model", source = "type"),
+            @Mapping(target = "residueOfTank", ignore = true),
+            @Mapping(target = "type", ignore = true)
+    })
     Truck truckDtoToTruck(TruckDto truckDto);
 
     @Mappings({
