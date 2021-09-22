@@ -25,6 +25,7 @@ public class Truck extends AbstractEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "type_id")
     private TruckType type;
+    private String model;
     private Double tankCapacity;
     private Double liftingCapacity;
     @Column(unique = true)
