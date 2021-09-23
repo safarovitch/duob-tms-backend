@@ -29,7 +29,6 @@ public class Truck extends AbstractEntity {
     private Double tankCapacity;
     private Double liftingCapacity;
     @Column(unique = true)
-    @NotEmpty
     private String number;
     private Double totalBodyCapacity;
     @Column(columnDefinition = "numeric(10, 2)")
