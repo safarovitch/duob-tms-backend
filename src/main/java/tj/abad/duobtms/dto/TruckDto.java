@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import javax.validation.constraints.NotEmpty;
 import java.time.LocalDateTime;
 
 @Data
@@ -15,6 +16,7 @@ public class TruckDto extends AbstractDto {
     private String type;
     private Double tankCapacity;
     private Double liftingCapacity;
+    @NotEmpty
     private String number;
     private Double totalBodyCapacity;
     private double residueOfTank;
