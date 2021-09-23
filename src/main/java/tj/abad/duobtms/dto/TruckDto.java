@@ -8,7 +8,6 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
 public class TruckDto extends AbstractDto {
 
@@ -22,8 +21,8 @@ public class TruckDto extends AbstractDto {
 
     @Builder(builderMethodName = "truckBuilder")
     public TruckDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long typeId, String type,
-                    Double tankCapacity, Double liftingCapacity, String number,
-                    Double totalBodyCapacity, double residueOfTank) {
+                    Double tankCapacity, Double liftingCapacity, String number, Double totalBodyCapacity,
+                    double residueOfTank) {
         super(id, createdDate, updatedDate);
         this.typeId = typeId;
         this.type = type;

@@ -25,6 +25,7 @@ public class Truck extends AbstractEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "type_id")
     private TruckType type;
+    private String model;
     private Double tankCapacity;
     private Double liftingCapacity;
     @Column(unique = true)
@@ -36,17 +37,22 @@ public class Truck extends AbstractEntity {
     @OneToOne(mappedBy = "truck")
     private Trailer trailer;
 
-    @Builder(builderMethodName = "truckBuilder")
-    public Truck(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, TruckType type, Double tankCapacity, Double liftingCapacity, String number, Double totalBodyCapacity, double residueOfTank) {
+    public Truck(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, TruckType type,
+                 String model, Double tankCapacity, Double liftingCapacity, String number, Double totalBodyCapacity,
+                 double residueOfTank, Trailer trailer) {
         super(id, deleted, createdDate, updatedDate);
         this.type = type;
+        this.model = model;
         this.tankCapacity = tankCapacity;
         this.liftingCapacity = liftingCapacity;
         this.number = number;
         this.totalBodyCapacity = totalBodyCapacity;
         this.residueOfTank = residueOfTank;
-
+        this.trailer = trailer;
     }
+
+    @Builder(builderMethodName = "truckBuilder")
+
 
     public void apply(TruckDto truck) {
         setTankCapacity(truck.getTankCapacity());
