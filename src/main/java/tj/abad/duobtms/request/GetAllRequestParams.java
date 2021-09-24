@@ -3,6 +3,7 @@ package tj.abad.duobtms.request;
 import lombok.Data;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.format.annotation.DateTimeFormat;
+import tj.abad.duobtms.database.model.ArticleType;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -13,6 +14,7 @@ import java.util.List;
 public class GetAllRequestParams {
     private int size = 10;
     private int page = 1;
+    private String type;
     private List<String> sort = List.of("id,desc");
     private String startDate;
     private String endDate;
