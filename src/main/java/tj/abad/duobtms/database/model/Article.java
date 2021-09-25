@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Entity
 @Table(name = "articles")
-@SQLDelete(sql = "UPDATE income_articles SET deleted = true WHERE id=?")
+@SQLDelete(sql = "UPDATE articles SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Article extends AbstractEntity {
 
