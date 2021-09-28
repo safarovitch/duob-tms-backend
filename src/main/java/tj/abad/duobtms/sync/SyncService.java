@@ -38,6 +38,8 @@ public class SyncService {
 
     private final CargoRepository cargoRepository;
 
+    private final RoadRepository roadRepository;
+
     public List<WarehouseProjection> getAllNewWarehouses(Long lastPoint) {
         return warehouseRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
@@ -73,6 +75,10 @@ public class SyncService {
 
     public List<CargoProjection> getAllNewCargos(Long lastPoint) {
         return cargoRepository.findAllBySyncDateIsGreaterThan(lastPoint);
+    }
+
+    public List<RoadSyncProjection> getAllNewRoads(Long lastPoint) {
+        return roadRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
     private LocalDateTime convertToLocalDateTime(Long lastPoint) {
