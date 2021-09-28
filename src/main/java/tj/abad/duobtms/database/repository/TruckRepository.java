@@ -4,7 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import tj.abad.duobtms.database.model.Truck;
-import tj.abad.duobtms.database.projectoin.TruckProjection;
+import tj.abad.duobtms.database.projection.TruckProjection;
 
 import java.util.List;
 

@@ -12,8 +12,7 @@ public class ArticleDto extends AbstractDto {
 
     private String name;
 
-    @Builder(builderMethodName = "ArticleBuilder")
-
+    @Builder(builderMethodName = "articleBuilder")
     public ArticleDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String name) {
         super(id, createdDate, updatedDate);
         this.name = name;

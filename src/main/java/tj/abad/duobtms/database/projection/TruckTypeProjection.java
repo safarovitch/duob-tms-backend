@@ -1,4 +1,4 @@
-package tj.abad.duobtms.database.projectoin;
+package tj.abad.duobtms.database.projection;
 
 public interface TruckTypeProjection {
 

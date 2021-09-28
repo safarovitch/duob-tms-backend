@@ -1,7 +1,7 @@
 package tj.abad.duobtms.service;
 
 import org.springframework.data.domain.Page;
-import tj.abad.duobtms.database.projectoin.TruckProjection;
+import tj.abad.duobtms.database.projection.TruckProjection;
 import tj.abad.duobtms.dto.TruckDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;

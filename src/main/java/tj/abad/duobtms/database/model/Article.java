@@ -24,7 +24,7 @@ public class Article extends AbstractEntity {
     private ArticleType articleType;
     private String name;
 
-    @Builder(builderMethodName = "ArticleBuilder")
+    @Builder(builderMethodName = "articleBuilder")
     public Article(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
                    ArticleType articleType, String name) {
         super(id, deleted, createdDate, updatedDate);
