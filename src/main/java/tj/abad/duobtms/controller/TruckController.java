@@ -5,7 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import tj.abad.duobtms.database.projectoin.TruckProjection;
+import tj.abad.duobtms.database.projection.TruckProjection;
 import tj.abad.duobtms.dto.TruckDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;

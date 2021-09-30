@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
-import tj.abad.duobtms.database.projectoin.TruckProjection;
+import tj.abad.duobtms.database.projection.TruckProjection;
 import tj.abad.duobtms.database.repository.TruckRepository;
 import tj.abad.duobtms.database.repository.TruckTypeRepository;
 import tj.abad.duobtms.dto.TruckDto;

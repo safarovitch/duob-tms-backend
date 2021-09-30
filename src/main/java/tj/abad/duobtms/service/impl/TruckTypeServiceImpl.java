@@ -2,10 +2,9 @@ package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.TruckType;
-import tj.abad.duobtms.database.projectoin.TruckTypeProjection;
+import tj.abad.duobtms.database.projection.TruckTypeProjection;
 import tj.abad.duobtms.database.repository.TruckTypeRepository;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.request.GetAllRequestParams;
