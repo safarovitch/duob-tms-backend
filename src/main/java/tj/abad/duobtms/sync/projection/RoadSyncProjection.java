@@ -73,4 +73,6 @@ public interface RoadSyncProjection {
     Double getFuelBalanceBeforeDeparture();
 
     Double getAdditionalFuelOutcome();
+
+
 }
