@@ -77,9 +77,9 @@ public class SyncService {
         return cargoRepository.findAllBySyncDateIsGreaterThan(lastPoint);
     }
 
-    public List<RoadSyncProjection> getAllNewRoads(Long lastPoint) {
+   /* public List<RoadSyncProjection> getAllNewRoads(Long lastPoint) {
         return roadRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
-    }
+    }*/
 
     private LocalDateTime convertToLocalDateTime(Long lastPoint) {
         return Instant.ofEpochMilli(lastPoint).atZone(ZoneId.systemDefault()).toLocalDateTime();

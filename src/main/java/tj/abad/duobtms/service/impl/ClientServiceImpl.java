@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import tj.abad.duobtms.database.projection.ClientOptionProjection;
 import tj.abad.duobtms.database.repository.ClientRepository;
 import tj.abad.duobtms.database.repository.RoleRepository;
 import tj.abad.duobtms.database.repository.UserRepository;
@@ -67,5 +68,10 @@ public class ClientServiceImpl implements ClientService {
     public Page<ClientDto> getAll(GetAllRequestParams requestParams) {
         var clients = clientRepository.findAll(ClientSpecification.getSpecification(requestParams), requestParams.page());
         return clients.map(clientMapper::clientToClientDto);
+    }
+
+    @Override
+    public List<ClientOptionProjection> getAll() {
+        return clientRepository.findBy(ClientOptionProjection.class);
     }
 }

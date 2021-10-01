@@ -11,6 +11,7 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +27,17 @@ public class Warehouse extends AbstractEntity {
     @Column(unique = true)
     private String name;
     @Column(columnDefinition = "numeric(12, 2) default 0.00")
-    private double fuelBalance;
+    private BigDecimal fuelBalance;
+
+    @Column(columnDefinition = "numeric(12, 2) default 0.00")
+    private BigDecimal moneyBalanceTJS;
+    @Column(columnDefinition = "numeric(12, 2) default 0.00")
+    private BigDecimal moneyBalanceRUB;
+    @Column(columnDefinition = "numeric(12, 2) default 0.00")
+    private BigDecimal moneyBalanceUSD;
+
+    @Column(columnDefinition = "numeric(12, 2) default 0.00")
+    private BigDecimal moneyBalanceCNY;
 
     @OneToMany(mappedBy = "warehouse")
     private List<Employee> employees = new ArrayList<>();
@@ -38,12 +49,16 @@ public class Warehouse extends AbstractEntity {
     private List<Tariff> tariffs = new ArrayList<>();
 
     @Builder(builderMethodName = "warehouseBuilder")
-    public Warehouse(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
-                     String name, List<Employee> employees, List<Tariff> tariffs) {
+    public Warehouse(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name,
+                     BigDecimal fuelBalance, BigDecimal moneyBalanceTJS, BigDecimal moneyBalanceRUB,
+                     BigDecimal moneyBalanceUSD, BigDecimal moneyBalanceCNY) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
-        this.employees = employees;
-        this.tariffs = tariffs;
+        this.fuelBalance = fuelBalance;
+        this.moneyBalanceTJS = moneyBalanceTJS;
+        this.moneyBalanceRUB = moneyBalanceRUB;
+        this.moneyBalanceUSD = moneyBalanceUSD;
+        this.moneyBalanceCNY = moneyBalanceCNY;
     }
 
     public void apply(Warehouse newWarehouse) {

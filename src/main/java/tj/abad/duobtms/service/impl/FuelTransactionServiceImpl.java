@@ -35,7 +35,7 @@ public class FuelTransactionServiceImpl implements FuelTransactionService {
     @Override
     public void income(RequestIncomeFuel incomeFuel, User employee) {
         var warehouse = warehouseRepository.getById(1L);
-        warehouse.setFuelBalance(Double.sum(warehouse.getFuelBalance(), incomeFuel.getVolume()));
+        warehouse.setFuelBalance(warehouse.getFuelBalance().add(incomeFuel.getVolume()));
         warehouseRepository.save(warehouse);
         repository.save(mapper.toEntity(incomeFuel, employee));
     }
@@ -43,10 +43,10 @@ public class FuelTransactionServiceImpl implements FuelTransactionService {
     @Override
     public void outcome(RequestOutcomeFuel outcomeFuel, User employee) {
         var warehouse = warehouseRepository.getById(1L);
-        if (Double.compare(warehouse.getFuelBalance(), outcomeFuel.getVolume()) < 1) {
+        if (warehouse.getFuelBalance().compareTo(outcomeFuel.getVolume()) < 1) {
             throw new BalanceNotEnoughException();
         }
-        warehouse.setFuelBalance(warehouse.getFuelBalance() - outcomeFuel.getVolume());
+        warehouse.setFuelBalance(warehouse.getFuelBalance().subtract(outcomeFuel.getVolume()));
         warehouseRepository.save(warehouse);
         repository.save(mapper.toEntity(outcomeFuel, employee));
     }
@@ -75,7 +75,7 @@ public class FuelTransactionServiceImpl implements FuelTransactionService {
     public FuelBalanceResponse getTotalBalance() {
         var fuelTrucks = BigDecimal.valueOf(truckRepository.sumResidueOfTank())
                 .setScale(2, RoundingMode.HALF_EVEN);
-        var fuelBalanceWarehouse = BigDecimal.valueOf(warehouseRepository.getById(1L).getFuelBalance())
+        var fuelBalanceWarehouse = warehouseRepository.getById(1L).getFuelBalance()
                 .setScale(2, RoundingMode.HALF_EVEN);
         return FuelBalanceResponse.builder()
                 .fuelTrucks(fuelTrucks.doubleValue())

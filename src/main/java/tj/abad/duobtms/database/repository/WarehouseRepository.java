@@ -2,6 +2,7 @@ package tj.abad.duobtms.database.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
 import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.sync.projection.WarehouseProjection;
 
@@ -10,4 +11,7 @@ import java.util.List;
 
 public interface WarehouseRepository extends JpaRepository<Warehouse, Long>, JpaSpecificationExecutor<Warehouse> {
     List<WarehouseProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
+
+    @Query(value = "select * from warehouses w left join employees e on (w.id=e.warehouse_id) where e.id=:employeeId", nativeQuery = true)
+    Warehouse findByEmployee(Long employeeId);
 }

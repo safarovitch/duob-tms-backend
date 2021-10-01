@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import java.time.LocalDateTime;
@@ -16,6 +17,7 @@ import java.util.Objects;
 @Entity
 @Table(name = "clients")
 public class Client extends User {
+    @Column(columnDefinition = "numeric(10, 2)")
     private double balance;
     private double placeNumber;
     private double amount;

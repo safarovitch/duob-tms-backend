@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.database.model.Employee;
 import tj.abad.duobtms.database.model.Role;
+import tj.abad.duobtms.database.projection.EmployeeOptionProjection;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
 import tj.abad.duobtms.database.repository.RoleRepository;
 import tj.abad.duobtms.database.repository.UserRepository;
@@ -111,6 +112,11 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    public List<EmployeeOptionProjection> getAll() {
+        return employeeRepository.findBy(EmployeeOptionProjection.class);
+    }
+
+    @Override
     public EmployeeDto getById(Long employeeId) {
         return employeeMapper.employeeToEmployeeDto(employeeRepository.getById(employeeId));
     }
@@ -134,7 +140,6 @@ public class EmployeeServiceImpl implements EmployeeService {
         var employee = employeeRepository.getById(employeeId);
         employee.setAvatar(null);
         employeeRepository.save(employee);
-
     }
 
     @Override

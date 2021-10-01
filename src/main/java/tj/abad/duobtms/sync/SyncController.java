@@ -70,11 +70,11 @@ public class SyncController {
         return ResponseEntity.ok(result);
     }
 
-    @GetMapping("/roads")
-    public ResponseEntity<List<RoadSyncProjection>> getAllRoads(@RequestParam Long lastPoint) {
-        var result = service.getAllNewRoads(lastPoint);
-        return ResponseEntity.ok(result);
-    }
+//    @GetMapping("/roads")
+//    public ResponseEntity<List<RoadSyncProjection>> getAllRoads(@RequestParam Long lastPoint) {
+//        var result = service.getAllNewRoads(lastPoint);
+//        return ResponseEntity.ok(result);
+//    }
 
     @PostMapping("/income-cargos")
     public ResponseEntity<List<IncomeCargoResponse>> incomeCargoInsert(@Valid @RequestBody List<IncomeCargoDto> icDtos) {
