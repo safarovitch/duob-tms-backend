@@ -26,6 +26,9 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     @Override
     public void fillClientBalance(Long applicationId) {
         var application = applicationRepository.getById(applicationId);
+        if (application.getStatus().equals(Status.PAID)) {
+            throw new IllegalArgumentException("Application with this " + applicationId + " already accepted");
+        }
         var currentUser = SessionUtils.currentEmployee();
         var warehouse = warehouseRepository.findByEmployee(currentUser.getId());
         var client = clientRepository.findById(application.getClient().getId())
@@ -63,6 +66,9 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     public void incomeByArticle(Long applicationId) {
         var application = applicationRepository.findById(applicationId)
                 .orElseThrow(() -> new EntityNotFoundException("Entity with this" + applicationId + "not found!"));
+        if (application.getStatus().equals(Status.PAID)) {
+            throw new IllegalArgumentException("Application with this " + applicationId + " already accepted");
+        }
         var currentUser = SessionUtils.currentEmployee();
         var employeeWarehouse = warehouseRepository.findByEmployee(currentUser.getId());
         if (application.getApplicationType().equals(ApplicationType.INCOME_BY_ARTICLE)) {
@@ -89,6 +95,9 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     public void outcomeByArticle(Long applicationId) {
         var application = applicationRepository.findById(applicationId)
                 .orElseThrow(() -> new EntityNotFoundException("Entity with this" + applicationId + "not found!"));
+        if (application.getStatus().equals(Status.PAID)) {
+            throw new IllegalArgumentException("Application with this " + applicationId + " already accepted");
+        }
         var currentUser = SessionUtils.currentEmployee();
         var employeeWarehouse = warehouseRepository.findByEmployee(currentUser.getId());
         if (application.getApplicationType().equals(ApplicationType.OUTCOME_BY_ARTICLE)) {
@@ -131,17 +140,33 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     private void outcomeFromWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
         switch (moneyUnit) {
             case RUB:
+                if (!checkBalance(warehouse.getMoneyBalanceRUB(), amount)) {
+                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
+                }
                 warehouse.setMoneyBalanceRUB(warehouse.getMoneyBalanceRUB().subtract(amount));
                 break;
             case TJS:
+                if (!checkBalance(warehouse.getMoneyBalanceTJS(), amount)) {
+                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
+                }
                 warehouse.setMoneyBalanceTJS(warehouse.getMoneyBalanceTJS().subtract(amount));
                 break;
             case USD:
+                if (!checkBalance(warehouse.getMoneyBalanceUSD(), amount)) {
+                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
+                }
                 warehouse.setMoneyBalanceUSD(warehouse.getMoneyBalanceUSD().subtract(amount));
                 break;
             case CNY:
+                if (!checkBalance(warehouse.getMoneyBalanceCNY(), amount)) {
+                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
+                }
                 warehouse.setMoneyBalanceCNY(warehouse.getMoneyBalanceCNY().subtract(amount));
                 break;
         }
+    }
+
+    private boolean checkBalance(BigDecimal warehouseBalance, BigDecimal amount) {
+        return warehouseBalance.compareTo(amount) >= 0;
     }
 }

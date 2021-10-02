@@ -22,14 +22,14 @@ public class OutcomeApplicationResponse {
     private String articleName;
     private BigDecimal amount;
     private MoneyUnit moneyUnit;
-    private String imagePath;
+    private String imageName;
     private String description;
     private Status status;
 
     @Builder(builderMethodName = "outcomeApplicationResponseBuilder")
     public OutcomeApplicationResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String casherName,
                                       String employeeName, String createdBy, String articleName, BigDecimal amount, MoneyUnit moneyUnit,
-                                      String imagePath, String description, Status status) {
+                                      String imageName, String description, Status status) {
         this.id = id;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
@@ -39,7 +39,7 @@ public class OutcomeApplicationResponse {
         this.articleName = articleName;
         this.amount = amount;
         this.moneyUnit = moneyUnit;
-        this.imagePath = imagePath;
+        this.imageName = imageName;
         this.description = description;
         this.status = status;
     }

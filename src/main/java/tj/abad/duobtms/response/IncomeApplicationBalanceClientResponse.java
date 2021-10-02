@@ -25,7 +25,7 @@ public class IncomeApplicationBalanceClientResponse {
     private MoneyUnit moneyUnit;
     private BigDecimal currency;
     private BigDecimal totalUSD;
-    private String imagePath;
+    private String imageName;
     private Status status;
     private ActionType actionType;
     private String description;
@@ -33,7 +33,7 @@ public class IncomeApplicationBalanceClientResponse {
     @Builder(builderMethodName = "incomeApplicationResponseBuilder")
     public IncomeApplicationBalanceClientResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String casherName,
                                                   ClientOptionDto client, String employeeName, BigDecimal amount,
-                                                  MoneyUnit moneyUnit, BigDecimal currency, BigDecimal totalUSD,String imagePath,
+                                                  MoneyUnit moneyUnit, BigDecimal currency, BigDecimal totalUSD, String imageName,
                                                   Status status, ActionType actionType, String description) {
         this.id = id;
         this.createdDate = createdDate;
@@ -45,7 +45,7 @@ public class IncomeApplicationBalanceClientResponse {
         this.moneyUnit = moneyUnit;
         this.currency = currency;
         this.totalUSD = totalUSD;
-        this.imagePath = imagePath;
+        this.imageName = imageName;
         this.status = status;
         this.actionType = actionType;
         this.description = description;
