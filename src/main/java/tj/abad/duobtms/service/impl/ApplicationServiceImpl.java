@@ -107,7 +107,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     }
 
     @Override
-    public void uploadImage(MultipartFile file, Long id) {
+    public String uploadImage(MultipartFile file, Long id) {
         var application = repository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Entity with this " + id + "not found"));
         var fileName = RandomStringUtils.random(10, true, true);
@@ -116,8 +116,17 @@ public class ApplicationServiceImpl implements ApplicationService {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        application.setImageName(fileName);
-        repository.save(application);
+        if (application.getImages() != null) {
+            var sb = new StringBuilder(application.getImages());
+            String images = sb.append(",").append(fileName).toString();
+            application.setImages(images);
+            repository.save(application);
+            return images;
+        } else {
+            application.setImages(fileName);
+            repository.save(application);
+            return fileName;
+        }
     }
 
     @Override

@@ -41,7 +41,7 @@ public class Application extends AbstractEntity {
     private BigDecimal currency;
     @Column(columnDefinition = "numeric(10,2)")
     private BigDecimal totalUSD;
-    private String imageName;
+    private String images;
     @Enumerated(EnumType.STRING)
     private ApplicationType applicationType;
     @Enumerated(EnumType.STRING)
@@ -49,9 +49,10 @@ public class Application extends AbstractEntity {
     private String description;
 
     @Builder(builderMethodName = "incomeApplicationBuilder")
-    public Application(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, MoneyTransaction moneyTransaction,
-                       Employee createdBy, Employee employee, Client client, Article article, BigDecimal amount,
-                       MoneyUnit moneyUnit, BigDecimal currency, BigDecimal totalUSD, String imageName, ApplicationType applicationType,
+    public Application(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
+                       MoneyTransaction moneyTransaction, Employee createdBy, Employee employee, Client client,
+                       Article article, BigDecimal amount, MoneyUnit moneyUnit, BigDecimal currency,
+                       BigDecimal totalUSD, String images, ApplicationType applicationType,
                        Status status, String description) {
         super(id, deleted, createdDate, updatedDate);
         this.moneyTransaction = moneyTransaction;
@@ -63,7 +64,7 @@ public class Application extends AbstractEntity {
         this.moneyUnit = moneyUnit;
         this.currency = currency;
         this.totalUSD = totalUSD;
-        this.imageName = imageName;
+        this.images = images;
         this.applicationType = applicationType;
         this.status = status;
         this.description = description;

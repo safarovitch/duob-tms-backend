@@ -33,7 +33,7 @@ public interface ApplicationService {
 
     Long outcome(OutcomeApplicationRequest applicationRequest);
 
-    void uploadImage(MultipartFile file, Long id);
+    String uploadImage(MultipartFile file, Long id);
 
     Resource loadImage(String fileName);
 }

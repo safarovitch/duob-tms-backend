@@ -1,10 +1,14 @@
 package tj.abad.duobtms.service;
 
+import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
+import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
+import tj.abad.duobtms.response.OutcomeApplicationResponse;
+
 public interface MoneyTransactionService {
 
-    void fillClientBalance(Long applicationId);
+    IncomeApplicationBalanceClientResponse fillClientBalance(Long applicationId);
 
-    void incomeByArticle(Long applicationId);
+    IncomeApplicationArticleResponse incomeByArticle(Long applicationId);
 
-    void outcomeByArticle(Long applicationId);
+    OutcomeApplicationResponse outcomeByArticle(Long applicationId);
 }

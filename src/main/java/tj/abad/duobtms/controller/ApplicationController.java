@@ -106,9 +106,8 @@ public class ApplicationController {
     }
 
     @PutMapping("{id}/image/upload")
-    public ResponseEntity uploadImage(@RequestParam("file") MultipartFile file, @PathVariable Long id) {
-        service.uploadImage(file, id);
-        return ResponseEntity.ok().build();
+    public ResponseEntity<String> uploadImage(@RequestParam("file") MultipartFile file, @PathVariable Long id) {
+        return ResponseEntity.ok(service.uploadImage(file, id));
     }
 
     @GetMapping("image/load/{name}")

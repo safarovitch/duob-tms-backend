@@ -32,6 +32,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                         "/swagger-ui*/**",
                         "/authenticate",
                         "/customs-codes/**",
+                        "/applications/image/load/**",
                         "/tariffs/**",
                         "/sync/**",
                         "/employees/image/**"

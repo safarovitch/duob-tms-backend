@@ -6,6 +6,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
+import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
+import tj.abad.duobtms.response.OutcomeApplicationResponse;
 import tj.abad.duobtms.service.MoneyTransactionService;
 
 @RestController
@@ -15,20 +18,17 @@ public class MoneyTransactionController {
     private final MoneyTransactionService service;
 
     @GetMapping("fill-client-balance/{applicationId}")
-    public ResponseEntity fillClientBalance(@PathVariable Long applicationId) {
-        service.fillClientBalance(applicationId);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<IncomeApplicationBalanceClientResponse> fillClientBalance(@PathVariable Long applicationId) {
+        return ResponseEntity.ok(service.fillClientBalance(applicationId));
     }
 
     @GetMapping("income-by-article/{applicationId}")
-    public ResponseEntity incomeByArticle(@PathVariable Long applicationId) {
-        service.incomeByArticle(applicationId);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<IncomeApplicationArticleResponse> incomeByArticle(@PathVariable Long applicationId) {
+        return ResponseEntity.ok(service.incomeByArticle(applicationId));
     }
 
     @GetMapping("outcome-by-article/{applicationId}")
-    public ResponseEntity outcomeByArticle(@PathVariable Long applicationId) {
-        service.outcomeByArticle(applicationId);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<OutcomeApplicationResponse> outcomeByArticle(@PathVariable Long applicationId) {
+        return ResponseEntity.ok(service.outcomeByArticle(applicationId));
     }
 }

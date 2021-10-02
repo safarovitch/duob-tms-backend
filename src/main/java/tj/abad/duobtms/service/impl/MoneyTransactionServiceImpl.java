@@ -9,6 +9,10 @@ import tj.abad.duobtms.database.repository.ClientRepository;
 import tj.abad.duobtms.database.repository.MoneyTransactionRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.exception.EntityNotFoundException;
+import tj.abad.duobtms.mapper.ApplicationMapper;
+import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
+import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
+import tj.abad.duobtms.response.OutcomeApplicationResponse;
 import tj.abad.duobtms.service.MoneyTransactionService;
 import tj.abad.duobtms.utils.SessionUtils;
 
@@ -22,20 +26,17 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     private final ClientRepository clientRepository;
     private final MoneyTransactionRepository repository;
     private final WarehouseRepository warehouseRepository;
+    private final ApplicationMapper applicationMapper;
 
     @Override
-    public void fillClientBalance(Long applicationId) {
+    public IncomeApplicationBalanceClientResponse fillClientBalance(Long applicationId) {
         var application = applicationRepository.getById(applicationId);
-        if (application.getStatus().equals(Status.PAID)) {
-            throw new IllegalArgumentException("Application with this " + applicationId + " already accepted");
-        }
+
         var currentUser = SessionUtils.currentEmployee();
         var warehouse = warehouseRepository.findByEmployee(currentUser.getId());
         var client = clientRepository.findById(application.getClient().getId())
                 .orElseThrow(() -> new EntityNotFoundException("Entity with " + " not found"));
-        if (application == null) {
-            throw new EntityNotFoundException("Entity with this " + applicationId + "not found!");
-        }
+        checkRepeatAttempt(application.getStatus(), applicationId);
         var incomeTransaction = MoneyTransaction.moneyTransactionBuilder()
                 .application(application)
                 .moneyUnit(application.getMoneyUnit())
@@ -56,19 +57,17 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
             client.setBalance(BigDecimal.valueOf(client.getBalance()).subtract(application.getTotalUSD()).doubleValue());
         }
         application.setStatus(Status.PAID);
-        applicationRepository.save(application);
         clientRepository.save(client);
         warehouseRepository.save(warehouse);
         repository.save(incomeTransaction);
+        return applicationMapper.toResponseBalanceClient(applicationRepository.save(application));
     }
 
     @Override
-    public void incomeByArticle(Long applicationId) {
+    public IncomeApplicationArticleResponse incomeByArticle(Long applicationId) {
         var application = applicationRepository.findById(applicationId)
                 .orElseThrow(() -> new EntityNotFoundException("Entity with this" + applicationId + "not found!"));
-        if (application.getStatus().equals(Status.PAID)) {
-            throw new IllegalArgumentException("Application with this " + applicationId + " already accepted");
-        }
+        checkRepeatAttempt(application.getStatus(), applicationId);
         var currentUser = SessionUtils.currentEmployee();
         var employeeWarehouse = warehouseRepository.findByEmployee(currentUser.getId());
         if (application.getApplicationType().equals(ApplicationType.INCOME_BY_ARTICLE)) {
@@ -83,21 +82,19 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
                     .build();
             incomeToWarehouse(application.getMoneyUnit(), employeeWarehouse, application.getAmount());
             application.setStatus(Status.PAID);
-            applicationRepository.save(application);
             warehouseRepository.save(employeeWarehouse);
             repository.save(incomeTransaction);
+            return applicationMapper.toResponseArticle(applicationRepository.save(application));
         } else {
             throw new IllegalArgumentException("Choose correct application type");
         }
     }
 
     @Override
-    public void outcomeByArticle(Long applicationId) {
+    public OutcomeApplicationResponse outcomeByArticle(Long applicationId) {
         var application = applicationRepository.findById(applicationId)
                 .orElseThrow(() -> new EntityNotFoundException("Entity with this" + applicationId + "not found!"));
-        if (application.getStatus().equals(Status.PAID)) {
-            throw new IllegalArgumentException("Application with this " + applicationId + " already accepted");
-        }
+        checkRepeatAttempt(application.getStatus(), applicationId);
         var currentUser = SessionUtils.currentEmployee();
         var employeeWarehouse = warehouseRepository.findByEmployee(currentUser.getId());
         if (application.getApplicationType().equals(ApplicationType.OUTCOME_BY_ARTICLE)) {
@@ -112,9 +109,9 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
                     .build();
             outcomeFromWarehouse(application.getMoneyUnit(), employeeWarehouse, application.getAmount());
             application.setStatus(Status.PAID);
-            applicationRepository.save(application);
             warehouseRepository.save(employeeWarehouse);
             repository.save(incomeTransaction);
+            return applicationMapper.toResponseOutcome(applicationRepository.save(application));
         } else {
             throw new IllegalArgumentException("Choose correct application type");
         }
@@ -168,5 +165,11 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
 
     private boolean checkBalance(BigDecimal warehouseBalance, BigDecimal amount) {
         return warehouseBalance.compareTo(amount) >= 0;
+    }
+
+    private void checkRepeatAttempt(Status status, Long applicationId) {
+        if (status.equals(Status.PAID)) {
+            throw new IllegalArgumentException("Application with this " + applicationId + " already accepted");
+        }
     }
 }
