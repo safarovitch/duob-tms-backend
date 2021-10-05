@@ -33,6 +33,9 @@ public class Application extends AbstractEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "article_id")
     private Article article;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "to_warehouse")
+    private Warehouse toWarehouse;
     @Column(columnDefinition = "numeric(10,2)")
     private BigDecimal amount;
     @Enumerated(EnumType.STRING)

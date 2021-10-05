@@ -8,13 +8,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import tj.abad.duobtms.request.GetAllRequestParams;
-import tj.abad.duobtms.request.IncomeApplicationArticleRequest;
-import tj.abad.duobtms.request.IncomeApplicationBalanceClientRequest;
-import tj.abad.duobtms.request.OutcomeApplicationRequest;
+import tj.abad.duobtms.request.*;
 import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
 import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
 import tj.abad.duobtms.response.OutcomeApplicationResponse;
+import tj.abad.duobtms.response.OutcomeApplicationTransferWarehouseResponse;
 import tj.abad.duobtms.service.ApplicationService;
 
 import java.net.URI;
@@ -46,7 +44,7 @@ public class ApplicationController {
 
     @DeleteMapping("income-client-balance/{id}")
     public ResponseEntity deleteIncomeClientBalance(@PathVariable Long id) {
-        service.deleteIncomeApplicationById(id);
+        service.deleteApplicationById(id);
         return ResponseEntity.noContent().build();
     }
 
@@ -74,7 +72,7 @@ public class ApplicationController {
 
     @DeleteMapping("income-by-article/{id}")
     public ResponseEntity deleteIncomeArticle(@PathVariable Long id) {
-        service.deleteIncomeApplicationById(id);
+        service.deleteApplicationById(id);
         return ResponseEntity.noContent().build();
     }
 
@@ -96,13 +94,35 @@ public class ApplicationController {
 
     @DeleteMapping("outcome-by-article/{id}")
     public ResponseEntity deleteOutcomeArticle(@PathVariable Long id) {
-        service.deleteOutcomeApplicationById(id);
+        service.deleteApplicationById(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("outcome-by-article")
     public ResponseEntity<Page<OutcomeApplicationResponse>> getAllOutcome(GetAllRequestParams requestParams) {
         return ResponseEntity.ok(service.getAllOutcomeApplication(requestParams));
+    }
+
+    @PostMapping("outcome-transfer-warehouse")
+    public ResponseEntity transferMoneyToWarehouse(@RequestBody OutcomeApplicationTransferWarehouseRequest applicationTransferWarehouse) {
+        var savedId = service.outcomeTransferWarehouse(applicationTransferWarehouse);
+
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(savedId)
+                .toUri();
+        return ResponseEntity.created(location).build();
+    }
+
+    @DeleteMapping("outcome-transfer-warehouse/{id}")
+    public ResponseEntity deleteTransferMoneyToWarehouse(@PathVariable Long id) {
+        service.deleteApplicationById(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("outcome-transfer-warehouse")
+    public ResponseEntity<Page<OutcomeApplicationTransferWarehouseResponse>> getAllTransferMoneyToWarehouse(GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getAllOutcomeApplicationTransferWarehouse(requestParams));
     }
 
     @PutMapping("{id}/image/upload")

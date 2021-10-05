@@ -8,22 +8,23 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.database.model.Status;
 import tj.abad.duobtms.database.repository.ApplicationRepository;
+import tj.abad.duobtms.database.repository.EmployeeRepository;
 import tj.abad.duobtms.database.specification.IncomeApplicationArticleSpecification;
 import tj.abad.duobtms.database.specification.IncomeApplicationBalanceClientSpecification;
 import tj.abad.duobtms.database.specification.OutcomeApplicationSpecification;
+import tj.abad.duobtms.database.specification.OutcomeApplicationTransferWarehouseSpecification;
 import tj.abad.duobtms.exception.EntityNotFoundException;
 import tj.abad.duobtms.mapper.ApplicationMapper;
-import tj.abad.duobtms.request.GetAllRequestParams;
-import tj.abad.duobtms.request.IncomeApplicationArticleRequest;
-import tj.abad.duobtms.request.IncomeApplicationBalanceClientRequest;
-import tj.abad.duobtms.request.OutcomeApplicationRequest;
+import tj.abad.duobtms.request.*;
 import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
 import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
 import tj.abad.duobtms.response.OutcomeApplicationResponse;
+import tj.abad.duobtms.response.OutcomeApplicationTransferWarehouseResponse;
 import tj.abad.duobtms.service.ApplicationService;
 import tj.abad.duobtms.service.FileStorageService;
 
 import java.io.IOException;
+import java.util.List;
 
 @RequiredArgsConstructor
 @Service
@@ -31,6 +32,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     private final ApplicationRepository repository;
     private final ApplicationMapper mapper;
     private final FileStorageService fileStorageService;
+    private final EmployeeRepository employeeRepository;
 
     @Override
     public Long incomeClientBalance(IncomeApplicationBalanceClientRequest applicationRequest) {
@@ -55,6 +57,10 @@ public class ApplicationServiceImpl implements ApplicationService {
     public Page<OutcomeApplicationResponse> getAllOutcomeApplication(GetAllRequestParams requestParams) {
         return repository.findAll(OutcomeApplicationSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toResponseOutcome);
     }
+    @Override
+    public Page<OutcomeApplicationTransferWarehouseResponse> getAllOutcomeApplicationTransferWarehouse(GetAllRequestParams requestParams) {
+        return repository.findAll(OutcomeApplicationTransferWarehouseSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toResponseOutcomeTransferWarehouse);
+    }
 
     @Override
     public void updateIncomeClientBalance(IncomeApplicationBalanceClientRequest applicationRequest, Long id) {
@@ -77,16 +83,10 @@ public class ApplicationServiceImpl implements ApplicationService {
     }
 
     @Override
-    public void deleteIncomeApplicationById(Long id) {
+    public void deleteApplicationById(Long id) {
         var application = repository.getImageNameById(id);
-        fileStorageService.delete(application.get("image", String.class));
-        repository.deleteById(id);
-    }
-
-    @Override
-    public void deleteOutcomeApplicationById(Long id) {
-        var application = repository.getImageNameById(id);
-        fileStorageService.delete(application.get("image", String.class));
+        var imagesName = List.of(application.get("image", String.class).split(","));
+        imagesName.forEach(fileStorageService::delete);
         repository.deleteById(id);
     }
 
@@ -100,6 +100,14 @@ public class ApplicationServiceImpl implements ApplicationService {
 
     @Override
     public Long outcome(OutcomeApplicationRequest applicationRequest) {
+        var entity = mapper.toEntity(applicationRequest);
+        entity.setStatus(Status.WAITING);
+        var saved = repository.save(entity);
+        return saved.getId();
+    }
+
+    @Override
+    public Long outcomeTransferWarehouse(OutcomeApplicationTransferWarehouseRequest applicationRequest) {
         var entity = mapper.toEntity(applicationRequest);
         entity.setStatus(Status.WAITING);
         var saved = repository.save(entity);
@@ -133,4 +141,5 @@ public class ApplicationServiceImpl implements ApplicationService {
     public Resource loadImage(String fileName) {
         return fileStorageService.load(fileName);
     }
+
 }

@@ -7,13 +7,12 @@ import tj.abad.duobtms.database.model.ApplicationType;
 import tj.abad.duobtms.database.repository.ArticleRepository;
 import tj.abad.duobtms.database.repository.ClientRepository;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
-import tj.abad.duobtms.request.ActionType;
-import tj.abad.duobtms.request.IncomeApplicationArticleRequest;
-import tj.abad.duobtms.request.IncomeApplicationBalanceClientRequest;
-import tj.abad.duobtms.request.OutcomeApplicationRequest;
+import tj.abad.duobtms.database.repository.WarehouseRepository;
+import tj.abad.duobtms.request.*;
 import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
 import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
 import tj.abad.duobtms.response.OutcomeApplicationResponse;
+import tj.abad.duobtms.response.OutcomeApplicationTransferWarehouseResponse;
 
 @Mapper
 public abstract class ApplicationMapper {
@@ -24,6 +23,8 @@ public abstract class ApplicationMapper {
     protected EmployeeRepository employeeRepository;
     @Autowired
     protected ArticleRepository articleRepository;
+    @Autowired
+    protected WarehouseRepository warehouseRepository;
 
     @Mappings({
             @Mapping(target = "createdBy", expression = "java(tj.abad.duobtms.utils.SessionUtils.currentEmployee())"),
@@ -56,6 +57,20 @@ public abstract class ApplicationMapper {
             @Mapping(target = "totalUSD", ignore = true),
     })
     public abstract Application toEntity(OutcomeApplicationRequest applicationRequest);
+
+    @Mappings({
+
+            @Mapping(target = "toWarehouse", expression = "java(warehouseRepository.getById(applicationRequest.getToWarehouseId()))"),
+            @Mapping(target = "createdBy", expression = "java(tj.abad.duobtms.utils.SessionUtils.currentEmployee())"),
+            @Mapping(target = "applicationType", expression = "java(tj.abad.duobtms.database.model.ApplicationType.OUTCOME_TRANSFER_WAREHOUSE)"),
+            @Mapping(target = "client", ignore = true),
+            @Mapping(target = "moneyTransaction", ignore = true),
+            @Mapping(target = "employee", ignore = true),
+            @Mapping(target = "article", ignore = true),
+            @Mapping(target = "currency", ignore = true),
+            @Mapping(target = "totalUSD", ignore = true),
+    })
+    public abstract Application toEntity(OutcomeApplicationTransferWarehouseRequest applicationRequest);
 
     @Mappings({
             @Mapping(target = "createdBy", expression = "java(tj.abad.duobtms.utils.SessionUtils.currentEmployee())"),
@@ -103,6 +118,14 @@ public abstract class ApplicationMapper {
             @Mapping(target = "casherName", expression = "java(getCasherName(application))")
     })
     public abstract OutcomeApplicationResponse toResponseOutcome(Application application);
+
+    @Mappings({
+            @Mapping(target = "warehouseName", source = "toWarehouse.name"),
+            @Mapping(target = "createdBy", source = "createdBy.name"),
+            @Mapping(target = "casherName", expression = "java(getCasherName(application))")
+    })
+    public abstract OutcomeApplicationTransferWarehouseResponse toResponseOutcomeTransferWarehouse(Application application);
+
 
     @ValueMappings({
             @ValueMapping(source = "REFILL", target = "INCOME_FILL_CLIENT_BALANCE"),
