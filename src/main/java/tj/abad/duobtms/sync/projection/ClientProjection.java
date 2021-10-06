@@ -13,4 +13,14 @@ public interface ClientProjection extends CommonProjection {
     String getAddress();
 
     String getPhoneNumber();
+
+    String getName();
+
+    String getUsername();
+
+    String getCode();
+
+    String getPassword();
+
+    String getAvatar();
 }
