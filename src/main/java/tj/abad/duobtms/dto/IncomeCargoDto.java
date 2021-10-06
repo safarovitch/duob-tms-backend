@@ -1,5 +1,6 @@
 package tj.abad.duobtms.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -17,7 +18,9 @@ public class IncomeCargoDto {
     @EqualsAndHashCode.Include
     private String id;
     private boolean deleted = Boolean.FALSE;
+    @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
     private LocalDateTime createdDate;
+    @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
     private LocalDateTime updatedDate;
     @EqualsAndHashCode.Include
     private Long syncDate;

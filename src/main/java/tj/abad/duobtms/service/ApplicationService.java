@@ -36,4 +36,5 @@ public interface ApplicationService {
     String uploadImage(MultipartFile file, Long id);
 
     Resource loadImage(String fileName);
+
 }

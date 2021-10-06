@@ -142,4 +142,9 @@ public class ApplicationServiceImpl implements ApplicationService {
         return fileStorageService.load(fileName);
     }
 
+    @Override
+    public void adminApproval(Long applicationId) {
+        var application = repository.getById(applicationId);
+
+    }
 }

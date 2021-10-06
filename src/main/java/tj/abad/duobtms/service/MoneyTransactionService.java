@@ -12,5 +12,11 @@ public interface MoneyTransactionService {
     IncomeApplicationArticleResponse incomeByArticle(Long applicationId);
 
     OutcomeApplicationResponse outcomeByArticle(Long applicationId);
-    OutcomeApplicationTransferWarehouseResponse outcomeTransferWarehouse(Long applicationId);
+
+    OutcomeApplicationTransferWarehouseResponse incomeTransferWarehouse(Long applicationId);
+
+    OutcomeApplicationTransferWarehouseResponse outcomeTransferToMoneyOnRoad(Long applicationId);
+
+    void adminApproval(Long applicationId);
+
 }

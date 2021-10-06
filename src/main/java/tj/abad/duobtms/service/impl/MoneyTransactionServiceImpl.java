@@ -26,6 +26,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     private final WarehouseRepository warehouseRepository;
     private final EmployeeRepository employeeRepository;
     private final ApplicationMapper applicationMapper;
+    private final MoneyOnRoadRepository moneyOnRoadRepository;
 
     @Override
     public IncomeApplicationBalanceClientResponse fillClientBalance(Long applicationId) {
@@ -97,7 +98,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
         var currentUser = SessionUtils.currentEmployee();
         var employeeWarehouse = warehouseRepository.findByEmployee(currentUser.getId());
         if (application.getApplicationType().equals(ApplicationType.OUTCOME_BY_ARTICLE)) {
-            var incomeTransaction = MoneyTransaction.moneyTransactionBuilder()
+            var outcomeTransaction = MoneyTransaction.moneyTransactionBuilder()
                     .application(application)
                     .warehouse(employeeWarehouse)
                     .createdBy(currentUser)
@@ -109,7 +110,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
             outcomeFromWarehouse(application.getMoneyUnit(), employeeWarehouse, application.getAmount());
             application.setStatus(Status.PAID);
             warehouseRepository.save(employeeWarehouse);
-            repository.save(incomeTransaction);
+            repository.save(outcomeTransaction);
             return applicationMapper.toResponseOutcome(applicationRepository.save(application));
         } else {
             throw new IllegalArgumentException("Choose correct application type");
@@ -117,36 +118,61 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     }
 
     @Override
-    public OutcomeApplicationTransferWarehouseResponse outcomeTransferWarehouse(Long applicationId) {
-        return null;
+    public OutcomeApplicationTransferWarehouseResponse outcomeTransferToMoneyOnRoad(Long applicationId) {
         var application = applicationRepository.findById(applicationId)
                 .orElseThrow(() -> new EntityNotFoundException("Entity with this" + applicationId + "not found!"));
-        var toWarehouse = application.getToWarehouse();
         var currentUser = SessionUtils.currentEmployee();
-        if (employeeRepository.existsByWarehouseIdAndId(toWarehouse.getId(), currentUser.getId())) {
-            throw new IllegalArgumentException("Current user isn't belong to this warehouse "+toWarehouse.getId());
-        }
-        checkRepeatAttempt(application.getStatus(), applicationId);
-        var employeeWarehouse = warehouseRepository.findByEmployee(currentUser.getId());
-        if (application.getApplicationType().equals(ApplicationType.OUTCOME_BY_ARTICLE)) {
-            var incomeTransaction = MoneyTransaction.moneyTransactionBuilder()
+
+        checkRepeatAttempt(application, applicationId);
+        var warehouse = warehouseRepository.findByEmployee(currentUser.getId());
+        if (application.getApplicationType().equals(ApplicationType.OUTCOME_TRANSFER_WAREHOUSE)) {
+            var outcomeTransaction = MoneyOnRoad.moneyOnRoadBuilder()
                     .application(application)
-                    .warehouse(employeeWarehouse)
                     .createdBy(currentUser)
-                    .moneyUnit(application.getMoneyUnit())
-                    .amount(application.getAmount())
-                    .moneyUnit(application.getMoneyUnit())
-                    .type(TransactionType.OUTCOME_BY_ARTICLE)
                     .build();
-            outcomeFromWarehouse(application.getMoneyUnit(), employeeWarehouse, application.getAmount());
-            application.setStatus(Status.PAID);
-            warehouseRepository.save(employeeWarehouse);
-            repository.save(incomeTransaction);
-            return applicationMapper.toResponseOutcome(applicationRepository.save(application));
+            outcomeFromWarehouse(application.getMoneyUnit(), warehouse, application.getAmount());
+            warehouseRepository.save(warehouse);
+            moneyOnRoadRepository.save(outcomeTransaction);
+            return applicationMapper.toResponseOutcomeTransferWarehouse(application);
         } else {
             throw new IllegalArgumentException("Choose correct application type");
         }
     }
+
+    @Override
+    public OutcomeApplicationTransferWarehouseResponse incomeTransferWarehouse(Long applicationId) {
+        var application = applicationRepository.findById(applicationId)
+                .orElseThrow(() -> new EntityNotFoundException("Entity with this" + applicationId + "not found!"));
+        var toWarehouse = application.getToWarehouse();
+        var currentUser = SessionUtils.currentEmployee();
+        if (!employeeRepository.existsByWarehouseIdAndId(toWarehouse.getId(), currentUser.getId())) {
+            throw new IllegalArgumentException("Current user isn't belong to this warehouse "+toWarehouse.getId());
+        }
+        checkRepeatAttempt(application.getStatus(), applicationId);
+        var moneyOnRoad = moneyOnRoadRepository.findByApplicationId(applicationId)
+                .orElseThrow(() -> new EntityNotFoundException("Entity with this" + applicationId + "not found!"));
+        if (application.getApplicationType().equals(ApplicationType.OUTCOME_TRANSFER_WAREHOUSE)) {
+            var incomeTransaction = MoneyTransaction.moneyTransactionBuilder()
+                    .application(application)
+                    .warehouse(toWarehouse)
+                    .moneyOnRoad(moneyOnRoad)
+                    .createdBy(currentUser)
+                    .amount(application.getAmount())
+                    .moneyUnit(application.getMoneyUnit())
+                    .type(TransactionType.TRANSFER_TO_WAREHOUSE)
+                    .build();
+            incomeToWarehouse(application.getMoneyUnit(), toWarehouse, application.getAmount());
+            application.setStatus(Status.PAID);
+            moneyOnRoad.setDelivered(true);
+            warehouseRepository.save(toWarehouse);
+            repository.save(incomeTransaction);
+            return applicationMapper.toResponseOutcomeTransferWarehouse(applicationRepository.save(application));
+        } else {
+            throw new IllegalArgumentException("Choose correct application type");
+        }
+    }
+
+
 
     private void incomeToWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
         switch (moneyUnit) {
@@ -203,10 +229,9 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
             throw new IllegalArgumentException("Application with this " + applicationId + " already accepted");
         }
     }
-
-    private void checkCashier(Employee currentUser, Employee cashier) {
-        if (currentUser.equals(cashier)) {
-            throw new IllegalArgumentException("Current user don't done this operation");
+    private void checkRepeatAttempt(Application application, Long applicationId) {
+        if (application.getMoneyOnRoad()==null) {
+            throw new IllegalArgumentException("Application with this " + applicationId + " already accepted");
         }
     }
 }

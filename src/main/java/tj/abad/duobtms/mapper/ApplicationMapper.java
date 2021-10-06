@@ -120,9 +120,9 @@ public abstract class ApplicationMapper {
     public abstract OutcomeApplicationResponse toResponseOutcome(Application application);
 
     @Mappings({
-            @Mapping(target = "warehouseName", source = "toWarehouse.name"),
+            @Mapping(target = "toWarehouseName", source = "toWarehouse.name"),
             @Mapping(target = "createdBy", source = "createdBy.name"),
-            @Mapping(target = "casherName", expression = "java(getCasherName(application))")
+            @Mapping(target = "toCasherName", expression = "java(getCasherName(application))")
     })
     public abstract OutcomeApplicationTransferWarehouseResponse toResponseOutcomeTransferWarehouse(Application application);
 
@@ -137,7 +137,8 @@ public abstract class ApplicationMapper {
             @ValueMapping(target = "REFILL", source = "INCOME_FILL_CLIENT_BALANCE"),
             @ValueMapping(target = "RETURN", source = "OUTCOME_RETURN_CLIENT_BALANCE"),
             @ValueMapping(target = MappingConstants.NULL, source = "INCOME_BY_ARTICLE"),
-            @ValueMapping(target = MappingConstants.NULL, source = "OUTCOME_BY_ARTICLE")
+            @ValueMapping(target = MappingConstants.NULL, source = "OUTCOME_BY_ARTICLE"),
+            @ValueMapping(target = MappingConstants.NULL, source = "OUTCOME_TRANSFER_WAREHOUSE")
     })
     public abstract ActionType applicationTypeToActionType(ApplicationType applicationType);
 
