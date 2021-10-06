@@ -52,6 +52,7 @@ public class Application extends AbstractEntity {
     private ApplicationType applicationType;
     @Enumerated(EnumType.STRING)
     private Status status;
+    private boolean adminApproval = false;
     private String description;
 
     @Builder(builderMethodName = "incomeApplicationBuilder")
@@ -59,7 +60,7 @@ public class Application extends AbstractEntity {
                        MoneyTransaction moneyTransaction, MoneyOnRoad moneyOnRoad, Employee createdBy, Employee employee, Client client,
                        Article article,Warehouse toWarehouse, BigDecimal amount, MoneyUnit moneyUnit, BigDecimal currency,
                        BigDecimal totalUSD, String images, ApplicationType applicationType,
-                       Status status, String description) {
+                       Status status, boolean adminApproval, String description) {
         super(id, deleted, createdDate, updatedDate);
         this.moneyTransaction = moneyTransaction;
         this.moneyOnRoad = moneyOnRoad;
@@ -75,6 +76,7 @@ public class Application extends AbstractEntity {
         this.images = images;
         this.applicationType = applicationType;
         this.status = status;
+        this.adminApproval = adminApproval;
         this.description = description;
     }
 

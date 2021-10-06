@@ -33,6 +33,8 @@ public interface ApplicationService {
 
     Long outcomeTransferWarehouse(OutcomeApplicationTransferWarehouseRequest applicationRequest);
 
+    void adminApproval(Long applicationId);
+
     String uploadImage(MultipartFile file, Long id);
 
     Resource loadImage(String fileName);

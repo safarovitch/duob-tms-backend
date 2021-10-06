@@ -9,6 +9,6 @@ public interface CargoProjection {
     String getBarcode();
 
     Long getSyncDate();
-
-    Long getIncomeCargoId();
+    @Value("#{target.incomeCargo.syncId}")
+    String getIncomeCargoId();
 }

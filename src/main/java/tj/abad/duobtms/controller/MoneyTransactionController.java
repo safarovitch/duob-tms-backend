@@ -42,8 +42,4 @@ public class MoneyTransactionController {
         return ResponseEntity.ok(service.outcomeTransferToMoneyOnRoad(applicationId));
     }
 
-    public ResponseEntity adminApproval(Long applicationId) {
-
-    }
-
 }

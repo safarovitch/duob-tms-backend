@@ -107,6 +107,13 @@ public class ApplicationServiceImpl implements ApplicationService {
     }
 
     @Override
+    public void adminApproval(Long applicationId) {
+        var application = repository.getById(applicationId);
+        application.setAdminApproval(true);
+        repository.save(application);
+    }
+
+    @Override
     public Long outcomeTransferWarehouse(OutcomeApplicationTransferWarehouseRequest applicationRequest) {
         var entity = mapper.toEntity(applicationRequest);
         entity.setStatus(Status.WAITING);
@@ -142,9 +149,4 @@ public class ApplicationServiceImpl implements ApplicationService {
         return fileStorageService.load(fileName);
     }
 
-    @Override
-    public void adminApproval(Long applicationId) {
-        var application = repository.getById(applicationId);
-
-    }
 }
