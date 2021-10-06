@@ -13,6 +13,7 @@ import tj.abad.duobtms.mapper.ApplicationMapper;
 import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
 import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
 import tj.abad.duobtms.response.OutcomeApplicationResponse;
+import tj.abad.duobtms.response.OutcomeApplicationTransferWarehouseResponse;
 import tj.abad.duobtms.service.MoneyTransactionService;
 import tj.abad.duobtms.utils.SessionUtils;
 
@@ -115,6 +116,34 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
         } else {
             throw new IllegalArgumentException("Choose correct application type");
         }
+    }
+
+    @Override
+    public OutcomeApplicationTransferWarehouseResponse outcomeTransferWarehouse(Long applicationId) {
+        return null;
+//        var application = applicationRepository.findById(applicationId)
+//                .orElseThrow(() -> new EntityNotFoundException("Entity with this" + applicationId + "not found!"));
+//        checkRepeatAttempt(application.getStatus(), applicationId);
+//        var currentUser = SessionUtils.currentEmployee();
+//        var employeeWarehouse = warehouseRepository.findByEmployee(currentUser.getId());
+//        if (application.getApplicationType().equals(ApplicationType.OUTCOME_BY_ARTICLE)) {
+//            var incomeTransaction = MoneyTransaction.moneyTransactionBuilder()
+//                    .application(application)
+//                    .warehouse(employeeWarehouse)
+//                    .createdBy(currentUser)
+//                    .moneyUnit(application.getMoneyUnit())
+//                    .amount(application.getAmount())
+//                    .moneyUnit(application.getMoneyUnit())
+//                    .type(TransactionType.OUTCOME_BY_ARTICLE)
+//                    .build();
+//            outcomeFromWarehouse(application.getMoneyUnit(), employeeWarehouse, application.getAmount());
+//            application.setStatus(Status.PAID);
+//            warehouseRepository.save(employeeWarehouse);
+//            repository.save(incomeTransaction);
+//            return applicationMapper.toResponseOutcome(applicationRepository.save(application));
+//        } else {
+//            throw new IllegalArgumentException("Choose correct application type");
+//        }
     }
 
     private void incomeToWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {

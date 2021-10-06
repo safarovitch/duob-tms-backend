@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
 import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
 import tj.abad.duobtms.response.OutcomeApplicationResponse;
+import tj.abad.duobtms.response.OutcomeApplicationTransferWarehouseResponse;
 import tj.abad.duobtms.service.MoneyTransactionService;
 
 @RestController
@@ -31,4 +32,8 @@ public class MoneyTransactionController {
     public ResponseEntity<OutcomeApplicationResponse> outcomeByArticle(@PathVariable Long applicationId) {
         return ResponseEntity.ok(service.outcomeByArticle(applicationId));
     }
+//    @GetMapping("transfer-to-warehouse/{applicationId}")
+//    public ResponseEntity<OutcomeApplicationTransferWarehouseResponse> outcomeByArticle(@PathVariable Long applicationId) {
+//        return ResponseEntity.ok(service.outcomeTransferWarehouse(applicationId));
+//    }
 }

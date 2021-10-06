@@ -3,6 +3,7 @@ package tj.abad.duobtms.service;
 import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
 import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
 import tj.abad.duobtms.response.OutcomeApplicationResponse;
+import tj.abad.duobtms.response.OutcomeApplicationTransferWarehouseResponse;
 
 public interface MoneyTransactionService {
 
@@ -11,4 +12,5 @@ public interface MoneyTransactionService {
     IncomeApplicationArticleResponse incomeByArticle(Long applicationId);
 
     OutcomeApplicationResponse outcomeByArticle(Long applicationId);
+    OutcomeApplicationTransferWarehouseResponse outcomeTransferWarehouse(Long applicationId);
 }
