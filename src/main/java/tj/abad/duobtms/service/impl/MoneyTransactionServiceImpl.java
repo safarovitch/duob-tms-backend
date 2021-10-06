@@ -4,10 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tj.abad.duobtms.database.model.*;
-import tj.abad.duobtms.database.repository.ApplicationRepository;
-import tj.abad.duobtms.database.repository.ClientRepository;
-import tj.abad.duobtms.database.repository.MoneyTransactionRepository;
-import tj.abad.duobtms.database.repository.WarehouseRepository;
+import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.exception.EntityNotFoundException;
 import tj.abad.duobtms.mapper.ApplicationMapper;
 import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
@@ -27,6 +24,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     private final ClientRepository clientRepository;
     private final MoneyTransactionRepository repository;
     private final WarehouseRepository warehouseRepository;
+    private final EmployeeRepository employeeRepository;
     private final ApplicationMapper applicationMapper;
 
     @Override
@@ -121,29 +119,33 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     @Override
     public OutcomeApplicationTransferWarehouseResponse outcomeTransferWarehouse(Long applicationId) {
         return null;
-//        var application = applicationRepository.findById(applicationId)
-//                .orElseThrow(() -> new EntityNotFoundException("Entity with this" + applicationId + "not found!"));
-//        checkRepeatAttempt(application.getStatus(), applicationId);
-//        var currentUser = SessionUtils.currentEmployee();
-//        var employeeWarehouse = warehouseRepository.findByEmployee(currentUser.getId());
-//        if (application.getApplicationType().equals(ApplicationType.OUTCOME_BY_ARTICLE)) {
-//            var incomeTransaction = MoneyTransaction.moneyTransactionBuilder()
-//                    .application(application)
-//                    .warehouse(employeeWarehouse)
-//                    .createdBy(currentUser)
-//                    .moneyUnit(application.getMoneyUnit())
-//                    .amount(application.getAmount())
-//                    .moneyUnit(application.getMoneyUnit())
-//                    .type(TransactionType.OUTCOME_BY_ARTICLE)
-//                    .build();
-//            outcomeFromWarehouse(application.getMoneyUnit(), employeeWarehouse, application.getAmount());
-//            application.setStatus(Status.PAID);
-//            warehouseRepository.save(employeeWarehouse);
-//            repository.save(incomeTransaction);
-//            return applicationMapper.toResponseOutcome(applicationRepository.save(application));
-//        } else {
-//            throw new IllegalArgumentException("Choose correct application type");
-//        }
+        var application = applicationRepository.findById(applicationId)
+                .orElseThrow(() -> new EntityNotFoundException("Entity with this" + applicationId + "not found!"));
+        var toWarehouse = application.getToWarehouse();
+        var currentUser = SessionUtils.currentEmployee();
+        if (employeeRepository.existsByWarehouseIdAndId(toWarehouse.getId(), currentUser.getId())) {
+            throw new IllegalArgumentException("Current user isn't belong to this warehouse "+toWarehouse.getId());
+        }
+        checkRepeatAttempt(application.getStatus(), applicationId);
+        var employeeWarehouse = warehouseRepository.findByEmployee(currentUser.getId());
+        if (application.getApplicationType().equals(ApplicationType.OUTCOME_BY_ARTICLE)) {
+            var incomeTransaction = MoneyTransaction.moneyTransactionBuilder()
+                    .application(application)
+                    .warehouse(employeeWarehouse)
+                    .createdBy(currentUser)
+                    .moneyUnit(application.getMoneyUnit())
+                    .amount(application.getAmount())
+                    .moneyUnit(application.getMoneyUnit())
+                    .type(TransactionType.OUTCOME_BY_ARTICLE)
+                    .build();
+            outcomeFromWarehouse(application.getMoneyUnit(), employeeWarehouse, application.getAmount());
+            application.setStatus(Status.PAID);
+            warehouseRepository.save(employeeWarehouse);
+            repository.save(incomeTransaction);
+            return applicationMapper.toResponseOutcome(applicationRepository.save(application));
+        } else {
+            throw new IllegalArgumentException("Choose correct application type");
+        }
     }
 
     private void incomeToWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
@@ -199,6 +201,12 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     private void checkRepeatAttempt(Status status, Long applicationId) {
         if (status.equals(Status.PAID)) {
             throw new IllegalArgumentException("Application with this " + applicationId + " already accepted");
+        }
+    }
+
+    private void checkCashier(Employee currentUser, Employee cashier) {
+        if (currentUser.equals(cashier)) {
+            throw new IllegalArgumentException("Current user don't done this operation");
         }
     }
 }

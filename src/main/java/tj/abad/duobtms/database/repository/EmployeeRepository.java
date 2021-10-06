@@ -14,4 +14,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long>, JpaSp
 
     @Query(value = "select distinct e from Employee e join fetch e.roles r where e.warehouse.id = :warehouseId and r.name = :roleName")
     Optional<Employee> findFirstByWarehouseIdAndRolesContains(@Param("warehouseId") Long warehouseId, @Param("roleName") String roleName);
+
+    boolean existsByWarehouseIdAndId(Long warehouseId, Long id);
+
 }
