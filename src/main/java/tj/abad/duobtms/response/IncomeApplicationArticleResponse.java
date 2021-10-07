@@ -6,6 +6,7 @@ import lombok.Data;
 import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.Status;
 import tj.abad.duobtms.dto.ArticleDto;
+import tj.abad.duobtms.dto.EmployeeOptionDto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -17,29 +18,31 @@ public class IncomeApplicationArticleResponse {
     private LocalDateTime createdDate;
     @JsonFormat(pattern = "dd.MM.yyyy")
     private LocalDateTime updatedDate;
-    private String casherName;
-    private String employeeName;
+    private String cashierName;
+    private EmployeeOptionDto createdBy;
     private ArticleDto article;
     private BigDecimal amount;
     private MoneyUnit moneyUnit;
     private String images;
     private Status status;
+    private boolean adminApproval;
     private String description;
 
     @Builder(builderMethodName = "incomeApplicationArticleResponseBuilder")
-    public IncomeApplicationArticleResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String casherName,
-                                            String employeeName, ArticleDto article, BigDecimal amount, MoneyUnit moneyUnit,
-                                            String images, Status status, String description) {
+    public IncomeApplicationArticleResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String cashierName,
+                                            EmployeeOptionDto createdBy, ArticleDto article, BigDecimal amount, MoneyUnit moneyUnit,
+                                            String images, Status status, boolean adminApproval, String description) {
         this.id = id;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
-        this.casherName = casherName;
-        this.employeeName = employeeName;
+        this.cashierName = cashierName;
+        this.createdBy = createdBy;
         this.article = article;
         this.amount = amount;
         this.moneyUnit = moneyUnit;
         this.images = images;
         this.status = status;
+        this.adminApproval = adminApproval;
         this.description = description;
     }
 }

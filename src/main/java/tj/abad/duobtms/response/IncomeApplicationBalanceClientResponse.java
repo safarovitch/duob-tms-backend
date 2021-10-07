@@ -7,6 +7,7 @@ import lombok.EqualsAndHashCode;
 import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.Status;
 import tj.abad.duobtms.dto.ClientOptionDto;
+import tj.abad.duobtms.dto.EmployeeOptionDto;
 import tj.abad.duobtms.request.ActionType;
 
 import java.math.BigDecimal;
@@ -21,7 +22,8 @@ public class IncomeApplicationBalanceClientResponse {
     private LocalDateTime createdDate;
     @JsonFormat(pattern = "dd.MM.yyyy")
     private LocalDateTime updatedDate;
-    private String casherName;
+    private EmployeeOptionDto createdBy;
+    private String cashierName;
     private ClientOptionDto client;
     private String employeeName;
     private BigDecimal amount;
@@ -31,18 +33,20 @@ public class IncomeApplicationBalanceClientResponse {
     private String images;
     private Status status;
     private ActionType actionType;
+    private boolean adminApproval;
     private String description;
 
     @Builder(builderMethodName = "incomeApplicationResponseBuilder")
     public IncomeApplicationBalanceClientResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate,
-                                                  String casherName, ClientOptionDto client, String employeeName,
+                                                  EmployeeOptionDto createdBy, String cashierName, ClientOptionDto client, String employeeName,
                                                   BigDecimal amount, MoneyUnit moneyUnit, BigDecimal currency,
                                                   BigDecimal totalUSD, String images, Status status, ActionType actionType,
-                                                  String description) {
+                                                  boolean adminApproval, String description) {
         this.id = id;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
-        this.casherName = casherName;
+        this.createdBy = createdBy;
+        this.cashierName = cashierName;
         this.client = client;
         this.employeeName = employeeName;
         this.amount = amount;
@@ -52,6 +56,7 @@ public class IncomeApplicationBalanceClientResponse {
         this.images = images;
         this.status = status;
         this.actionType = actionType;
+        this.adminApproval = adminApproval;
         this.description = description;
     }
 }

@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.Status;
+import tj.abad.duobtms.dto.EmployeeOptionDto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -16,25 +17,27 @@ public class OutcomeApplicationResponse {
     private LocalDateTime createdDate;
     @JsonFormat(pattern = "dd.MM.yyyy")
     private LocalDateTime updatedDate;
-    private String casherName;
-    private String employeeName;
-    private String createdBy;
+    private String cashierName;
+    private EmployeeOptionDto employee;
+    private EmployeeOptionDto createdBy;
     private String articleName;
     private BigDecimal amount;
     private MoneyUnit moneyUnit;
     private String images;
     private String description;
     private Status status;
+    private boolean adminApproval;
+
 
     @Builder(builderMethodName = "outcomeApplicationResponseBuilder")
-    public OutcomeApplicationResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String casherName,
-                                      String employeeName, String createdBy, String articleName, BigDecimal amount, MoneyUnit moneyUnit,
-                                      String images, String description, Status status) {
+    public OutcomeApplicationResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String cashierName,
+                                      EmployeeOptionDto employee, EmployeeOptionDto createdBy, String articleName, BigDecimal amount, MoneyUnit moneyUnit,
+                                      String images, String description, Status status, boolean adminApproval) {
         this.id = id;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
-        this.casherName = casherName;
-        this.employeeName = employeeName;
+        this.cashierName = cashierName;
+        this.employee = employee;
         this.createdBy = createdBy;
         this.articleName = articleName;
         this.amount = amount;
@@ -42,5 +45,6 @@ public class OutcomeApplicationResponse {
         this.images = images;
         this.description = description;
         this.status = status;
+        this.adminApproval = adminApproval;
     }
 }

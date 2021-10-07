@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.Status;
+import tj.abad.duobtms.dto.EmployeeOptionDto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -16,9 +17,9 @@ public class OutcomeApplicationTransferWarehouseResponse {
     private LocalDateTime createdDate;
     @JsonFormat(pattern = "dd.MM.yyyy")
     private LocalDateTime updatedDate;
-    private String fromCasherName;
-    private String toCasherName;
-    private String createdBy;
+    private String fromCashierName;
+    private String toCashierName;
+    private EmployeeOptionDto createdBy;
     private BigDecimal amount;
     private BigDecimal fromWarehouseName;
     private BigDecimal toWarehouseName;
@@ -26,17 +27,19 @@ public class OutcomeApplicationTransferWarehouseResponse {
     private String images;
     private String description;
     private Status status;
+    private boolean adminApproval;
+
 
     @Builder(builderMethodName = "outcomeApplicationTransferWarehouseResponseBuilder")
     public OutcomeApplicationTransferWarehouseResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate,
-                                                       String fromCasherName, String toCasherName, String createdBy,
+                                                       String fromCashierName, String toCashierName, EmployeeOptionDto createdBy,
                                                        BigDecimal amount, BigDecimal fromWarehouseName, BigDecimal toWarehouseName,
-                                                       MoneyUnit moneyUnit, String images, String description, Status status) {
+                                                       MoneyUnit moneyUnit, String images, String description, Status status, boolean adminApproval) {
         this.id = id;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
-        this.fromCasherName = fromCasherName;
-        this.toCasherName = toCasherName;
+        this.fromCashierName = fromCashierName;
+        this.toCashierName = toCashierName;
         this.createdBy = createdBy;
         this.amount = amount;
         this.fromWarehouseName = fromWarehouseName;
@@ -45,5 +48,6 @@ public class OutcomeApplicationTransferWarehouseResponse {
         this.images = images;
         this.description = description;
         this.status = status;
+        this.adminApproval = adminApproval;
     }
 }

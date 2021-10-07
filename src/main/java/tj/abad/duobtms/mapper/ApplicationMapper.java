@@ -96,33 +96,39 @@ public abstract class ApplicationMapper {
     @Mappings({
             @Mapping(target = "client.id", source = "client.id"),
             @Mapping(target = "client.name", source = "client.name"),
-            @Mapping(target = "employeeName", source = "createdBy.name"),
+            @Mapping(target = "createdBy.id", source = "createdBy.id"),
+            @Mapping(target = "createdBy.name", source = "createdBy.name"),
             @Mapping(target = "actionType", source = "applicationType"),
-            @Mapping(target = "casherName", expression = "java(getCasherName(application))")
+            @Mapping(target = "cashierName", expression = "java(getCashierName(application))")
 
     })
     public abstract IncomeApplicationBalanceClientResponse toResponseBalanceClient(Application application);
 
     @Mappings({
-            @Mapping(target = "employeeName", source = "createdBy.name"),
+            @Mapping(target = "createdBy.id", source = "createdBy.id"),
+            @Mapping(target = "createdBy.name", source = "createdBy.name"),
             @Mapping(target = "article.id", source = "article.id"),
             @Mapping(target = "article.name", source = "article.name"),
-            @Mapping(target = "casherName", expression = "java(getCasherName(application))")
+            @Mapping(target = "cashierName", expression = "java(getCashierName(application))")
     })
     public abstract IncomeApplicationArticleResponse toResponseArticle(Application application);
 
     @Mappings({
-            @Mapping(target = "employeeName", source = "employee.name"),
-            @Mapping(target = "createdBy", source = "createdBy.name"),
+            @Mapping(target = "employee.id", source = "employee.id"),
+            @Mapping(target = "employee.name", source = "employee.name"),
+            @Mapping(target = "createdBy.id", source = "createdBy.id"),
+            @Mapping(target = "createdBy.name", source = "createdBy.name"),
             @Mapping(target = "articleName", source = "article.name"),
-            @Mapping(target = "casherName", expression = "java(getCasherName(application))")
+            @Mapping(target = "cashierName", expression = "java(getCashierName(application))")
     })
     public abstract OutcomeApplicationResponse toResponseOutcome(Application application);
 
     @Mappings({
             @Mapping(target = "toWarehouseName", source = "toWarehouse.name"),
-            @Mapping(target = "createdBy", source = "createdBy.name"),
-            @Mapping(target = "toCasherName", expression = "java(getCasherName(application))")
+            @Mapping(target = "createdBy.id", source = "createdBy.id"),
+            @Mapping(target = "createdBy.name", source = "createdBy.name"),
+            @Mapping(target = "toCashierName", expression = "java(getCashierName(application))"),
+            @Mapping(target = "fromCashierName", expression = "java(getCashierName2(application))")
     })
     public abstract OutcomeApplicationTransferWarehouseResponse toResponseOutcomeTransferWarehouse(Application application);
 
@@ -142,7 +148,11 @@ public abstract class ApplicationMapper {
     })
     public abstract ActionType applicationTypeToActionType(ApplicationType applicationType);
 
-    public String getCasherName(Application source) {
-        return source != null ? source.getCreatedBy().getName() : null;
+    public String getCashierName(Application source) {
+        return source.getMoneyTransaction() != null ? source.getMoneyTransaction().getCreatedBy().getName() : null;
+    }
+
+    public String getCashierName2(Application source) {
+        return source.getMoneyOnRoad() != null ? source.getMoneyOnRoad().getCreatedBy().getName() : null;
     }
 }
