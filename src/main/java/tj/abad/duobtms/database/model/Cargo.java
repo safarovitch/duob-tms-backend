@@ -26,14 +26,26 @@ public class Cargo {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "income_cargo_id")
     private IncomeCargo incomeCargo;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "warehouse_id")
+    private Warehouse warehouse;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "road_id")
+    private Road road;
+    @Column(columnDefinition = "text")
+    private String description;
 
     @Builder(builderMethodName = "cargoBuilder")
-    public Cargo(Long id, String syncId, String barcode, Long syncDate, IncomeCargo incomeCargo) {
+    public Cargo(Long id, String syncId, String barcode, Long syncDate, IncomeCargo incomeCargo, Warehouse warehouse,
+                 Road road, String description) {
         this.id = id;
         this.syncId = syncId;
         this.barcode = barcode;
         this.syncDate = syncDate;
         this.incomeCargo = incomeCargo;
+        this.warehouse = warehouse;
+        this.road = road;
+        this.description = description;
     }
 
     @Override

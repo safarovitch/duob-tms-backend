@@ -1,12 +1,11 @@
 package tj.abad.duobtms.mapper;
 
-import org.mapstruct.InjectionStrategy;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.Mappings;
+import org.mapstruct.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import tj.abad.duobtms.database.model.Cargo;
 import tj.abad.duobtms.database.model.IncomeCargo;
+import tj.abad.duobtms.database.model.Road;
+import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.dto.CargoDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
@@ -43,6 +42,8 @@ public abstract class IncomeCargoMapper {
     protected CargoTypeRepository cargoTypeRepository;
     @Autowired
     protected TariffRepository tariffRepository;
+    @Autowired
+    protected RoadRepository roadRepository;
 
     @Mappings({
             @Mapping(target = "createdBy", expression = "java(employeeRepository.getOne(source.getCreatedBy()))"),
@@ -66,10 +67,34 @@ public abstract class IncomeCargoMapper {
 
     public abstract List<CargoDto> toCargoDtos(List<Cargo> cargos);
 
-    @Mapping(ignore = true, target = "id")
-    @Mapping(target = "syncId", source = "id")
+    @Mappings({
+            @Mapping(ignore = true, target = "id"),
+            @Mapping(target = "syncId", source = "id"),
+            @Mapping(target = "warehouse", expression = "java(getWarehouse(cargoDto.getWarehouseId()))"),
+            @Mapping(target = "road", expression = "java(getRoad(cargoDto.getRoadId()))")
+    })
     public abstract Cargo cargoDtoToCargo(CargoDto cargoDto);
 
-    @Mapping(target = "id", source = "syncId")
+    @Mappings({
+            @Mapping(target = "id", source = "syncId"),
+            @Mapping(target = "warehouseId", source = "warehouse.id"),
+            @Mapping(target = "roadId", source = "road.id")
+    })
     public abstract CargoDto cargoToCargoDto(Cargo cargo);
+
+    @Mappings({
+            @Mapping(ignore = true, target = "id"),
+            @Mapping(target = "syncId", source = "id"),
+            @Mapping(target = "warehouse", expression = "java(getWarehouse(cargoDto.getWarehouseId()))"),
+            @Mapping(target = "road", expression = "java(getRoad(cargoDto.getRoadId()))")
+    })
+    public abstract Cargo applyCargo(CargoDto cargoDto, @MappingTarget Cargo cargo);
+
+    protected Warehouse getWarehouse(Long warehouseId) {
+        return (warehouseId != null) ? warehouseRepository.getById(warehouseId) : null;
+    }
+
+    protected Road getRoad(Long roadId) {
+        return (roadId != null) ? roadRepository.getById(roadId) : null;
+    }
 }

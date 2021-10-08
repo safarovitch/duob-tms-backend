@@ -1,78 +1,31 @@
 package tj.abad.duobtms.sync.projection;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.util.Date;
 
 public interface RoadSyncProjection {
+    Long getId();
 
-    @Value("#{target?.truck.id ?: null}")
-    Long getTruckId();
+    @Value("#{target?.truck.number ?: null}")
+    String getTruckNumber();
 
-    @Value("#{target?.driver.id ?: null}")
-    Long getDriverId();
+    @Value("#{target?.truck.trailer.number ?: null}")
+    String getTrailerNumber();
 
-    boolean isPrivateTruck();
-
-    boolean isWithTrailer();
+    @Value("#{target?.driver.name ?: null}")
+    String getDriverNumber();
 
     boolean isStatus();
 
+    @JsonFormat(pattern = "dd.MM.yyyy")
     Date getDepartureDate();
 
+    @JsonFormat(pattern = "dd.MM.yyyy")
     Date getArrivalDate();
 
     String getRoad();
 
     String getDescription();
-
-    Double getRefuelingOnWay();
-
-    Double getRefuelingOnBase();
-
-    Double getSpeedometerBefore();
-
-    Double getSpeedometerAfter();
-
-    Double getTotalKmDeparture();
-
-    Double getTotalKmArrival();
-
-    Double getKmDepartureWithCargo();
-
-    Double getKmArrivalWithCargo();
-
-    Double getArrivalCargoWeight();
-
-    Double getDepartureCargoWeight();
-
-    Double getArrivalTrailerCargoWeight();
-
-    Double getDepartureTrailerCargoWeight();
-
-    Double getContractPriceUsd();
-
-    Double getContractPriceTjs();
-
-    Double getDriverPriceUsd();
-
-    Double getDriverPriceTjs();
-
-    Double getRoadCostsUsd();
-
-    Double getRoadCostsTjs();
-
-    Double getRoadPriceUsd();
-
-    Double getRoadPriceTjs();
-
-    Double getRetentionUsd();
-
-    Double getRetentionTjs();
-
-    Double getFuelBalanceBeforeDeparture();
-
-    Double getAdditionalFuelOutcome();
-
-
 }

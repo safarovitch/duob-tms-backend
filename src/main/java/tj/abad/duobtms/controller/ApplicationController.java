@@ -138,9 +138,9 @@ public class ApplicationController {
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"$name\"")
                 .body(file);
     }
-    @PutMapping("admin-approval")
-    public ResponseEntity adminApproval(Long applicationId) {
-        service.adminApproval(applicationId);
+    @PutMapping("{id}/admin-approval")
+    public ResponseEntity adminApproval(@PathVariable Long id) {
+        service.adminApproval(id);
         return ResponseEntity.accepted().build();
     }
 }

@@ -124,7 +124,8 @@ public abstract class ApplicationMapper {
     public abstract OutcomeApplicationResponse toResponseOutcome(Application application);
 
     @Mappings({
-            @Mapping(target = "toWarehouseName", source = "toWarehouse.name"),
+            @Mapping(target = "toWarehouse.id", source = "toWarehouse.id"),
+            @Mapping(target = "toWarehouse.name", source = "toWarehouse.name"),
             @Mapping(target = "createdBy.id", source = "createdBy.id"),
             @Mapping(target = "createdBy.name", source = "createdBy.name"),
             @Mapping(target = "toCashierName", expression = "java(getCashierName(application))"),

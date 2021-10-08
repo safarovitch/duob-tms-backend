@@ -6,6 +6,7 @@ import lombok.Data;
 import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.Status;
 import tj.abad.duobtms.dto.EmployeeOptionDto;
+import tj.abad.duobtms.dto.WarehouseOptionDto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -21,19 +22,17 @@ public class OutcomeApplicationTransferWarehouseResponse {
     private String toCashierName;
     private EmployeeOptionDto createdBy;
     private BigDecimal amount;
-    private BigDecimal fromWarehouseName;
-    private BigDecimal toWarehouseName;
+    private WarehouseOptionDto toWarehouse;
     private MoneyUnit moneyUnit;
     private String images;
     private String description;
     private Status status;
     private boolean adminApproval;
 
-
     @Builder(builderMethodName = "outcomeApplicationTransferWarehouseResponseBuilder")
     public OutcomeApplicationTransferWarehouseResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate,
                                                        String fromCashierName, String toCashierName, EmployeeOptionDto createdBy,
-                                                       BigDecimal amount, BigDecimal fromWarehouseName, BigDecimal toWarehouseName,
+                                                       BigDecimal amount, WarehouseOptionDto toWarehouse,
                                                        MoneyUnit moneyUnit, String images, String description, Status status, boolean adminApproval) {
         this.id = id;
         this.createdDate = createdDate;
@@ -42,8 +41,7 @@ public class OutcomeApplicationTransferWarehouseResponse {
         this.toCashierName = toCashierName;
         this.createdBy = createdBy;
         this.amount = amount;
-        this.fromWarehouseName = fromWarehouseName;
-        this.toWarehouseName = toWarehouseName;
+        this.toWarehouse = toWarehouse;
         this.moneyUnit = moneyUnit;
         this.images = images;
         this.description = description;
