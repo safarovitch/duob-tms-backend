@@ -7,6 +7,12 @@ public interface CargoProjection {
     String getId();
 
     String getBarcode();
+    @Value("#{target.road != null ? target.road.id : 0.0}")
+    Long getRoadId();
+    @Value("#{target.warehouse != null ? target.warehouse.id : 0.0}")
+    Long getWarehouseId();
+
+    String getDescription();
 
     Long getSyncDate();
     @Value("#{target.incomeCargo.syncId}")
