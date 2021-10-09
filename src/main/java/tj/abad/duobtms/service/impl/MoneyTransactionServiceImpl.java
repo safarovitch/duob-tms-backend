@@ -133,7 +133,8 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
             outcomeFromWarehouse(application.getMoneyUnit(), warehouse, application.getAmount());
             warehouseRepository.save(warehouse);
             moneyOnRoadRepository.save(outcomeTransaction);
-            return applicationMapper.toResponseOutcomeTransferWarehouse(application);
+            application.setStatus(Status.ON_ROAD);
+            return applicationMapper.toResponseOutcomeTransferWarehouse(applicationRepository.save(application));
         } else {
             throw new IllegalArgumentException("Choose correct application type");
         }
@@ -146,7 +147,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
         var toWarehouse = application.getToWarehouse();
         var currentUser = SessionUtils.currentEmployee();
         if (!employeeRepository.existsByWarehouseIdAndId(toWarehouse.getId(), currentUser.getId())) {
-            throw new IllegalArgumentException("Current user isn't belong to this warehouse "+toWarehouse.getId());
+            throw new IllegalArgumentException("Current user isn't belong to this warehouse " + toWarehouse.getId());
         }
         checkRepeatAttempt(application.getStatus(), applicationId);
         var moneyOnRoad = moneyOnRoadRepository.findByApplicationId(applicationId)
@@ -172,7 +173,14 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
         }
     }
 
-
+    @Override
+    public boolean checkUserBelongWarehouse(Long applicationId) {
+        var application = applicationRepository.findById(applicationId)
+                .orElseThrow(() -> new EntityNotFoundException("Entity with this " + applicationId + " not found!"));
+        var toWarehouse = application.getToWarehouse();
+        var currentUser = SessionUtils.currentEmployee();
+        return employeeRepository.existsByWarehouseIdAndId(toWarehouse.getId(), currentUser.getId());
+    }
 
     private void incomeToWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
         switch (moneyUnit) {
@@ -229,8 +237,9 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
             throw new IllegalArgumentException("Application with this " + applicationId + " already accepted");
         }
     }
+
     private void checkRepeatAttempt(Application application, Long applicationId) {
-        if (application.getMoneyOnRoad()==null) {
+        if (application.getMoneyOnRoad() != null) {
             throw new IllegalArgumentException("Application with this " + applicationId + " already accepted");
         }
     }

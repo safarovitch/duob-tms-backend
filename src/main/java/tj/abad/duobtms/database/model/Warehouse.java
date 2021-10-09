@@ -42,6 +42,9 @@ public class Warehouse extends AbstractEntity {
     @OneToMany(mappedBy = "warehouse")
     private List<Employee> employees = new ArrayList<>();
 
+    @OneToMany(mappedBy = "inWarehouse")
+    private List<Application> applications = new ArrayList<>();
+
     @OneToMany(mappedBy = "warehouse")
     private List<IncomeCargo> incomeCargos = new ArrayList<>();
 

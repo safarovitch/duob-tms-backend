@@ -1,5 +1,5 @@
 package tj.abad.duobtms.database.model;
 
 public enum Status {
-    WAITING, PAID
+    WAITING, ON_ROAD, PAID
 }

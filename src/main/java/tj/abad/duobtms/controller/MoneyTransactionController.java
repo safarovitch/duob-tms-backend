@@ -32,14 +32,13 @@ public class MoneyTransactionController {
     public ResponseEntity<OutcomeApplicationResponse> outcomeByArticle(@PathVariable Long applicationId) {
         return ResponseEntity.ok(service.outcomeByArticle(applicationId));
     }
+
     @GetMapping("transfer-to-warehouse/{applicationId}")
     public ResponseEntity<OutcomeApplicationTransferWarehouseResponse> transferMoneyToWarehouse(@PathVariable Long applicationId) {
-        return ResponseEntity.ok(service.incomeTransferWarehouse(applicationId));
+        if (service.checkUserBelongWarehouse(applicationId)){
+            return ResponseEntity.ok(service.incomeTransferWarehouse(applicationId));
+        }else{
+            return ResponseEntity.ok(service.outcomeTransferToMoneyOnRoad(applicationId));
+        }
     }
-
-    @GetMapping("transfer-from-warehouse/{applicationId}")
-    public ResponseEntity<OutcomeApplicationTransferWarehouseResponse> transferMoneyFromWarehouse(@PathVariable Long applicationId) {
-        return ResponseEntity.ok(service.outcomeTransferToMoneyOnRoad(applicationId));
-    }
-
 }

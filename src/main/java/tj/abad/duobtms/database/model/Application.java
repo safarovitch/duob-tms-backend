@@ -18,6 +18,9 @@ import java.util.Objects;
 @Entity
 @Table(name = "applications")
 public class Application extends AbstractEntity {
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "in_warehouse")
+    private Warehouse inWarehouse;
     @Fetch(FetchMode.JOIN)
     @OneToOne(fetch = FetchType.LAZY, mappedBy = "application")
     private MoneyTransaction moneyTransaction;
@@ -56,12 +59,13 @@ public class Application extends AbstractEntity {
     private String description;
 
     @Builder(builderMethodName = "incomeApplicationBuilder")
-    public Application(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
+    public Application(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Warehouse inWarehouse,
                        MoneyTransaction moneyTransaction, MoneyOnRoad moneyOnRoad, Employee createdBy, Employee employee, Client client,
                        Article article,Warehouse toWarehouse, BigDecimal amount, MoneyUnit moneyUnit, BigDecimal currency,
                        BigDecimal totalUSD, String images, ApplicationType applicationType,
                        Status status, boolean adminApproval, String description) {
         super(id, deleted, createdDate, updatedDate);
+        this.inWarehouse = inWarehouse;
         this.moneyTransaction = moneyTransaction;
         this.moneyOnRoad = moneyOnRoad;
         this.createdBy = createdBy;

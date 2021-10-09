@@ -5,6 +5,8 @@ import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -19,6 +21,7 @@ public class GetAllRequestParams {
     private String endDate;
     private String search = "";
     private List<Long> rolesId = List.of();
+    private Map<String, Object> extraParams = new HashMap();
 
     public PageRequest page() {
         return PageRequest.of(page - 1, size, sort());

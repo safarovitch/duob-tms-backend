@@ -8,14 +8,14 @@ import java.util.Date;
 public interface RoadSyncProjection {
     Long getId();
 
-    @Value("#{target?.truck.number ?: null}")
+    @Value("#{target?.truck.number ?: ''}")
     String getTruckNumber();
 
-    @Value("#{target?.truck.trailer.number ?: null}")
+    @Value("#{target?.truck.trailer.number ?: ''}")
     String getTrailerNumber();
 
-    @Value("#{target?.driver.name ?: null}")
-    String getDriverNumber();
+    @Value("#{target?.driver.name ?: ''}")
+    String getDriverName();
 
     boolean isStatus();
 
