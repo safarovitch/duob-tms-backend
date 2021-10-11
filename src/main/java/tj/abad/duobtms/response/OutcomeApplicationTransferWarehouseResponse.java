@@ -18,7 +18,7 @@ public class OutcomeApplicationTransferWarehouseResponse {
     private LocalDateTime createdDate;
     @JsonFormat(pattern = "dd.MM.yyyy")
     private LocalDateTime updatedDate;
-    private String fromCashierName;
+    private EmployeeOptionDto fromCashier;
     private String toCashierName;
     private EmployeeOptionDto createdBy;
     private BigDecimal amount;
@@ -31,13 +31,13 @@ public class OutcomeApplicationTransferWarehouseResponse {
 
     @Builder(builderMethodName = "outcomeApplicationTransferWarehouseResponseBuilder")
     public OutcomeApplicationTransferWarehouseResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate,
-                                                       String fromCashierName, String toCashierName, EmployeeOptionDto createdBy,
+                                                       EmployeeOptionDto fromCashier, String toCashierName, EmployeeOptionDto createdBy,
                                                        BigDecimal amount, WarehouseOptionDto toWarehouse,
                                                        MoneyUnit moneyUnit, String images, String description, Status status, boolean adminApproval) {
         this.id = id;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
-        this.fromCashierName = fromCashierName;
+        this.fromCashier = fromCashier;
         this.toCashierName = toCashierName;
         this.createdBy = createdBy;
         this.amount = amount;

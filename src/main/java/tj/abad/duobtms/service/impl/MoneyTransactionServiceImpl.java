@@ -132,8 +132,8 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
                     .build();
             outcomeFromWarehouse(application.getMoneyUnit(), warehouse, application.getAmount());
             warehouseRepository.save(warehouse);
-            moneyOnRoadRepository.save(outcomeTransaction);
             application.setStatus(Status.ON_ROAD);
+            application.setMoneyOnRoad(outcomeTransaction);
             return applicationMapper.toResponseOutcomeTransferWarehouse(applicationRepository.save(application));
         } else {
             throw new IllegalArgumentException("Choose correct application type");

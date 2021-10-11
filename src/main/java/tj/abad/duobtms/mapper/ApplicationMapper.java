@@ -8,6 +8,7 @@ import tj.abad.duobtms.database.repository.ArticleRepository;
 import tj.abad.duobtms.database.repository.ClientRepository;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
+import tj.abad.duobtms.dto.EmployeeOptionDto;
 import tj.abad.duobtms.request.*;
 import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
 import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
@@ -129,7 +130,7 @@ public abstract class ApplicationMapper {
             @Mapping(target = "createdBy.id", source = "createdBy.id"),
             @Mapping(target = "createdBy.name", source = "createdBy.name"),
             @Mapping(target = "toCashierName", expression = "java(getCashierName(application))"),
-            @Mapping(target = "fromCashierName", expression = "java(getCashierName2(application))")
+            @Mapping(target = "fromCashier", expression = "java(getCashierNameFromMoneyOnRoad(application))")
     })
     public abstract OutcomeApplicationTransferWarehouseResponse toResponseOutcomeTransferWarehouse(Application application);
 
@@ -153,7 +154,14 @@ public abstract class ApplicationMapper {
         return source.getMoneyTransaction() != null ? source.getMoneyTransaction().getCreatedBy().getName() : null;
     }
 
-    public String getCashierName2(Application source) {
-        return source.getMoneyOnRoad() != null ? source.getMoneyOnRoad().getCreatedBy().getName() : null;
+    public EmployeeOptionDto getCashierNameFromMoneyOnRoad(Application source) {
+        var moneyOnRoad = source.getMoneyOnRoad();
+        if (moneyOnRoad != null) {
+            return EmployeeOptionDto.builder()
+                    .id(moneyOnRoad.getCreatedBy().getId())
+                    .name(moneyOnRoad.getCreatedBy().getName())
+                    .build();
+        }
+        return null;
     }
 }
