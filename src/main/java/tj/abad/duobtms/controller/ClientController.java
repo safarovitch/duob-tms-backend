@@ -13,6 +13,7 @@ import tj.abad.duobtms.dto.ClientDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.ChangePasswordRequest;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.ClientCargosProjection;
 import tj.abad.duobtms.response.ImageResponse;
 import tj.abad.duobtms.security.UserDetailsAdapter;
 import tj.abad.duobtms.service.ClientService;
@@ -89,5 +90,10 @@ public class ClientController {
     @GetMapping("{id}")
     public ResponseEntity<ClientDto> getById(@PathVariable Long id) {
         return ResponseEntity.ok(clientService.getById(id));
+    }
+
+    @GetMapping("income-cargos")
+    public ResponseEntity<List<ClientCargosProjection>> getAllIncomeCargos() {
+        return ResponseEntity.ok(clientService.getAllIncomeCargos());
     }
 }

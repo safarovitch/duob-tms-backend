@@ -6,6 +6,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.projection.ClientOptionProjection;
 import tj.abad.duobtms.database.repository.ClientRepository;
+import tj.abad.duobtms.database.repository.IncomeCargoRepository;
 import tj.abad.duobtms.database.repository.RoleRepository;
 import tj.abad.duobtms.database.repository.UserRepository;
 import tj.abad.duobtms.database.specification.ClientSpecification;
@@ -13,7 +14,9 @@ import tj.abad.duobtms.dto.ClientDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.ClientMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.ClientCargosProjection;
 import tj.abad.duobtms.service.ClientService;
+import tj.abad.duobtms.utils.SessionUtils;
 
 import java.util.List;
 import java.util.Set;
@@ -26,6 +29,7 @@ public class ClientServiceImpl implements ClientService {
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
     private final RoleRepository roleRepository;
+    private final IncomeCargoRepository incomeCargoRepository;
 
     @Override
     public ClientDto save(ClientDto dto) throws DuplicateException {
@@ -73,6 +77,11 @@ public class ClientServiceImpl implements ClientService {
     @Override
     public ClientDto getById(Long clientId) {
         return clientMapper.clientToClientDto(clientRepository.getById(clientId));
+    }
+
+    @Override
+    public List<ClientCargosProjection> getAllIncomeCargos() {
+        return incomeCargoRepository.findAllByClient(SessionUtils.currentClient());
     }
 
     @Override

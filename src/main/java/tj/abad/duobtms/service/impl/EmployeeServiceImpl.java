@@ -117,43 +117,4 @@ public class EmployeeServiceImpl implements EmployeeService {
     public EmployeeDto getById(Long employeeId) {
         return employeeMapper.employeeToEmployeeDto(employeeRepository.getById(employeeId));
     }
-
-    @Override
-    public void uploadProfileImage(MultipartFile file, Long employeeId) {
-        var employee = employeeRepository.getById(employeeId);
-        var fileName = RandomStringUtils.random(10, true, true);
-        try {
-            fileStorageService.upload(file, fileName);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        employee.setAvatar(fileName);
-        employeeRepository.save(employee);
-    }
-
-    @Override
-    public void deleteProfileImage(String fileName, Long employeeId) {
-        fileStorageService.delete(fileName);
-        var employee = employeeRepository.getById(employeeId);
-        employee.setAvatar(null);
-        employeeRepository.save(employee);
-    }
-
-    @Override
-    public Resource loadProfileImage(String fileName) {
-        return fileStorageService.load(fileName);
-    }
-
-    @Override
-    public void changePassword(ChangePasswordRequest changePasswordRequest, Long employeeId) {
-        var employee = employeeRepository.getById(employeeId);
-        if (bCryptPasswordEncoder.matches(changePasswordRequest.getOldPassword(), employee.getPassword())) {
-            employee.setPassword(bCryptPasswordEncoder.encode(changePasswordRequest.getNewPassword()));
-            employeeRepository.save(employee);
-        } else {
-            throw new BadCredentialsException("Password incorrect");
-        }
-    }
-
-
 }

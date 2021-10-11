@@ -54,11 +54,11 @@ public class EmployeeController {
         return ResponseEntity.ok(employeeService.getAll());
     }
 
-    @PutMapping("avatar")
-    public ResponseEntity uploadImage(@RequestParam("file") MultipartFile file, @AuthenticationPrincipal UserDetailsAdapter userDetails) {
-        employeeService.uploadProfileImage(file, userDetails.getUser().getId());
-        return ResponseEntity.ok().build();
-    }
+//    @PutMappingping("avatar")
+//    public ResponseEntity uploadImage(@RequestParam("file") MultipartFile file, @AuthenticationPrincipal UserDetailsAdapter userDetails) {
+//        employeeService.uploadProfileImage(file, userDetails.getUser().getId());
+//        return ResponseEntity.ok().build();
+//    }
 
     @GetMapping("profile")
     public ResponseEntity<EmployeeDto> getById(@AuthenticationPrincipal UserDetailsAdapter userDetails) {
