@@ -4,7 +4,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tj.abad.duobtms.database.repository.*;
+import tj.abad.duobtms.dto.CargoDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
+import tj.abad.duobtms.exception.EntityNotFoundException;
 import tj.abad.duobtms.mapper.IncomeCargoMapper;
 import tj.abad.duobtms.sync.projection.*;
 
@@ -69,6 +71,10 @@ public class SyncService {
         return clientRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
+    public List<RoadSyncProjection> getAllNewRoads(Long lastPoint) {
+        return roadRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
+    }
+
     public List<IncomeCargoProjection> getAllIncomeCargos(Long lastPoint) {
         return incomeCargoRepository.findAllBySyncDateIsGreaterThan(lastPoint);
     }
@@ -77,15 +83,13 @@ public class SyncService {
         return cargoRepository.findAllBySyncDateIsGreaterThan(lastPoint);
     }
 
-    public List<RoadSyncProjection> getAllNewRoads(Long lastPoint) {
-        return roadRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
-    }
+
 
     private LocalDateTime convertToLocalDateTime(Long lastPoint) {
         return Instant.ofEpochMilli(lastPoint).atZone(ZoneId.systemDefault()).toLocalDateTime();
     }
 
-    @Transactional()
+    @Transactional
     public List<IncomeCargoResponse> saveNewIncomeCargos(List<IncomeCargoDto> icDtos) {
         var icResponses = new ArrayList<IncomeCargoResponse>();
         for (IncomeCargoDto icDto : icDtos) {
@@ -94,8 +98,15 @@ public class SyncService {
             icResponses.add(incomeCargoMapper.toDto(tepm));
         }
         return icResponses;
-//        return icDtos.stream()
-//                .map(icDto -> incomeCargoRepository.save(incomeCargoMapper.toEntity(icDto)))
-//                .map(icEntity -> incomeCargoMapper.toDto(icEntity)).collect(Collectors.toList());
+    }
+
+    @Transactional
+    public void updateCargo(CargoDto cargoDto) {
+        var oldCargo = cargoRepository.findBySyncId(cargoDto.getId())
+                .orElseThrow(() -> new EntityNotFoundException("Entity with this " + cargoDto.getId() + "not found"));
+        var updated = cargoRepository.save(incomeCargoMapper.applyCargo(cargoDto, oldCargo));
+        var incomeCargo = updated.getIncomeCargo();
+        incomeCargo.setSyncDate(updated.getSyncDate());
+//        incomeCargoRepository.updateSyncDate(incomeCargo);
     }
 }

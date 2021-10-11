@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import tj.abad.duobtms.database.projection.EmployeeOptionProjection;
 import tj.abad.duobtms.dto.EmployeeDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.ChangePasswordRequest;
@@ -16,6 +17,7 @@ import tj.abad.duobtms.security.UserDetailsAdapter;
 import tj.abad.duobtms.service.EmployeeService;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -42,6 +44,11 @@ public class EmployeeController {
     @GetMapping("")
     public ResponseEntity<Page<EmployeeDto>> getAll(@Valid GetAllRequestParams requestParams) {
         return ResponseEntity.accepted().body(employeeService.getAll(requestParams));
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<EmployeeOptionProjection>> getAll() {
+        return ResponseEntity.ok(employeeService.getAll());
     }
 
     @PutMapping("avatar")

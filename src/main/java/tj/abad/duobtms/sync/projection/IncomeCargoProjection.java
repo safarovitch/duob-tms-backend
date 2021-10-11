@@ -4,12 +4,11 @@ import org.springframework.beans.factory.annotation.Value;
 import tj.abad.duobtms.database.model.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public interface IncomeCargoProjection {
-
-    Long getId();
-
-    String getSyncId();
+    @Value("#{target.syncId}")
+    String getId();
 
     boolean isDeleted();
 
@@ -46,18 +45,28 @@ public interface IncomeCargoProjection {
     @Value("#{target.createdBy.id}")
     Long getCreatedBy();
 
+    @Value("#{target.product.id}")
     Long getProductId();
 
+    @Value("#{target.customCode.id}")
     Long getCustomCodeId();
 
+    @Value("#{target.warehouse.id}")
     Long getWarehouseId();
 
+    @Value("#{target.client.id}")
     Long getClientId();
 
+    @Value("#{target.provider.id}")
     Long getProviderId();
 
+    @Value("#{target.cargoType.id}")
     Long getCargoTypeId();
 
+    @Value("#{target.tariff.id}")
     Long getTariffId();
+
+    @Value("#{target.cargos}")
+    List<CargoProjection> getCargoDtos();
 
 }

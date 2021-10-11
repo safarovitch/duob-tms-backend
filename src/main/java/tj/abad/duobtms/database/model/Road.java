@@ -1,63 +1,63 @@
 package tj.abad.duobtms.database.model;
 
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
-import javax.persistence.Entity;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
+import java.util.Objects;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "roads")
 @SQLDelete(sql = "UPDATE roads SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Road extends AbstractEntity {
-
     @ManyToOne
     @JoinColumn(name = "truck_id")
-    Truck truck;
+    private Truck truck;
     @ManyToOne
     @JoinColumn(name = "driver_id")
-    Driver driver;
-    boolean privateTruck;
-    boolean withTrailer;
-    boolean status;
-    Date departureDate;
-    Date arrivalDate;
-    String road;
-    String description;
-    Double refuelingOnWay;
-    Double refuelingOnBase;
-    Double speedometerBefore;
-    Double speedometerAfter;
-    Double totalKmDeparture;
-    Double totalKmArrival;
-    Double kmDepartureWithCargo;
-    Double kmArrivalWithCargo;
-    Double arrivalCargoWeight;
-    Double departureCargoWeight;
-    Double arrivalTrailerCargoWeight;
-    Double departureTrailerCargoWeight;
-    Double contractPriceUsd;
-    Double contractPriceTjs;
-    Double driverPriceUsd;
-    Double driverPriceTjs;
-    Double roadCostsUsd;
-    Double roadCostsTjs;
-    Double roadPriceUsd;
-    Double roadPriceTjs;
-    Double retentionUsd;
-    Double retentionTjs;
-    Double fuelBalanceBeforeDeparture;
-    Double additionalFuelOutcome;
+    private Driver driver;
+    @OneToMany(mappedBy = "road", fetch = FetchType.LAZY)
+    private List<Cargo> cargo=new ArrayList<>();
+    private boolean privateTruck;
+    private boolean withTrailer;
+    private boolean status;
+    private Date departureDate;
+    private Date arrivalDate;
+    private String road;
+    private String description;
+    private Double refuelingOnWay;
+    private Double refuelingOnBase;
+    private Double speedometerBefore;
+    private Double speedometerAfter;
+    private Double totalKmDeparture;
+    private Double totalKmArrival;
+    private Double kmDepartureWithCargo;
+    private Double kmArrivalWithCargo;
+    private Double arrivalCargoWeight;
+    private Double departureCargoWeight;
+    private Double arrivalTrailerCargoWeight;
+    private Double departureTrailerCargoWeight;
+    private Double contractPriceUsd;
+    private Double contractPriceTjs;
+    private Double driverPriceUsd;
+    private Double driverPriceTjs;
+    private Double roadCostsUsd;
+    private Double roadCostsTjs;
+    private Double roadPriceUsd;
+    private Double roadPriceTjs;
+    private Double retentionUsd;
+    private Double retentionTjs;
+    private Double fuelBalanceBeforeDeparture;
+    private Double additionalFuelOutcome;
 
     @Builder(builderMethodName = "roadBuilder")
     public Road(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck, Driver driver, boolean privateTruck,
@@ -100,5 +100,18 @@ public class Road extends AbstractEntity {
         this.retentionTjs = retentionTjs;
         this.fuelBalanceBeforeDeparture = fuelBalanceBeforeDeparture;
         this.additionalFuelOutcome = additionalFuelOutcome;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
     }
 }
