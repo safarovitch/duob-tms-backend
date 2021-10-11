@@ -6,7 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.persistence.*;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.Objects;
 
 @Getter
@@ -14,18 +14,38 @@ import java.util.Objects;
 @NoArgsConstructor
 @Entity
 @Table(name = "cargos")
-public class Cargo extends AbstractEntity {
+@EntityListeners(CargoToPersistListener.class)
+public class Cargo {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
+    private String syncId;
     @Column(unique = true)
     private String barcode;
-
+    private Long syncDate;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "income_cargo_id")
     private IncomeCargo incomeCargo;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "warehouse_id")
+    private Warehouse warehouse;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "road_id")
+    private Road road;
+    @Column(columnDefinition = "text")
+    private String description;
 
     @Builder(builderMethodName = "cargoBuilder")
-    public Cargo(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String barcode) {
-        super(id, deleted, createdDate, updatedDate);
+    public Cargo(Long id, String syncId, String barcode, Long syncDate, IncomeCargo incomeCargo, Warehouse warehouse,
+                 Road road, String description) {
+        this.id = id;
+        this.syncId = syncId;
         this.barcode = barcode;
+        this.syncDate = syncDate;
+        this.incomeCargo = incomeCargo;
+        this.warehouse = warehouse;
+        this.road = road;
+        this.description = description;
     }
 
     @Override
@@ -40,5 +60,24 @@ public class Cargo extends AbstractEntity {
     @Override
     public int hashCode() {
         return Objects.hash(super.hashCode(), barcode);
+    }
+}
+
+class CargoToPersistListener {
+    @PrePersist
+    public void prePersist(Cargo entity) {
+        entity.setSyncDate(Instant.now().toEpochMilli());
+    }
+
+    @PreUpdate
+    @PostUpdate
+    public void preUpdate(Cargo entity) {
+        entity.setSyncDate(Instant.now().toEpochMilli());
+    }
+
+    @PreRemove
+    @PostRemove
+    public void preDelete(Cargo entity) {
+        entity.setSyncDate(Instant.now().toEpochMilli());
     }
 }

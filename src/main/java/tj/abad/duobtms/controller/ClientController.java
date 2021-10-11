@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import tj.abad.duobtms.database.projection.ClientOptionProjection;
 import tj.abad.duobtms.dto.ClientDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.ChangePasswordRequest;
@@ -18,6 +19,7 @@ import tj.abad.duobtms.service.ClientService;
 import tj.abad.duobtms.service.UserService;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -45,6 +47,11 @@ public class ClientController {
     @GetMapping("")
     public ResponseEntity<Page<ClientDto>> getAll(@Valid GetAllRequestParams requestParams) {
         return ResponseEntity.accepted().body(clientService.getAll(requestParams));
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<ClientOptionProjection>> getAll() {
+        return ResponseEntity.ok(clientService.getAll());
     }
 
     @GetMapping("profile")

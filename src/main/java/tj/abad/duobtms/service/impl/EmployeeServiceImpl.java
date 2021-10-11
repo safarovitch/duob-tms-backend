@@ -6,6 +6,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Employee;
 import tj.abad.duobtms.database.model.Role;
+import tj.abad.duobtms.database.projection.EmployeeOptionProjection;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
 import tj.abad.duobtms.database.repository.RoleRepository;
 import tj.abad.duobtms.database.repository.UserRepository;
@@ -108,7 +109,51 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    public List<EmployeeOptionProjection> getAll() {
+        return employeeRepository.findBy(EmployeeOptionProjection.class);
+    }
+
+    @Override
     public EmployeeDto getById(Long employeeId) {
         return employeeMapper.employeeToEmployeeDto(employeeRepository.getById(employeeId));
     }
+
+    @Override
+    public void uploadProfileImage(MultipartFile file, Long employeeId) {
+        var employee = employeeRepository.getById(employeeId);
+        var fileName = RandomStringUtils.random(10, true, true);
+        try {
+            fileStorageService.upload(file, fileName);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        employee.setAvatar(fileName);
+        employeeRepository.save(employee);
+    }
+
+    @Override
+    public void deleteProfileImage(String fileName, Long employeeId) {
+        fileStorageService.delete(fileName);
+        var employee = employeeRepository.getById(employeeId);
+        employee.setAvatar(null);
+        employeeRepository.save(employee);
+    }
+
+    @Override
+    public Resource loadProfileImage(String fileName) {
+        return fileStorageService.load(fileName);
+    }
+
+    @Override
+    public void changePassword(ChangePasswordRequest changePasswordRequest, Long employeeId) {
+        var employee = employeeRepository.getById(employeeId);
+        if (bCryptPasswordEncoder.matches(changePasswordRequest.getOldPassword(), employee.getPassword())) {
+            employee.setPassword(bCryptPasswordEncoder.encode(changePasswordRequest.getNewPassword()));
+            employeeRepository.save(employee);
+        } else {
+            throw new BadCredentialsException("Password incorrect");
+        }
+    }
+
+
 }

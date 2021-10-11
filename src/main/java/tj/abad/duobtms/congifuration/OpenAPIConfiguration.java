@@ -25,8 +25,8 @@ public class OpenAPIConfiguration {
                         new Contact().name("Mizrobov Dilshod").email("dilshod.mizrobov1994@gmail.com")
                 )
         ).servers(
-                List.of(new Server().url("http://localhost:8888/duobtms").description("Dev service"),
-                        new Server().url("http://localhost:8888/duobtms").description("Beta service"))
+                List.of(new Server().url("http://localhost:8080/duobtms").description("Dev service"),
+                        new Server().url("http://localhost:8080/duobtms").description("Beta service"))
         );
     }
 }

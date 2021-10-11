@@ -20,6 +20,7 @@ import java.util.Set;
 @Entity
 @Table(name = "clients")
 public class Client extends User {
+    @Column(columnDefinition = "numeric(10, 2)")
     private double balance;
     private double placeNumber;
     private double amount;

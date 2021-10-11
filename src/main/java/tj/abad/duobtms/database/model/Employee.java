@@ -1,8 +1,6 @@
 package tj.abad.duobtms.database.model;
 
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
@@ -10,11 +8,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
 @Entity
 @Table(name = "employees")
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+@ToString(of = "phoneNumber")
 public class Employee extends User {
+    @EqualsAndHashCode.Include
     private String phoneNumber;
     private String birthdate;
     private String address;

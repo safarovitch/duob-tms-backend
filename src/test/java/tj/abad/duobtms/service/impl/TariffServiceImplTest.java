@@ -172,12 +172,12 @@ class TariffServiceImplTest {
                 .build();
     }*/
 
-    @Test
-    void delete() throws ConflictToDeleteException {
-        var id = 1L;
-        service.delete(id);
-        verify(repository).deleteById(id);
-    }
+//    @Test
+//    void delete() throws ConflictToDeleteException {
+//        var id = 1L;
+//        service.delete(id);
+//        verify(repository).deleteById(id);
+//    }
 
     @Test
     void getAll() {

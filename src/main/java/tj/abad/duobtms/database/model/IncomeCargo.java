@@ -1,23 +1,35 @@
 package tj.abad.duobtms.database.model;
 
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import javax.persistence.*;
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 @NoArgsConstructor
 @Getter
+@Setter
+@EntityListeners(IncomeCargoToPersistListener.class)
 @Entity
 @Table(name = "income_cargos")
-public class IncomeCargo extends AbstractEntity {
-    private double cWeight;
-    private double cLength;
-    private double cWidth;
-    private double cHeight;
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+public class IncomeCargo {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
+    @EqualsAndHashCode.Include
+    private String syncId;
+    private boolean deleted = Boolean.FALSE;
+    private LocalDateTime createdDate;
+    private LocalDateTime updatedDate;
+    @EqualsAndHashCode.Include
+    private Long syncDate;
+    private double wightCargo;
+    private double lengthCargo;
+    private double widthCargo;
+    private double heightCargo;
     private boolean groupCargo;
     private int qtyInGroup;
     private String typeCalculation;
@@ -26,7 +38,6 @@ public class IncomeCargo extends AbstractEntity {
     private double amount;
     private double priceOneVolume;
     private double totalVolume;
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "createdBy")
     private Employee createdBy;
@@ -58,20 +69,26 @@ public class IncomeCargo extends AbstractEntity {
     @JoinColumn(name = "tariff_id")
     private Tariff tariff;
 
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "incomeCargo")
-    private List<Cargo> cargos;
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "incomeCargo")
+    private List<Cargo> cargos = new ArrayList<>();
 
     @Builder(builderMethodName = "incomeCargoBuilder")
-    public IncomeCargo(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, double cWeight,
-                       double cLength, double cWidth, double height, boolean groupCargo, int qtyInGroup,
-                       String typeCalculation, double priceOne, double totalWeight, double amount, double priceOneVolume,
-                       double totalVolume, Employee createdBy, Product product, CustomCode customCode, Warehouse warehouse,
-                       Client client, Provider provider, CargoType cargoType, Tariff tariff) {
-        super(id, deleted, createdDate, updatedDate);
-        this.cWeight = cWeight;
-        this.cLength = cLength;
-        this.cWidth = cWidth;
-        this.cHeight = height;
+    public IncomeCargo(Long id, String syncId, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Long syncDate,
+                       double wightCargo, double lengthCargo, double widthCargo, double heightCargo, boolean groupCargo,
+                       int qtyInGroup, String typeCalculation, double priceOne, double totalWeight, double amount,
+                       double priceOneVolume, double totalVolume, User createdBy, Product product, CustomCode customCode,
+                       Warehouse warehouse, User client, Provider provider, CargoType cargoType,
+                       Tariff tariff, List<Cargo> cargos) {
+        this.id = id;
+        this.syncId = syncId;
+        this.deleted = deleted;
+        this.createdDate = createdDate;
+        this.updatedDate = updatedDate;
+        this.syncDate = syncDate;
+        this.wightCargo = wightCargo;
+        this.lengthCargo = lengthCargo;
+        this.widthCargo = widthCargo;
+        this.heightCargo = heightCargo;
         this.groupCargo = groupCargo;
         this.qtyInGroup = qtyInGroup;
         this.typeCalculation = typeCalculation;
@@ -88,20 +105,40 @@ public class IncomeCargo extends AbstractEntity {
         this.provider = provider;
         this.cargoType = cargoType;
         this.tariff = tariff;
+//        this.cargos = cargos;
+        cargos.forEach(this::addCargo);
+//        this.cargos = cargos.stream().map(e -> {
+//            e.setIncomeCargo(this);
+//            return e;
+//        }).collect(Collectors.toList());
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        if (!super.equals(o)) return false;
-        IncomeCargo that = (IncomeCargo) o;
-        return Double.compare(that.cWeight, cWeight) == 0 && Double.compare(that.cLength, cLength) == 0
-                && Double.compare(that.cWidth, cWidth) == 0 && Double.compare(that.cHeight, cHeight) == 0;
+    public void addCargo(Cargo cargo) {
+        this.cargos.add(cargo);
+        cargo.setIncomeCargo(this);
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(super.hashCode(), cWeight, cLength, cWidth, cHeight);
+    public void removeCargo(Cargo cargo) {
+        this.cargos.remove(cargo);
+        cargo.setIncomeCargo(null);
+    }
+}
+
+class IncomeCargoToPersistListener {
+    @PrePersist
+    public void prePersist(IncomeCargo entity) {
+        entity.setSyncDate(Instant.now().toEpochMilli());
+    }
+
+    @PreUpdate
+    @PostUpdate
+    public void preUpdate(IncomeCargo entity) {
+        entity.setSyncDate(Instant.now().toEpochMilli());
+    }
+
+    @PreRemove
+    @PostRemove
+    public void preDelete(IncomeCargo entity) {
+        entity.setSyncDate(Instant.now().toEpochMilli());
     }
 }

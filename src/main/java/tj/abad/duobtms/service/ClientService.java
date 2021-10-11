@@ -1,9 +1,12 @@
 package tj.abad.duobtms.service;
 
 import org.springframework.data.domain.Page;
+import tj.abad.duobtms.database.projection.ClientOptionProjection;
 import tj.abad.duobtms.dto.ClientDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
+
+import java.util.List;
 
 public interface ClientService {
     ClientDto save(ClientDto dto) throws DuplicateException;
@@ -13,6 +16,8 @@ public interface ClientService {
     void delete(Long clientId);
 
     Page<ClientDto> getAll(GetAllRequestParams requestParams);
+
+    List<ClientOptionProjection> getAll();
 
     ClientDto getById(Long clientId);
 }
