@@ -15,6 +15,7 @@ import tj.abad.duobtms.mapper.WarehouseMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -28,8 +29,13 @@ public class WarehouseServiceImpl implements WarehouseService {
     @Override
     public WarehouseDto create(WarehouseDto warehouseDto) throws DuplicateException {
         try {
-            var warehouse = warehouseRepository.save(warehouseMapper.warehouseDtoToWarehouse(warehouseDto));
-            return warehouseMapper.warehouseToWarehouseDto(warehouse);
+            var warehouse = warehouseMapper.warehouseDtoToWarehouse(warehouseDto);
+            warehouse.setFuelBalance(BigDecimal.ZERO);
+            warehouse.setMoneyBalanceTJS(BigDecimal.ZERO);
+            warehouse.setMoneyBalanceUSD(BigDecimal.ZERO);
+            warehouse.setMoneyBalanceRUB(BigDecimal.ZERO);
+            warehouse.setMoneyBalanceCNY(BigDecimal.ZERO);
+            return warehouseMapper.warehouseToWarehouseDto(warehouseRepository.save(warehouse));
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, null, warehouseDto.getName());
         }
