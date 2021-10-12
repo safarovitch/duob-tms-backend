@@ -12,11 +12,15 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 import static org.springframework.data.jpa.domain.Specification.where;
+import static tj.abad.duobtms.database.specification.CommonFilterSpecification.APPLICATION_WAREHOUSE_ID;
 
 public class OutcomeApplicationSpecification {
 
     public static Specification<Application> findByRequestParams(GetAllRequestParams requestParams) {
         Specification<Application> specification = where(defaultWhere());
+        if (requestParams.getExtraParams().get(APPLICATION_WAREHOUSE_ID) != null) {
+            specification = specification.and(CommonFilterSpecification.equalWarehouse((Long) requestParams.getExtraParams().get(APPLICATION_WAREHOUSE_ID)));
+        }
         if (requestParams.getStartDate() != null && requestParams.getEndDate() != null) {
             specification = specification.and(CommonFilterSpecification.betweenDate(requestParams, Application_.UPDATED_DATE));
         }
