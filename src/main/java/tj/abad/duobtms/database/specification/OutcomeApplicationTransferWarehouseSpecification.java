@@ -33,15 +33,13 @@ public class OutcomeApplicationTransferWarehouseSpecification {
 
     private static Specification<Application> equalWarehouse(Long warehouseId) {
         return (root, query, builder) -> {
+            query.distinct(true);
             Join<Application, Warehouse> inWarehouseJoin = root.join(Application_.IN_WAREHOUSE, JoinType.LEFT);
             Join<Application, Warehouse> toWarehouseJoin = root.join(Application_.TO_WAREHOUSE, JoinType.LEFT);
             var equalInWarehouse = builder.equal(inWarehouseJoin.get(Warehouse_.ID), warehouseId);
+            var equalToWarehouse = builder.and(root.get(Application_.STATUS).in(Status.ON_ROAD, Status.PAID), builder.equal(toWarehouseJoin.get(Warehouse_.ID), warehouseId));
 
-            var equalToWarehouse = builder.and(builder.equal(toWarehouseJoin.get(Warehouse_.ID), warehouseId),
-                    root.get(Application_.STATUS).in(Status.ON_ROAD,Status.PAID));
-            query.distinct(true);
-
-            return builder.or(equalToWarehouse,equalInWarehouse);
+            return builder.or(equalToWarehouse, equalInWarehouse);
         };
     }
 }

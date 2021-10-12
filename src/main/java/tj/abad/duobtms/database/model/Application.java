@@ -25,7 +25,7 @@ public class Application extends AbstractEntity {
     @OneToOne(fetch = FetchType.LAZY, mappedBy = "application")
     private MoneyTransaction moneyTransaction;
     @Fetch(FetchMode.JOIN)
-    @OneToOne(fetch = FetchType.LAZY, mappedBy = "application")
+    @OneToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY, mappedBy = "application")
     private MoneyOnRoad moneyOnRoad;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by")
