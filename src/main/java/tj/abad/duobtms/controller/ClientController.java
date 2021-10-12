@@ -93,7 +93,12 @@ public class ClientController {
     }
 
     @GetMapping("income-cargos")
-    public ResponseEntity<List<ClientCargosProjection>> getAllIncomeCargos() {
-        return ResponseEntity.ok(clientService.getAllIncomeCargos());
+    public ResponseEntity<Page<ClientCargosProjection>> getAllIncomeCargos(GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(clientService.getAllIncomeCargos(requestParams));
+    }
+
+    @GetMapping("income-cargos/{id}")
+    public ResponseEntity<Page<ClientCargosProjection>> getAllIncomeCargosById(@PathVariable Long id, GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(clientService.getAllIncomeCargosByClientId(id, requestParams));
     }
 }

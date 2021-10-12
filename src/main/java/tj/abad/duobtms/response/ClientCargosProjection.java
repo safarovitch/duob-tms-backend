@@ -1,6 +1,9 @@
 package tj.abad.duobtms.response;
 
 import org.springframework.beans.factory.annotation.Value;
+import tj.abad.duobtms.sync.projection.CargoProjection;
+
+import java.util.List;
 
 public interface ClientCargosProjection {
     Long getId();
@@ -19,4 +22,9 @@ public interface ClientCargosProjection {
     }
     @Value("#{!target.groupCargo ? target.cargos[0].barcode : '-'}")
     String getBarcode();
+
+    @Value("#{target.cargos}")
+    List<CargoProjection> getCargos();
 }
+
+

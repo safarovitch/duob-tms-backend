@@ -80,8 +80,13 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    public List<ClientCargosProjection> getAllIncomeCargos() {
-        return incomeCargoRepository.findAllByClient(SessionUtils.currentClient());
+    public Page<ClientCargosProjection> getAllIncomeCargos(GetAllRequestParams requestParams) {
+        return incomeCargoRepository.findAllByClient(SessionUtils.currentClient(), requestParams.page());
+    }
+
+    @Override
+    public Page<ClientCargosProjection> getAllIncomeCargosByClientId(Long clientId,GetAllRequestParams requestParams) {
+        return incomeCargoRepository.findAllByClient(clientRepository.getById(clientId), requestParams.page());
     }
 
     @Override

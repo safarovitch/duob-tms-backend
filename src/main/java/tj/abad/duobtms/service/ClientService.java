@@ -22,5 +22,7 @@ public interface ClientService {
 
     ClientDto getById(Long clientId);
 
-    List<ClientCargosProjection> getAllIncomeCargos();
+    Page<ClientCargosProjection> getAllIncomeCargos(GetAllRequestParams requestParams);
+
+    Page<ClientCargosProjection> getAllIncomeCargosByClientId(Long clientId, GetAllRequestParams requestParams);
 }
