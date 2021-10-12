@@ -13,8 +13,10 @@ import tj.abad.duobtms.dto.EmployeeDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.ChangePasswordRequest;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.ImageResponse;
 import tj.abad.duobtms.security.UserDetailsAdapter;
 import tj.abad.duobtms.service.EmployeeService;
+import tj.abad.duobtms.service.UserService;
 
 import javax.validation.Valid;
 import java.util.List;
@@ -24,6 +26,7 @@ import java.util.List;
 @RequestMapping("employees")
 public class EmployeeController {
     private final EmployeeService employeeService;
+    private final UserService userService;
 
     @PostMapping("")
     public ResponseEntity<EmployeeDto> create(@Valid @RequestBody EmployeeDto employeeDto) throws DuplicateException {
@@ -51,26 +54,31 @@ public class EmployeeController {
         return ResponseEntity.ok(employeeService.getAll());
     }
 
-    @PutMapping("avatar")
-    public ResponseEntity uploadImage(@RequestParam("file") MultipartFile file, @AuthenticationPrincipal UserDetailsAdapter userDetails) {
-        employeeService.uploadProfileImage(file, userDetails.getUser().getId());
-        return ResponseEntity.ok().build();
-    }
+//    @PutMappingping("avatar")
+//    public ResponseEntity uploadImage(@RequestParam("file") MultipartFile file, @AuthenticationPrincipal UserDetailsAdapter userDetails) {
+//        employeeService.uploadProfileImage(file, userDetails.getUser().getId());
+//        return ResponseEntity.ok().build();
+//    }
 
     @GetMapping("profile")
     public ResponseEntity<EmployeeDto> getById(@AuthenticationPrincipal UserDetailsAdapter userDetails) {
         return ResponseEntity.ok(employeeService.getById(userDetails.getUser().getId()));
     }
 
+    @PutMapping("avatar")
+    public ResponseEntity<ImageResponse> uploadImage(@RequestParam("file") MultipartFile file, @AuthenticationPrincipal UserDetailsAdapter userDetails) {
+        return ResponseEntity.ok(userService.uploadProfileImage(file, userDetails.getUser().getId()));
+    }
+
     @DeleteMapping("avatar/{fileName}")
     public ResponseEntity deleteProfileImage(@PathVariable("fileName") String fileName, @AuthenticationPrincipal UserDetailsAdapter userDetails) {
-        employeeService.deleteProfileImage(fileName, userDetails.getUser().getId());
+        userService.deleteProfileImage(fileName, userDetails.getUser().getId());
         return ResponseEntity.ok().build();
     }
 
     @GetMapping("image/{name}")
     public ResponseEntity<Resource> loadProfileImage(@PathVariable("name") String name) {
-        var file = employeeService.loadProfileImage(name);
+        var file = userService.loadProfileImage(name);
         return ResponseEntity
                 .ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"$name\"")
@@ -80,7 +88,7 @@ public class EmployeeController {
     @PutMapping("change-password")
     public ResponseEntity changePassword(@RequestBody ChangePasswordRequest changePasswordRequest,
                                          @AuthenticationPrincipal UserDetailsAdapter userDetails) {
-        employeeService.changePassword(changePasswordRequest, userDetails.getUser().getId());
+        userService.changePassword(changePasswordRequest, userDetails.getUser().getId());
         return ResponseEntity.ok().build();
     }
 }

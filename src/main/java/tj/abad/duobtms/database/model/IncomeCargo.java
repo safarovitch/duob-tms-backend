@@ -40,7 +40,7 @@ public class IncomeCargo {
     private double totalVolume;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "createdBy")
-    private User createdBy;
+    private Employee createdBy;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id")
@@ -55,7 +55,7 @@ public class IncomeCargo {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id")
-    private User client;
+    private Client client;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "provider_id")
@@ -76,8 +76,8 @@ public class IncomeCargo {
     public IncomeCargo(Long id, String syncId, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Long syncDate,
                        double wightCargo, double lengthCargo, double widthCargo, double heightCargo, boolean groupCargo,
                        int qtyInGroup, String typeCalculation, double priceOne, double totalWeight, double amount,
-                       double priceOneVolume, double totalVolume, User createdBy, Product product, CustomCode customCode,
-                       Warehouse warehouse, User client, Provider provider, CargoType cargoType,
+                       double priceOneVolume, double totalVolume, Employee createdBy, Product product, CustomCode customCode,
+                       Warehouse warehouse, Client client, Provider provider, CargoType cargoType,
                        Tariff tariff, List<Cargo> cargos) {
         this.id = id;
         this.syncId = syncId;

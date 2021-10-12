@@ -5,6 +5,7 @@ import tj.abad.duobtms.database.projection.ClientOptionProjection;
 import tj.abad.duobtms.dto.ClientDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.ClientCargosProjection;
 
 import java.util.List;
 
@@ -19,4 +20,9 @@ public interface ClientService {
 
     List<ClientOptionProjection> getAll();
 
+    ClientDto getById(Long clientId);
+
+    Page<ClientCargosProjection> getAllIncomeCargos(GetAllRequestParams requestParams);
+
+    Page<ClientCargosProjection> getAllIncomeCargosByClientId(Long clientId, GetAllRequestParams requestParams);
 }

@@ -14,6 +14,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import tj.abad.duobtms.database.model.Client;
 import tj.abad.duobtms.database.repository.ClientRepository;
+import tj.abad.duobtms.database.repository.IncomeCargoRepository;
 import tj.abad.duobtms.database.repository.RoleRepository;
 import tj.abad.duobtms.database.repository.UserRepository;
 import tj.abad.duobtms.dto.ClientDto;
@@ -48,9 +49,12 @@ class ClientServiceImplTest {
     @Mock
     private RoleRepository roleRepository;
 
+    @Mock
+    private IncomeCargoRepository incomeCargoRepository;
+
     @BeforeEach
     void setUp() {
-        clientService = new ClientServiceImpl(clientRepository, clientMapper, userRepository, bCryptPasswordEncoder, roleRepository);
+        clientService = new ClientServiceImpl(clientRepository, clientMapper, userRepository, bCryptPasswordEncoder, roleRepository, incomeCargoRepository);
     }
 
     @Test

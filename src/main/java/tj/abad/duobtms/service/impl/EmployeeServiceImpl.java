@@ -1,13 +1,9 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.lang3.RandomStringUtils;
-import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
-import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.database.model.Employee;
 import tj.abad.duobtms.database.model.Role;
 import tj.abad.duobtms.database.projection.EmployeeOptionProjection;
@@ -19,12 +15,10 @@ import tj.abad.duobtms.database.specification.EmployeeSpecification;
 import tj.abad.duobtms.dto.EmployeeDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.EmployeeMapper;
-import tj.abad.duobtms.request.ChangePasswordRequest;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.EmployeeService;
 import tj.abad.duobtms.service.FileStorageService;
 
-import java.io.IOException;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -73,7 +67,8 @@ public class EmployeeServiceImpl implements EmployeeService {
         if (userRepository.findByCode(dto.getCode()) != null) {
             throw new DuplicateException(null, dto.getCode(), null);
         }
-        employee.setRoles(Set.copyOf(roleRepository.findAllByIdIn(dto.getRolesId())));
+        if (!dto.getRolesId().isEmpty())
+            employee.setRoles(Set.copyOf(roleRepository.findAllByIdIn(dto.getRolesId())));
         return employeeMapper.employeeToEmployeeDto(employeeRepository.save(employee));
 
     }
@@ -89,8 +84,10 @@ public class EmployeeServiceImpl implements EmployeeService {
             throw new DuplicateException(null, dto.getCode(), null);
         }
         var employee = apply(oldEmployee.get(), dto);
-        var roles = roleRepository.findAllByIdIn(dto.getRolesId());
-        employee.setRoles(new HashSet<>(roles));
+        if (!dto.getRolesId().isEmpty()) {
+            var roles = roleRepository.findAllByIdIn(dto.getRolesId());
+            employee.setRoles(new HashSet<>(roles));
+        }
         return employeeMapper.employeeToEmployeeDto(employeeRepository.save(employee));
 
     }
@@ -120,43 +117,4 @@ public class EmployeeServiceImpl implements EmployeeService {
     public EmployeeDto getById(Long employeeId) {
         return employeeMapper.employeeToEmployeeDto(employeeRepository.getById(employeeId));
     }
-
-    @Override
-    public void uploadProfileImage(MultipartFile file, Long employeeId) {
-        var employee = employeeRepository.getById(employeeId);
-        var fileName = RandomStringUtils.random(10, true, true);
-        try {
-            fileStorageService.upload(file, fileName);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        employee.setAvatar(fileName);
-        employeeRepository.save(employee);
-    }
-
-    @Override
-    public void deleteProfileImage(String fileName, Long employeeId) {
-        fileStorageService.delete(fileName);
-        var employee = employeeRepository.getById(employeeId);
-        employee.setAvatar(null);
-        employeeRepository.save(employee);
-    }
-
-    @Override
-    public Resource loadProfileImage(String fileName) {
-        return fileStorageService.load(fileName);
-    }
-
-    @Override
-    public void changePassword(ChangePasswordRequest changePasswordRequest, Long employeeId) {
-        var employee = employeeRepository.getById(employeeId);
-        if (bCryptPasswordEncoder.matches(changePasswordRequest.getOldPassword(), employee.getPassword())) {
-            employee.setPassword(bCryptPasswordEncoder.encode(changePasswordRequest.getNewPassword()));
-            employeeRepository.save(employee);
-        } else {
-            throw new BadCredentialsException("Password incorrect");
-        }
-    }
-
-
 }
