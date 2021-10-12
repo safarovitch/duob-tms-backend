@@ -1,7 +1,6 @@
 package tj.abad.duobtms.sync.projection;
 
 import org.springframework.beans.factory.annotation.Value;
-import tj.abad.duobtms.database.model.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -42,28 +41,28 @@ public interface IncomeCargoProjection {
 
     double getTotalVolume();
 
-    @Value("#{target.createdBy.id}")
+    @Value("#{target.createdBy !=null ? target.createdBy.id : null}")
     Long getCreatedBy();
 
-    @Value("#{target.product.id}")
+    @Value("#{target.product !=null ? target.product.id : null}")
     Long getProductId();
 
-    @Value("#{target.customCode.id}")
+    @Value("#{target.customCode !=null ? target.customCode.id : null}")
     Long getCustomCodeId();
 
-    @Value("#{target.warehouse.id}")
+    @Value("#{target.warehouse !=null ? target.warehouse.id : null}")
     Long getWarehouseId();
 
-    @Value("#{target.client.id}")
+    @Value("#{target.client !=null ? target.client.id : null}")
     Long getClientId();
 
-    @Value("#{target.provider.id}")
+    @Value("#{target.provider !=null ? target.provider.id : null}")
     Long getProviderId();
 
-    @Value("#{target.cargoType.id}")
+    @Value("#{target.cargoType !=null ? target.cargoType.id : null}")
     Long getCargoTypeId();
 
-    @Value("#{target.tariff.id}")
+    @Value("#{target.tariff !=null ? target.tariff.id : null}")
     Long getTariffId();
 
     @Value("#{target.cargos}")
