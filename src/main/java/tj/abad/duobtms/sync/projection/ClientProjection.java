@@ -1,12 +1,11 @@
 package tj.abad.duobtms.sync.projection;
 
+import org.springframework.beans.factory.annotation.Value;
+
 public interface ClientProjection extends CommonProjection {
+    Long getId();
 
     double getBalance();
-
-    double getPlaceNumber();
-
-    double getAmount();
 
     String getBirthdate();
 
@@ -20,7 +19,12 @@ public interface ClientProjection extends CommonProjection {
 
     String getCode();
 
-    String getPassword();
+    default String getPassword() {
+        return null;
+    };
 
     String getAvatar();
+
+    @Value(value = "#{@clientUtils.getPlaceNumber(target.clientIncomeCargos)}")
+    double getPlaceNumber();
 }

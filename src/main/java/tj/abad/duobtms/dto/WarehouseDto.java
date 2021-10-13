@@ -12,12 +12,14 @@ import java.time.LocalDateTime;
 public class WarehouseDto extends AbstractDto {
     @NotBlank(message = "Field must be filled")
     private String name;
+    boolean isFinal;
 
     @Builder(builderMethodName = "warehouseDtoBuilder")
     public WarehouseDto(Long id, LocalDateTime createdDate,
-                        LocalDateTime updatedDate, String name) {
+                        LocalDateTime updatedDate, String name, boolean isFinal) {
         super(id, createdDate, updatedDate);
         this.name = name;
+        this.isFinal = isFinal;
     }
 
 }

@@ -34,6 +34,7 @@ public class Cargo {
     private Road road;
     @Column(columnDefinition = "text")
     private String description;
+    private boolean status = false;
 
     @Builder(builderMethodName = "cargoBuilder")
     public Cargo(Long id, String syncId, String barcode, Long syncDate, IncomeCargo incomeCargo, Warehouse warehouse,

@@ -1,6 +1,8 @@
 package tj.abad.duobtms.mapper;
 
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 import tj.abad.duobtms.database.model.Client;
 import tj.abad.duobtms.dto.ClientDto;
 
@@ -24,8 +26,6 @@ public interface ClientMapper {
         clientDto.updateDate(client.getUpdatedDate());
         clientDto.username(client.getUsername());
         clientDto.phoneNumber(client.getPhoneNumber());
-        clientDto.amount(client.getAmount());
-        clientDto.placeNumber(client.getPlaceNumber());
         clientDto.avatar(client.getAvatar());
 
         return clientDto.build();
@@ -50,4 +50,10 @@ public interface ClientMapper {
 
         return client.build();
     }
+
+    @Mapping(ignore = true, target = "password")
+    @Mapping(ignore = true, target = "avatar")
+    @Mapping(ignore = true, target = "roles")
+    @Mapping(ignore = true, target = "balance")
+    Client apply(ClientDto clientDto, @MappingTarget Client client);
 }
