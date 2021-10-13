@@ -33,7 +33,7 @@ public class WarehouseController {
 
     @PutMapping("/{id}")
     public ResponseEntity<WarehouseDto> update(@PathVariable Long id, @Valid @RequestBody WarehouseDto warehouseDto) throws DuplicateException {
-        return ResponseEntity.of(warehouseService.update(id, warehouseDto));
+        return ResponseEntity.ok(warehouseService.update(id, warehouseDto));
     }
 
     @GetMapping("")

@@ -84,8 +84,8 @@ class WarehouseServiceImplTest {
         var actualWarehouse = service.update(warehouseDto.getId(), warehouseDto);
 
         assertThat(actualWarehouse).isNotEqualTo(Optional.empty());
-        assertThat(actualWarehouse.get().getId()).isEqualTo(1L);
-        assertThat(actualWarehouse.get().getName()).isEqualTo(expected.get().getName());
+        assertThat(actualWarehouse.getId()).isEqualTo(1L);
+        assertThat(actualWarehouse.getName()).isEqualTo(expected.get().getName());
 
         verify(repository).findById(anyLong());
         verify(repository).save(any(Warehouse.class));
