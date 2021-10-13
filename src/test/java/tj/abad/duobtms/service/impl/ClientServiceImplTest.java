@@ -66,8 +66,6 @@ class ClientServiceImplTest {
                 .code("cl001")
                 .password("12345")
                 .balance(1000)
-                .placeNumber(100)
-                .amount(10)
                 .birthdate("10.10.1996")
                 .address("Dushanbe")
                 .phoneNumber("987654321").build();
@@ -78,8 +76,6 @@ class ClientServiceImplTest {
                 .code("cl001")
                 .password("12345")
                 .balance(1000)
-                .placeNumber(100)
-                .amount(10)
                 .birthdate("10.10.1996")
                 .address("Dushanbe")
                 .phoneNumber("987654321").build();
@@ -105,8 +101,6 @@ class ClientServiceImplTest {
 //                .code("cl001")
 //                .password("12345")
 //                .balance(1000)
-//                .placeNumber(100)
-//                .amount(10)
 //                .birthDate("10.10.1996")
 //                .address("Dushanbe")
 //                .phoneNumber("987654321").build();
@@ -117,8 +111,6 @@ class ClientServiceImplTest {
 //                .code("cl001")
 //                .password("12345")
 //                .balance(1000)
-//                .placeNumber(100)
-//                .amount(10)
 //                .birthDate("10.10.1996")
 //                .address("Dushanbe")
 //                .phoneNumber("987654321").build();
@@ -163,8 +155,6 @@ class ClientServiceImplTest {
                         .code("cl001")
                         .password("12345")
                         .balance(1000)
-                        .placeNumber(100)
-                        .amount(10)
                         .birthdate("10.10.1996")
                         .address("Dushanbe")
                         .phoneNumber("987654321").build(),
@@ -174,8 +164,6 @@ class ClientServiceImplTest {
                         .code("cl001")
                         .password("12345")
                         .balance(1000)
-                        .placeNumber(100)
-                        .amount(10)
                         .birthdate("10.10.1996")
                         .address("Dushanbe")
                         .phoneNumber("987654321").build(),
@@ -185,8 +173,6 @@ class ClientServiceImplTest {
                         .code("cl001")
                         .password("12345")
                         .balance(1000)
-                        .placeNumber(100)
-                        .amount(10)
                         .birthdate("10.10.1996")
                         .address("Dushanbe")
                         .phoneNumber("987654321").build());

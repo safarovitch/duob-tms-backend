@@ -31,8 +31,6 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
         var actual = Client.clientBuilder()
                 .name("Dilovar Mizrobov")
                 .balance(150_000)
-                .placeNumber(20)
-                .amount(60_000)
                 .birthdate("26-07-1994")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400323")
@@ -51,8 +49,6 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
         var c = Client.clientBuilder()
                 .name("Dilovar Mizrobov")
                 .balance(150_000)
-                .placeNumber(20)
-                .amount(60_000)
                 .birthdate("26-07-1994")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400323")
@@ -63,8 +59,6 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
         var expected = Client.clientBuilder()
                 .name("Dilovar Mizrobov")
                 .balance(250_000)
-                .placeNumber(25)
-                .amount(80_000)
                 .birthdate("26-07-1996")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
@@ -75,8 +69,6 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
 
         c2.setName(expected.getName());
         c2.setBalance(expected.getBalance());
-        c2.setPlaceNumber(expected.getPlaceNumber());
-        c2.setAmount(expected.getAmount());
         c2.setBirthdate(expected.getBirthdate());
         repository.save(c2);
         var actual = repository.findById(c.getId()).get();
@@ -84,7 +76,6 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
         assertThat(actual.getId()).isEqualTo(c.getId());
         assertThat(actual.getName()).isEqualTo(expected.getName());
         assertThat(actual.getBalance()).isEqualTo(expected.getBalance());
-        assertThat(actual.getPlaceNumber()).isEqualTo(expected.getPlaceNumber());
         assertThat(actual.getUpdatedDate()).isAfterOrEqualTo(c2.getUpdatedDate());
     }
 
@@ -94,8 +85,6 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
         var expected = Client.clientBuilder()
                 .name("Dilovar Mizrobov")
                 .balance(250_000)
-                .placeNumber(25)
-                .amount(80_000)
                 .birthdate("26-07-1996")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
@@ -108,7 +97,6 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
         assertThat(actual.getId()).isEqualTo(expected.getId());
         assertThat(actual.getName()).isEqualTo(expected.getName());
         assertThat(actual.getBalance()).isEqualTo(expected.getBalance());
-        assertThat(actual.getPlaceNumber()).isEqualTo(expected.getPlaceNumber());
         assertThat(actual.getUpdatedDate()).isAfterOrEqualTo(expected.getUpdatedDate());
     }
 
@@ -130,8 +118,6 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
         var c = Client.clientBuilder()
                 .name("Dilovar Mizrobov2")
                 .balance(150_000)
-                .placeNumber(25)
-                .amount(50_000)
                 .birthdate("26-07-1996")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
@@ -142,8 +128,6 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
         var c2 = Client.clientBuilder()
                 .name("Dilovar Mizrobov")
                 .balance(250_000)
-                .placeNumber(25)
-                .amount(80_000)
                 .birthdate("26-07-1996")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
@@ -154,8 +138,6 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
         var c3 = Client.clientBuilder()
                 .name("Dilshod Mizrobov")
                 .balance(250_000)
-                .placeNumber(25)
-                .amount(80_000)
                 .birthdate("26-07-1996")
                 .address("Namat Qara 74/5")
                 .phoneNumber("915400325")
@@ -174,8 +156,6 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                 Client.clientBuilder()
                         .name("Dilovar Mizrobov2")
                         .balance(150_000)
-                        .placeNumber(25)
-                        .amount(50_000)
                         .birthdate("26-07-1996")
                         .address("Namat Qara 74/5")
                         .phoneNumber("915400325")
@@ -185,8 +165,6 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                 Client.clientBuilder()
                         .name("Dilovar Mizrobov")
                         .balance(250_000)
-                        .placeNumber(25)
-                        .amount(80_000)
                         .birthdate("26-07-1996")
                         .address("Namat Qara 74/5")
                         .phoneNumber("915400325")
@@ -196,8 +174,6 @@ class ClientRepositoryTest extends AbstractRepositoryTest {
                 Client.clientBuilder()
                         .name("Dilshod Mizrobov")
                         .balance(250_000)
-                        .placeNumber(25)
-                        .amount(80_000)
                         .birthdate("26-07-1996")
                         .address("Namat Qara 74/5")
                         .phoneNumber("915400325")

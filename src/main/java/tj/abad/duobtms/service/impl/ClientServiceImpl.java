@@ -16,6 +16,7 @@ import tj.abad.duobtms.mapper.ClientMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.ClientCargosProjection;
 import tj.abad.duobtms.service.ClientService;
+import tj.abad.duobtms.utils.ClientUtils;
 import tj.abad.duobtms.utils.SessionUtils;
 
 import java.util.List;
@@ -49,9 +50,9 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     public ClientDto update(ClientDto dto) throws DuplicateException {
-        var client = clientMapper.clientDtoToClient(dto);
+        var newClient = clientMapper.apply(dto, clientRepository.getById(dto.getId()));
         if (dto.getPassword() != null) {
-            client.setPassword(bCryptPasswordEncoder.encode(dto.getPassword()));
+            newClient.setPassword(bCryptPasswordEncoder.encode(dto.getPassword()));
         }
         if (userRepository.findByUsernameAndIdNotIn(dto.getUsername(), List.of(dto.getId())) != null) {
             throw new DuplicateException(dto.getUsername(), null, null);
@@ -59,8 +60,7 @@ public class ClientServiceImpl implements ClientService {
         if (userRepository.findByCodeAndIdNotIn(dto.getCode(), List.of(dto.getId())) != null) {
             throw new DuplicateException(null, dto.getCode(), null);
         }
-        return clientMapper.clientToClientDto(clientRepository.save(client));
-
+        return clientMapper.clientToClientDto(clientRepository.save(newClient));
     }
 
     @Override
@@ -71,7 +71,12 @@ public class ClientServiceImpl implements ClientService {
     @Override
     public Page<ClientDto> getAll(GetAllRequestParams requestParams) {
         var clients = clientRepository.findAll(ClientSpecification.getSpecification(requestParams), requestParams.page());
-        return clients.map(clientMapper::clientToClientDto);
+
+        var clientsDtoList = clients.map(clientMapper::clientToClientDto);
+        for (ClientDto clientDto : clientsDtoList) {
+            clientDto.setPlaceNumber(clientRepository.findPlaceNumber(clientDto.getId()));
+        }
+        return clientsDtoList;
     }
 
     @Override

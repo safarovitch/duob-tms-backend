@@ -23,8 +23,6 @@ import java.util.Set;
 public class Client extends User {
     @Column(columnDefinition = "numeric(10, 2)")
     private double balance;
-    private double placeNumber;
-    private double amount;
     private String birthdate;
     private String address;
     private String phoneNumber;
@@ -34,12 +32,10 @@ public class Client extends User {
 
     @Builder(builderMethodName = "clientBuilder")
     public Client(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String username,
-                  String code, String password, String avatar, Set<Role> roles, double balance, double placeNumber, double amount,
+                  String code, String password, String avatar, Set<Role> roles, double balance, double amount,
                   String birthdate, String address, String phoneNumber, List<IncomeCargo> clientIncomeCargos) {
         super(id, deleted, createdDate, updatedDate, name, username, code, password, avatar, roles);
         this.balance = balance;
-        this.placeNumber = placeNumber;
-        this.amount = amount;
         this.birthdate = birthdate;
         this.address = address;
         this.phoneNumber = phoneNumber;
