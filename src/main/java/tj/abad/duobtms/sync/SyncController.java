@@ -1,7 +1,6 @@
 package tj.abad.duobtms.sync;
 
 import lombok.RequiredArgsConstructor;
-import lombok.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.CargoDto;
@@ -67,14 +66,14 @@ public class SyncController {
     }
 
     @GetMapping("/income-cargos")
-    public ResponseEntity<List<IncomeCargoProjection>> getAllIncomeCargos(@RequestParam Long lastPoint) {
-        var result = service.getAllIncomeCargos(lastPoint);
+    public ResponseEntity<List<IncomeCargoProjection>> getAllIncomeCargos(@RequestParam Long lastPoint, @RequestParam Long warehouseId) {
+        var result = service.getAllIncomeCargos(lastPoint, warehouseId);
         return ResponseEntity.ok(result);
     }
 
     @GetMapping("/cargos")
-    public ResponseEntity<List<CargoProjection>> getAllCargos(@RequestParam Long lastPoint) {
-        var result = service.getAllNewCargos(lastPoint);
+    public ResponseEntity<List<CargoProjection>> getAllCargos(@RequestParam Long lastPoint, @RequestParam Long warehouseId) {
+        var result = service.getAllNewCargos(lastPoint, warehouseId);
         return ResponseEntity.ok(result);
     }
 

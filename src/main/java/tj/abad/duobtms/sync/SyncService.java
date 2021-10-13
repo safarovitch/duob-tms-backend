@@ -10,9 +10,9 @@ import tj.abad.duobtms.exception.EntityNotFoundException;
 import tj.abad.duobtms.mapper.IncomeCargoMapper;
 import tj.abad.duobtms.sync.projection.*;
 
+import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -75,18 +75,18 @@ public class SyncService {
         return roadRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
-    public List<IncomeCargoProjection> getAllIncomeCargos(Long lastPoint) {
-        return incomeCargoRepository.findAllBySyncDateIsGreaterThan(lastPoint);
+    public List<IncomeCargoProjection> getAllIncomeCargos(Long lastPoint, Long warehouseId) {
+        return incomeCargoRepository.findAllByWarehouseIdAndSyncDateIsGreaterThan(warehouseId, lastPoint);
     }
 
-    public List<CargoProjection> getAllNewCargos(Long lastPoint) {
-        return cargoRepository.findAllBySyncDateIsGreaterThan(lastPoint);
+    public List<CargoProjection> getAllNewCargos(Long lastPoint, Long warehouseId) {
+        return cargoRepository.findAllByWarehouseIdAndSyncDateIsGreaterThan(warehouseId, lastPoint);
     }
-
 
 
     private LocalDateTime convertToLocalDateTime(Long lastPoint) {
-        return Instant.ofEpochMilli(lastPoint).atZone(ZoneId.systemDefault()).toLocalDateTime();
+        var localDateTime = Instant.ofEpochMilli(lastPoint).atZone(Clock.systemUTC().getZone()).toLocalDateTime();
+        return localDateTime;
     }
 
     @Transactional

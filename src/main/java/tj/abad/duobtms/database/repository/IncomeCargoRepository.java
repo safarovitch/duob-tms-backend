@@ -12,7 +12,7 @@ import tj.abad.duobtms.sync.projection.IncomeCargoProjection;
 import java.util.List;
 
 public interface IncomeCargoRepository extends JpaRepository<IncomeCargo, String>, JpaSpecificationExecutor<IncomeCargo> {
-    List<IncomeCargoProjection> findAllBySyncDateIsGreaterThan(Long lastPoint);
+    List<IncomeCargoProjection> findAllByWarehouseIdAndSyncDateIsGreaterThan(Long warehouseId, Long lastPoint);
 
     Page<ClientCargosProjection> findAllByClient(Client client, Pageable pageable);
 

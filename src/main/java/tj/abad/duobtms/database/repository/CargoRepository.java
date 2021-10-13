@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface CargoRepository extends JpaRepository<Cargo, Long>, JpaSpecificationExecutor<Cargo> {
-    List<CargoProjection> findAllBySyncDateIsGreaterThan(Long lastPoint);
+    List<CargoProjection> findAllByWarehouseIdAndSyncDateIsGreaterThan(Long warehouseId, Long lastPoint);
 
     Optional<Cargo> findBySyncId(String syncId);
 }
