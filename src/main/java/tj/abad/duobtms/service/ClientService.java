@@ -7,6 +7,7 @@ import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.ClientCargosProjection;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface ClientService {
@@ -21,6 +22,8 @@ public interface ClientService {
     List<ClientOptionProjection> getAll();
 
     ClientDto getById(Long clientId);
+
+    BigDecimal getBalance(Long clientId);
 
     Page<ClientCargosProjection> getAllIncomeCargos(GetAllRequestParams requestParams);
 

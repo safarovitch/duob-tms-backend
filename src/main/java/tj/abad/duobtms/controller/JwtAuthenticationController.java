@@ -30,10 +30,9 @@ public class JwtAuthenticationController {
                 new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword()));
         var user = (UserDetailsAdapter) authentication.getPrincipal();
         var jwt = jwtTokenUtil.generateToken(user);
-        var employee = user.getUser() instanceof Employee ? (Employee) user.getUser() : null;
-        var client = user.getUser() instanceof Client ? (Client) user.getUser() : null;
         return ResponseEntity.ok(new AuthenticationResponse(jwt, user.getUser().getId(), user.getUser().getName(), user.getUser().getAvatar(),
-                user.getAuthorities().stream().map(e -> e.getAuthority()).collect(Collectors.toList()), employee != null ? employee.getWarehouse().getId() : null, client != null ? client.getBalance() : null));
+                user.getAuthorities().stream().map(e -> e.getAuthority()).collect(Collectors.toList()), (user.getUser() instanceof Employee) ?
+                ((Employee) user.getUser()).getWarehouse().getId() : null));
     }
 
 }

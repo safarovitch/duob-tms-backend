@@ -20,5 +20,4 @@ public class AuthenticationResponse implements Serializable {
     private String avatar;
     private List<String> roles;
     private Long warehouseId;
-    private double balance;
 }
