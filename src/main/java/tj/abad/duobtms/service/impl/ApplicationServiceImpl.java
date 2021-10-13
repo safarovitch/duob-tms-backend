@@ -6,7 +6,6 @@ import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import tj.abad.duobtms.database.model.Application;
 import tj.abad.duobtms.database.model.Status;
 import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.repository.ApplicationRepository;
@@ -163,7 +162,11 @@ public class ApplicationServiceImpl implements ApplicationService {
         var currentUser = SessionUtils.currentEmployee();
         var employee = employeeRepository.findById(currentUser.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Entity with this " + currentUser.getId() + " not found!"));
-        requestParams.getExtraParams().put(CommonFilterSpecification.APPLICATION_WAREHOUSE_ID, employee.getWarehouse().getId());
+        if (employee.getWarehouse() != null) {
+            requestParams.getExtraParams().put(CommonFilterSpecification.APPLICATION_WAREHOUSE_ID, employee.getWarehouse().getId());
+        } else {
+            requestParams.getExtraParams().put(CommonFilterSpecification.APPLICATION_WAREHOUSE_ID, null);
+        }
     }
 
     private Warehouse getInWarehouse() {

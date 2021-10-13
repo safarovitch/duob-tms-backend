@@ -73,7 +73,7 @@ public class FuelTransactionServiceImpl implements FuelTransactionService {
 
     @Override
     public FuelBalanceResponse getTotalBalance() {
-        var fuelTrucks = BigDecimal.valueOf(truckRepository.sumResidueOfTank())
+        var fuelTrucks = truckRepository.sumResidueOfTank().orElse(BigDecimal.ZERO)
                 .setScale(2, RoundingMode.HALF_EVEN);
         var fuelBalanceWarehouse = warehouseRepository.getById(1L).getFuelBalance()
                 .setScale(2, RoundingMode.HALF_EVEN);

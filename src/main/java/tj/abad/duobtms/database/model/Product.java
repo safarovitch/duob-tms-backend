@@ -20,7 +20,7 @@ public class Product extends AbstractEntity {
     @Column(unique = true)
     String name;
 
-    @OneToMany(mappedBy = "product", fetch = FetchType.LAZY, orphanRemoval = true, cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "product", fetch = FetchType.LAZY)
     Set<CustomCode> customCodes = Set.of();
 
     @Builder(builderMethodName = "productBuilder")
