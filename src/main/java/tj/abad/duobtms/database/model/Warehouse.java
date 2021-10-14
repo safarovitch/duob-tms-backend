@@ -39,6 +39,8 @@ public class Warehouse extends AbstractEntity {
     @Column(columnDefinition = "numeric(12, 2) default 0.00")
     private BigDecimal moneyBalanceCNY;
 
+    private boolean destination;
+
     @OneToMany(mappedBy = "warehouse")
     private List<Employee> employees = new ArrayList<>();
 
@@ -57,7 +59,7 @@ public class Warehouse extends AbstractEntity {
     @Builder(builderMethodName = "warehouseBuilder")
     public Warehouse(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name,
                      BigDecimal fuelBalance, BigDecimal moneyBalanceTJS, BigDecimal moneyBalanceRUB,
-                     BigDecimal moneyBalanceUSD, BigDecimal moneyBalanceCNY) {
+                     BigDecimal moneyBalanceUSD, BigDecimal moneyBalanceCNY, boolean destination) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.fuelBalance = fuelBalance;
@@ -65,12 +67,6 @@ public class Warehouse extends AbstractEntity {
         this.moneyBalanceRUB = moneyBalanceRUB;
         this.moneyBalanceUSD = moneyBalanceUSD;
         this.moneyBalanceCNY = moneyBalanceCNY;
-    }
-
-    public void apply(Warehouse newWarehouse) {
-        setId(newWarehouse.getId());
-        setName(newWarehouse.getName());
-        setEmployees(newWarehouse.getEmployees());
-        setTariffs(newWarehouse.getTariffs());
+        this.destination = destination;
     }
 }

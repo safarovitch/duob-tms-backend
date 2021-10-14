@@ -42,13 +42,9 @@ public class WarehouseServiceImpl implements WarehouseService {
     }
 
     @Override
-    public Optional<WarehouseDto> update(Long id, WarehouseDto newWarehouse) throws DuplicateException {
+    public WarehouseDto update(Long id, WarehouseDto newWarehouse) throws DuplicateException {
         try {
-            return warehouseRepository.findById(id)
-                    .map(oldWarehouse -> {
-                        oldWarehouse.apply(warehouseMapper.warehouseDtoToWarehouse(newWarehouse));
-                        return warehouseMapper.warehouseToWarehouseDto(warehouseRepository.save(oldWarehouse));
-                    });
+            return warehouseMapper.warehouseToWarehouseDto(warehouseRepository.save(warehouseMapper.apply(newWarehouse, warehouseRepository.getById(id))));
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, null, newWarehouse.getName());
         }

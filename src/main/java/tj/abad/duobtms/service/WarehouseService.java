@@ -12,7 +12,7 @@ import java.util.Optional;
 public interface WarehouseService {
     WarehouseDto create(WarehouseDto warehouseDto) throws DuplicateException;
 
-    Optional<WarehouseDto> update(Long id, WarehouseDto warehouseDto) throws DuplicateException;
+    WarehouseDto update(Long id, WarehouseDto warehouseDto) throws DuplicateException;
 
     Optional<WarehouseDto> getById(Long id);
 

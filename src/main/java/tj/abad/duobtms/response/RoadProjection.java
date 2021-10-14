@@ -25,10 +25,10 @@ public interface RoadProjection {
     @Value(value = "#{@roadUtils.total(target.totalKmArrival, target.totalKmDeparture)}")
     Double getTotalKmInFact();
 
-    @Value(value = "#{@roadUtils.total(target.speedometerBefore, target.speedometerAfter)}")
+    @Value(value = "#{@roadUtils.difference(target.speedometerAfter, target.speedometerBefore)}")
     Double getTotalKmInSpeedometer();
 
-    @Value(value = "#{@roadUtils.difference(@roadUtils.total(target.speedometerBefore, target.speedometerAfter), @roadUtils.total(target.totalKmArrival, target.totalKmDeparture))}")
+    @Value(value = "#{@roadUtils.difference(@roadUtils.difference(target.speedometerAfter, target.speedometerBefore), @roadUtils.total(target.totalKmArrival, target.totalKmDeparture))}")
     Double getSpeedometerDifference();
 
     @Value(value = "#{@roadUtils.totalContractPrice(target.contractPriceTjs, target.roadCostsTjs, target.roadPriceTjs, target.retentionTjs, target.driverPriceTjs)}")
