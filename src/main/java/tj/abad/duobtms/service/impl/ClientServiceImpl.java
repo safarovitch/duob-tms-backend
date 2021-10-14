@@ -19,6 +19,8 @@ import tj.abad.duobtms.service.ClientService;
 import tj.abad.duobtms.utils.ClientUtils;
 import tj.abad.duobtms.utils.SessionUtils;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import java.util.Set;
 
@@ -82,6 +84,11 @@ public class ClientServiceImpl implements ClientService {
     @Override
     public ClientDto getById(Long clientId) {
         return clientMapper.clientToClientDto(clientRepository.getById(clientId));
+    }
+
+    @Override
+    public BigDecimal getBalance(Long clientId) {
+        return clientRepository.getBalanceById(clientId).setScale(2, RoundingMode.HALF_EVEN);
     }
 
     @Override

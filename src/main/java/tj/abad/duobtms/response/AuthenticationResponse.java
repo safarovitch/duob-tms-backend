@@ -19,4 +19,5 @@ public class AuthenticationResponse implements Serializable {
     private String name;
     private String avatar;
     private List<String> roles;
+    private Long warehouseId;
 }

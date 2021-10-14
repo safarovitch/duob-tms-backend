@@ -20,6 +20,7 @@ import tj.abad.duobtms.service.ClientService;
 import tj.abad.duobtms.service.UserService;
 
 import javax.validation.Valid;
+import java.math.BigDecimal;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -90,6 +91,11 @@ public class ClientController {
     @GetMapping("{id}")
     public ResponseEntity<ClientDto> getById(@PathVariable Long id) {
         return ResponseEntity.ok(clientService.getById(id));
+    }
+
+    @GetMapping("balance")
+    public ResponseEntity<BigDecimal> balance(@AuthenticationPrincipal UserDetailsAdapter userDetails){
+        return ResponseEntity.ok(clientService.getBalance(userDetails.getUser().getId()));
     }
 
     @GetMapping("income-cargos")

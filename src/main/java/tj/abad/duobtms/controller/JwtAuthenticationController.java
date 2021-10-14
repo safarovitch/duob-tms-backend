@@ -7,6 +7,8 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
+import tj.abad.duobtms.database.model.Client;
+import tj.abad.duobtms.database.model.Employee;
 import tj.abad.duobtms.request.AuthenticationRequest;
 import tj.abad.duobtms.response.AuthenticationResponse;
 import tj.abad.duobtms.security.UserDetailsAdapter;
@@ -29,7 +31,8 @@ public class JwtAuthenticationController {
         var user = (UserDetailsAdapter) authentication.getPrincipal();
         var jwt = jwtTokenUtil.generateToken(user);
         return ResponseEntity.ok(new AuthenticationResponse(jwt, user.getUser().getId(), user.getUser().getName(), user.getUser().getAvatar(),
-                user.getAuthorities().stream().map(e -> e.getAuthority()).collect(Collectors.toList())));
+                user.getAuthorities().stream().map(e -> e.getAuthority()).collect(Collectors.toList()), (user.getUser() instanceof Employee) ?
+                ((Employee) user.getUser()).getWarehouse().getId() : null));
     }
 
 }

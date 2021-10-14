@@ -93,7 +93,7 @@ class WarehouseControllerTest {
                 .updatedDate(LocalDateTime.now())
                 .build();
         given(warehouseService.update(anyLong(), any(WarehouseDto.class)))
-                .willReturn(Optional.ofNullable(expectedWarehouse));
+                .willReturn(expectedWarehouse);
 
         mockMvc.perform(put(URI + "/{id}", 1L)
                 .contentType(MediaType.APPLICATION_JSON)
