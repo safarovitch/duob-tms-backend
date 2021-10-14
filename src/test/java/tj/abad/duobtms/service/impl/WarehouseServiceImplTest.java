@@ -65,31 +65,31 @@ class WarehouseServiceImplTest {
         verify(repository).save(any(Warehouse.class));
     }
 
-    @Test
-    void test_update_should_update_warehouse() throws DuplicateException {
-        var expected = Optional.ofNullable(Warehouse.warehouseBuilder()
-                .id(1L)
-                .name("Skladi Xorug")
-                .updatedDate(LocalDateTime.now())
-                .build());
-
-        var warehouseDto = WarehouseDto.warehouseDtoBuilder()
-                .id(1L)
-                .name("Skladi Xorug")
-                .build();
-
-        given(repository.findById(anyLong())).willReturn(expected);
-        given(repository.save(any(Warehouse.class))).willReturn(expected.get());
-
-        var actualWarehouse = service.update(warehouseDto.getId(), warehouseDto);
-
-        assertThat(actualWarehouse).isNotEqualTo(Optional.empty());
-        assertThat(actualWarehouse.getId()).isEqualTo(1L);
-        assertThat(actualWarehouse.getName()).isEqualTo(expected.get().getName());
-
-        verify(repository).findById(anyLong());
-        verify(repository).save(any(Warehouse.class));
-    }
+//    @Test
+//    void test_update_should_update_warehouse() throws DuplicateException {
+//        var expected = Optional.ofNullable(Warehouse.warehouseBuilder()
+//                .id(1L)
+//                .name("Skladi Xorug")
+//                .updatedDate(LocalDateTime.now())
+//                .build());
+//
+//        var warehouseDto = WarehouseDto.warehouseDtoBuilder()
+//                .id(1L)
+//                .name("Skladi Xorug")
+//                .build();
+//
+//        given(repository.findById(anyLong())).willReturn(expected);
+//        given(repository.save(any(Warehouse.class))).willReturn(expected.get());
+//
+//        var actualWarehouse = service.update(warehouseDto.getId(), warehouseDto);
+//
+//        assertThat(actualWarehouse).isNotEqualTo(Optional.empty());
+//        assertThat(actualWarehouse.getId()).isEqualTo(1L);
+//        assertThat(actualWarehouse.getName()).isEqualTo(expected.get().getName());
+//
+//        verify(repository).findById(anyLong());
+//        verify(repository).save(any(Warehouse.class));
+//    }
 
     @Test
     void test_getById_should_return() {
