@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Road;
 import tj.abad.duobtms.database.repository.DriverRepository;
+import tj.abad.duobtms.database.repository.IncomeCargoRepository;
 import tj.abad.duobtms.database.repository.RoadRepository;
 import tj.abad.duobtms.database.repository.TruckRepository;
 import tj.abad.duobtms.dto.RoadDto;
@@ -13,14 +14,17 @@ import tj.abad.duobtms.mapper.RoadMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.RoadProjection;
 import tj.abad.duobtms.service.RoadService;
+import tj.abad.duobtms.sync.projection.IncomeCargoProjection;
 
 @Service
 @RequiredArgsConstructor
 public class RoadServiceImpl implements RoadService {
-    final RoadMapper roadMapper;
-    final RoadRepository roadRepository;
-    final TruckRepository truckRepository;
-    final DriverRepository driverRepository;
+    private final RoadMapper roadMapper;
+    private final RoadRepository roadRepository;
+    private final TruckRepository truckRepository;
+    private final DriverRepository driverRepository;
+    private final IncomeCargoRepository incomeCargoRepository;
+
 
     private Road toEntity(RoadDto roadDto) {
         Road.RoadBuilder road = Road.roadBuilder();
@@ -114,5 +118,10 @@ public class RoadServiceImpl implements RoadService {
     @Override
     public RoadProjection getById(Long id) {
         return roadRepository.findRoadById(id);
+    }
+
+    @Override
+    public Page<IncomeCargoProjection> getAllIncomeCargosById(Long id, GetAllRequestParams requestParams) {
+        return incomeCargoRepository.findAllByRoadId(id, requestParams.page());
     }
 }

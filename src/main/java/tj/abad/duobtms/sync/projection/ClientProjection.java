@@ -21,10 +21,7 @@ public interface ClientProjection extends CommonProjection {
 
     default String getPassword() {
         return null;
-    };
+    }
 
     String getAvatar();
-
-    @Value(value = "#{@clientUtils.getPlaceNumber(target.clientIncomeCargos)}")
-    double getPlaceNumber();
 }

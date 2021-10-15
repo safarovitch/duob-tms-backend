@@ -3,6 +3,10 @@ package tj.abad.duobtms.dto;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import tj.abad.duobtms.database.model.CargoStatus;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Data
 @NoArgsConstructor
@@ -14,9 +18,13 @@ public class CargoDto {
     private Long warehouseId;
     private Long roadId;
     private String description;
+    private CargoStatus status;
+    private LocalDateTime arrivalDate;
+    private LocalDateTime dateOfIssue;
 
     @Builder(builderMethodName = "cargoDtoBuilder")
-    public CargoDto(String id, String barcode, Long syncDate, String incomeCargoId, Long warehouseId, Long roadId, String description) {
+    public CargoDto(String id, String barcode, Long syncDate, String incomeCargoId, Long warehouseId, Long roadId,
+                    String description, CargoStatus status, LocalDateTime arrivalDate, LocalDateTime dateOfIssue) {
         this.id = id;
         this.barcode = barcode;
         this.syncDate = syncDate;
@@ -24,5 +32,8 @@ public class CargoDto {
         this.warehouseId = warehouseId;
         this.roadId = roadId;
         this.description = description;
+        this.status = status;
+        this.arrivalDate = arrivalDate;
+        this.dateOfIssue = dateOfIssue;
     }
 }

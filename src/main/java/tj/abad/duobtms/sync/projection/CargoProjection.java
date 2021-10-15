@@ -1,6 +1,11 @@
 package tj.abad.duobtms.sync.projection;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import org.springframework.beans.factory.annotation.Value;
+import tj.abad.duobtms.database.model.CargoStatus;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public interface CargoProjection {
     @Value("#{target.syncId}")
@@ -17,4 +22,15 @@ public interface CargoProjection {
     Long getSyncDate();
     @Value("#{target.incomeCargo.syncId}")
     String getIncomeCargoId();
+
+    @Value(value = "#{@clientUtils.getDueDay(target.warehouse, target.arrivalDate)}")
+    Long getDueDays();
+
+    CargoStatus getStatus();
+
+    @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
+    LocalDateTime getArrivalDate();
+
+    @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
+    LocalDateTime getDateOfIssue();
 }

@@ -7,6 +7,7 @@ import lombok.Setter;
 
 import javax.persistence.*;
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Getter
@@ -34,11 +35,14 @@ public class Cargo {
     private Road road;
     @Column(columnDefinition = "text")
     private String description;
-    private boolean status = false;
+    @Enumerated(EnumType.STRING)
+    private CargoStatus status;
+    private LocalDateTime arrivalDate;
+    private LocalDateTime dateOfIssue;
 
     @Builder(builderMethodName = "cargoBuilder")
     public Cargo(Long id, String syncId, String barcode, Long syncDate, IncomeCargo incomeCargo, Warehouse warehouse,
-                 Road road, String description) {
+                 Road road, String description, CargoStatus status, LocalDateTime arrivalDate, LocalDateTime dateOfIssue) {
         this.id = id;
         this.syncId = syncId;
         this.barcode = barcode;
@@ -47,6 +51,9 @@ public class Cargo {
         this.warehouse = warehouse;
         this.road = road;
         this.description = description;
+        this.status = status;
+        this.arrivalDate = arrivalDate;
+        this.dateOfIssue = dateOfIssue;
     }
 
     @Override
@@ -61,6 +68,10 @@ public class Cargo {
     @Override
     public int hashCode() {
         return Objects.hash(super.hashCode(), barcode);
+    }
+
+    public CargoStatus getStatus() {
+        return status;
     }
 }
 

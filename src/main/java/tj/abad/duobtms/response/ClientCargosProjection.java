@@ -26,9 +26,6 @@ public interface ClientCargosProjection {
 
     Long getAmount();
 
-    @Value(value = "#{@clientUtils.getDueDay(target.warehouse, target.createdDate)}")
-    Long getDueDays();
-
     default Boolean getStatus() {
         return true;
     }

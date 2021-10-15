@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import tj.abad.duobtms.database.model.CargoStatus;
 import tj.abad.duobtms.database.projection.ClientOptionProjection;
 import tj.abad.duobtms.database.repository.ClientRepository;
 import tj.abad.duobtms.database.repository.IncomeCargoRepository;
@@ -16,7 +17,6 @@ import tj.abad.duobtms.mapper.ClientMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.ClientCargosProjection;
 import tj.abad.duobtms.service.ClientService;
-import tj.abad.duobtms.utils.ClientUtils;
 import tj.abad.duobtms.utils.SessionUtils;
 
 import java.math.BigDecimal;
@@ -73,10 +73,12 @@ public class ClientServiceImpl implements ClientService {
     @Override
     public Page<ClientDto> getAll(GetAllRequestParams requestParams) {
         var clients = clientRepository.findAll(ClientSpecification.getSpecification(requestParams), requestParams.page());
-
+        var cargoStatus = String.valueOf(requestParams.getExtraParams().get("cargoStatus"));
         var clientsDtoList = clients.map(clientMapper::clientToClientDto);
         for (ClientDto clientDto : clientsDtoList) {
-            clientDto.setPlaceNumber(clientRepository.findPlaceNumber(clientDto.getId()));
+            clientDto.setPlaceNumber(clientRepository.findPlaceNumber(clientDto.getId(), CargoStatus.ISSUED));
+            clientDto.setAmount(clientRepository.amountOfCargos(clientDto.getId(), CargoStatus.ISSUED.name())
+                    .orElse(BigDecimal.ZERO).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
         }
         return clientsDtoList;
     }
@@ -93,12 +95,22 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     public Page<ClientCargosProjection> getAllIncomeCargos(GetAllRequestParams requestParams) {
-        return incomeCargoRepository.findAllByClient(SessionUtils.currentClient(), requestParams.page());
+        var cargoStatus = String.valueOf(requestParams.getExtraParams().get("cargoStatus"));
+        if (cargoStatus.equals("ACTIVE")) {
+            return incomeCargoRepository.findAllByClientIdAndNotCargoStatus(SessionUtils.currentClient().getId(), CargoStatus.ISSUED, requestParams.page());
+        } else {
+            return incomeCargoRepository.findAllByClientIdAndCargoStatus(SessionUtils.currentClient().getId(), CargoStatus.ISSUED, requestParams.page());
+        }
     }
 
     @Override
-    public Page<ClientCargosProjection> getAllIncomeCargosByClientId(Long clientId,GetAllRequestParams requestParams) {
-        return incomeCargoRepository.findAllByClient(clientRepository.getById(clientId), requestParams.page());
+    public Page<ClientCargosProjection> getAllIncomeCargosByClientId(Long clientId, GetAllRequestParams requestParams) {
+        var cargoStatus = String.valueOf(requestParams.getExtraParams().get("cargoStatus"));
+        if (cargoStatus.equals("ACTIVE")) {
+            return incomeCargoRepository.findAllByClientIdAndNotCargoStatus(clientId, CargoStatus.ISSUED, requestParams.page());
+        } else {
+            return incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, CargoStatus.ISSUED, requestParams.page());
+        }
     }
 
     @Override
