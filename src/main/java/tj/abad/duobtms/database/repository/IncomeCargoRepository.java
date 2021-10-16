@@ -9,6 +9,7 @@ import tj.abad.duobtms.database.model.CargoStatus;
 import tj.abad.duobtms.database.model.Client;
 import tj.abad.duobtms.database.model.IncomeCargo;
 import tj.abad.duobtms.response.ClientCargosProjection;
+import tj.abad.duobtms.response.RoadIncomeCargosProjection;
 import tj.abad.duobtms.sync.projection.IncomeCargoProjection;
 
 import java.util.List;
@@ -22,6 +23,6 @@ public interface IncomeCargoRepository extends JpaRepository<IncomeCargo, String
     @Query("SELECT distinct ic FROM IncomeCargo ic LEFT JOIN  ic.cargos c where ic.client.id = :clientId and c.status <> :cargoStatus")
     Page<ClientCargosProjection> findAllByClientIdAndNotCargoStatus(Long clientId, CargoStatus cargoStatus, Pageable pageable);
 
-    @Query("SELECT distinct ic FROM IncomeCargo ic LEFT JOIN  ic.cargos c where c.road.id = :roadId")
-    Page<IncomeCargoProjection> findAllByRoadId(Long roadId, Pageable pageable);
+    @Query("SELECT distinct ic  FROM IncomeCargo ic LEFT JOIN  ic.cargos c  where c.road.id = :roadId")
+    Page<RoadIncomeCargosProjection> findAllByRoadId(Long roadId, Pageable pageable);
 }

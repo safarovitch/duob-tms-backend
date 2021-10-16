@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.RoadDto;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.RoadIncomeCargosProjection;
 import tj.abad.duobtms.response.RoadProjection;
 import tj.abad.duobtms.service.RoadService;
 import tj.abad.duobtms.sync.projection.IncomeCargoProjection;
@@ -47,7 +48,7 @@ public class RoadController {
     }
 
     @GetMapping("{id}/income-cargos")
-    public ResponseEntity<Page<IncomeCargoProjection>> getAllIncomeCargoById(@PathVariable Long id, GetAllRequestParams requestParams) {
+    public ResponseEntity<Page<RoadIncomeCargosProjection>> getAllIncomeCargoById(@PathVariable Long id, GetAllRequestParams requestParams) {
         return ResponseEntity.ok(roadService.getAllIncomeCargosById(id,requestParams));
     }
 }

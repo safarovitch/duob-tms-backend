@@ -3,15 +3,16 @@ package tj.abad.duobtms.utils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import tj.abad.duobtms.database.model.Cargo;
-import tj.abad.duobtms.database.model.CargoStatus;
-import tj.abad.duobtms.database.model.IncomeCargo;
+import tj.abad.duobtms.database.model.Road;
 import tj.abad.duobtms.database.model.Warehouse;
+import tj.abad.duobtms.response.RoadCargoProjection;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor

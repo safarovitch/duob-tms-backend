@@ -12,9 +12,9 @@ import tj.abad.duobtms.dto.RoadDto;
 import tj.abad.duobtms.exception.EntityNotFoundException;
 import tj.abad.duobtms.mapper.RoadMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.RoadIncomeCargosProjection;
 import tj.abad.duobtms.response.RoadProjection;
 import tj.abad.duobtms.service.RoadService;
-import tj.abad.duobtms.sync.projection.IncomeCargoProjection;
 
 @Service
 @RequiredArgsConstructor
@@ -88,19 +88,18 @@ public class RoadServiceImpl implements RoadService {
     public RoadDto update(RoadDto dto, int part) {
         var road = roadRepository.getById(dto.getId());
         if (part == 1) {
-            return roadMapper.roadToRoadDto(roadRepository.save( roadMapper.applyMainInfo(dto, road)));
+            return roadMapper.roadToRoadDto(roadRepository.save(roadMapper.applyMainInfo(dto, road)));
         }
         if (part == 2) {
-            return roadMapper.roadToRoadDto(roadRepository.save( roadMapper.applyFuel(dto, road)));
+            return roadMapper.roadToRoadDto(roadRepository.save(roadMapper.applyFuel(dto, road)));
         }
         if (part == 3) {
-            return roadMapper.roadToRoadDto(roadRepository.save( roadMapper.applyMoney(dto, road)));
+            return roadMapper.roadToRoadDto(roadRepository.save(roadMapper.applyMoney(dto, road)));
         }
         if (part == 4) {
-            return roadMapper.roadToRoadDto(roadRepository.save( roadMapper.applyKm(dto, road)));
-        }
-        else {
-            return roadMapper.roadToRoadDto(roadRepository.save( roadMapper.applyCargo(dto, road)));
+            return roadMapper.roadToRoadDto(roadRepository.save(roadMapper.applyKm(dto, road)));
+        } else {
+            return roadMapper.roadToRoadDto(roadRepository.save(roadMapper.applyCargo(dto, road)));
         }
 
     }
@@ -121,7 +120,8 @@ public class RoadServiceImpl implements RoadService {
     }
 
     @Override
-    public Page<IncomeCargoProjection> getAllIncomeCargosById(Long id, GetAllRequestParams requestParams) {
-        return incomeCargoRepository.findAllByRoadId(id, requestParams.page());
+    public Page<RoadIncomeCargosProjection> getAllIncomeCargosById(Long id, GetAllRequestParams requestParams) {
+        Page<RoadIncomeCargosProjection> incomeCargos = incomeCargoRepository.findAllByRoadId(id, requestParams.page());
+        return incomeCargos;
     }
 }
