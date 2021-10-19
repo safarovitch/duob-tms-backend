@@ -16,7 +16,7 @@ public class CustomCodeDto extends AbstractDto {
     private double price;
     private double baseRate;
     private double vat;
-    private double totalRate;
+    private double totalPrice;
     private String description;
     @Enumerated(EnumType.STRING)
     private Unit unit;
@@ -25,13 +25,13 @@ public class CustomCodeDto extends AbstractDto {
 
     @Builder(builderMethodName = "customCodeDtoBuilder")
     public CustomCodeDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String code,
-                         double price, double baseRate, double vat, double totalRate, String description, Unit unit, Long productId, ProductDto productDto) {
+                         double price, double baseRate, double vat, double totalPrice, String description, Unit unit, Long productId, ProductDto productDto) {
         super(id, createdDate, updatedDate);
         this.code = code;
         this.price = price;
         this.baseRate = baseRate;
         this.vat = vat;
-        this.totalRate = totalRate;
+        this.totalPrice = totalPrice;
         this.description = description;
         this.unit = unit;
         this.productId = productId;

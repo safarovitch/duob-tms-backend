@@ -38,7 +38,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                 .price(96)
                 .baseRate(20)
                 .vat(60)
-                .totalRate(150)
+                .totalPrice(150)
                 .description("Tamozheni kod dlya Kalish")
                 .unit(Unit.THING)
                 .product(prod)
@@ -49,7 +49,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
         assertThat(actual.getCode()).isEqualTo(expected.getCode());
         assertThat(actual.getPrice()).isEqualTo(expected.getPrice());
         assertThat(actual.getBaseRate()).isEqualTo(expected.getBaseRate());
-        assertThat(actual.getTotalRate()).isEqualTo(expected.getTotalRate());
+        assertThat(actual.getTotalPrice()).isEqualTo(expected.getTotalPrice());
         assertThat(actual.getVat()).isEqualTo(expected.getVat());
         assertThat(actual.getProduct().getId()).isEqualTo(prod.getId());
         assertThat(actual.getProduct().getName()).isEqualTo(prod.getName());
@@ -70,7 +70,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                 .price(96)
                 .baseRate(20)
                 .vat(60)
-                .totalRate(150)
+                .totalPrice(150)
                 .description("Tamozheni kod dlya Kalish")
                 .unit(Unit.THING)
                 .product(prod)
@@ -81,7 +81,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                 .price(96)
                 .baseRate(28)
                 .vat(60)
-                .totalRate(150)
+                .totalPrice(150)
                 .description("Tamozheni kod dlya Kalish")
                 .unit(Unit.TON)
                 .product(prod2)
@@ -100,7 +100,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
         assertThat(actual.getCode()).isEqualTo(expected.getCode());
         assertThat(actual.getPrice()).isEqualTo(expected.getPrice());
         assertThat(actual.getBaseRate()).isEqualTo(expected.getBaseRate());
-        assertThat(actual.getTotalRate()).isEqualTo(expected.getTotalRate());
+        assertThat(actual.getTotalPrice()).isEqualTo(expected.getTotalPrice());
         assertThat(actual.getVat()).isEqualTo(expected.getVat());
         assertThat(actual.getUnit()).isEqualTo(expected.getUnit());
         assertThat(actual.getProduct().getId()).isEqualTo(prod2.getId());
@@ -118,7 +118,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                 .price(96)
                 .baseRate(20)
                 .vat(60)
-                .totalRate(150)
+                .totalPrice(150)
                 .description("Tamozheni kod dlya Kalish")
                 .unit(Unit.THING)
                 .product(prod)
@@ -130,7 +130,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
         assertThat(actual.getCode()).isEqualTo(expected.getCode());
         assertThat(actual.getPrice()).isEqualTo(expected.getPrice());
         assertThat(actual.getBaseRate()).isEqualTo(expected.getBaseRate());
-        assertThat(actual.getTotalRate()).isEqualTo(expected.getTotalRate());
+        assertThat(actual.getTotalPrice()).isEqualTo(expected.getTotalPrice());
         assertThat(actual.getVat()).isEqualTo(expected.getVat());
         assertThat(actual.getProduct().getId()).isEqualTo(prod.getId());
         assertThat(actual.getProduct().getName()).isEqualTo(prod.getName());
@@ -165,7 +165,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                 .price(36)
                 .baseRate(20)
                 .vat(60)
-                .totalRate(100)
+                .totalPrice(100)
                 .description("Tamozheni kod dlya tyfli")
                 .unit(Unit.THING)
                 .product(prod)
@@ -176,7 +176,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                 .price(100)
                 .baseRate(15)
                 .vat(19)
-                .totalRate(36)
+                .totalPrice(36)
                 .description("Tamozheni kod dlya krasofky")
                 .unit(Unit.THING)
                 .product(prod2)
@@ -187,7 +187,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                 .price(96)
                 .baseRate(20)
                 .vat(60)
-                .totalRate(150)
+                .totalPrice(150)
                 .description("Tamozheni kod dlya obivi")
                 .unit(Unit.THING)
                 .product(prod3)
@@ -206,7 +206,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                         .price(36)
                         .baseRate(20)
                         .vat(60)
-                        .totalRate(100)
+                        .totalPrice(100)
                         .description("Tamozheni kod dlya tyfli")
                         .unit(Unit.THING)
                         .build(),
@@ -215,7 +215,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                         .price(100)
                         .baseRate(15)
                         .vat(19)
-                        .totalRate(36)
+                        .totalPrice(36)
                         .description("Tamozheni kod dlya krasofky")
                         .unit(Unit.THING)
                         .build(),
@@ -224,7 +224,7 @@ class CustomCodeRepositoryTest extends AbstractRepositoryTest {
                         .price(96)
                         .baseRate(20)
                         .vat(60)
-                        .totalRate(150)
+                        .totalPrice(150)
                         .description("Tamozheni kod dlya obivi")
                         .unit(Unit.THING)
                         .build());
