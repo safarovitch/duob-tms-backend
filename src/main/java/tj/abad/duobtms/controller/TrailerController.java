@@ -5,12 +5,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import tj.abad.duobtms.dto.TrailerDto;
+import tj.abad.duobtms.database.model.Trailer;
+import tj.abad.duobtms.database.projection.TrailerOptionProjection;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TrailerService;
 
 import java.net.URI;
+import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -20,8 +22,8 @@ public class TrailerController {
     private final TrailerService trailerService;
 
     @PostMapping("")
-    public ResponseEntity create(@RequestBody TrailerDto trailerDto) throws DuplicateException {
-        var trailer = trailerService.create(trailerDto);
+    public ResponseEntity<Trailer> create(@RequestBody Trailer trailerRequest) throws DuplicateException {
+        var trailer = trailerService.create(trailerRequest);
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -32,13 +34,12 @@ public class TrailerController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity update(@PathVariable Long id, @RequestBody TrailerDto trailerDto) throws DuplicateException {
-        var trailer = trailerService.update(id, trailerDto);
-        return ResponseEntity.of(trailer);
+    public ResponseEntity update(@PathVariable Long id, @RequestBody Trailer trailer) throws DuplicateException {
+        return ResponseEntity.of(trailerService.update(id, trailer));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity getById(@PathVariable Long id) {
+    public ResponseEntity<Trailer> getById(@PathVariable Long id) {
         return ResponseEntity.of(trailerService.getById(id));
     }
 
@@ -49,8 +50,12 @@ public class TrailerController {
     }
 
     @GetMapping("")
-    public ResponseEntity<Page<TrailerDto>> getAll(GetAllRequestParams requestParams) {
-        var trailers = trailerService.getAll(requestParams);
-        return ResponseEntity.ok(trailers);
+    public ResponseEntity<Page<Trailer>> getAll(GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(trailerService.getAll(requestParams));
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<TrailerOptionProjection>> getALL() {
+        return ResponseEntity.ok(trailerService.getAll());
     }
 }

@@ -1,5 +1,6 @@
 package tj.abad.duobtms.database.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,28 +20,20 @@ import java.time.LocalDateTime;
 @SQLDelete(sql = "UPDATE trailers SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Trailer extends AbstractEntity {
-
-    @OneToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "truck_id")
-    private Truck truck;
     @Column(unique = true)
     private String number;
     private Double liftingCapacity;
     private Double totalBodyCapacity;
+    @JsonIgnore
+    @OneToOne(mappedBy = "trailer", fetch = FetchType.LAZY)
+    private Truck truck;
 
     @Builder(builderMethodName = "trailerBuilder")
-    public Trailer(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck,
-                   String number, Double liftingCapacity, Double totalBodyCapacity) {
+    public Trailer(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String number,
+                   Double liftingCapacity, Double totalBodyCapacity) {
         super(id, deleted, createdDate, updatedDate);
-        this.truck = truck;
         this.number = number;
         this.liftingCapacity = liftingCapacity;
         this.totalBodyCapacity = totalBodyCapacity;
-    }
-
-    public void apply(TrailerDto trailerDto) {
-        setNumber(trailerDto.getNumber());
-        setLiftingCapacity(trailerDto.getLiftingCapacity());
-        setTotalBodyCapacity(trailerDto.getTotalBodyCapacity());
     }
 }

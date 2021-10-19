@@ -9,8 +9,12 @@ public interface TruckProjection {
     String getType();
 
     String getNumber();
+
     @Value("#{target.trailer?.number ?: null}")
     String getTrailerNumber();
+
+    @Value("#{target.driver?.name ?: null}")
+    String getDriverName();
 
     double getResidueOfTank();
 }

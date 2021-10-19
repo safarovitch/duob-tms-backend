@@ -1,15 +1,14 @@
 package tj.abad.duobtms.database.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.time.LocalDateTime;
 
 @Data
@@ -23,19 +22,17 @@ public class Driver extends AbstractEntity {
     private String name;
     private String phoneNumber;
     private String address;
+    @JsonIgnore
+    @OneToOne(mappedBy = "trailer", fetch = FetchType.LAZY)
+    private Truck truck;
 
     @Builder(builderMethodName = "driverBuilder")
-    public Driver(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String phoneNumber, String address) {
+    public Driver(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name,
+                  String phoneNumber, String address, Truck truck) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.phoneNumber = phoneNumber;
         this.address = address;
-    }
-
-    public void apply(Driver newDriver) {
-        setId(newDriver.getId());
-        setName(newDriver.getName());
-        setPhoneNumber(newDriver.getPhoneNumber());
-        setAddress(newDriver.getAddress());
+        this.truck = truck;
     }
 }

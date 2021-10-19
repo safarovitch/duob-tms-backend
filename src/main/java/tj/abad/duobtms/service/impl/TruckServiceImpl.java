@@ -4,16 +4,21 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tj.abad.duobtms.database.model.Truck;
 import tj.abad.duobtms.database.projection.TruckProjection;
 import tj.abad.duobtms.database.repository.TruckRepository;
-import tj.abad.duobtms.database.repository.TruckTypeRepository;
 import tj.abad.duobtms.dto.TruckDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
+import tj.abad.duobtms.exception.EntityNotFoundException;
+import tj.abad.duobtms.exception.TrackExistOnRoadException;
 import tj.abad.duobtms.mapper.TruckMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.TruckResponse;
 import tj.abad.duobtms.service.TruckService;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,32 +27,35 @@ import java.util.Optional;
 @Service
 public class TruckServiceImpl implements TruckService {
 
-    private final TruckRepository truckRepository;
+    private final TruckRepository repository;
     private final TruckMapper truckMapper;
-    private final TruckTypeRepository truckTypeRepository;
 
+    @Transactional
     @Override
-    public TruckDto create(TruckDto truckDto) throws DuplicateException {
-        var truck = truckMapper.truckDtoToTruck(truckDto);
-        var type = truckTypeRepository.getById(truckDto.getTypeId());
-        truck.setType(type);
+    public TruckDto create(TruckDto truckDto) throws Exception {
+        detachDriverAndTrailerOfExistingTruck(truckDto);
+
+        var truck = truckMapper.toTruckEntity(truckDto);
+        truck.setResidueOfTank(BigDecimal.ZERO);
         try {
-            truckRepository.save(truck);
-            return truckMapper.truckToTruckDto(truck);
+            return truckMapper.toTruckDto(repository.save(truck));
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, truckDto.getNumber(), null);
         }
     }
 
+    @Transactional
     @Override
-    public Optional<TruckDto> update(Long id, TruckDto truckDto) throws DuplicateException {
-        var type = truckTypeRepository.getById(truckDto.getTypeId());
+    public TruckDto update(Long id, TruckDto truckDto) throws Exception {
+        var oldTruck = repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Truck with this " + id + " not found"));
+
+        if (existInRoad(oldTruck))
+            throw new TrackExistOnRoadException("Машина " + oldTruck.getNumber() + " находится в активном рейсе!");
+
+        detachDriverAndTrailerOfExistingTruck(truckDto);
+
         try {
-            return truckRepository.findById(id).map(truck -> {
-                truck.apply(truckDto);
-                truck.setType(type);
-                return truckMapper.truckToTruckDto(truckRepository.save(truck));
-            });
+            return truckMapper.toTruckDto(repository.save(truckMapper.applyTruck(truckDto, oldTruck)));
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateException(null, truckDto.getNumber(), null);
         }
@@ -55,24 +63,50 @@ public class TruckServiceImpl implements TruckService {
 
     @Override
     public Optional<TruckDto> getById(Long id) {
-        return truckRepository.findById(id).map(truckMapper::truckToTruckDto);
+        return repository.findById(id).map(truckMapper::toTruckDto);
     }
 
     @Override
     public void delete(Long id) throws ConflictToDeleteException {
-        var truck = truckRepository.getById(id);
-        if (truck.getTrailer() != null) throw new ConflictToDeleteException("Машина", truck.getNumber());
-        truckRepository.deleteById(id);
+        var truck = repository.getById(id);
+        if (existInRoad(truck))
+            throw new ConflictToDeleteException(truck.getNumber(), "имеет активный рейс");
+        repository.deleteById(id);
     }
 
     @Override
-    public Page<TruckDto> getAll(GetAllRequestParams requestParams) {
-        var trucks = truckRepository.findAll(requestParams.page());
-        return trucks.map(truckMapper::truckToTruckDto);
+    public Page<TruckResponse> getAll(GetAllRequestParams requestParams) {
+        var trucks = repository.findAll(requestParams.page());
+        return trucks.map(truckMapper::toTruckResponse);
     }
 
     @Override
     public List<TruckProjection> getAll() {
-        return truckRepository.getAll();
+        return repository.getAll();
     }
+
+    private void detachDriverAndTrailerOfExistingTruck(TruckDto truckDto) throws ConflictToDeleteException {
+        var truckExistWithDriver = (truckDto.getDriverId() != null) ? repository.findByDriverId(truckDto.getDriverId()) : null;
+        var truckExistWithTrailer = (truckDto.getTrailerId() != null) ? repository.findByTrailerId(truckDto.getTrailerId()) : null;
+
+        if (truckExistWithDriver != null) {
+            if (existInRoad(truckExistWithDriver))
+                throw new TrackExistOnRoadException("Водител машины "+truckExistWithDriver.getNumber() +" в активном рейсе!");
+            truckExistWithDriver.setDriver(null);
+            repository.save(truckExistWithDriver);
+        }
+
+        if (truckExistWithTrailer != null) {
+            if (existInRoad(truckExistWithTrailer))
+                throw new TrackExistOnRoadException("Прицеп машины "+truckExistWithDriver.getNumber() +" находится в активном рейсе!");
+
+            truckExistWithTrailer.setTrailer(null);
+            repository.save(truckExistWithTrailer);
+        }
+    }
+
+    private boolean existInRoad(Truck truck) {
+        return !truck.getRoads().isEmpty() && truck.getRoads().stream().anyMatch(e -> !e.isStatus());
+    }
+
 }

@@ -21,9 +21,13 @@ import java.util.Objects;
 public class CustomCode extends AbstractEntity {
     @Column(unique = true)
     String code;
+    @Column(columnDefinition = "numeric(10,2)")
     double price;
+    @Column(columnDefinition = "numeric(10,2)")
     double baseRate;
+    @Column(columnDefinition = "numeric(10,2)")
     double vat;
+    @Column(columnDefinition = "numeric(10,2)")
     double totalPrice;
     @Column(columnDefinition = "TEXT")
     String description;

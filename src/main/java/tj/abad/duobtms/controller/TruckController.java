@@ -8,8 +8,8 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.database.projection.TruckProjection;
 import tj.abad.duobtms.dto.TruckDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.TruckResponse;
 import tj.abad.duobtms.service.TruckService;
 
 import java.net.URI;
@@ -23,7 +23,7 @@ public class TruckController {
     private final TruckService truckService;
 
     @PostMapping("")
-    public ResponseEntity create(@RequestBody TruckDto truckDto) throws DuplicateException {
+    public ResponseEntity create(@RequestBody TruckDto truckDto) throws Exception {
         var truck = truckService.create(truckDto);
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
@@ -35,9 +35,9 @@ public class TruckController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity update(@PathVariable Long id, @RequestBody TruckDto truckDto) throws DuplicateException {
+    public ResponseEntity update(@PathVariable Long id, @RequestBody TruckDto truckDto) throws Exception {
         var truck = truckService.update(id, truckDto);
-        return ResponseEntity.of(truck);
+        return ResponseEntity.ok(truck);
     }
 
     @GetMapping("/{id}")
@@ -53,7 +53,7 @@ public class TruckController {
     }
 
     @GetMapping("")
-    public ResponseEntity<Page<TruckDto>> getAll(GetAllRequestParams requestParams) {
+    public ResponseEntity<Page<TruckResponse>> getAll(GetAllRequestParams requestParams) {
         var trucks = truckService.getAll(requestParams);
         return ResponseEntity.ok(trucks);
     }

@@ -55,11 +55,11 @@ public class FuelTransactionServiceImpl implements FuelTransactionService {
     public void transfusion(RequestTransfusionFuel transfusionFuel, User employee) {
         var fromTruck = truckRepository.getById(transfusionFuel.getFromTruckId());
         var toTruck = truckRepository.getById(transfusionFuel.getToTruckId());
-        if (Double.compare(fromTruck.getResidueOfTank(), transfusionFuel.getVolume()) < 1) {
+        if (fromTruck.getResidueOfTank().compareTo(transfusionFuel.getVolume()) < 1) {
             throw new BalanceNotEnoughException();
         }
-        fromTruck.setResidueOfTank(fromTruck.getResidueOfTank() - transfusionFuel.getVolume());
-        toTruck.setResidueOfTank(Double.sum(toTruck.getResidueOfTank(), transfusionFuel.getVolume()));
+        fromTruck.setResidueOfTank(fromTruck.getResidueOfTank().subtract(transfusionFuel.getVolume()));
+        toTruck.setResidueOfTank(toTruck.getResidueOfTank().add(transfusionFuel.getVolume()));
         truckRepository.save(fromTruck);
         truckRepository.save(toTruck);
         repository.save(mapper.toEntity(transfusionFuel, employee));

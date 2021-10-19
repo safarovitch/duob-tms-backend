@@ -5,7 +5,7 @@ import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-public class ConflictToDeleteException extends Exception {
+public class ConflictToDeleteException extends RuntimeException {
     String attribute;
     String attributeName;
 

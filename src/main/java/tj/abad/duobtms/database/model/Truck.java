@@ -1,15 +1,17 @@
 package tj.abad.duobtms.database.model;
 
-import lombok.*;
-import org.hibernate.annotations.Fetch;
-import org.hibernate.annotations.FetchMode;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
-import tj.abad.duobtms.dto.TruckDto;
 
 import javax.persistence.*;
-import javax.validation.constraints.NotEmpty;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 @Setter
@@ -20,44 +22,40 @@ import java.util.Objects;
 @SQLDelete(sql = "UPDATE trucks SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Truck extends AbstractEntity {
-
-    @Fetch(FetchMode.JOIN)
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "type_id")
-    private TruckType type;
+    @Column(unique = true)
+    private String number;
     private String model;
     private Double tankCapacity;
     private Double liftingCapacity;
-    @Column(unique = true)
-    private String number;
     private Double totalBodyCapacity;
     @Column(columnDefinition = "numeric(10, 2)")
-    private double residueOfTank;
-    @OneToOne(mappedBy = "truck")
+    private BigDecimal residueOfTank;
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "trailer_id")
     private Trailer trailer;
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "driver_id")
+    private Driver driver;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "type_id")
+    private TruckType type;
+    @OneToMany(mappedBy = "truck", fetch = FetchType.LAZY)
+    private List<Road> roads = new ArrayList<>();
 
-    public Truck(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, TruckType type,
-                 String model, Double tankCapacity, Double liftingCapacity, String number, Double totalBodyCapacity,
-                 double residueOfTank, Trailer trailer) {
+    @Builder(builderMethodName = "truckBuilder")
+    public Truck(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String number,
+                 String model, Double tankCapacity, Double liftingCapacity, Double totalBodyCapacity,
+                 BigDecimal residueOfTank, Trailer trailer, Driver driver, TruckType type) {
         super(id, deleted, createdDate, updatedDate);
-        this.type = type;
+        this.number = number;
         this.model = model;
         this.tankCapacity = tankCapacity;
         this.liftingCapacity = liftingCapacity;
-        this.number = number;
         this.totalBodyCapacity = totalBodyCapacity;
         this.residueOfTank = residueOfTank;
         this.trailer = trailer;
-    }
-
-    @Builder(builderMethodName = "truckBuilder")
-
-
-    public void apply(TruckDto truck) {
-        setTankCapacity(truck.getTankCapacity());
-        setLiftingCapacity(truck.getLiftingCapacity());
-        setNumber(truck.getNumber());
-        setTotalBodyCapacity(truck.getTotalBodyCapacity());
+        this.driver = driver;
+        this.type = type;
     }
 
     @Override
