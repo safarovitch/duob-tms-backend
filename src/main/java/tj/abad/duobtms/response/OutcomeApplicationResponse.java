@@ -28,7 +28,6 @@ public class OutcomeApplicationResponse {
     private Status status;
     private boolean adminApproval;
 
-
     @Builder(builderMethodName = "outcomeApplicationResponseBuilder")
     public OutcomeApplicationResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String cashierName,
                                       EmployeeOptionDto employee, EmployeeOptionDto createdBy, String articleName, BigDecimal amount, MoneyUnit moneyUnit,

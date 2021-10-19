@@ -11,6 +11,10 @@ import java.util.List;
 import java.util.Optional;
 
 public interface TruckRepository extends JpaRepository<Truck, Long>, JpaSpecificationExecutor<Truck> {
+
+    Truck findByDriverId(Long driverId);
+    Truck findByTrailerId(Long trailerId);
+
     @Query("select t from Truck t")
     List<TruckProjection> getAll();
 

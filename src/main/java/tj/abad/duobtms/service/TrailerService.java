@@ -1,22 +1,27 @@
 package tj.abad.duobtms.service;
 
 import org.springframework.data.domain.Page;
+import tj.abad.duobtms.database.model.Trailer;
+import tj.abad.duobtms.database.projection.TrailerOptionProjection;
 import tj.abad.duobtms.dto.TrailerDto;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface TrailerService {
 
-    TrailerDto create(TrailerDto trailerDto) throws DuplicateException;
+    Trailer create(Trailer trailer) throws DuplicateException;
 
-    Optional<TrailerDto> update(Long id, TrailerDto trailerDto) throws DuplicateException;
+    Optional<Trailer> update(Long id, Trailer trailerDto) throws DuplicateException;
 
-    Optional<TrailerDto> getById(Long id);
+    Optional<Trailer> getById(Long id);
 
     void delete(Long id);
 
-    Page<TrailerDto> getAll(GetAllRequestParams requestParams);
+    Page<Trailer> getAll(GetAllRequestParams requestParams);
+
+    List<TrailerOptionProjection> getAll();
 
 }

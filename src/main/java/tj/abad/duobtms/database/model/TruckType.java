@@ -9,6 +9,7 @@ import org.hibernate.annotations.Where;
 import javax.persistence.*;
 import javax.validation.constraints.NotEmpty;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -20,7 +21,6 @@ import java.util.Objects;
 @SQLDelete(sql = "UPDATE truck_types SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class TruckType extends AbstractEntity {
-
     @NotEmpty
     private String name;
     @Column(columnDefinition = "numeric(8, 6)")
@@ -37,7 +37,7 @@ public class TruckType extends AbstractEntity {
     private double returnNormTrailerWithCargo;
     @OneToMany(mappedBy = "type",fetch = FetchType.LAZY)
     @JsonIgnore
-    private List<Truck> trucks = List.of();
+    private List<Truck> trucks =new ArrayList<>();
 
 
 

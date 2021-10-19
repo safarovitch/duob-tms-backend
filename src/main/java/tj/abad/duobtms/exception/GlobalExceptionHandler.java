@@ -72,6 +72,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                         "Validation errors", HttpStatus.BAD_REQUEST.value(), errors.toString()));
     }
 
+    @ExceptionHandler(TrackExistOnRoadException.class)
+    public ResponseEntity<ErrorResponse> handleEntityNotFound(TrackExistOnRoadException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(
+                new ErrorResponse("errors/server-error", ex.getMessage(),
+                        HttpStatus.CONFLICT.value(), null)
+        );
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleEntityNotFound(Exception ex) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(

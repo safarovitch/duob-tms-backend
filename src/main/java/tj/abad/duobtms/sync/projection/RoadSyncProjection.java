@@ -14,9 +14,6 @@ public interface RoadSyncProjection {
     @Value("#{target.truck !=null ? (target.truck.trailer != null ? target.truck.trailer.number : '') : ''}")
     String getTrailerNumber();
 
-    @Value("#{target.driver !=null ? target.driver.name : ''}")
-    String getDriverName();
-
     boolean isStatus();
 
     @JsonFormat(pattern = "dd.MM.yyyy")

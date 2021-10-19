@@ -1,6 +1,9 @@
 package tj.abad.duobtms.database.model;
 
-import lombok.*;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
@@ -9,7 +12,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Objects;
 
 @Getter
 @Setter
@@ -22,11 +24,8 @@ public class Road extends AbstractEntity {
     @ManyToOne
     @JoinColumn(name = "truck_id")
     private Truck truck;
-    @ManyToOne
-    @JoinColumn(name = "driver_id")
-    private Driver driver;
     @OneToMany(mappedBy = "road", fetch = FetchType.LAZY)
-    private List<Cargo> cargo=new ArrayList<>();
+    private List<Cargo> cargo = new ArrayList<>();
     private boolean privateTruck;
     private boolean withTrailer;
     private boolean status;
@@ -60,7 +59,7 @@ public class Road extends AbstractEntity {
     private Double additionalFuelOutcome;
 
     @Builder(builderMethodName = "roadBuilder")
-    public Road(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck, Driver driver, boolean privateTruck,
+    public Road(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck, boolean privateTruck,
                 boolean withTrailer, boolean status, Date departureDate, Date arrivalDate, String road, String description, Double refuelingOnWay,
                 Double refuelingOnBase, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo, Double kmArrivalWithCargo,
                 Double arrivalCargoWeight, Double departureCargoWeight, Double arrivalTrailerCargoWeight, Double departureTrailerCargoWeight, Double contractPriceUsd, Double contractPriceTjs,
@@ -68,7 +67,6 @@ public class Road extends AbstractEntity {
                 Double retentionTjs, Double fuelBalanceBeforeDeparture, Double additionalFuelOutcome, Double tankBalanceAfterArrival) {
         super(id, deleted, createdDate, updatedDate);
         this.truck = truck;
-        this.driver = driver;
         this.privateTruck = privateTruck;
         this.withTrailer = withTrailer;
         this.status = status;
@@ -106,8 +104,7 @@ public class Road extends AbstractEntity {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        if (!super.equals(o)) return false;
-        return true;
+        return super.equals(o);
     }
 
     @Override

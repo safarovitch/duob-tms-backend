@@ -2,6 +2,9 @@ package tj.abad.duobtms.response;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import org.springframework.beans.factory.annotation.Value;
+import tj.abad.duobtms.database.projection.DriverOptionProjection;
+import tj.abad.duobtms.database.projection.TrailerOptionProjection;
+import tj.abad.duobtms.database.projection.TruckOptionProjection;
 
 import java.util.Date;
 
@@ -16,11 +19,8 @@ public interface RoadProjection {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd.MM.yyyy", timezone = "Asia/Dushanbe")
     Date getUpdatedDate();
 
-    @Value("#{target.driver != null ? target.driver : null}")
-    DriverProjection getDriver();
-
     @Value("#{target.truck != null ? target.truck : null}")
-    TruckProjection getTruck();
+    TruckOptionProjection getTruck();
 
     @Value(value = "#{@roadUtils.total(target.totalKmArrival, target.totalKmDeparture)}")
     Double getTotalKmInFact();
@@ -68,7 +68,10 @@ public interface RoadProjection {
     Double getTotalFuelOutcome();
 
     @Value("#{target.truck != null && target.truck.trailer != null ? target.truck.trailer : null}")
-    TrailerProjection getTrailer();
+    TrailerOptionProjection getTrailer();
+
+    @Value("#{target.truck != null && target.truck.driver != null ? target.truck.driver : null}")
+    DriverOptionProjection getDriver();
 
     @Value(value = "#{target.truck != null ? @roadUtils.tankBalanceAfterArrival(@roadUtils.totalRefueling(target.fuelBalanceBeforeDeparture, target.refuelingOnWay, target.refuelingOnBase), @roadUtils.total(@roadUtils.totalFuelOutcome(@roadUtils.fuelOutcome(target.kmArrivalWithCargo, target.arrivalCargoWeight, target.truck.type.returnNormWithCargo), @roadUtils.fuelOutcome(target.totalKmArrival, 0.0, target.truck.type.returnNormWithoutCargo), @roadUtils.fuelOutcome(target.totalKmArrival, target.arrivalTrailerCargoWeight, target.truck.type.returnNormTrailerWithCargo)), @roadUtils.totalFuelOutcome(@roadUtils.fuelOutcome(target.kmDepartureWithCargo, target.departureCargoWeight, target.truck.type.shippingNormWithCargo), @roadUtils.fuelOutcome(target.totalKmDeparture, 0.0, target.truck.type.shippingNormWithoutCargo), @roadUtils.fuelOutcome(target.kmDepartureWithCargo, target.departureTrailerCargoWeight, target.truck.type.shippingNormTrailer))), target.additionalFuelOutcome) : 0.0}")
     Double getTankBalanceAfterArrival();

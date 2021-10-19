@@ -5,7 +5,7 @@ import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-public class DuplicateException extends Exception {
+public class DuplicateException extends RuntimeException {
     private String username;
     private String code;
     private String name;
