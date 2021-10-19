@@ -60,7 +60,7 @@ class CustomCodeControllerTest {
                 .price(100)
                 .baseRate(100)
                 .vat(100)
-                .totalRate(200)
+                .totalPrice(200)
                 .description("Test description")
                 .unit(Unit.THING).build();
 
@@ -69,7 +69,7 @@ class CustomCodeControllerTest {
                 .price(100)
                 .baseRate(100)
                 .vat(100)
-                .totalRate(200)
+                .totalPrice(200)
                 .description("Test description")
                 .unit(Unit.THING).build();
 
@@ -94,7 +94,7 @@ class CustomCodeControllerTest {
                 .price(100)
                 .baseRate(100)
                 .vat(100)
-                .totalRate(200)
+                .totalPrice(200)
                 .description("Test description")
                 .unit(Unit.THING).build();
 
@@ -135,7 +135,7 @@ class CustomCodeControllerTest {
                         .price(100)
                         .baseRate(100)
                         .vat(100)
-                        .totalRate(200)
+                        .totalPrice(200)
                         .description("Test description")
                         .unit(Unit.THING).build(),
                 CustomCodeDto.customCodeDtoBuilder().id(2L)
@@ -143,7 +143,7 @@ class CustomCodeControllerTest {
                         .price(100)
                         .baseRate(100)
                         .vat(100)
-                        .totalRate(200)
+                        .totalPrice(200)
                         .description("Test description")
                         .unit(Unit.THING).build(),
                 CustomCodeDto.customCodeDtoBuilder().id(3L)
@@ -151,7 +151,7 @@ class CustomCodeControllerTest {
                         .price(100)
                         .baseRate(100)
                         .vat(100)
-                        .totalRate(200)
+                        .totalPrice(200)
                         .description("Test description")
                         .unit(Unit.THING).build());
         return new PageImpl<>(content, PageRequest.of(1, 10), 10);
