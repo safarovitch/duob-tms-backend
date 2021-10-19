@@ -1,36 +1,37 @@
 package tj.abad.duobtms.dto;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import javax.validation.constraints.NotEmpty;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
 @NoArgsConstructor
 public class TruckDto extends AbstractDto {
-
+    private String model;
     private Long typeId;
-    private String type;
+    private Long trailerId;
+    private Long driverId;
+    private String number;
     private Double tankCapacity;
     private Double liftingCapacity;
-    @NotEmpty
-    private String number;
     private Double totalBodyCapacity;
-    private double residueOfTank;
+    private BigDecimal residueOfTank;
 
     @Builder(builderMethodName = "truckBuilder")
-    public TruckDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long typeId, String type,
-                    Double tankCapacity, Double liftingCapacity, String number, Double totalBodyCapacity,
-                    double residueOfTank) {
+    public TruckDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String model, Long typeId,
+                    Long trailerId, Long driverId, String number, Double tankCapacity, Double liftingCapacity,
+                    Double totalBodyCapacity, BigDecimal residueOfTank) {
         super(id, createdDate, updatedDate);
+        this.model = model;
         this.typeId = typeId;
-        this.type = type;
+        this.trailerId = trailerId;
+        this.driverId = driverId;
+        this.number = number;
         this.tankCapacity = tankCapacity;
         this.liftingCapacity = liftingCapacity;
-        this.number = number;
         this.totalBodyCapacity = totalBodyCapacity;
         this.residueOfTank = residueOfTank;
     }

@@ -44,10 +44,8 @@ public class RoadServiceImpl implements RoadService {
         road.road(roadDto.getRoad());
         road.description(roadDto.getDescription());
         if (!roadDto.isPrivateTruck()) {
-            road.driver(driverRepository.findById(roadDto.getDriverId()).orElseThrow(() -> new EntityNotFoundException("Entity with " + roadDto.getDriverId() + "not found")));
             road.truck(truckRepository.findById(roadDto.getTruckId()).orElseThrow(() -> new EntityNotFoundException("Entity with " + roadDto.getTruckId() + "not found")));
         } else {
-            road.driver(null);
             road.truck(null);
         }
         road.refuelingOnWay(roadDto.getRefuelingOnWay());

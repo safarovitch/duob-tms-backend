@@ -16,9 +16,6 @@ public interface RoadProjection {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd.MM.yyyy", timezone = "Asia/Dushanbe")
     Date getUpdatedDate();
 
-    @Value("#{target.driver != null ? target.driver : null}")
-    DriverProjection getDriver();
-
     @Value("#{target.truck != null ? target.truck : null}")
     TruckProjection getTruck();
 
