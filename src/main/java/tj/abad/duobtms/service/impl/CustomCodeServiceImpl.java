@@ -13,6 +13,9 @@ import tj.abad.duobtms.mapper.CustomCodeMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.CustomCodeService;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 @RequiredArgsConstructor
 @Service
 public class CustomCodeServiceImpl implements CustomCodeService {
@@ -23,6 +26,8 @@ public class CustomCodeServiceImpl implements CustomCodeService {
     @Override
     public CustomCodeDto save(CustomCodeDto dto) throws DuplicateException {
         var customCode = customCodeMapper.customCodeDtoToCustomCode(dto);
+        var totalPrice = BigDecimal.valueOf(((dto.getBaseRate() + dto.getVat()) * dto.getPrice()) / 100).setScale(2, RoundingMode.CEILING).doubleValue();
+        customCode.setTotalPrice(totalPrice);
         customCode.setProduct(productRepository.getById(dto.getProductId()));
         try {
             return customCodeMapper.customCodeToCustomCodeDto(customCodeRepository.save(customCode));
@@ -34,6 +39,8 @@ public class CustomCodeServiceImpl implements CustomCodeService {
     @Override
     public CustomCodeDto update(CustomCodeDto dto) throws DuplicateException {
         var customCode = customCodeMapper.customCodeDtoToCustomCode(dto);
+        var totalPrice = BigDecimal.valueOf(((dto.getBaseRate() + dto.getVat()) * dto.getPrice()) / 100).setScale(2, RoundingMode.CEILING).doubleValue();
+        customCode.setTotalPrice(totalPrice);
         customCode.setProduct(productRepository.getById(dto.getProductId()));
         try {
             return customCodeMapper.customCodeToCustomCodeDto(customCodeRepository.save(customCode));
