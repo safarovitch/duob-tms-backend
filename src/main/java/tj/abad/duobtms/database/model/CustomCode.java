@@ -24,7 +24,7 @@ public class CustomCode extends AbstractEntity {
     double price;
     double baseRate;
     double vat;
-    double totalRate;
+    double totalPrice;
     @Column(columnDefinition = "TEXT")
     String description;
     @Enumerated(EnumType.STRING)
@@ -36,13 +36,13 @@ public class CustomCode extends AbstractEntity {
 
     @Builder(builderMethodName = "customCodeBuilder")
     public CustomCode(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String code, double price,
-                      double baseRate, double vat, double totalRate, String description, Unit unit, Product product) {
+                      double baseRate, double vat, double totalPrice, String description, Unit unit, Product product) {
         super(id, deleted, createdDate, updatedDate);
         this.code = code;
         this.price = price;
         this.baseRate = baseRate;
         this.vat = vat;
-        this.totalRate = totalRate;
+        this.totalPrice = totalPrice;
         this.description = description;
         this.unit = unit;
         this.product = product;

@@ -10,7 +10,7 @@ public interface CustomsCodeProjection extends CommonProjection {
 
     double getVat();
 
-    double getTotalRate();
+    double getTotalPrice();
 
     String getDescription();
 
