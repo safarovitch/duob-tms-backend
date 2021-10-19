@@ -13,40 +13,40 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 public class RoadDto extends AbstractDto {
-    Long truckId;
-    boolean withTrailer;
-    boolean privateTruck;
-    boolean status;
+    private Long truckId;
+    private boolean withTrailer;
+    private boolean privateTruck;
+    private boolean status;
     @JsonFormat(pattern = "yyyy-MM-dd")
-    Date departureDate;
+    private Date departureDate;
     @JsonFormat(pattern = "yyyy-MM-dd")
-    Date arrivalDate;
-    String road;
-    String description;
-    Double refuelingOnWay = 0.0;
-    Double refuelingOnBase = 0.0;
-    Double speedometerBefore = 0.0;
-    Double speedometerAfter = 0.0;
-    Double totalKmDeparture = 0.0;
-    Double totalKmArrival = 0.0;
-    Double kmDepartureWithCargo = 0.0;
-    Double kmArrivalWithCargo = 0.0;
-    Double arrivalCargoWeight = 0.0;
-    Double departureCargoWeight = 0.0;
-    Double arrivalTrailerCargoWeight = 0.0;
-    Double departureTrailerCargoWeight = 0.0;
-    Double contractPriceUsd = 0.0;
-    Double contractPriceTjs = 0.0;
-    Double driverPriceUsd = 0.0;
-    Double driverPriceTjs = 0.0;
-    Double roadCostsUsd = 0.0;
-    Double roadCostsTjs = 0.0;
-    Double roadPriceUsd = 0.0;
-    Double roadPriceTjs = 0.0;
-    Double retentionUsd = 0.0;
-    Double retentionTjs = 0.0;
-    Double fuelBalanceBeforeDeparture = 0.0;
-    Double additionalFuelOutcome = 0.0;
+    private Date arrivalDate;
+    private  String road;
+    private  String description;
+    private  Double refuelingOnWay = 0.0;
+    private   Double refuelingOnBase = 0.0;
+    private   Double speedometerBefore = 0.0;
+    private   Double speedometerAfter = 0.0;
+    private   Double totalKmDeparture = 0.0;
+    private  Double totalKmArrival = 0.0;
+    private Double kmDepartureWithCargo = 0.0;
+    private  Double kmArrivalWithCargo = 0.0;
+    private  Double arrivalCargoWeight = 0.0;
+    private  Double departureCargoWeight = 0.0;
+    private Double arrivalTrailerCargoWeight = 0.0;
+    private  Double departureTrailerCargoWeight = 0.0;
+    private  Double contractPriceUsd = 0.0;
+    private  Double contractPriceTjs = 0.0;
+    private  Double driverPriceUsd = 0.0;
+    private  Double driverPriceTjs = 0.0;
+    private  Double roadCostsUsd = 0.0;
+    private  Double roadCostsTjs = 0.0;
+    private  Double roadPriceUsd = 0.0;
+    private  Double roadPriceTjs = 0.0;
+    private  Double retentionUsd = 0.0;
+    private Double retentionTjs = 0.0;
+    private Double fuelBalanceBeforeDeparture = 0.0;
+    private Double additionalFuelOutcome = 0.0;
 
     @Builder(builderMethodName = "roadDtoBuilder")
     public RoadDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long truckId, boolean withTrailer, boolean privateTruck, boolean status, Date departureDate,
