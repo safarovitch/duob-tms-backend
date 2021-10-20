@@ -1,10 +1,7 @@
 package tj.abad.duobtms.database.specification;
 
 import org.springframework.data.jpa.domain.Specification;
-import tj.abad.duobtms.database.model.Application;
-import tj.abad.duobtms.database.model.Application_;
-import tj.abad.duobtms.database.model.Warehouse;
-import tj.abad.duobtms.database.model.Warehouse_;
+import tj.abad.duobtms.database.model.*;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
 import javax.persistence.criteria.Join;
@@ -17,6 +14,8 @@ import java.time.format.DateTimeFormatter;
 public class CommonFilterSpecification {
 
     public static final String APPLICATION_WAREHOUSE_ID="warehouseId";
+    public static final String APPLICATION_STATUS="status";
+
 
     public static Specification<Application> betweenDate(GetAllRequestParams requestParams, String metamodel) {
         var startDate = LocalDate.parse(requestParams.getStartDate(), DateTimeFormatter.ofPattern("yyyy-MM-dd"));
@@ -29,6 +28,12 @@ public class CommonFilterSpecification {
         return (root, query, builder) -> {
             Join<Application, Warehouse> inWarehouseJoin = root.join(Application_.IN_WAREHOUSE, JoinType.LEFT);
             return builder.equal(inWarehouseJoin.get(Warehouse_.ID), warehouseId);
+        };
+    }
+
+    public static Specification<Application> equalStatus(Status status) {
+        return (root, query, builder) -> {
+            return builder.equal(root.get(Application_.STATUS),status);
         };
     }
 }
