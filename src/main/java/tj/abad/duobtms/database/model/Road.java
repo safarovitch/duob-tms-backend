@@ -33,8 +33,6 @@ public class Road extends AbstractEntity {
     private Date arrivalDate;
     private String road;
     private String description;
-    private Double refuelingOnWay;
-    private Double refuelingOnBase;
     private Double speedometerBefore;
     private Double speedometerAfter;
     private Double totalKmDeparture;
@@ -55,16 +53,16 @@ public class Road extends AbstractEntity {
     private Double roadPriceTjs;
     private Double retentionUsd;
     private Double retentionTjs;
-    private Double fuelBalanceBeforeDeparture;
-    private Double additionalFuelOutcome;
+
+    @OneToMany(mappedBy = "road", fetch = FetchType.LAZY)
+    private List<Fuel> fuels = new ArrayList<>();
 
     @Builder(builderMethodName = "roadBuilder")
     public Road(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck, boolean privateTruck,
-                boolean withTrailer, boolean status, Date departureDate, Date arrivalDate, String road, String description, Double refuelingOnWay,
-                Double refuelingOnBase, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo, Double kmArrivalWithCargo,
+                boolean withTrailer, boolean status, Date departureDate, Date arrivalDate, String road, String description, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo, Double kmArrivalWithCargo,
                 Double arrivalCargoWeight, Double departureCargoWeight, Double arrivalTrailerCargoWeight, Double departureTrailerCargoWeight, Double contractPriceUsd, Double contractPriceTjs,
                 Double driverPriceUsd, Double driverPriceTjs, Double roadCostsUsd, Double roadCostsTjs, Double roadPriceUsd, Double roadPriceTjs, Double retentionUsd,
-                Double retentionTjs, Double fuelBalanceBeforeDeparture, Double additionalFuelOutcome, Double tankBalanceAfterArrival) {
+                Double retentionTjs) {
         super(id, deleted, createdDate, updatedDate);
         this.truck = truck;
         this.privateTruck = privateTruck;
@@ -74,8 +72,6 @@ public class Road extends AbstractEntity {
         this.arrivalDate = arrivalDate;
         this.road = road;
         this.description = description;
-        this.refuelingOnWay = refuelingOnWay;
-        this.refuelingOnBase = refuelingOnBase;
         this.speedometerBefore = speedometerBefore;
         this.speedometerAfter = speedometerAfter;
         this.totalKmDeparture = totalKmDeparture;
@@ -96,8 +92,6 @@ public class Road extends AbstractEntity {
         this.roadPriceTjs = roadPriceTjs;
         this.retentionUsd = retentionUsd;
         this.retentionTjs = retentionTjs;
-        this.fuelBalanceBeforeDeparture = fuelBalanceBeforeDeparture;
-        this.additionalFuelOutcome = additionalFuelOutcome;
     }
 
     @Override

@@ -47,6 +47,9 @@ public class FuelTransactionServiceImpl implements FuelTransactionService {
             throw new BalanceNotEnoughException();
         }
         warehouse.setFuelBalance(warehouse.getFuelBalance().subtract(outcomeFuel.getVolume()));
+        var truck = truckRepository.getById(outcomeFuel.getToTruckId());
+        truck.setResidueOfTank(truck.getResidueOfTank().add(outcomeFuel.getVolume()));
+        truckRepository.save(truck);
         warehouseRepository.save(warehouse);
         repository.save(mapper.toEntity(outcomeFuel, employee));
     }

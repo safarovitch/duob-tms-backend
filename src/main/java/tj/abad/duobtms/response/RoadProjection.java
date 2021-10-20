@@ -9,6 +9,7 @@ import tj.abad.duobtms.database.projection.TruckOptionProjection;
 import java.util.Date;
 
 public interface RoadProjection {
+    //MAIN
     Long getId();
 
     boolean isDeleted();
@@ -22,59 +23,11 @@ public interface RoadProjection {
     @Value("#{target.truck != null ? target.truck : null}")
     TruckOptionProjection getTruck();
 
-    @Value(value = "#{@roadUtils.total(target.totalKmArrival, target.totalKmDeparture)}")
-    Double getTotalKmInFact();
-
-    @Value(value = "#{@roadUtils.difference(target.speedometerAfter, target.speedometerBefore)}")
-    Double getTotalKmInSpeedometer();
-
-    @Value(value = "#{@roadUtils.difference(@roadUtils.difference(target.speedometerAfter, target.speedometerBefore), @roadUtils.total(target.totalKmArrival, target.totalKmDeparture))}")
-    Double getSpeedometerDifference();
-
-    @Value(value = "#{@roadUtils.totalContractPrice(target.contractPriceTjs, target.roadCostsTjs, target.roadPriceTjs, target.retentionTjs, target.driverPriceTjs)}")
-    Double getTotalContractPriceTjs();
-
-    @Value(value = "#{@roadUtils.totalContractPrice(target.contractPriceUsd, target.roadCostsUsd, target.roadPriceUsd, target.retentionUsd, target.driverPriceUsd)}")
-    Double getTotalContractPriceUsd();
-
-    @Value(value = "#{target.truck != null ? @roadUtils.fuelOutcome(target.kmDepartureWithCargo, target.departureCargoWeight, target.truck.type.shippingNormWithCargo) : 0.0}")
-    Double getFuelOutcomeDepartureWithCargo();
-
-    @Value(value = "#{target.truck != null ? @roadUtils.fuelOutcome(target.totalKmDeparture, 0.0, target.truck.type.shippingNormWithoutCargo) : 0.0}")
-    Double getFuelOutcomeDepartureWithoutCargo();
-
-    @Value(value = "#{target.truck != null ? @roadUtils.fuelOutcome(target.kmDepartureWithCargo, target.departureTrailerCargoWeight, target.truck.type.shippingNormTrailer) : 0.0}")
-    Double getFuelOutcomeDepartureWithTrailer();
-
-    @Value(value = "#{target.truck != null ? @roadUtils.fuelOutcome(target.kmArrivalWithCargo, target.arrivalCargoWeight, target.truck.type.returnNormWithCargo) : 0.0}")
-    Double getFuelOutcomeArrivalWithCargo();
-
-    @Value(value = "#{target.truck != null ? @roadUtils.fuelOutcome(target.totalKmArrival, 0.0, target.truck.type.returnNormWithoutCargo) : 0.0}")
-    Double getFuelOutcomeArrivalWithoutCargo();
-
-    @Value(value = "#{target.truck != null ? @roadUtils.fuelOutcome(target.totalKmArrival, target.arrivalTrailerCargoWeight, target.truck.type.returnNormTrailerWithCargo) : 0.0}")
-    Double getFuelOutcomeArrivalWithCargoAndTrailer();
-
-    @Value(value = "#{target.truck != null ? @roadUtils.totalRefueling(target.fuelBalanceBeforeDeparture, target.refuelingOnWay, target.refuelingOnBase) : 0.0}")
-    Double getTotalRefueling();
-
-    @Value(value = "#{target.truck != null ? @roadUtils.totalFuelOutcome(@roadUtils.fuelOutcome(target.kmDepartureWithCargo, target.departureCargoWeight, target.truck.type.shippingNormWithCargo), @roadUtils.fuelOutcome(target.totalKmDeparture, 0.0, target.truck.type.shippingNormWithoutCargo), @roadUtils.fuelOutcome(target.kmDepartureWithCargo, target.departureTrailerCargoWeight, target.truck.type.shippingNormTrailer)):0.0}")
-    Double getTotalFuelOutcomeDeparture();
-
-    @Value(value = "#{target.truck != null ? @roadUtils.totalFuelOutcome(@roadUtils.fuelOutcome(target.kmArrivalWithCargo, target.arrivalCargoWeight, target.truck.type.returnNormWithCargo), @roadUtils.fuelOutcome(target.totalKmArrival, 0.0, target.truck.type.returnNormWithoutCargo), @roadUtils.fuelOutcome(target.totalKmArrival, target.arrivalTrailerCargoWeight, target.truck.type.returnNormTrailerWithCargo)) : 0.0}")
-    Double getTotalFuelOutcomeArrival();
-
-    @Value(value = "#{target.truck != null ? @roadUtils.total(@roadUtils.totalFuelOutcome(@roadUtils.fuelOutcome(target.kmArrivalWithCargo, target.arrivalCargoWeight, target.truck.type.returnNormWithCargo), @roadUtils.fuelOutcome(target.totalKmArrival, 0.0, target.truck.type.returnNormWithoutCargo), @roadUtils.fuelOutcome(target.totalKmArrival, target.arrivalTrailerCargoWeight, target.truck.type.returnNormTrailerWithCargo)), @roadUtils.totalFuelOutcome(@roadUtils.fuelOutcome(target.kmDepartureWithCargo, target.departureCargoWeight, target.truck.type.shippingNormWithCargo), @roadUtils.fuelOutcome(target.totalKmDeparture, 0.0, target.truck.type.shippingNormWithoutCargo), @roadUtils.fuelOutcome(target.kmDepartureWithCargo, target.departureTrailerCargoWeight, target.truck.type.shippingNormTrailer))) : 0.0}")
-    Double getTotalFuelOutcome();
-
     @Value("#{target.truck != null && target.truck.trailer != null ? target.truck.trailer : null}")
     TrailerOptionProjection getTrailer();
 
     @Value("#{target.truck != null && target.truck.driver != null ? target.truck.driver : null}")
     DriverOptionProjection getDriver();
-
-    @Value(value = "#{target.truck != null ? @roadUtils.tankBalanceAfterArrival(@roadUtils.totalRefueling(target.fuelBalanceBeforeDeparture, target.refuelingOnWay, target.refuelingOnBase), @roadUtils.total(@roadUtils.totalFuelOutcome(@roadUtils.fuelOutcome(target.kmArrivalWithCargo, target.arrivalCargoWeight, target.truck.type.returnNormWithCargo), @roadUtils.fuelOutcome(target.totalKmArrival, 0.0, target.truck.type.returnNormWithoutCargo), @roadUtils.fuelOutcome(target.totalKmArrival, target.arrivalTrailerCargoWeight, target.truck.type.returnNormTrailerWithCargo)), @roadUtils.totalFuelOutcome(@roadUtils.fuelOutcome(target.kmDepartureWithCargo, target.departureCargoWeight, target.truck.type.shippingNormWithCargo), @roadUtils.fuelOutcome(target.totalKmDeparture, 0.0, target.truck.type.shippingNormWithoutCargo), @roadUtils.fuelOutcome(target.kmDepartureWithCargo, target.departureTrailerCargoWeight, target.truck.type.shippingNormTrailer))), target.additionalFuelOutcome) : 0.0}")
-    Double getTankBalanceAfterArrival();
 
     boolean getWithTrailer();
 
@@ -92,10 +45,7 @@ public interface RoadProjection {
 
     String getDescription();
 
-    Double getRefuelingOnWay();
-
-    Double getRefuelingOnBase();
-
+    //MILEAGE
     Double getSpeedometerBefore();
 
     Double getSpeedometerAfter();
@@ -116,6 +66,16 @@ public interface RoadProjection {
 
     Double getDepartureTrailerCargoWeight();
 
+    @Value(value = "#{@roadUtils.total(target.totalKmArrival, target.totalKmDeparture)}")
+    Double getTotalKmInFact();
+
+    @Value(value = "#{@roadUtils.difference(target.speedometerAfter, target.speedometerBefore)}")
+    Double getTotalKmInSpeedometer();
+
+    @Value(value = "#{@roadUtils.difference(@roadUtils.total(target.totalKmArrival, target.totalKmDeparture), @roadUtils.difference(target.speedometerAfter, target.speedometerBefore))}")
+    Double getSpeedometerDifference();
+
+    //MONEY
     Double getContractPriceUsd();
 
     Double getContractPriceTjs();
@@ -132,12 +92,69 @@ public interface RoadProjection {
 
     Double getRoadPriceTjs();
 
+    @Value(value = "#{@roadUtils.refuelingOnRoadPriceUsd(target.id)}")
+    Double getRefuelingOnRoadPriceUsd();
+
+    @Value(value = "#{@roadUtils.refuelingOnRoadPriceTjs(target.id)}")
+    Double getRefuelingOnRoadPriceTjs();
+
     Double getRetentionUsd();
 
     Double getRetentionTjs();
 
+    @Value(value = "#{@roadUtils.totalContractPrice(target.contractPriceTjs, target.roadCostsTjs, target.roadPriceTjs, target.retentionTjs, target.driverPriceTjs, @roadUtils.refuelingOnRoadPriceTjs(target.id))}")
+    Double getTotalContractPriceTjs();
+
+    @Value(value = "#{@roadUtils.totalContractPrice(target.contractPriceUsd, target.roadCostsUsd, target.roadPriceUsd, target.retentionUsd, target.driverPriceUsd, @roadUtils.refuelingOnRoadPriceUsd(target.id))}")
+    Double getTotalContractPriceUsd();
+
+    //FUEL
+
+    @Value(value = "#{target.truck != null ? target.truck.residueOfTank : 0.0}")
+    Double getFuelBalanceBeforeDeparture();
+
+    @Value(value = "#{@roadUtils.refuelingOnBase(target)}")
+    Double getRefuelingOnBase();
+
+    @Value(value = "#{@roadUtils.refuelingOnRoad(target)}")
+    Double getRefuelingOnWay();
+
+    @Value(value = "#{@roadUtils.additionalRefueling(target)}")
     Double getAdditionalFuelOutcome();
 
-    Double getFuelBalanceBeforeDeparture();
+    @Value(value = "#{@roadUtils.totalRefueling(target)}")
+    Double getTotalRefueling();
+
+    @Value(value = "#{@roadUtils.getFuelOutcomeDepartureWithoutCargo(target)}")
+    Double getFuelOutcomeDepartureWithoutCargo();
+
+    @Value(value = "#{@roadUtils.getFuelOutcomeDepartureWithCargo(target)}")
+    Double getFuelOutcomeDepartureWithCargo();
+
+    @Value(value = "#{@roadUtils.getFuelOutcomeDepartureWithTrailer(target)}")
+    Double getFuelOutcomeDepartureWithTrailer();
+
+    @Value(value = "#{@roadUtils.getTotalFuelOutcomeDeparture(target)}")
+    Double getTotalFuelOutcomeDeparture();
+
+    @Value(value = "#{@roadUtils.getFuelOutcomeArrivalWithoutCargo(target)}")
+    Double getFuelOutcomeArrivalWithoutCargo();
+
+    @Value(value = "#{@roadUtils.getFuelOutcomeArrivalWithCargo(target)}")
+    Double getFuelOutcomeArrivalWithCargo();
+
+    @Value(value = "#{@roadUtils.getFuelOutcomeArrivalWithCargoAndTrailer(target)}")
+    Double getFuelOutcomeArrivalWithCargoAndTrailer();
+
+    @Value(value = "#{@roadUtils.getTotalFuelOutcomeArrival(target)}")
+    Double getTotalFuelOutcomeArrival();
+
+    @Value(value = "#{@roadUtils.getTotalFuelOutcome(target)}")
+    Double getTotalFuelOutcome();
+
+    @Value(value = "#{@roadUtils.getTankBalanceAfterArrival(target)}")
+    Double getTankBalanceAfterArrival();
+
+
 }
 
