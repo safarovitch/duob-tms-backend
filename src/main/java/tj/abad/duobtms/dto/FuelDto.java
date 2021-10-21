@@ -12,8 +12,7 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 public class FuelDto extends AbstractDto {
-    @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
-    LocalDateTime refuelingDate;
+    String refuelingDate;
     Double liter;
     Double price;
     Double totalPrice;
@@ -23,7 +22,7 @@ public class FuelDto extends AbstractDto {
     Long roadId;
 
     @Builder(builderMethodName = "fuelDtoBuilder")
-    public FuelDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, LocalDateTime refuelingDate,
+    public FuelDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String refuelingDate,
                    Double liter, Double price, Double totalPrice, MoneyUnit unit, String description, RefuelingType type, Long roadId) {
         super(id, createdDate, updatedDate);
         this.refuelingDate = refuelingDate;
