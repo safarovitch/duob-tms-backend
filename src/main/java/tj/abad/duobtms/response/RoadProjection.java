@@ -154,7 +154,5 @@ public interface RoadProjection {
 
     @Value(value = "#{@roadUtils.getTankBalanceAfterArrival(target)}")
     Double getTankBalanceAfterArrival();
-
-
 }
 

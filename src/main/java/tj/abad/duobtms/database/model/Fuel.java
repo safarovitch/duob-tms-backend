@@ -18,9 +18,12 @@ import java.time.LocalDateTime;
 @SQLDelete(sql = "UPDATE fuels SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Fuel extends AbstractEntity {
-    LocalDateTime refuelingDate;
+    String refuelingDate;
+    @Column(columnDefinition = "numeric(10,2)")
     Double liter;
+    @Column(columnDefinition = "numeric(10,2)")
     Double price;
+    @Column(columnDefinition = "numeric(10,2)")
     Double totalPrice;
     @Enumerated(EnumType.STRING)
     MoneyUnit unit;
@@ -33,7 +36,7 @@ public class Fuel extends AbstractEntity {
     Road road;
 
     @Builder(builderMethodName = "fuelBuilder")
-    public Fuel(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, LocalDateTime refuelingDate, Double liter, Double price, Double totalPrice,
+    public Fuel(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String refuelingDate, Double liter, Double price, Double totalPrice,
                 MoneyUnit unit, String description, RefuelingType type, Road road) {
         super(id, deleted, createdDate, updatedDate);
         this.refuelingDate = refuelingDate;
