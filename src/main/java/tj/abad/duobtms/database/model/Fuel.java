@@ -19,8 +19,11 @@ import java.time.LocalDateTime;
 @Where(clause = "deleted = false")
 public class Fuel extends AbstractEntity {
     String refuelingDate;
+    @Column(columnDefinition = "numeric(10,2)")
     Double liter;
+    @Column(columnDefinition = "numeric(10,2)")
     Double price;
+    @Column(columnDefinition = "numeric(10,2)")
     Double totalPrice;
     @Enumerated(EnumType.STRING)
     MoneyUnit unit;
