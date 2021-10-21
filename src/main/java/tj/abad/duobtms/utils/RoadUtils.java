@@ -29,9 +29,8 @@ public class RoadUtils {
         return total;
     }
 
-    public Double totalContractPrice(Double contractPrice, Double roadCost, Double roadPrice, Double retention, Double driverPrice, Double refuelingOnRoadPrice) {
+    public Double totalContractPrice(Double roadCost, Double roadPrice, Double retention, Double driverPrice, Double refuelingOnRoadPrice) {
         var total = 0.0;
-        if (contractPrice != null) total += contractPrice;
         if (roadCost != null) total += roadCost;
         if (roadPrice != null) total += roadPrice;
         if (retention != null) total -= retention;

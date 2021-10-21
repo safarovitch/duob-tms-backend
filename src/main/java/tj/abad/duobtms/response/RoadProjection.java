@@ -102,10 +102,10 @@ public interface RoadProjection {
 
     Double getRetentionTjs();
 
-    @Value(value = "#{@roadUtils.totalContractPrice(target.contractPriceTjs, target.roadCostsTjs, target.roadPriceTjs, target.retentionTjs, target.driverPriceTjs, @roadUtils.refuelingOnRoadPriceTjs(target.id))}")
+    @Value(value = "#{@roadUtils.totalContractPrice(target.roadCostsTjs, target.roadPriceTjs, target.retentionTjs, target.driverPriceTjs, @roadUtils.refuelingOnRoadPriceTjs(target.id))}")
     Double getTotalContractPriceTjs();
 
-    @Value(value = "#{@roadUtils.totalContractPrice(target.contractPriceUsd, target.roadCostsUsd, target.roadPriceUsd, target.retentionUsd, target.driverPriceUsd, @roadUtils.refuelingOnRoadPriceUsd(target.id))}")
+    @Value(value = "#{@roadUtils.totalContractPrice(target.roadCostsUsd, target.roadPriceUsd, target.retentionUsd, target.driverPriceUsd, @roadUtils.refuelingOnRoadPriceUsd(target.id))}")
     Double getTotalContractPriceUsd();
 
     //FUEL
