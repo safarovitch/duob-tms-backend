@@ -26,7 +26,7 @@ public class FuelServiceImpl implements FuelService {
 
     @Override
     public FuelDto update(FuelDto dto) {
-        return fuelMapper.fuelToFuelDto(fuelMapper.apply(dto, fuelRepository.getById(dto.getId())));
+        return fuelMapper.fuelToFuelDto(fuelRepository.save(fuelMapper.apply(dto, fuelRepository.getById(dto.getId()))));
     }
 
     @Override

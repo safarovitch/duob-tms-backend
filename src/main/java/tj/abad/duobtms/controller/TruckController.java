@@ -9,6 +9,7 @@ import tj.abad.duobtms.database.projection.TruckProjection;
 import tj.abad.duobtms.dto.TruckDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.TruckForRoadResponse;
 import tj.abad.duobtms.response.TruckResponse;
 import tj.abad.duobtms.service.TruckService;
 
@@ -61,6 +62,12 @@ public class TruckController {
     @GetMapping("/all")
     public ResponseEntity<List<TruckProjection>> getAll() {
         var trucks = truckService.getAll();
+        return ResponseEntity.ok(trucks);
+    }
+
+    @GetMapping("/active")
+    public ResponseEntity<List<TruckForRoadResponse>> getAllActiveTrucks() {
+        var trucks = truckService.getAllActiveTrucks();
         return ResponseEntity.ok(trucks);
     }
 }
