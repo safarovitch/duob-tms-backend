@@ -75,8 +75,8 @@ public class SyncService {
         return roadRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
-    public List<IncomeCargoProjection> getAllIncomeCargos(Long lastPoint, Long warehouseId) {
-        return incomeCargoRepository.findAllByWarehouseIdAndSyncDateIsGreaterThan(warehouseId, lastPoint);
+    public List<IncomeCargoProjection> getAllIncomeCargos(Long lastPoint) {
+        return incomeCargoRepository.findAllBySyncDateIsGreaterThan(lastPoint);
     }
 
     public List<CargoProjection> getAllNewCargos(Long lastPoint, Long warehouseId) {
