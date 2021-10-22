@@ -3,8 +3,8 @@ package tj.abad.duobtms.response;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Builder;
 import lombok.Data;
+import tj.abad.duobtms.database.model.ApplicationStatus;
 import tj.abad.duobtms.database.model.MoneyUnit;
-import tj.abad.duobtms.database.model.Status;
 import tj.abad.duobtms.dto.EmployeeOptionDto;
 
 import java.math.BigDecimal;
@@ -25,13 +25,13 @@ public class OutcomeApplicationResponse {
     private MoneyUnit moneyUnit;
     private String images;
     private String description;
-    private Status status;
+    private ApplicationStatus applicationStatus;
     private boolean adminApproval;
 
     @Builder(builderMethodName = "outcomeApplicationResponseBuilder")
     public OutcomeApplicationResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String cashierName,
                                       EmployeeOptionDto employee, EmployeeOptionDto createdBy, String articleName, BigDecimal amount, MoneyUnit moneyUnit,
-                                      String images, String description, Status status, boolean adminApproval) {
+                                      String images, String description, ApplicationStatus applicationStatus, boolean adminApproval) {
         this.id = id;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
@@ -43,7 +43,7 @@ public class OutcomeApplicationResponse {
         this.moneyUnit = moneyUnit;
         this.images = images;
         this.description = description;
-        this.status = status;
+        this.applicationStatus = applicationStatus;
         this.adminApproval = adminApproval;
     }
 }

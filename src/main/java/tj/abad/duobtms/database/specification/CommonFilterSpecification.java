@@ -14,7 +14,7 @@ import java.time.format.DateTimeFormatter;
 public class CommonFilterSpecification {
 
     public static final String APPLICATION_WAREHOUSE_ID="warehouseId";
-    public static final String APPLICATION_STATUS="status";
+    public static final String APPLICATION_STATUS="applicationStatus";
 
 
     public static Specification<Application> betweenDate(GetAllRequestParams requestParams, String metamodel) {
@@ -31,9 +31,9 @@ public class CommonFilterSpecification {
         };
     }
 
-    public static Specification<Application> equalStatus(Status status) {
+    public static Specification<Application> equalStatus(ApplicationStatus applicationStatus) {
         return (root, query, builder) -> {
-            return builder.equal(root.get(Application_.STATUS),status);
+            return builder.equal(root.get(Application_.STATUS), applicationStatus);
         };
     }
 }

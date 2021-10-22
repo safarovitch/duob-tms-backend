@@ -3,8 +3,8 @@ package tj.abad.duobtms.response;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Builder;
 import lombok.Data;
+import tj.abad.duobtms.database.model.ApplicationStatus;
 import tj.abad.duobtms.database.model.MoneyUnit;
-import tj.abad.duobtms.database.model.Status;
 import tj.abad.duobtms.dto.EmployeeOptionDto;
 import tj.abad.duobtms.dto.WarehouseOptionDto;
 
@@ -26,14 +26,14 @@ public class OutcomeApplicationTransferWarehouseResponse {
     private MoneyUnit moneyUnit;
     private String images;
     private String description;
-    private Status status;
+    private ApplicationStatus applicationStatus;
     private boolean adminApproval;
 
     @Builder(builderMethodName = "outcomeApplicationTransferWarehouseResponseBuilder")
     public OutcomeApplicationTransferWarehouseResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate,
                                                        EmployeeOptionDto fromCashier, String toCashierName, EmployeeOptionDto createdBy,
                                                        BigDecimal amount, WarehouseOptionDto toWarehouse,
-                                                       MoneyUnit moneyUnit, String images, String description, Status status, boolean adminApproval) {
+                                                       MoneyUnit moneyUnit, String images, String description, ApplicationStatus applicationStatus, boolean adminApproval) {
         this.id = id;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
@@ -45,7 +45,7 @@ public class OutcomeApplicationTransferWarehouseResponse {
         this.moneyUnit = moneyUnit;
         this.images = images;
         this.description = description;
-        this.status = status;
+        this.applicationStatus = applicationStatus;
         this.adminApproval = adminApproval;
     }
 }

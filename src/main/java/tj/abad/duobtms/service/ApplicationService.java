@@ -1,17 +1,26 @@
 package tj.abad.duobtms.service;
 
-import org.springframework.core.io.Resource;
-import org.springframework.data.domain.Page;
-import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.request.*;
-import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
-import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
-import tj.abad.duobtms.response.OutcomeApplicationResponse;
-import tj.abad.duobtms.response.OutcomeApplicationTransferWarehouseResponse;
 
 public interface ApplicationService {
 
-    Long incomeClientBalance(IncomeApplicationBalanceClientRequest applicationRequest);
+    Long createClientBalance(ApplicationClientBalanceRequest applicationRequest);
+
+    /*Long incomeApplicationByArticle(IncomeApplicationArticleRequest applicationRequest);
+
+    Long outcome(OutcomeApplicationRequest applicationRequest);
+
+    Long outcomeTransferWarehouse(OutcomeApplicationTransferWarehouseRequest applicationRequest);
+
+    Long createApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest);
+
+    void updateIncomeClientBalance(ApplicationClientBalanceRequest applicationRequest, Long id);
+
+    void updateIncomeByArticle(IncomeApplicationArticleRequest applicationRequest, Long id);
+
+    void deleteApplicationById(Long id);
+
+    void adminApproval(Long applicationId);
 
     Page<IncomeApplicationBalanceClientResponse> getAllIncomeApplicationBalanceClient(GetAllRequestParams requestParams);
 
@@ -21,22 +30,9 @@ public interface ApplicationService {
 
     Page<OutcomeApplicationTransferWarehouseResponse> getAllOutcomeApplicationTransferWarehouse(GetAllRequestParams requestParams);
 
-    void updateIncomeClientBalance(IncomeApplicationBalanceClientRequest applicationRequest, Long id);
-
-    void updateIncomeByArticle(IncomeApplicationArticleRequest applicationRequest, Long id);
-
-    void deleteApplicationById(Long id);
-
-    Long incomeApplicationByArticle(IncomeApplicationArticleRequest applicationRequest);
-
-    Long outcome(OutcomeApplicationRequest applicationRequest);
-
-    Long outcomeTransferWarehouse(OutcomeApplicationTransferWarehouseRequest applicationRequest);
-
-    void adminApproval(Long applicationId);
 
     String uploadImage(MultipartFile file, Long id);
 
-    Resource loadImage(String fileName);
+    Resource loadImage(String fileName);*/
 
 }

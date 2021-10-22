@@ -4,97 +4,78 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.Fetch;
-import org.hibernate.annotations.FetchMode;
 
 import javax.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.Objects;
+import java.util.List;
 
 @Getter
 @Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "applications")
+@Inheritance(strategy = InheritanceType.JOINED)
 public class Application extends AbstractEntity {
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "in_warehouse")
-    private Warehouse inWarehouse;
-    @Fetch(FetchMode.JOIN)
-    @OneToOne(fetch = FetchType.LAZY, mappedBy = "application")
-    private MoneyTransaction moneyTransaction;
-    @Fetch(FetchMode.JOIN)
-    @OneToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY, mappedBy = "application")
-    private MoneyOnRoad moneyOnRoad;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by")
     private Employee createdBy;
+
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "employee_id")
-    private Employee employee;
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "client_id")
-    private Client client;
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "article_id")
-    private Article article;
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "to_warehouse")
-    private Warehouse toWarehouse;
-    @Column(columnDefinition = "numeric(10,2)")
-    private BigDecimal amount;
+    @JoinColumn(name = "in_warehouse")
+    private Warehouse inWarehouse;
+
     @Enumerated(EnumType.STRING)
-    private MoneyUnit moneyUnit;
+    private MoneyUnit actualMoneyUnit;
+    @Column(columnDefinition = "numeric(10,2)")
+    private BigDecimal actualAmount;
+    private boolean convert;
+    @Enumerated(EnumType.STRING)
+    private MoneyUnit convertMoneyUnit;
     @Column(columnDefinition = "numeric(6,3)")
     private BigDecimal currency;
     @Column(columnDefinition = "numeric(10,2)")
-    private BigDecimal totalUSD;
-    private String images;
+    private BigDecimal convertAmount;
+
+    @OneToMany(mappedBy = "application", fetch = FetchType.LAZY)
+    private List<MoneyTransaction> moneyTransactions;
+
     @Enumerated(EnumType.STRING)
-    private ApplicationType applicationType;
-    @Enumerated(EnumType.STRING)
-    private Status status;
+    private ApplicationStatus status;
     private boolean adminApproval = false;
     private String description;
+    private String images;
 
-    @Builder(builderMethodName = "incomeApplicationBuilder")
-    public Application(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Warehouse inWarehouse,
-                       MoneyTransaction moneyTransaction, MoneyOnRoad moneyOnRoad, Employee createdBy, Employee employee, Client client,
-                       Article article,Warehouse toWarehouse, BigDecimal amount, MoneyUnit moneyUnit, BigDecimal currency,
-                       BigDecimal totalUSD, String images, ApplicationType applicationType,
-                       Status status, boolean adminApproval, String description) {
+    @Builder(builderMethodName = "applicationBuilder")
+    public Application(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Employee createdBy,
+                       Warehouse inWarehouse, MoneyUnit actualMoneyUnit, BigDecimal actualAmount, boolean convert,
+                       MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount, ApplicationStatus status,
+                       boolean adminApproval, String description, String images) {
         super(id, deleted, createdDate, updatedDate);
-        this.inWarehouse = inWarehouse;
-        this.moneyTransaction = moneyTransaction;
-        this.moneyOnRoad = moneyOnRoad;
         this.createdBy = createdBy;
-        this.employee = employee;
-        this.client = client;
-        this.article = article;
-        this.toWarehouse = toWarehouse;
-        this.amount = amount;
-        this.moneyUnit = moneyUnit;
+        this.inWarehouse = inWarehouse;
+        this.actualMoneyUnit = actualMoneyUnit;
+        this.actualAmount = actualAmount;
+        this.convert = convert;
+        this.convertMoneyUnit = convertMoneyUnit;
         this.currency = currency;
-        this.totalUSD = totalUSD;
-        this.images = images;
-        this.applicationType = applicationType;
+        this.convertAmount = convertAmount;
         this.status = status;
         this.adminApproval = adminApproval;
         this.description = description;
+        this.images = images;
     }
+
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        if (!super.equals(o)) return false;
-        Application that = (Application) o;
-        return Objects.equals(description, that.description);
+        return super.equals(o);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), description);
+        return super.hashCode();
     }
 }

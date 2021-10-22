@@ -1,18 +1,10 @@
 package tj.abad.duobtms.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.core.io.Resource;
-import org.springframework.data.domain.Page;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.request.*;
-import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
-import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
-import tj.abad.duobtms.response.OutcomeApplicationResponse;
-import tj.abad.duobtms.response.OutcomeApplicationTransferWarehouseResponse;
 import tj.abad.duobtms.service.ApplicationService;
 
 import java.net.URI;
@@ -25,8 +17,8 @@ public class ApplicationController {
     private final ApplicationService service;
 
     @PostMapping("income-client-balance")
-    public ResponseEntity incomeClientBalance(@RequestBody IncomeApplicationBalanceClientRequest inAppBalanceClientRequest) {
-        var savedId = service.incomeClientBalance(inAppBalanceClientRequest);
+    public ResponseEntity createClientBalance(@RequestBody ApplicationClientBalanceRequest applicationRequest) {
+        var savedId = service.createClientBalance(applicationRequest);
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -35,8 +27,8 @@ public class ApplicationController {
         return ResponseEntity.created(location).build();
     }
 
-    @PutMapping("income-client-balance/{id}")
-    public ResponseEntity updateIncomeClientBalance(@RequestBody IncomeApplicationBalanceClientRequest inAppBalanceClientRequest,
+    /*@PutMapping("income-client-balance/{id}")
+    public ResponseEntity updateIncomeClientBalance(@RequestBody ApplicationClientBalanceRequest inAppBalanceClientRequest,
                                                     @PathVariable Long id) {
         service.updateIncomeClientBalance(inAppBalanceClientRequest, id);
         return ResponseEntity.noContent().build();
@@ -142,5 +134,5 @@ public class ApplicationController {
     public ResponseEntity adminApproval(@PathVariable Long id) {
         service.adminApproval(id);
         return ResponseEntity.accepted().build();
-    }
+    }*/
 }

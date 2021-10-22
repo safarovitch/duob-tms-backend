@@ -1,5 +1,5 @@
 package tj.abad.duobtms.database.model;
 
-public enum Status {
+public enum ApplicationStatus {
     WAITING, ON_ROAD, PAID
 }

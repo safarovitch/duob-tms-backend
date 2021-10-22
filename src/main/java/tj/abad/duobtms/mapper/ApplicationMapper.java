@@ -2,18 +2,14 @@ package tj.abad.duobtms.mapper;
 
 import org.mapstruct.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import tj.abad.duobtms.database.model.Application;
+import tj.abad.duobtms.database.model.ApplicationClientBalance;
 import tj.abad.duobtms.database.model.ApplicationType;
 import tj.abad.duobtms.database.repository.ArticleRepository;
 import tj.abad.duobtms.database.repository.ClientRepository;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
-import tj.abad.duobtms.dto.EmployeeOptionDto;
-import tj.abad.duobtms.request.*;
-import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
-import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
-import tj.abad.duobtms.response.OutcomeApplicationResponse;
-import tj.abad.duobtms.response.OutcomeApplicationTransferWarehouseResponse;
+import tj.abad.duobtms.request.ActionType;
+import tj.abad.duobtms.request.ApplicationClientBalanceRequest;
 
 @Mapper
 public abstract class ApplicationMapper {
@@ -28,15 +24,15 @@ public abstract class ApplicationMapper {
     protected WarehouseRepository warehouseRepository;
 
     @Mappings({
-            @Mapping(target = "createdBy", expression = "java(tj.abad.duobtms.utils.SessionUtils.currentEmployee())"),
-            @Mapping(target = "client", expression = "java(clientRepository.getById(applicationRequest.getClientId()))"),
-            @Mapping(target = "applicationType", source = "actionType"),
-            @Mapping(target = "article", ignore = true),
-            @Mapping(target = "employee", ignore = true)
+            @Mapping(target = "createdBy", ignore = true),
+            @Mapping(target = "inWarehouse", ignore = true),
+            @Mapping(target = "client", ignore = true),
+            @Mapping(target = "status", ignore = true),
+            @Mapping(target = "type", source = "actionType"),
     })
-    public abstract Application toEntity(IncomeApplicationBalanceClientRequest applicationRequest);
+    public abstract ApplicationClientBalance toEntity(ApplicationClientBalanceRequest applicationRequest);
 
-    @Mappings({
+    /*@Mappings({
             @Mapping(target = "createdBy", expression = "java(tj.abad.duobtms.utils.SessionUtils.currentEmployee())"),
             @Mapping(target = "article", expression = "java(articleRepository.getById(applicationRequest.getArticleId()))"),
             @Mapping(target = "applicationType", expression = "java(tj.abad.duobtms.database.model.ApplicationType.INCOME_BY_ARTICLE)"),
@@ -60,7 +56,6 @@ public abstract class ApplicationMapper {
     public abstract Application toEntity(OutcomeApplicationRequest applicationRequest);
 
     @Mappings({
-
             @Mapping(target = "toWarehouse", expression = "java(warehouseRepository.getById(applicationRequest.getToWarehouseId()))"),
             @Mapping(target = "createdBy", expression = "java(tj.abad.duobtms.utils.SessionUtils.currentEmployee())"),
             @Mapping(target = "applicationType", expression = "java(tj.abad.duobtms.database.model.ApplicationType.OUTCOME_TRANSFER_WAREHOUSE)"),
@@ -74,13 +69,30 @@ public abstract class ApplicationMapper {
     public abstract Application toEntity(OutcomeApplicationTransferWarehouseRequest applicationRequest);
 
     @Mappings({
+            @Mapping(target = "syncId", source="id"),
+            @Mapping(target = "in_warehouse", ignore = true),
+            @Mapping(target = "toWarehouse", ignore = true),
+            @Mapping(target = "moneyTransaction", ignore = true),
+            @Mapping(target = "moneyOnRoad", ignore = true),
+            @Mapping(target = "createdBy", expression = "java(employeeRepository.getById(applicationRequest.getCreatedById()))"),
+            @Mapping(target = "client", expression = "java(clientRepository.getById(applicationRequest.getClientId()))"),
+            @Mapping(target = "article", ignore = true),
+            @Mapping(target = "applicationType", expression = "java(tj.abad.duobtms.database.model.ApplicationType.OUTCOME_TRANSFER_WAREHOUSE)"),
+            @Mapping(target = "moneyUnit", expression="java(tj.abad.duobtms.database.model.MoneyUnit.USD)"),
+            @Mapping(target = "employee", ignore = true),
+            @Mapping(target = "currency", expression="java(java.math.BigDecimal.ONE)"),
+            @Mapping(target = "totalUSD", expression="java(applicationRequest.getAmount())"),
+    })
+    public abstract Application toEntity(ApplicationCargoIssueRequest applicationRequest);
+
+    @Mappings({
             @Mapping(target = "createdBy", expression = "java(tj.abad.duobtms.utils.SessionUtils.currentEmployee())"),
             @Mapping(target = "client", expression = "java(clientRepository.getById(applicationRequest.getClientId()))"),
             @Mapping(target = "applicationType", source = "actionType"),
             @Mapping(target = "article", ignore = true),
             @Mapping(target = "employee", ignore = true)
     })
-    public abstract Application apply(IncomeApplicationBalanceClientRequest applicationRequest,
+    public abstract Application apply(ApplicationClientBalanceRequest applicationRequest,
                                       @MappingTarget Application application);
 
     @Mappings({
@@ -140,16 +152,19 @@ public abstract class ApplicationMapper {
             @ValueMapping(source = "RETURN", target = "OUTCOME_RETURN_CLIENT_BALANCE")
     })
     public abstract ApplicationType actionTypeToApplicationType(ActionType actionType);
+*/
+    @ValueMappings({
+            @ValueMapping(target = "REFILL", source = "INCOME"),
+            @ValueMapping(target = "RETURN", source = "OUTCOME")
+    })
+    public abstract ActionType toActionType(ApplicationType applicationType);
 
     @ValueMappings({
-            @ValueMapping(target = "REFILL", source = "INCOME_FILL_CLIENT_BALANCE"),
-            @ValueMapping(target = "RETURN", source = "OUTCOME_RETURN_CLIENT_BALANCE"),
-            @ValueMapping(target = MappingConstants.NULL, source = "INCOME_BY_ARTICLE"),
-            @ValueMapping(target = MappingConstants.NULL, source = "OUTCOME_BY_ARTICLE"),
-            @ValueMapping(target = MappingConstants.NULL, source = "OUTCOME_TRANSFER_WAREHOUSE")
+            @ValueMapping(target = "INCOME", source = "REFILL"),
+            @ValueMapping(target = "OUTCOME", source = "RETURN")
     })
-    public abstract ActionType applicationTypeToActionType(ApplicationType applicationType);
-
+    public abstract ApplicationType toApplicationType(ActionType actionType);
+  /*
     public String getCashierName(Application source) {
         return source.getMoneyTransaction() != null ? source.getMoneyTransaction().getCreatedBy().getName() : null;
     }
@@ -164,4 +179,5 @@ public abstract class ApplicationMapper {
         }
         return null;
     }
+*/
 }

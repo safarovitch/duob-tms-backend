@@ -4,8 +4,8 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import tj.abad.duobtms.database.model.ApplicationStatus;
 import tj.abad.duobtms.database.model.MoneyUnit;
-import tj.abad.duobtms.database.model.Status;
 import tj.abad.duobtms.dto.ClientOptionDto;
 import tj.abad.duobtms.dto.EmployeeOptionDto;
 import tj.abad.duobtms.request.ActionType;
@@ -31,7 +31,7 @@ public class IncomeApplicationBalanceClientResponse {
     private BigDecimal currency;
     private BigDecimal totalUSD;
     private String images;
-    private Status status;
+    private ApplicationStatus applicationStatus;
     private ActionType actionType;
     private boolean adminApproval;
     private String description;
@@ -40,7 +40,7 @@ public class IncomeApplicationBalanceClientResponse {
     public IncomeApplicationBalanceClientResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate,
                                                   EmployeeOptionDto createdBy, String cashierName, ClientOptionDto client, String employeeName,
                                                   BigDecimal amount, MoneyUnit moneyUnit, BigDecimal currency,
-                                                  BigDecimal totalUSD, String images, Status status, ActionType actionType,
+                                                  BigDecimal totalUSD, String images, ApplicationStatus applicationStatus, ActionType actionType,
                                                   boolean adminApproval, String description) {
         this.id = id;
         this.createdDate = createdDate;
@@ -54,7 +54,7 @@ public class IncomeApplicationBalanceClientResponse {
         this.currency = currency;
         this.totalUSD = totalUSD;
         this.images = images;
-        this.status = status;
+        this.applicationStatus = applicationStatus;
         this.actionType = actionType;
         this.adminApproval = adminApproval;
         this.description = description;

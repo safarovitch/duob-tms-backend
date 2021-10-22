@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.CargoDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
+import tj.abad.duobtms.request.ApplicationCargoIssueRequest;
 import tj.abad.duobtms.sync.projection.*;
 
 import javax.validation.Valid;
@@ -86,6 +87,10 @@ public class SyncController {
     @PutMapping("/cargos")
     public ResponseEntity cargoLoadRoad(@Valid @RequestBody CargoDto cargoDto) {
         service.updateCargo(cargoDto);
+        return ResponseEntity.accepted().build();
+    }
+    @PostMapping("application/cargo-issue")
+    public ResponseEntity applicationCargoIssue(@Valid @RequestBody ApplicationCargoIssueRequest application) {
         return ResponseEntity.accepted().build();
     }
 }
