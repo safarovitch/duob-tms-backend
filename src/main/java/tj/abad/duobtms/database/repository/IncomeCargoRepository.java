@@ -15,7 +15,7 @@ import tj.abad.duobtms.sync.projection.IncomeCargoProjection;
 import java.util.List;
 
 public interface IncomeCargoRepository extends JpaRepository<IncomeCargo, String>, JpaSpecificationExecutor<IncomeCargo> {
-    List<IncomeCargoProjection> findAllByWarehouseIdAndSyncDateIsGreaterThan(Long warehouseId, Long lastPoint);
+    List<IncomeCargoProjection> findAllBySyncDateIsGreaterThan(Long lastPoint);
 
     @Query("SELECT distinct ic FROM IncomeCargo ic LEFT JOIN  ic.cargos c where ic.client.id = :clientId and c.status = :cargoStatus")
     Page<ClientCargosProjection> findAllByClientIdAndCargoStatus(Long clientId, CargoStatus cargoStatus, Pageable pageable);

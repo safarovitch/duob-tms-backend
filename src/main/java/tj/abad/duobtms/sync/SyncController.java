@@ -67,8 +67,8 @@ public class SyncController {
     }
 
     @GetMapping("/income-cargos")
-    public ResponseEntity<List<IncomeCargoProjection>> getAllIncomeCargos(@RequestParam Long lastPoint, @RequestParam Long warehouseId) {
-        var result = service.getAllIncomeCargos(lastPoint, warehouseId);
+    public ResponseEntity<List<IncomeCargoProjection>> getAllIncomeCargos(@RequestParam Long lastPoint) {
+        var result = service.getAllIncomeCargos(lastPoint);
         return ResponseEntity.ok(result);
     }
 

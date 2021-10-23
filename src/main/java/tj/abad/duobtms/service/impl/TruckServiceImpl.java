@@ -15,6 +15,7 @@ import tj.abad.duobtms.exception.EntityNotFoundException;
 import tj.abad.duobtms.exception.TrackExistOnRoadException;
 import tj.abad.duobtms.mapper.TruckMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.TruckForRoadResponse;
 import tj.abad.duobtms.response.TruckResponse;
 import tj.abad.duobtms.service.TruckService;
 
@@ -91,18 +92,22 @@ public class TruckServiceImpl implements TruckService {
 
         if (truckExistWithDriver != null) {
             if (existInRoad(truckExistWithDriver))
-                throw new TrackExistOnRoadException("Водител машины "+truckExistWithDriver.getNumber() +" в активном рейсе!");
+                throw new TrackExistOnRoadException("Водител машины " + truckExistWithDriver.getNumber() + " в активном рейсе!");
             truckExistWithDriver.setDriver(null);
             repository.save(truckExistWithDriver);
         }
 
         if (truckExistWithTrailer != null) {
             if (existInRoad(truckExistWithTrailer))
-                throw new TrackExistOnRoadException("Прицеп машины "+truckExistWithDriver.getNumber() +" находится в активном рейсе!");
+                throw new TrackExistOnRoadException("Прицеп машины " + truckExistWithDriver.getNumber() + " находится в активном рейсе!");
 
             truckExistWithTrailer.setTrailer(null);
             repository.save(truckExistWithTrailer);
         }
+    }
+
+    public List<TruckForRoadResponse> getAllActiveTrucks() {
+        return repository.getAllByDriverNotNullAndRoadsStatusIsFalse();
     }
 
     private boolean existInRoad(Truck truck) {

@@ -48,8 +48,6 @@ public class RoadServiceImpl implements RoadService {
         } else {
             road.truck(null);
         }
-        road.refuelingOnWay(roadDto.getRefuelingOnWay());
-        road.refuelingOnBase(roadDto.getRefuelingOnBase());
         road.speedometerBefore(roadDto.getSpeedometerBefore());
         road.speedometerAfter(roadDto.getSpeedometerAfter());
         road.totalKmDeparture(roadDto.getTotalKmDeparture());
@@ -70,8 +68,6 @@ public class RoadServiceImpl implements RoadService {
         road.roadPriceTjs(roadDto.getRoadPriceTjs());
         road.retentionUsd(roadDto.getRetentionUsd());
         road.retentionTjs(roadDto.getRetentionTjs());
-        road.fuelBalanceBeforeDeparture(roadDto.getFuelBalanceBeforeDeparture());
-        road.additionalFuelOutcome(roadDto.getAdditionalFuelOutcome());
 
         return road.build();
     }

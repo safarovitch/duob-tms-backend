@@ -5,6 +5,7 @@ import tj.abad.duobtms.database.projection.TruckProjection;
 import tj.abad.duobtms.dto.TruckDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.TruckForRoadResponse;
 import tj.abad.duobtms.response.TruckResponse;
 
 import java.util.List;
@@ -23,4 +24,6 @@ public interface TruckService {
     Page<TruckResponse> getAll(GetAllRequestParams requestParams);
 
     List<TruckProjection> getAll();
+
+    List<TruckForRoadResponse> getAllActiveTrucks();
 }
