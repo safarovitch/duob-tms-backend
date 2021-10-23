@@ -1,21 +1,18 @@
 package tj.abad.duobtms.service;
 
-import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
-import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
-import tj.abad.duobtms.response.OutcomeApplicationResponse;
-import tj.abad.duobtms.response.OutcomeApplicationTransferWarehouseResponse;
+import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
+import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
+import tj.abad.duobtms.response.application.ApplicationResponse;
 
 public interface MoneyTransactionService {
 
-    IncomeApplicationBalanceClientResponse fillClientBalance(Long applicationId);
+    ApplicationClientBalanceResponse transactionClientBalance(Long applicationId);
 
-    IncomeApplicationArticleResponse incomeByArticle(Long applicationId);
+    ApplicationResponse transactionByArticle(Long applicationId);
 
-    OutcomeApplicationResponse outcomeByArticle(Long applicationId);
+    ApplicationMoneyTransferResponse transactionMoneyTransferOnRoad(Long applicationId);
 
-    OutcomeApplicationTransferWarehouseResponse incomeTransferWarehouse(Long applicationId);
-
-    OutcomeApplicationTransferWarehouseResponse outcomeTransferToMoneyOnRoad(Long applicationId);
+    ApplicationMoneyTransferResponse transactionMoneyTransferDelivered(Long applicationId);
 
     boolean checkUserBelongWarehouse(Long applicationId);
 }

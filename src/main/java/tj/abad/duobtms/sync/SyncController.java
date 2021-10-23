@@ -5,7 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.CargoDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
-import tj.abad.duobtms.request.ApplicationCargoIssueRequest;
+import tj.abad.duobtms.request.application.ApplicationCargoIssueRequest;
 import tj.abad.duobtms.sync.projection.*;
 
 import javax.validation.Valid;

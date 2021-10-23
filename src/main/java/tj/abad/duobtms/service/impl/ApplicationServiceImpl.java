@@ -1,96 +1,151 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.RandomStringUtils;
+import org.springframework.core.io.Resource;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
-import tj.abad.duobtms.database.model.ApplicationStatus;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.database.model.Warehouse;
-import tj.abad.duobtms.database.repository.ApplicationRepository;
+import tj.abad.duobtms.database.model.application.ApplicationStatus;
+import tj.abad.duobtms.database.model.application.ApplicationType;
+import tj.abad.duobtms.database.repository.ArticleRepository;
 import tj.abad.duobtms.database.repository.ClientRepository;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
+import tj.abad.duobtms.database.repository.WarehouseRepository;
+import tj.abad.duobtms.database.repository.application.*;
+import tj.abad.duobtms.database.repository.application.ApplicationArticleRepository;
+import tj.abad.duobtms.database.repository.application.ApplicationClientBalanceRepository;
+import tj.abad.duobtms.database.specification.ApplicationArticleSpecification;
+import tj.abad.duobtms.database.specification.ApplicationClientBalanceSpecification;
+import tj.abad.duobtms.database.specification.CommonFilterSpecification;
+import tj.abad.duobtms.database.specification.ApplicationMoneyTransferSpecification;
 import tj.abad.duobtms.mapper.ApplicationMapper;
-import tj.abad.duobtms.request.ApplicationClientBalanceRequest;
+import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.request.application.ApplicationArticleInRequest;
+import tj.abad.duobtms.request.application.ApplicationArticleOutRequest;
+import tj.abad.duobtms.request.application.ApplicationClientBalanceRequest;
+import tj.abad.duobtms.request.application.ApplicationMoneyTransferRequest;
+import tj.abad.duobtms.response.ApplicationArticleInResponse;
+import tj.abad.duobtms.response.ApplicationArticleOutResponse;
+import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
+import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
 import tj.abad.duobtms.service.ApplicationService;
 import tj.abad.duobtms.service.FileStorageService;
 import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.persistence.EntityNotFoundException;
+import java.io.IOException;
+import java.util.List;
 
 @RequiredArgsConstructor
 @Service
+@Transactional
 public class ApplicationServiceImpl implements ApplicationService {
     private final ApplicationRepository repository;
+    private final ApplicationArticleRepository applicationArticleRepository;
+    private final ApplicationCargoIssueRepository applicationCargoIssueRepository;
+    private final ApplicationClientBalanceRepository applicationClientBalanceRepository;
+    private final ApplicationMoneyTransferRepository applicationMoneyTransferRepository;
     private final ApplicationMapper mapper;
     private final FileStorageService fileStorageService;
     private final EmployeeRepository employeeRepository;
     private final ClientRepository clientRepository;
+    private final ArticleRepository articleRepository;
+    private final WarehouseRepository warehouseRepository;
 
     @Override
     public Long createClientBalance(ApplicationClientBalanceRequest applicationRequest) {
         var entity = mapper.toEntity(applicationRequest);
         entity.setCreatedBy(SessionUtils.currentEmployee());
-        entity.setInWarehouse(getInWarehouse());
+        entity.setInWarehouse(inWarehouse());
         entity.setStatus(ApplicationStatus.WAITING);
         entity.setClient(clientRepository.getById(applicationRequest.getClientId()));
-        var saved = repository.save(entity);
-        return saved.getId();
-    }
-
-
-    /*@Override
-    public Long incomeApplicationByArticle(IncomeApplicationArticleRequest applicationRequest) {
-        var entity = mapper.toEntity(applicationRequest);
-        entity.setApplicationStatus(ApplicationStatus.WAITING);
-        entity.setInWarehouse(getInWarehouse());
-        var saved = repository.save(entity);
+        var saved = applicationClientBalanceRepository.save(entity);
         return saved.getId();
     }
 
     @Override
-    public Long outcome(OutcomeApplicationRequest applicationRequest) {
-        var entity = mapper.toEntity(applicationRequest);
-        entity.setApplicationStatus(ApplicationStatus.WAITING);
-        entity.setInWarehouse(getInWarehouse());
-        var saved = repository.save(entity);
-        return saved.getId();
-    }
+    public void updateClientBalance(Long id, ApplicationClientBalanceRequest applicationRequest) {
+        var oldEntity = applicationClientBalanceRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Application with " + id + " not found"));
 
-    @Override
-    public Long outcomeTransferWarehouse(OutcomeApplicationTransferWarehouseRequest applicationRequest) {
-        var entity = mapper.toEntity(applicationRequest);
-        entity.setApplicationStatus(ApplicationStatus.WAITING);
-        entity.setInWarehouse(getInWarehouse());
-        var saved = repository.save(entity);
-        return saved.getId();
-    }
-
-    @Override
-    public Long createApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest) {
-        var entity = mapper.toEntity(applicationRequest);
-        return null;
-    }
-
-    @Override
-    public void updateIncomeClientBalance(ApplicationClientBalanceRequest applicationRequest, Long id) {
-        var entity = repository.findById(id);
-        if (entity.isPresent() && entity.get().getApplicationStatus().equals(ApplicationStatus.WAITING)) {
-            repository.save(mapper.apply(applicationRequest, entity.get()));
-        } else {
-            throw new EntityNotFoundException("Entity with " + id + " not found");
+        if (oldEntity.getStatus().equals(ApplicationStatus.WAITING)) {
+            var mappedEntity = mapper.apply(applicationRequest, oldEntity);
+            mappedEntity.setClient(clientRepository.getById(applicationRequest.getClientId()));
+            applicationClientBalanceRepository.save(mappedEntity);
         }
     }
 
     @Override
-    public void updateIncomeByArticle(IncomeApplicationArticleRequest applicationRequest, Long id) {
-        var entity = repository.findById(id);
-        if (entity.isPresent() && entity.get().getApplicationStatus().equals(ApplicationStatus.WAITING)) {
-            repository.save(mapper.apply(applicationRequest, entity.get()));
-        } else {
-            throw new EntityNotFoundException("Entity with " + id + " not found");
-        }
+    public Page<ApplicationClientBalanceResponse> getAllByClientBalance(GetAllRequestParams requestParams) {
+        addWarehouseId(requestParams);
+        requestParams.getExtraParams()
+                .put(CommonFilterSpecification.APPLICATION_ACTION_TYPE, ApplicationType.INCOME.name());
+        requestParams.getExtraParams()
+                .put(CommonFilterSpecification.APPLICATION_STATUS, ApplicationStatus.WAITING.name());
+        addWarehouseId(requestParams);
+
+        return applicationClientBalanceRepository.findAll(ApplicationClientBalanceSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toBalanceClientResponse);
     }
 
     @Override
-    public void deleteApplicationById(Long id) {
+    public Long createByArticleIn(ApplicationArticleInRequest applicationRequest) {
+        var entity = mapper.toEntity(applicationRequest);
+        entity.setCreatedBy(SessionUtils.currentEmployee());
+        entity.setInWarehouse(inWarehouse());
+        entity.setStatus(ApplicationStatus.WAITING);
+        entity.setType(ApplicationType.INCOME);
+        entity.setArticle(articleRepository.getById(applicationRequest.getArticleId()));
+        var saved = applicationArticleRepository.save(entity);
+        return saved.getId();
+    }
+
+    @Override
+    public void updateByArticleIn(Long id, ApplicationArticleInRequest applicationRequest) {
+        var oldEntity = applicationArticleRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Application with " + id + " not found"));
+
+        var mappedEntity = mapper.apply(applicationRequest, oldEntity);
+        mappedEntity.setArticle(articleRepository.getById(applicationRequest.getArticleId()));
+        if (mappedEntity.getStatus().equals(ApplicationStatus.WAITING)) {
+            applicationArticleRepository.save(mappedEntity);
+        }
+    }
+
+    public Long createByArticleOut(ApplicationArticleOutRequest applicationRequest) {
+        var entity = mapper.toEntity(applicationRequest);
+        entity.setCreatedBy(SessionUtils.currentEmployee());
+        entity.setInWarehouse(inWarehouse());
+        entity.setStatus(ApplicationStatus.WAITING);
+        entity.setType(ApplicationType.OUTCOME);
+        entity.setArticle(articleRepository.getById(applicationRequest.getArticleId()));
+        entity.setEmployee(employeeRepository.getById(applicationRequest.getEmployeeId()));
+        var saved = applicationArticleRepository.save(entity);
+        return saved.getId();
+    }
+
+    @Override
+    public Long createMoneyTransfer(ApplicationMoneyTransferRequest applicationRequest) {
+        var entity = mapper.toEntity(applicationRequest);
+        entity.setCreatedBy(SessionUtils.currentEmployee());
+        entity.setInWarehouse(inWarehouse());
+        entity.setStatus(ApplicationStatus.WAITING);
+        entity.setToWarehouse(warehouseRepository.getById(applicationRequest.getToWarehouseId()));
+        entity.setDelivered(false);
+        var saved = applicationMoneyTransferRepository.save(entity);
+        return saved.getId();
+    }
+
+//           @Override
+//           public Long createApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest) {
+//               var entity = mapper.toEntity(applicationRequest);
+//               return null;
+//           }
+
+
+    public void deleteById(Long id) {
         var application = repository.getImageNameById(id);
         if (application.get("image", String.class) != null) {
             var imagesName = List.of(application.get("image", String.class).split(","));
@@ -101,37 +156,42 @@ public class ApplicationServiceImpl implements ApplicationService {
 
 
     @Override
-    public void adminApproval(Long applicationId) {
-        var application = repository.getById(applicationId);
-        application.setAdminApproval(true);
-        repository.save(application);
+    public void adminApproval(Long id) {
+        var oldEntity = repository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Application with " + id + " not found"));
+        oldEntity.setAdminApproval(true);
+        repository.save(oldEntity);
     }
 
     @Override
-    public Page<IncomeApplicationBalanceClientResponse> getAllIncomeApplicationBalanceClient(GetAllRequestParams requestParams) {
-        addExtraParamToRequestParams(requestParams);
-        return repository.findAll(IncomeApplicationBalanceClientSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toResponseBalanceClient);
+    public Page<ApplicationArticleInResponse> getAllByArticleIn(GetAllRequestParams requestParams) {
+        addWarehouseId(requestParams);
+        requestParams.getExtraParams()
+                .put(CommonFilterSpecification.APPLICATION_ACTION_TYPE, ApplicationType.INCOME.name());
+        requestParams.getExtraParams()
+                .put(CommonFilterSpecification.APPLICATION_STATUS, ApplicationStatus.WAITING.name());
+        return applicationArticleRepository.findAll(ApplicationArticleSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toArticleInResponse);
     }
 
     @Override
-    public Page<IncomeApplicationArticleResponse> getAllIncomeApplicationArticle(GetAllRequestParams requestParams) {
-        addExtraParamToRequestParams(requestParams);
-        return repository.findAll(IncomeApplicationArticleSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toResponseArticle);
+    public Page<ApplicationArticleOutResponse> getAllByArticleOut(GetAllRequestParams requestParams) {
+        addWarehouseId(requestParams);
+        requestParams.getExtraParams()
+                .put(CommonFilterSpecification.APPLICATION_ACTION_TYPE, ApplicationType.OUTCOME.name());
+        requestParams.getExtraParams()
+                .put(CommonFilterSpecification.APPLICATION_STATUS, ApplicationStatus.WAITING.name());
+        return applicationArticleRepository.findAll(ApplicationArticleSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toArticleOutResponse);
     }
 
     @Override
-    public Page<OutcomeApplicationResponse> getAllOutcomeApplication(GetAllRequestParams requestParams) {
-        addExtraParamToRequestParams(requestParams);
-        return repository.findAll(OutcomeApplicationSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toResponseOutcome);
+    public Page<ApplicationMoneyTransferResponse> getAllByMoneyTransfer(GetAllRequestParams requestParams) {
+        addWarehouseId(requestParams);
+        requestParams.getExtraParams()
+                .put(CommonFilterSpecification.APPLICATION_STATUS, ApplicationStatus.WAITING.name());
+        return applicationMoneyTransferRepository.findAll(ApplicationMoneyTransferSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toMoneyTransferResponse);
     }
 
-    @Override
-    public Page<OutcomeApplicationTransferWarehouseResponse> getAllOutcomeApplicationTransferWarehouse(GetAllRequestParams requestParams) {
-        addExtraParamToRequestParams(requestParams);
-        return repository.findAll(OutcomeApplicationTransferWarehouseSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toResponseOutcomeTransferWarehouse);
-    }
-
-    @Override
+   @Override
     public String uploadImage(MultipartFile file, Long id) {
         var application = repository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Entity with this " + id + "not found"));
@@ -159,18 +219,16 @@ public class ApplicationServiceImpl implements ApplicationService {
         return fileStorageService.load(fileName);
     }
 
-    private void addExtraParamToRequestParams(GetAllRequestParams requestParams) {
-        var currentUser = SessionUtils.currentEmployee();
-        var employee = employeeRepository.findById(currentUser.getId())
-                .orElseThrow(() -> new EntityNotFoundException("Entity with this " + currentUser.getId() + " not found!"));
-        if (employee.getWarehouse() != null) {
-            requestParams.getExtraParams().put(CommonFilterSpecification.APPLICATION_WAREHOUSE_ID, employee.getWarehouse().getId());
+    private void addWarehouseId(GetAllRequestParams requestParams) {
+        var inWarehouse = inWarehouse();
+        if (inWarehouse != null) {
+            requestParams.getExtraParams().put(CommonFilterSpecification.APPLICATION_WAREHOUSE_ID, inWarehouse.getId());
         } else {
             requestParams.getExtraParams().put(CommonFilterSpecification.APPLICATION_WAREHOUSE_ID, null);
         }
     }
-*/
-    private Warehouse getInWarehouse() {
+
+    private Warehouse inWarehouse() {
         var currentUser = SessionUtils.currentEmployee();
         var employee = employeeRepository.findById(currentUser.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Entity with this " + currentUser.getId() + " not found!"));

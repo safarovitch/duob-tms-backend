@@ -3,15 +3,16 @@ package tj.abad.duobtms.response;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Builder;
 import lombok.Data;
-import tj.abad.duobtms.database.model.ApplicationStatus;
-import tj.abad.duobtms.database.model.MoneyUnit;
+import lombok.NoArgsConstructor;
+import tj.abad.duobtms.database.model.application.ApplicationStatus;
 import tj.abad.duobtms.dto.EmployeeOptionDto;
+import tj.abad.duobtms.response.application.ApplicationResponse;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
-public class OutcomeApplicationResponse {
+@NoArgsConstructor
+public class ApplicationArticleOutResponse extends ApplicationResponse {
     private Long id;
     @JsonFormat(pattern = "dd.MM.yyyy")
     private LocalDateTime createdDate;
@@ -21,17 +22,14 @@ public class OutcomeApplicationResponse {
     private EmployeeOptionDto employee;
     private EmployeeOptionDto createdBy;
     private String articleName;
-    private BigDecimal amount;
-    private MoneyUnit moneyUnit;
-    private String images;
     private String description;
-    private ApplicationStatus applicationStatus;
+    private ApplicationStatus status;
     private boolean adminApproval;
 
-    @Builder(builderMethodName = "outcomeApplicationResponseBuilder")
-    public OutcomeApplicationResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String cashierName,
-                                      EmployeeOptionDto employee, EmployeeOptionDto createdBy, String articleName, BigDecimal amount, MoneyUnit moneyUnit,
-                                      String images, String description, ApplicationStatus applicationStatus, boolean adminApproval) {
+    @Builder(builderMethodName = "applicationArticleOutResponseBuilder")
+    public ApplicationArticleOutResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String cashierName,
+                                         EmployeeOptionDto employee, EmployeeOptionDto createdBy, String articleName,
+                                         String description, ApplicationStatus status, boolean adminApproval) {
         this.id = id;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
@@ -39,11 +37,8 @@ public class OutcomeApplicationResponse {
         this.employee = employee;
         this.createdBy = createdBy;
         this.articleName = articleName;
-        this.amount = amount;
-        this.moneyUnit = moneyUnit;
-        this.images = images;
         this.description = description;
-        this.applicationStatus = applicationStatus;
+        this.status = status;
         this.adminApproval = adminApproval;
     }
 }

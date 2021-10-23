@@ -1,11 +1,11 @@
-package tj.abad.duobtms.request;
+package tj.abad.duobtms.request.application;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
-import tj.abad.duobtms.database.model.ApplicationStatus;
+import tj.abad.duobtms.database.model.application.ApplicationStatus;
 import tj.abad.duobtms.dto.CargoDto;
 
 import java.math.BigDecimal;

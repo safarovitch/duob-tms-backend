@@ -4,6 +4,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import tj.abad.duobtms.database.model.application.Application;
 
 import javax.persistence.*;
 import java.math.BigDecimal;

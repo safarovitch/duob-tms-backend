@@ -1,12 +1,25 @@
 package tj.abad.duobtms.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.io.Resource;
+import org.springframework.data.domain.Page;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import tj.abad.duobtms.request.*;
+import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.request.application.ApplicationArticleInRequest;
+import tj.abad.duobtms.request.application.ApplicationArticleOutRequest;
+import tj.abad.duobtms.request.application.ApplicationClientBalanceRequest;
+import tj.abad.duobtms.request.application.ApplicationMoneyTransferRequest;
+import tj.abad.duobtms.response.ApplicationArticleInResponse;
+import tj.abad.duobtms.response.ApplicationArticleOutResponse;
+import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
+import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
 import tj.abad.duobtms.service.ApplicationService;
 
+import javax.validation.Valid;
 import java.net.URI;
 
 @RequiredArgsConstructor
@@ -17,7 +30,7 @@ public class ApplicationController {
     private final ApplicationService service;
 
     @PostMapping("income-client-balance")
-    public ResponseEntity createClientBalance(@RequestBody ApplicationClientBalanceRequest applicationRequest) {
+    public ResponseEntity createClientBalance(@Valid @RequestBody ApplicationClientBalanceRequest applicationRequest) {
         var savedId = service.createClientBalance(applicationRequest);
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
@@ -27,27 +40,28 @@ public class ApplicationController {
         return ResponseEntity.created(location).build();
     }
 
-    /*@PutMapping("income-client-balance/{id}")
-    public ResponseEntity updateIncomeClientBalance(@RequestBody ApplicationClientBalanceRequest inAppBalanceClientRequest,
-                                                    @PathVariable Long id) {
-        service.updateIncomeClientBalance(inAppBalanceClientRequest, id);
+    @PutMapping("income-client-balance/{id}")
+    public ResponseEntity updateIncomeClientBalance(@PathVariable Long id,
+                                                    @Valid @RequestBody ApplicationClientBalanceRequest applicationRequest) {
+        service.updateClientBalance(id, applicationRequest);
         return ResponseEntity.noContent().build();
     }
 
+
     @DeleteMapping("income-client-balance/{id}")
     public ResponseEntity deleteIncomeClientBalance(@PathVariable Long id) {
-        service.deleteApplicationById(id);
+        service.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("income-client-balance")
-    public ResponseEntity<Page<IncomeApplicationBalanceClientResponse>> getAllIncomeClientBalance(GetAllRequestParams requestParams) {
-        return ResponseEntity.ok(service.getAllIncomeApplicationBalanceClient(requestParams));
+    public ResponseEntity<Page<ApplicationClientBalanceResponse>> getAllIncomeClientBalance(GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getAllByClientBalance(requestParams));
     }
 
     @PostMapping("income-by-article")
-    public ResponseEntity incomeByArticle(@RequestBody IncomeApplicationArticleRequest incomeApplicationArticleRequest) {
-        var savedId = service.incomeApplicationByArticle(incomeApplicationArticleRequest);
+    public ResponseEntity createByArticleIn(@Valid @RequestBody ApplicationArticleInRequest applicationRequest) {
+        var savedId = service.createByArticleIn(applicationRequest);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(savedId)
@@ -56,48 +70,49 @@ public class ApplicationController {
     }
 
     @PutMapping("income-by-article/{id}")
-    public ResponseEntity updateIncomeByArticle(@RequestBody IncomeApplicationArticleRequest incomeApplicationArticleRequest,
+    public ResponseEntity updateIncomeByArticle(@RequestBody ApplicationArticleInRequest incomeApplicationArticleRequest,
                                                 @PathVariable Long id) {
-        service.updateIncomeByArticle(incomeApplicationArticleRequest, id);
+        service.updateByArticleIn(id, incomeApplicationArticleRequest);
         return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("income-by-article/{id}")
     public ResponseEntity deleteIncomeArticle(@PathVariable Long id) {
-        service.deleteApplicationById(id);
+        service.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("income-by-article")
-    public ResponseEntity<Page<IncomeApplicationArticleResponse>> getAllIncomeArticle(GetAllRequestParams requestParams) {
-        return ResponseEntity.ok(service.getAllIncomeApplicationArticle(requestParams));
+    public ResponseEntity<Page<ApplicationArticleInResponse>> getAllByArticleIn(GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getAllByArticleIn(requestParams));
     }
 
     @PostMapping("outcome-by-article")
-    public ResponseEntity outcome(@RequestBody OutcomeApplicationRequest outcomeApplicationRequest) {
-        var savedId = service.outcome(outcomeApplicationRequest);
+    public ResponseEntity createByArticleOut(@Valid @RequestBody ApplicationArticleOutRequest outcomeApplicationRequest) {
+        var savedId = service.createByArticleOut(outcomeApplicationRequest);
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(savedId)
                 .toUri();
         return ResponseEntity.created(location).build();
-    }
-
-    @DeleteMapping("outcome-by-article/{id}")
-    public ResponseEntity deleteOutcomeArticle(@PathVariable Long id) {
-        service.deleteApplicationById(id);
-        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("outcome-by-article")
-    public ResponseEntity<Page<OutcomeApplicationResponse>> getAllOutcome(GetAllRequestParams requestParams) {
-        return ResponseEntity.ok(service.getAllOutcomeApplication(requestParams));
+    public ResponseEntity<Page<ApplicationArticleOutResponse>> getAllByArticleOut(GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getAllByArticleOut(requestParams));
     }
 
+//    @DeleteMapping("outcome-by-article/{id}")
+//    public ResponseEntity deleteOutcomeArticle(@PathVariable Long id) {
+//        service.deleteById(id);
+//        return ResponseEntity.noContent().build();
+//    }
+//
+
     @PostMapping("outcome-transfer-warehouse")
-    public ResponseEntity transferMoneyToWarehouse(@RequestBody OutcomeApplicationTransferWarehouseRequest applicationTransferWarehouse) {
-        var savedId = service.outcomeTransferWarehouse(applicationTransferWarehouse);
+    public ResponseEntity transferMoneyToWarehouse(@Valid @RequestBody ApplicationMoneyTransferRequest applicationRequest) {
+        var savedId = service.createMoneyTransfer(applicationRequest);
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -106,15 +121,16 @@ public class ApplicationController {
         return ResponseEntity.created(location).build();
     }
 
-    @DeleteMapping("outcome-transfer-warehouse/{id}")
-    public ResponseEntity deleteTransferMoneyToWarehouse(@PathVariable Long id) {
-        service.deleteApplicationById(id);
-        return ResponseEntity.noContent().build();
-    }
+
+//    @DeleteMapping("outcome-transfer-warehouse/{id}")
+//    public ResponseEntity deleteTransferMoneyToWarehouse(@PathVariable Long id) {
+//        service.deleteById(id);
+//        return ResponseEntity.noContent().build();
+//    }
 
     @GetMapping("outcome-transfer-warehouse")
-    public ResponseEntity<Page<OutcomeApplicationTransferWarehouseResponse>> getAllTransferMoneyToWarehouse(GetAllRequestParams requestParams) {
-        return ResponseEntity.ok(service.getAllOutcomeApplicationTransferWarehouse(requestParams));
+    public ResponseEntity<Page<ApplicationMoneyTransferResponse>> getAllByMoneyTransfer(GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getAllByMoneyTransfer(requestParams));
     }
 
     @PutMapping("{id}/image/upload")
@@ -130,9 +146,10 @@ public class ApplicationController {
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"$name\"")
                 .body(file);
     }
+
     @PutMapping("{id}/admin-approval")
     public ResponseEntity adminApproval(@PathVariable Long id) {
         service.adminApproval(id);
         return ResponseEntity.accepted().build();
-    }*/
+    }
 }

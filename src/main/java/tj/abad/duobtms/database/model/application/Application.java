@@ -1,9 +1,10 @@
-package tj.abad.duobtms.database.model;
+package tj.abad.duobtms.database.model.application;
 
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import tj.abad.duobtms.database.model.*;
 
 import javax.persistence.*;
 import java.math.BigDecimal;

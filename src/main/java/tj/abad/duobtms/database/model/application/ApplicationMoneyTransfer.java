@@ -1,9 +1,12 @@
-package tj.abad.duobtms.database.model;
+package tj.abad.duobtms.database.model.application;
 
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import tj.abad.duobtms.database.model.Employee;
+import tj.abad.duobtms.database.model.MoneyUnit;
+import tj.abad.duobtms.database.model.Warehouse;
 
 import javax.persistence.*;
 import java.math.BigDecimal;
@@ -30,7 +33,7 @@ public class ApplicationMoneyTransfer extends Application {
     @Enumerated(EnumType.STRING)
     private MoneyUnit onRoadMoneyUnit;
 
-    private boolean delivered = false;
+    private boolean delivered;
 
     @Builder(builderMethodName = "applicationMoneyTransferBuilder")
     public ApplicationMoneyTransfer(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
