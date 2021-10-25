@@ -1,44 +1,33 @@
 package tj.abad.duobtms.response;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import tj.abad.duobtms.database.model.application.ApplicationStatus;
 import tj.abad.duobtms.database.model.MoneyUnit;
+import tj.abad.duobtms.database.model.application.ApplicationStatus;
 import tj.abad.duobtms.dto.ClientOptionDto;
 import tj.abad.duobtms.dto.EmployeeOptionDto;
 import tj.abad.duobtms.request.application.ActionType;
+import tj.abad.duobtms.response.application.ApplicationResponse;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-public class ApplicationClientBalanceResponse {
-    @EqualsAndHashCode.Include
-    private Long id;
-    @JsonFormat(pattern = "dd.MM.yyyy")
-    private LocalDateTime createdDate;
-    @JsonFormat(pattern = "dd.MM.yyyy")
-    private LocalDateTime updatedDate;
-    private EmployeeOptionDto createdBy;
-    private String cashierName;
+public class ApplicationClientBalanceResponse extends ApplicationResponse {
     private ClientOptionDto client;
-    private boolean adminApproval;
-    private String description;
+    private ActionType actionType;
 
     @Builder(builderMethodName = "applicationClientBalanceResponseBuilder")
     public ApplicationClientBalanceResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate,
-                                            EmployeeOptionDto createdBy, String cashierName, ClientOptionDto client, BigDecimal totalUSD, String images, ApplicationStatus applicationStatus, ActionType actionType,
-                                            boolean adminApproval, String description) {
-        this.id = id;
-        this.createdDate = createdDate;
-        this.updatedDate = updatedDate;
-        this.createdBy = createdBy;
-        this.cashierName = cashierName;
+                                            EmployeeOptionDto createdBy, String cashierName, ApplicationStatus status, boolean adminApproval,
+                                            String description, MoneyUnit actualMoneyUnit, BigDecimal actualAmount,
+                                            boolean convert, MoneyUnit convertMoneyUnit, BigDecimal currency,
+                                            BigDecimal convertAmount, String images, ClientOptionDto client, ActionType actionType) {
+        super(id, createdDate, updatedDate, createdBy, cashierName, status, adminApproval, description, actualMoneyUnit, actualAmount,
+                convert, convertMoneyUnit, currency, convertAmount, images);
         this.client = client;
-        this.adminApproval = adminApproval;
-        this.description = description;
+        this.actionType = actionType;
     }
 }

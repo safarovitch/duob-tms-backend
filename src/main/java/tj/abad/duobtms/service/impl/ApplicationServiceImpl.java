@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.database.model.Warehouse;
+import tj.abad.duobtms.database.model.application.Application;
 import tj.abad.duobtms.database.model.application.ApplicationStatus;
 import tj.abad.duobtms.database.model.application.ApplicationType;
 import tj.abad.duobtms.database.repository.ArticleRepository;
@@ -15,18 +16,13 @@ import tj.abad.duobtms.database.repository.ClientRepository;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.database.repository.application.*;
-import tj.abad.duobtms.database.repository.application.ApplicationArticleRepository;
-import tj.abad.duobtms.database.repository.application.ApplicationClientBalanceRepository;
 import tj.abad.duobtms.database.specification.ApplicationArticleSpecification;
 import tj.abad.duobtms.database.specification.ApplicationClientBalanceSpecification;
-import tj.abad.duobtms.database.specification.CommonFilterSpecification;
 import tj.abad.duobtms.database.specification.ApplicationMoneyTransferSpecification;
+import tj.abad.duobtms.database.specification.CommonFilterSpecification;
 import tj.abad.duobtms.mapper.ApplicationMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
-import tj.abad.duobtms.request.application.ApplicationArticleInRequest;
-import tj.abad.duobtms.request.application.ApplicationArticleOutRequest;
-import tj.abad.duobtms.request.application.ApplicationClientBalanceRequest;
-import tj.abad.duobtms.request.application.ApplicationMoneyTransferRequest;
+import tj.abad.duobtms.request.application.*;
 import tj.abad.duobtms.response.ApplicationArticleInResponse;
 import tj.abad.duobtms.response.ApplicationArticleOutResponse;
 import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
@@ -62,6 +58,7 @@ public class ApplicationServiceImpl implements ApplicationService {
         entity.setInWarehouse(inWarehouse());
         entity.setStatus(ApplicationStatus.WAITING);
         entity.setClient(clientRepository.getById(applicationRequest.getClientId()));
+        setConvertInfo(entity, applicationRequest);
         var saved = applicationClientBalanceRepository.save(entity);
         return saved.getId();
     }
@@ -74,6 +71,7 @@ public class ApplicationServiceImpl implements ApplicationService {
         if (oldEntity.getStatus().equals(ApplicationStatus.WAITING)) {
             var mappedEntity = mapper.apply(applicationRequest, oldEntity);
             mappedEntity.setClient(clientRepository.getById(applicationRequest.getClientId()));
+            setConvertInfo(mappedEntity, applicationRequest);
             applicationClientBalanceRepository.save(mappedEntity);
         }
     }
@@ -81,12 +79,6 @@ public class ApplicationServiceImpl implements ApplicationService {
     @Override
     public Page<ApplicationClientBalanceResponse> getAllByClientBalance(GetAllRequestParams requestParams) {
         addWarehouseId(requestParams);
-        requestParams.getExtraParams()
-                .put(CommonFilterSpecification.APPLICATION_ACTION_TYPE, ApplicationType.INCOME.name());
-        requestParams.getExtraParams()
-                .put(CommonFilterSpecification.APPLICATION_STATUS, ApplicationStatus.WAITING.name());
-        addWarehouseId(requestParams);
-
         return applicationClientBalanceRepository.findAll(ApplicationClientBalanceSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toBalanceClientResponse);
     }
 
@@ -98,6 +90,7 @@ public class ApplicationServiceImpl implements ApplicationService {
         entity.setStatus(ApplicationStatus.WAITING);
         entity.setType(ApplicationType.INCOME);
         entity.setArticle(articleRepository.getById(applicationRequest.getArticleId()));
+        setConvertInfo(entity, applicationRequest);
         var saved = applicationArticleRepository.save(entity);
         return saved.getId();
     }
@@ -107,9 +100,10 @@ public class ApplicationServiceImpl implements ApplicationService {
         var oldEntity = applicationArticleRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Application with " + id + " not found"));
 
-        var mappedEntity = mapper.apply(applicationRequest, oldEntity);
-        mappedEntity.setArticle(articleRepository.getById(applicationRequest.getArticleId()));
-        if (mappedEntity.getStatus().equals(ApplicationStatus.WAITING)) {
+        if (oldEntity.getStatus().equals(ApplicationStatus.WAITING)) {
+            var mappedEntity = mapper.apply(applicationRequest, oldEntity);
+            mappedEntity.setArticle(articleRepository.getById(applicationRequest.getArticleId()));
+            setConvertInfo(mappedEntity, applicationRequest);
             applicationArticleRepository.save(mappedEntity);
         }
     }
@@ -122,6 +116,7 @@ public class ApplicationServiceImpl implements ApplicationService {
         entity.setType(ApplicationType.OUTCOME);
         entity.setArticle(articleRepository.getById(applicationRequest.getArticleId()));
         entity.setEmployee(employeeRepository.getById(applicationRequest.getEmployeeId()));
+        setConvertInfo(entity, applicationRequest);
         var saved = applicationArticleRepository.save(entity);
         return saved.getId();
     }
@@ -168,8 +163,6 @@ public class ApplicationServiceImpl implements ApplicationService {
         addWarehouseId(requestParams);
         requestParams.getExtraParams()
                 .put(CommonFilterSpecification.APPLICATION_ACTION_TYPE, ApplicationType.INCOME.name());
-        requestParams.getExtraParams()
-                .put(CommonFilterSpecification.APPLICATION_STATUS, ApplicationStatus.WAITING.name());
         return applicationArticleRepository.findAll(ApplicationArticleSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toArticleInResponse);
     }
 
@@ -178,20 +171,16 @@ public class ApplicationServiceImpl implements ApplicationService {
         addWarehouseId(requestParams);
         requestParams.getExtraParams()
                 .put(CommonFilterSpecification.APPLICATION_ACTION_TYPE, ApplicationType.OUTCOME.name());
-        requestParams.getExtraParams()
-                .put(CommonFilterSpecification.APPLICATION_STATUS, ApplicationStatus.WAITING.name());
         return applicationArticleRepository.findAll(ApplicationArticleSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toArticleOutResponse);
     }
 
     @Override
     public Page<ApplicationMoneyTransferResponse> getAllByMoneyTransfer(GetAllRequestParams requestParams) {
         addWarehouseId(requestParams);
-        requestParams.getExtraParams()
-                .put(CommonFilterSpecification.APPLICATION_STATUS, ApplicationStatus.WAITING.name());
         return applicationMoneyTransferRepository.findAll(ApplicationMoneyTransferSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toMoneyTransferResponse);
     }
 
-   @Override
+    @Override
     public String uploadImage(MultipartFile file, Long id) {
         var application = repository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Entity with this " + id + "not found"));
@@ -217,6 +206,14 @@ public class ApplicationServiceImpl implements ApplicationService {
     @Override
     public Resource loadImage(String fileName) {
         return fileStorageService.load(fileName);
+    }
+
+    private void setConvertInfo(Application entity, ApplicationRequest applicationRequest) {
+        if (applicationRequest.isConvert()) {
+            entity.setConvertMoneyUnit(applicationRequest.getConvertMoneyUnit());
+            entity.setConvertAmount(applicationRequest.getConvertAmount());
+            entity.setCurrency(applicationRequest.getCurrency());
+        }
     }
 
     private void addWarehouseId(GetAllRequestParams requestParams) {

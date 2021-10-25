@@ -12,7 +12,7 @@ import static org.springframework.data.jpa.domain.Specification.where;
 public class ApplicationClientBalanceSpecification extends CommonFilterSpecification<ApplicationClientBalance> {
 
     public static Specification<ApplicationClientBalance> findByRequestParams(GetAllRequestParams requestParams) {
-        Specification<ApplicationClientBalance> specification = where(defaultWhere(requestParams));
+        Specification<ApplicationClientBalance> specification = where(defaultWhere());
 
         if (requestParams.getExtraParams().get(APPLICATION_WAREHOUSE_ID) != null) {
             specification = specification.and(equalWarehouse((Long) requestParams.getExtraParams().get(APPLICATION_WAREHOUSE_ID)));
@@ -28,9 +28,9 @@ public class ApplicationClientBalanceSpecification extends CommonFilterSpecifica
         return specification;
     }
 
-    private static Specification<ApplicationClientBalance> defaultWhere(GetAllRequestParams requestParams) {
+    private static Specification<ApplicationClientBalance> defaultWhere() {
         return (root, query, builder) ->
-                builder.equal(root.get(ApplicationClientBalance_.TYPE), ApplicationType.valueOf(String.valueOf(requestParams.getExtraParams().get(APPLICATION_ACTION_TYPE))));
+                builder.isNotNull(root.get(ApplicationClientBalance_.client));
     }
 }
 

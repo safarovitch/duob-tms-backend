@@ -103,12 +103,12 @@ public class ApplicationController {
         return ResponseEntity.ok(service.getAllByArticleOut(requestParams));
     }
 
-//    @DeleteMapping("outcome-by-article/{id}")
-//    public ResponseEntity deleteOutcomeArticle(@PathVariable Long id) {
-//        service.deleteById(id);
-//        return ResponseEntity.noContent().build();
-//    }
-//
+    @DeleteMapping("outcome-by-article/{id}")
+    public ResponseEntity deleteOutcomeArticle(@PathVariable Long id) {
+        service.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
+
 
     @PostMapping("outcome-transfer-warehouse")
     public ResponseEntity transferMoneyToWarehouse(@Valid @RequestBody ApplicationMoneyTransferRequest applicationRequest) {
@@ -122,11 +122,11 @@ public class ApplicationController {
     }
 
 
-//    @DeleteMapping("outcome-transfer-warehouse/{id}")
-//    public ResponseEntity deleteTransferMoneyToWarehouse(@PathVariable Long id) {
-//        service.deleteById(id);
-//        return ResponseEntity.noContent().build();
-//    }
+    @DeleteMapping("outcome-transfer-warehouse/{id}")
+    public ResponseEntity deleteTransferMoneyToWarehouse(@PathVariable Long id) {
+        service.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
 
     @GetMapping("outcome-transfer-warehouse")
     public ResponseEntity<Page<ApplicationMoneyTransferResponse>> getAllByMoneyTransfer(GetAllRequestParams requestParams) {

@@ -6,8 +6,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import tj.abad.duobtms.response.ApplicationArticleInResponse;
-import tj.abad.duobtms.response.ApplicationArticleOutResponse;
 import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
 import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
 import tj.abad.duobtms.response.application.ApplicationResponse;
@@ -36,9 +34,9 @@ public class MoneyTransactionController {
 
     @GetMapping("transfer-to-warehouse/{applicationId}")
     public ResponseEntity<ApplicationMoneyTransferResponse> transferMoneyToWarehouse(@PathVariable Long applicationId) {
-        if (service.checkUserBelongWarehouse(applicationId)){
+        if (service.checkUserBelongWarehouse(applicationId)) {
             return ResponseEntity.ok(service.transactionMoneyTransferDelivered(applicationId));
-        }else{
+        } else {
             return ResponseEntity.ok(service.transactionMoneyTransferOnRoad(applicationId));
         }
     }

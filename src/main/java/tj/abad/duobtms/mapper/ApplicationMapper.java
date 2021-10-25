@@ -2,14 +2,12 @@ package tj.abad.duobtms.mapper;
 
 import org.mapstruct.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import tj.abad.duobtms.database.model.application.ApplicationArticle;
-import tj.abad.duobtms.database.model.application.ApplicationClientBalance;
-import tj.abad.duobtms.database.model.application.ApplicationMoneyTransfer;
-import tj.abad.duobtms.database.model.application.ApplicationType;
+import tj.abad.duobtms.database.model.application.*;
 import tj.abad.duobtms.database.repository.ArticleRepository;
 import tj.abad.duobtms.database.repository.ClientRepository;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
+import tj.abad.duobtms.dto.EmployeeOptionDto;
 import tj.abad.duobtms.request.application.*;
 import tj.abad.duobtms.response.ApplicationArticleInResponse;
 import tj.abad.duobtms.response.ApplicationArticleOutResponse;
@@ -33,6 +31,9 @@ public abstract class ApplicationMapper {
             @Mapping(target = "inWarehouse", ignore = true),
             @Mapping(target = "client", ignore = true),
             @Mapping(target = "status", ignore = true),
+            @Mapping(target = "convertMoneyUnit", ignore = true),
+            @Mapping(target = "currency", ignore = true),
+            @Mapping(target = "convertAmount", ignore = true),
             @Mapping(target = "type", source = "actionType"),
     })
     public abstract ApplicationClientBalance toEntity(ApplicationClientBalanceRequest applicationRequest);
@@ -43,6 +44,9 @@ public abstract class ApplicationMapper {
             @Mapping(target = "article", ignore = true),
             @Mapping(target = "employee", ignore = true),
             @Mapping(target = "status", ignore = true),
+            @Mapping(target = "convertMoneyUnit", ignore = true),
+            @Mapping(target = "currency", ignore = true),
+            @Mapping(target = "convertAmount", ignore = true),
             @Mapping(target = "type", ignore = true),
     })
     public abstract ApplicationArticle toEntity(ApplicationArticleInRequest applicationRequest);
@@ -53,6 +57,9 @@ public abstract class ApplicationMapper {
             @Mapping(target = "article", ignore = true),
             @Mapping(target = "employee", ignore = true),
             @Mapping(target = "status", ignore = true),
+            @Mapping(target = "convertMoneyUnit", ignore = true),
+            @Mapping(target = "currency", ignore = true),
+            @Mapping(target = "convertAmount", ignore = true),
             @Mapping(target = "type", ignore = true),
     })
     public abstract ApplicationArticle toEntity(ApplicationArticleOutRequest applicationRequest);
@@ -66,6 +73,9 @@ public abstract class ApplicationMapper {
             @Mapping(target = "onRoadMoneyUnit", ignore = true),
             @Mapping(target = "delivered", ignore = true),
             @Mapping(target = "status", ignore = true),
+            @Mapping(target = "convertMoneyUnit", ignore = true),
+            @Mapping(target = "currency", ignore = true),
+            @Mapping(target = "convertAmount", ignore = true),
     })
     public abstract ApplicationMoneyTransfer toEntity(ApplicationMoneyTransferRequest applicationRequest);
 
@@ -91,6 +101,9 @@ public abstract class ApplicationMapper {
             @Mapping(target = "inWarehouse", ignore = true),
             @Mapping(target = "client", ignore = true),
             @Mapping(target = "status", ignore = true),
+            @Mapping(target = "convertMoneyUnit", ignore = true),
+            @Mapping(target = "currency", ignore = true),
+            @Mapping(target = "convertAmount", ignore = true),
             @Mapping(target = "type", source = "actionType"),
     })
     public abstract ApplicationClientBalance apply(ApplicationClientBalanceRequest applicationRequest,
@@ -102,36 +115,39 @@ public abstract class ApplicationMapper {
             @Mapping(target = "article", ignore = true),
             @Mapping(target = "employee", ignore = true),
             @Mapping(target = "status", ignore = true),
+            @Mapping(target = "convertMoneyUnit", ignore = true),
+            @Mapping(target = "currency", ignore = true),
+            @Mapping(target = "convertAmount", ignore = true),
             @Mapping(target = "type", ignore = true),
     })
     public abstract ApplicationArticle apply(ApplicationArticleInRequest applicationRequest,
                                              @MappingTarget ApplicationArticle application);
 
     @Mappings({
-            @Mapping(target = "client.id", source = "client.id"),
-            @Mapping(target = "client.name", source = "client.name"),
-            @Mapping(target = "createdBy.id", source = "createdBy.id"),
-            @Mapping(target = "createdBy.name", source = "createdBy.name"),
+            @Mapping(target = "actionType", source = "type"),
+            @Mapping(target = "cashierName", expression = "java(cashierName(application))")
     })
     public abstract ApplicationClientBalanceResponse toBalanceClientResponse(ApplicationClientBalance application);
 
     @Mappings({
-            @Mapping(target = "createdBy.id", source = "createdBy.id"),
-            @Mapping(target = "createdBy.name", source = "createdBy.name"),
-            @Mapping(target = "article.id", source = "article.id"),
-            @Mapping(target = "article.name", source = "article.name"),
+            @Mapping(target = "article", source = "article"),
+            @Mapping(target = "cashierName", expression = "java(cashierName(application))")
     })
     public abstract ApplicationArticleInResponse toArticleInResponse(ApplicationArticle application);
 
     @Mappings({
-            @Mapping(target = "createdBy.id", source = "createdBy.id"),
-            @Mapping(target = "createdBy.name", source = "createdBy.name"),
+            @Mapping(target = "article", source = "article"),
+            @Mapping(target = "employee", source = "employee"),
+            @Mapping(target = "cashierName", expression = "java(cashierName(application))")
     })
     public abstract ApplicationArticleOutResponse toArticleOutResponse(ApplicationArticle application);
 
     @Mappings({
-            @Mapping(target = "createdBy.id", source = "createdBy.id"),
-            @Mapping(target = "createdBy.name", source = "createdBy.name"),
+            @Mapping(target = "createdBy", source = "createdBy"),
+            @Mapping(target = "fromCashier", source = "transferBy"),
+            @Mapping(target = "toCashier", expression = "java(toCashier(application))"),
+            @Mapping(target = "fromWarehouse", source = "inWarehouse"),
+            @Mapping(target = "toWarehouse", source = "toWarehouse"),
     })
     public abstract ApplicationMoneyTransferResponse toMoneyTransferResponse(ApplicationMoneyTransfer application);
 
@@ -139,27 +155,23 @@ public abstract class ApplicationMapper {
             @ValueMapping(target = "REFILL", source = "INCOME"),
             @ValueMapping(target = "RETURN", source = "OUTCOME")
     })
-    public abstract ActionType toActionType(ApplicationType applicationType);
+    public abstract ActionType toActionType(ApplicationType type);
 
     @ValueMappings({
             @ValueMapping(target = "INCOME", source = "REFILL"),
             @ValueMapping(target = "OUTCOME", source = "RETURN")
     })
     public abstract ApplicationType toApplicationType(ActionType actionType);
-  /*
-    public String getCashierName(Application source) {
-        return source.getMoneyTransaction() != null ? source.getMoneyTransaction().getCreatedBy().getName() : null;
+
+    public String cashierName(Application source) {
+        return source.getMoneyTransactions().isEmpty() ? null : source.getMoneyTransactions().get(0).getCreatedBy().getName();
     }
 
-    public EmployeeOptionDto getCashierNameFromMoneyOnRoad(Application source) {
-        var moneyOnRoad = source.getMoneyOnRoad();
-        if (moneyOnRoad != null) {
-            return EmployeeOptionDto.builder()
-                    .id(moneyOnRoad.getCreatedBy().getId())
-                    .name(moneyOnRoad.getCreatedBy().getName())
-                    .build();
+    public EmployeeOptionDto toCashier(ApplicationMoneyTransfer source) {
+        if (source.isDelivered()) {
+            var employee = source.getMoneyTransactions().get(1).getCreatedBy();
+            return EmployeeOptionDto.builder().id(employee.getId()).name(employee.getName()).build();
         }
         return null;
     }
-*/
 }

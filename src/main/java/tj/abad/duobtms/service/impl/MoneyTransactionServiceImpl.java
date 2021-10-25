@@ -72,9 +72,13 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
 
             var convertedAmount = BigDecimal.ZERO;
             if (application.isConvert()) {
+
                 convertedAmount = application.getConvertAmount();
             } else {
                 convertedAmount = application.getActualAmount();
+            }
+            if (application.getConvertAmount().compareTo(BigDecimal.valueOf(client.getBalance()))>0) {
+                throw new IllegalArgumentException("Your balance not enough for returning");
             }
             client.setBalance(BigDecimal.valueOf(client.getBalance()).subtract(convertedAmount).doubleValue());
         }
