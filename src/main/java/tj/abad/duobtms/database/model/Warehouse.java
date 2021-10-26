@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
+import tj.abad.duobtms.database.model.application.Application;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -69,4 +70,5 @@ public class Warehouse extends AbstractEntity {
         this.moneyBalanceCNY = moneyBalanceCNY;
         this.destination = destination;
     }
+
 }

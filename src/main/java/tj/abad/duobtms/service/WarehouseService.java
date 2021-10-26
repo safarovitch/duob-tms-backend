@@ -1,11 +1,14 @@
 package tj.abad.duobtms.service;
 
 import org.springframework.data.domain.Page;
+import tj.abad.duobtms.database.model.MoneyUnit;
+import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -21,4 +24,10 @@ public interface WarehouseService {
     void deleteById(Long id) throws ConflictToDeleteException;
 
     List<WarehouseDto> getAll();
+
+    void incomeToWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount);
+
+    void outcomeFromWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount);
+
+    Warehouse findByEmployeeId(Long employeeId);
 }

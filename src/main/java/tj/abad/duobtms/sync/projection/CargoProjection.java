@@ -10,12 +10,15 @@ public interface CargoProjection {
     @Value("#{target.syncId}")
     String getId();
 
+    @Value("#{target.application.syncId}")
+    String getApplicationId();
+
     String getBarcode();
 
-    @Value("#{target.road != null ? target.road.id : 0.0}")
+    @Value("#{target.road != null ? target.road.id : null}")
     Long getRoadId();
 
-    @Value("#{target.warehouse != null ? target.warehouse.id : 0.0}")
+    @Value("#{target.warehouse != null ? target.warehouse.id : null}")
     Long getWarehouseId();
 
     String getDescription();

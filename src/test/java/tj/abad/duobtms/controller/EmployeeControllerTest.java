@@ -30,7 +30,7 @@
 //import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 //import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 //import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-//import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+//import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.applicationStatus;
 //
 //@WebMvcTest(value = EmployeeController.class, excludeFilters = {@ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE,
 //        value = {JwtRequestFilter.class, WebSecurityConfigurer.class})},
@@ -78,7 +78,7 @@
 //                .accept(MediaType.APPLICATION_JSON)
 //                .content(mapper.writeValueAsString(actual)))
 //                .andDo(print())
-//                .andExpect(status().isAccepted())
+//                .andExpect(applicationStatus().isAccepted())
 //                .andExpect(jsonPath("$.id").exists())
 //                .andExpect(jsonPath("$.name").value("Test"));
 //
@@ -89,7 +89,7 @@
 //
 //        mockMvc.perform(MockMvcRequestBuilders.delete(URL + "/{id}", 1))
 //                .andDo(print())
-//                .andExpect(status().isOk());
+//                .andExpect(applicationStatus().isOk());
 //
 //    }
 //
@@ -100,7 +100,7 @@
 //        when(employeeService.getAll(params)).thenReturn(createPage());
 //        mockMvc.perform(get(URL).queryParam("search", "Test").contentType(MediaType.APPLICATION_JSON))
 //                .andDo(print())
-//                .andExpect(status().isAccepted())
+//                .andExpect(applicationStatus().isAccepted())
 //                .andExpect(jsonPath("$.content[*].id", containsInAnyOrder(1, 2, 3)));
 //
 //    }

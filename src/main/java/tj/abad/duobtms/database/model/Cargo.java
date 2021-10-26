@@ -4,6 +4,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
 
 import javax.persistence.*;
 import java.time.Instant;
@@ -21,20 +22,30 @@ public class Cargo {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
     private String syncId;
+
     @Column(unique = true)
     private String barcode;
     private Long syncDate;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "income_cargo_id")
     private IncomeCargo incomeCargo;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "warehouse_id")
     private Warehouse warehouse;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "road_id")
     private Road road;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "application_id")
+    private ApplicationCargoIssue application;
+
     @Column(columnDefinition = "text")
     private String description;
+
     @Enumerated(EnumType.STRING)
     private CargoStatus status;
     private LocalDateTime arrivalDate;
@@ -42,7 +53,7 @@ public class Cargo {
 
     @Builder(builderMethodName = "cargoBuilder")
     public Cargo(Long id, String syncId, String barcode, Long syncDate, IncomeCargo incomeCargo, Warehouse warehouse,
-                 Road road, String description, CargoStatus status, LocalDateTime arrivalDate, LocalDateTime dateOfIssue) {
+                 Road road, ApplicationCargoIssue application, String description, CargoStatus status, LocalDateTime arrivalDate, LocalDateTime dateOfIssue) {
         this.id = id;
         this.syncId = syncId;
         this.barcode = barcode;
@@ -50,6 +61,7 @@ public class Cargo {
         this.incomeCargo = incomeCargo;
         this.warehouse = warehouse;
         this.road = road;
+        this.application = application;
         this.description = description;
         this.status = status;
         this.arrivalDate = arrivalDate;

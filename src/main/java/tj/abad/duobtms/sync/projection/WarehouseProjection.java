@@ -4,4 +4,6 @@ public interface WarehouseProjection extends CommonProjection {
     String getName();
 
     double getFuelBalance();
+
+    boolean isDestination();
 }

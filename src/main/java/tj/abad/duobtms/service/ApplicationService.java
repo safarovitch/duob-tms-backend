@@ -3,37 +3,56 @@ package tj.abad.duobtms.service;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.web.multipart.MultipartFile;
-import tj.abad.duobtms.request.*;
-import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
-import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
-import tj.abad.duobtms.response.OutcomeApplicationResponse;
-import tj.abad.duobtms.response.OutcomeApplicationTransferWarehouseResponse;
+import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
+import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.request.application.*;
+import tj.abad.duobtms.response.ApplicationArticleInResponse;
+import tj.abad.duobtms.response.ApplicationArticleOutResponse;
+import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
+import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
+import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
+import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
+import tj.abad.duobtms.response.application.ApplicationResponse;
+
+import java.util.List;
 
 public interface ApplicationService {
 
-    Long incomeClientBalance(IncomeApplicationBalanceClientRequest applicationRequest);
+    Long createClientBalance(ApplicationClientBalanceRequest applicationRequest);
 
-    Page<IncomeApplicationBalanceClientResponse> getAllIncomeApplicationBalanceClient(GetAllRequestParams requestParams);
+    void updateClientBalance(Long id, ApplicationClientBalanceRequest applicationRequest);
 
-    Page<IncomeApplicationArticleResponse> getAllIncomeApplicationArticle(GetAllRequestParams requestParams);
+    Long createByArticleIn(ApplicationArticleInRequest applicationRequest);
 
-    Page<OutcomeApplicationResponse> getAllOutcomeApplication(GetAllRequestParams requestParams);
+    Long createByArticleOut(ApplicationArticleOutRequest applicationRequest);
 
-    Page<OutcomeApplicationTransferWarehouseResponse> getAllOutcomeApplicationTransferWarehouse(GetAllRequestParams requestParams);
+    Long createMoneyTransfer(ApplicationMoneyTransferRequest applicationRequest);
 
-    void updateIncomeClientBalance(IncomeApplicationBalanceClientRequest applicationRequest, Long id);
+    Long createCargoIssue(ApplicationCargoIssueRequest applicationRequest);
 
-    void updateIncomeByArticle(IncomeApplicationArticleRequest applicationRequest, Long id);
+    String updateApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest);
 
-    void deleteApplicationById(Long id);
+    void updateByArticleIn(Long id, ApplicationArticleInRequest applicationRequest);
 
-    Long incomeApplicationByArticle(IncomeApplicationArticleRequest applicationRequest);
+    void deleteById(Long id);
 
-    Long outcome(OutcomeApplicationRequest applicationRequest);
-
-    Long outcomeTransferWarehouse(OutcomeApplicationTransferWarehouseRequest applicationRequest);
+    void deleteCargoIssueById(Long id);
 
     void adminApproval(Long applicationId);
+
+    Page<ApplicationClientBalanceResponse> getAllByClientBalance(GetAllRequestParams requestParams);
+
+    Page<ApplicationArticleInResponse> getAllByArticleIn(GetAllRequestParams requestParams);
+
+    Page<ApplicationArticleOutResponse> getAllByArticleOut(GetAllRequestParams requestParams);
+
+    Page<ApplicationMoneyTransferResponse> getAllByMoneyTransfer(GetAllRequestParams requestParams);
+
+    Page<ApplicationCargoIssueResponse> getAllByCargoIssue(GetAllRequestParams requestParams);
+
+    List<ApplicationCargoIssueSyncResponse> getAllByCargoIssueAndSyncDate(Long syncDate);
+
+    ApplicationCargoIssueResponse getAllByCargoIssueId(Long id);
 
     String uploadImage(MultipartFile file, Long id);
 

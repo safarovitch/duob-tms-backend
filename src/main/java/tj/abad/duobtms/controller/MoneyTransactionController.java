@@ -6,39 +6,44 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import tj.abad.duobtms.response.IncomeApplicationArticleResponse;
-import tj.abad.duobtms.response.IncomeApplicationBalanceClientResponse;
-import tj.abad.duobtms.response.OutcomeApplicationResponse;
-import tj.abad.duobtms.response.OutcomeApplicationTransferWarehouseResponse;
+import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
+import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
+import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
+import tj.abad.duobtms.response.application.ApplicationResponse;
 import tj.abad.duobtms.service.MoneyTransactionService;
 
 @RestController
-@RequestMapping("money-transaction")
+@RequestMapping("money-transactions")
 @RequiredArgsConstructor
 public class MoneyTransactionController {
     private final MoneyTransactionService service;
 
     @GetMapping("fill-client-balance/{applicationId}")
-    public ResponseEntity<IncomeApplicationBalanceClientResponse> fillClientBalance(@PathVariable Long applicationId) {
-        return ResponseEntity.ok(service.fillClientBalance(applicationId));
+    public ResponseEntity<ApplicationClientBalanceResponse> fillClientBalance(@PathVariable Long applicationId) {
+        return ResponseEntity.ok(service.transactionClientBalance(applicationId));
     }
 
     @GetMapping("income-by-article/{applicationId}")
-    public ResponseEntity<IncomeApplicationArticleResponse> incomeByArticle(@PathVariable Long applicationId) {
-        return ResponseEntity.ok(service.incomeByArticle(applicationId));
+    public ResponseEntity<ApplicationResponse> incomeByArticle(@PathVariable Long applicationId) {
+        return ResponseEntity.ok(service.transactionByArticle(applicationId));
     }
 
     @GetMapping("outcome-by-article/{applicationId}")
-    public ResponseEntity<OutcomeApplicationResponse> outcomeByArticle(@PathVariable Long applicationId) {
-        return ResponseEntity.ok(service.outcomeByArticle(applicationId));
+    public ResponseEntity<ApplicationResponse> outcomeByArticle(@PathVariable Long applicationId) {
+        return ResponseEntity.ok(service.transactionByArticle(applicationId));
     }
 
     @GetMapping("transfer-to-warehouse/{applicationId}")
-    public ResponseEntity<OutcomeApplicationTransferWarehouseResponse> transferMoneyToWarehouse(@PathVariable Long applicationId) {
-        if (service.checkUserBelongWarehouse(applicationId)){
-            return ResponseEntity.ok(service.incomeTransferWarehouse(applicationId));
-        }else{
-            return ResponseEntity.ok(service.outcomeTransferToMoneyOnRoad(applicationId));
+    public ResponseEntity<ApplicationMoneyTransferResponse> transferMoneyToWarehouse(@PathVariable Long applicationId) {
+        if (service.checkUserBelongWarehouse(applicationId)) {
+            return ResponseEntity.ok(service.transactionMoneyTransferDelivered(applicationId));
+        } else {
+            return ResponseEntity.ok(service.transactionMoneyTransferOnRoad(applicationId));
         }
+    }
+
+    @GetMapping("cargo-issue/{applicationId}")
+    public ResponseEntity<ApplicationCargoIssueResponse> cargoIssue(@PathVariable Long applicationId) {
+        return ResponseEntity.ok(service.transactionCargoIssue(applicationId));
     }
 }

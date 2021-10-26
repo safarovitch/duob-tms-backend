@@ -4,6 +4,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import tj.abad.duobtms.database.model.application.Application;
 
 import javax.persistence.*;
 import java.math.BigDecimal;
@@ -13,39 +14,50 @@ import java.time.LocalDateTime;
 @Getter
 @NoArgsConstructor
 @Entity
-@Table(name = "money_transaction")
+@Table(name = "money_transactions")
 public class MoneyTransaction extends AbstractEntity {
-    @OneToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "application_id")
     private Application application;
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "money_on_road_id")
-    private MoneyOnRoad moneyOnRoad;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "warehouse_id")
     private Warehouse warehouse;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "client_id")
+    private Client client;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by")
     private Employee createdBy;
     @Enumerated(EnumType.STRING)
     private TransactionType type;
-    private BigDecimal amount;
-    private BigDecimal currencyUSD;
     @Enumerated(EnumType.STRING)
-    private MoneyUnit moneyUnit;
+    private MoneyUnit actualMoneyUnit;
+    @Column(columnDefinition = "numeric(10,2)")
+    private BigDecimal actualAmount;
+    private boolean convert;
+    @Enumerated(EnumType.STRING)
+    private MoneyUnit convertMoneyUnit;
+    @Column(columnDefinition = "numeric(6,3)")
+    private BigDecimal currency;
+    @Column(columnDefinition = "numeric(10,2)")
+    private BigDecimal convertAmount;
 
     @Builder(builderMethodName = "moneyTransactionBuilder")
     public MoneyTransaction(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
-                            Application application,MoneyOnRoad moneyOnRoad, Warehouse warehouse, Employee createdBy,
-                            TransactionType type, BigDecimal amount, BigDecimal currencyUSD, MoneyUnit moneyUnit) {
+                            Application application, Warehouse warehouse, Client client, Employee createdBy, TransactionType type,
+                            MoneyUnit actualMoneyUnit, BigDecimal actualAmount, boolean convert, MoneyUnit convertMoneyUnit,
+                            BigDecimal currency, BigDecimal convertAmount) {
         super(id, deleted, createdDate, updatedDate);
         this.application = application;
-        this.moneyOnRoad = moneyOnRoad;
         this.warehouse = warehouse;
+        this.client = client;
         this.createdBy = createdBy;
         this.type = type;
-        this.amount = amount;
-        this.currencyUSD = currencyUSD;
-        this.moneyUnit = moneyUnit;
+        this.actualMoneyUnit = actualMoneyUnit;
+        this.actualAmount = actualAmount;
+        this.convert = convert;
+        this.convertMoneyUnit = convertMoneyUnit;
+        this.currency = currency;
+        this.convertAmount = convertAmount;
     }
 }
