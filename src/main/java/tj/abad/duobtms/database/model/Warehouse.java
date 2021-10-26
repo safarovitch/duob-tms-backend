@@ -70,4 +70,5 @@ public class Warehouse extends AbstractEntity {
         this.moneyBalanceCNY = moneyBalanceCNY;
         this.destination = destination;
     }
+
 }

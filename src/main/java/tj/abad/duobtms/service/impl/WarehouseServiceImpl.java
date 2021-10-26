@@ -5,6 +5,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.model.Warehouse_;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
@@ -71,8 +72,65 @@ public class WarehouseServiceImpl implements WarehouseService {
     }
 
     @Override
+    public Warehouse findByEmployeeId(Long employeeId) {
+        return warehouseRepository.findByEmployee(employeeId);
+    }
+
+    @Override
     public List<WarehouseDto> getAll() {
         return warehouseRepository.findAll().stream().map(warehouseMapper::warehouseToWarehouseDto).collect(Collectors.toList());
+    }
+
+    public void incomeToWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
+        switch (moneyUnit) {
+            case RUB:
+                warehouse.setMoneyBalanceRUB(warehouse.getMoneyBalanceRUB().add(amount));
+                break;
+            case TJS:
+                warehouse.setMoneyBalanceTJS(warehouse.getMoneyBalanceTJS().add(amount));
+                break;
+            case USD:
+                warehouse.setMoneyBalanceUSD(warehouse.getMoneyBalanceUSD().add(amount));
+                break;
+            case CNY:
+                warehouse.setMoneyBalanceCNY(warehouse.getMoneyBalanceCNY().add(amount));
+                break;
+        }
+        warehouseRepository.save(warehouse);
+    }
+
+    public void outcomeFromWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
+        switch (moneyUnit) {
+            case RUB:
+                if (!checkWarehouseBalance(warehouse.getMoneyBalanceRUB(), amount)) {
+                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
+                }
+                warehouse.setMoneyBalanceRUB(warehouse.getMoneyBalanceRUB().subtract(amount));
+                break;
+            case TJS:
+                if (!checkWarehouseBalance(warehouse.getMoneyBalanceTJS(), amount)) {
+                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
+                }
+                warehouse.setMoneyBalanceTJS(warehouse.getMoneyBalanceTJS().subtract(amount));
+                break;
+            case USD:
+                if (!checkWarehouseBalance(warehouse.getMoneyBalanceUSD(), amount)) {
+                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
+                }
+                warehouse.setMoneyBalanceUSD(warehouse.getMoneyBalanceUSD().subtract(amount));
+                break;
+            case CNY:
+                if (!checkWarehouseBalance(warehouse.getMoneyBalanceCNY(), amount)) {
+                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
+                }
+                warehouse.setMoneyBalanceCNY(warehouse.getMoneyBalanceCNY().subtract(amount));
+                break;
+        }
+        warehouseRepository.save(warehouse);
+    }
+
+    private boolean checkWarehouseBalance(BigDecimal warehouseBalance, BigDecimal amount) {
+        return warehouseBalance.compareTo(amount) >= 0;
     }
 }
 

@@ -1,0 +1,35 @@
+package tj.abad.duobtms.response.application;
+
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import tj.abad.duobtms.database.model.MoneyUnit;
+import tj.abad.duobtms.database.model.application.ApplicationStatus;
+import tj.abad.duobtms.dto.CargoDetailsDto;
+import tj.abad.duobtms.dto.ClientOptionDto;
+import tj.abad.duobtms.dto.EmployeeOptionDto;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Data
+@NoArgsConstructor
+public class ApplicationCargoIssueResponse extends ApplicationResponse {
+    private ClientOptionDto client;
+    private EmployeeOptionDto approvalBy;
+    private List<CargoDetailsDto> cargos;
+
+    @Builder(builderMethodName = "applicationCargoIssueResponseBuilder")
+    public ApplicationCargoIssueResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate,
+                                         EmployeeOptionDto createdBy, String cashierName, ApplicationStatus status,
+                                         boolean adminApproval, String description, MoneyUnit actualMoneyUnit,
+                                         BigDecimal actualAmount, boolean convert, MoneyUnit convertMoneyUnit,
+                                         BigDecimal currency, BigDecimal convertAmount, String images, ClientOptionDto client, EmployeeOptionDto approvalBy, List<CargoDetailsDto> cargos) {
+        super(id, createdDate, updatedDate, createdBy, cashierName, status, adminApproval, description,
+                actualMoneyUnit, actualAmount, convert, convertMoneyUnit, currency, convertAmount, images);
+        this.client = client;
+        this.approvalBy = approvalBy;
+        this.cargos = cargos;
+    }
+}

@@ -7,6 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.model.application.Application;
 import tj.abad.duobtms.database.model.application.ApplicationStatus;
@@ -16,10 +17,7 @@ import tj.abad.duobtms.database.repository.ClientRepository;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.database.repository.application.*;
-import tj.abad.duobtms.database.specification.ApplicationArticleSpecification;
-import tj.abad.duobtms.database.specification.ApplicationClientBalanceSpecification;
-import tj.abad.duobtms.database.specification.ApplicationMoneyTransferSpecification;
-import tj.abad.duobtms.database.specification.CommonFilterSpecification;
+import tj.abad.duobtms.database.specification.*;
 import tj.abad.duobtms.mapper.ApplicationMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.request.application.*;
@@ -27,13 +25,17 @@ import tj.abad.duobtms.response.ApplicationArticleInResponse;
 import tj.abad.duobtms.response.ApplicationArticleOutResponse;
 import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
 import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
+import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
+import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
 import tj.abad.duobtms.service.ApplicationService;
 import tj.abad.duobtms.service.FileStorageService;
 import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.persistence.EntityNotFoundException;
 import java.io.IOException;
+import java.time.Instant;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @Service
@@ -129,16 +131,54 @@ public class ApplicationServiceImpl implements ApplicationService {
         entity.setStatus(ApplicationStatus.WAITING);
         entity.setToWarehouse(warehouseRepository.getById(applicationRequest.getToWarehouseId()));
         entity.setDelivered(false);
+        setConvertInfo(entity, applicationRequest);
         var saved = applicationMoneyTransferRepository.save(entity);
         return saved.getId();
     }
 
-//           @Override
-//           public Long createApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest) {
-//               var entity = mapper.toEntity(applicationRequest);
-//               return null;
-//           }
+    @Override
+    public Long createCargoIssue(ApplicationCargoIssueRequest applicationRequest) {
+        var entity = mapper.toEntity(applicationRequest);
+        entity.setCreatedBy(employeeRepository.getById(applicationRequest.getCreatedById()));
+        entity.setInWarehouse(inWarehouse());
+        entity.setClient(clientRepository.getById(applicationRequest.getClientId()));
+        entity.setActualMoneyUnit(MoneyUnit.USD);
+        entity.setSyncDate(Instant.now().toEpochMilli());
+        var saved = applicationCargoIssueRepository.save(entity);
+        return saved.getId();
+    }
 
+    @Override
+    public String updateApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest) {
+        var entity = applicationCargoIssueRepository.findBySyncId(applicationRequest.getId())
+                .orElseThrow(() -> new EntityNotFoundException("Application with syncId=" + applicationRequest.getId() + " does not exist"));
+        var mappedEntity = mapper.apply(applicationRequest, entity);
+        mappedEntity.setActualMoneyUnit(MoneyUnit.USD);
+        mappedEntity.setSyncDate(Instant.now().toEpochMilli());
+        mappedEntity.setStatus(ApplicationStatus.PAID);
+        return applicationCargoIssueRepository.save(mappedEntity).getSyncId();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<ApplicationCargoIssueResponse> getAllByCargoIssue(GetAllRequestParams requestParams) {
+        addWarehouseId(requestParams);
+        var result = applicationCargoIssueRepository.findAll(ApplicationCargoIssueSpecification.findByRequestParams(requestParams), requestParams.page());
+        return result.map(mapper::toCargoIssueResponse);
+    }
+
+    @Override
+    public List<ApplicationCargoIssueSyncResponse> getAllByCargoIssueAndSyncDate(Long syncDate) {
+        return applicationCargoIssueRepository.findAllBySyncDateIsGreaterThan(syncDate).stream()
+                .map(mapper::toCargoIssueSyncResponse).collect(Collectors.toList());
+    }
+
+    @Override
+    public ApplicationCargoIssueResponse getAllByCargoIssueId(Long id) {
+        var entity = applicationCargoIssueRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Application with id=" + id + " does not exist"));
+        return mapper.toCargoDetailsIssueResponse(entity);
+    }
 
     public void deleteById(Long id) {
         var application = repository.getImageNameById(id);
@@ -148,7 +188,6 @@ public class ApplicationServiceImpl implements ApplicationService {
         }
         repository.deleteById(id);
     }
-
 
     @Override
     public void adminApproval(Long id) {

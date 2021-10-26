@@ -17,6 +17,7 @@ import tj.abad.duobtms.response.ApplicationArticleInResponse;
 import tj.abad.duobtms.response.ApplicationArticleOutResponse;
 import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
 import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
+import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
 import tj.abad.duobtms.service.ApplicationService;
 
 import javax.validation.Valid;
@@ -131,6 +132,16 @@ public class ApplicationController {
     @GetMapping("outcome-transfer-warehouse")
     public ResponseEntity<Page<ApplicationMoneyTransferResponse>> getAllByMoneyTransfer(GetAllRequestParams requestParams) {
         return ResponseEntity.ok(service.getAllByMoneyTransfer(requestParams));
+    }
+
+    @GetMapping("cargo-issues")
+    public ResponseEntity<Page<ApplicationCargoIssueResponse>> getAllByCargoIssue(GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getAllByCargoIssue(requestParams));
+    }
+
+    @GetMapping("cargo-issues/{id}")
+    public ResponseEntity<ApplicationCargoIssueResponse> getAllByCargoIssueId(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getAllByCargoIssueId(id));
     }
 
     @PutMapping("{id}/image/upload")

@@ -3,15 +3,18 @@ package tj.abad.duobtms.service;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.web.multipart.MultipartFile;
+import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
 import tj.abad.duobtms.request.GetAllRequestParams;
-import tj.abad.duobtms.request.application.ApplicationArticleInRequest;
-import tj.abad.duobtms.request.application.ApplicationArticleOutRequest;
-import tj.abad.duobtms.request.application.ApplicationClientBalanceRequest;
-import tj.abad.duobtms.request.application.ApplicationMoneyTransferRequest;
+import tj.abad.duobtms.request.application.*;
 import tj.abad.duobtms.response.ApplicationArticleInResponse;
 import tj.abad.duobtms.response.ApplicationArticleOutResponse;
 import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
 import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
+import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
+import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
+import tj.abad.duobtms.response.application.ApplicationResponse;
+
+import java.util.List;
 
 public interface ApplicationService {
 
@@ -25,7 +28,9 @@ public interface ApplicationService {
 
     Long createMoneyTransfer(ApplicationMoneyTransferRequest applicationRequest);
 
-//    Long createApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest);
+    Long createCargoIssue(ApplicationCargoIssueRequest applicationRequest);
+
+    String updateApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest);
 
     void updateByArticleIn(Long id, ApplicationArticleInRequest applicationRequest);
 
@@ -40,6 +45,12 @@ public interface ApplicationService {
     Page<ApplicationArticleOutResponse> getAllByArticleOut(GetAllRequestParams requestParams);
 
     Page<ApplicationMoneyTransferResponse> getAllByMoneyTransfer(GetAllRequestParams requestParams);
+
+    Page<ApplicationCargoIssueResponse> getAllByCargoIssue(GetAllRequestParams requestParams);
+
+    List<ApplicationCargoIssueSyncResponse> getAllByCargoIssueAndSyncDate(Long syncDate);
+
+    ApplicationCargoIssueResponse getAllByCargoIssueId(Long id);
 
     String uploadImage(MultipartFile file, Long id);
 

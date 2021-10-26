@@ -18,6 +18,7 @@ import java.util.Objects;
 @Entity
 @Table(name = "application_cargo_issues")
 public class ApplicationCargoIssue extends Application {
+    @Column(unique = true)
     private String syncId;
     private Long syncDate;
 
@@ -30,19 +31,16 @@ public class ApplicationCargoIssue extends Application {
 
     @Builder(builderMethodName = "applicationCargoIssueBuilder")
     public ApplicationCargoIssue(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
-                                 Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit,
-                                 BigDecimal actualAmount, boolean convert, MoneyUnit convertMoneyUnit,
-                                 BigDecimal currency, BigDecimal convertAmount, ApplicationStatus status,
-                                 boolean adminApproval, String description, String images, String syncId,
-                                 Long syncDate, Client client) {
-        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount, convert,
-                convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
+                                 Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit, BigDecimal actualAmount,
+                                 boolean convert, MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount,
+                                 ApplicationStatus status, boolean adminApproval, String description, String images,
+                                 String syncId, Long syncDate, Client client) {
+        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount,
+                convert, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
         this.syncId = syncId;
         this.syncDate = syncDate;
         this.client = client;
     }
-
-
 
     public void addCargo(Cargo cargo) {
         this.getCargos().add(cargo);

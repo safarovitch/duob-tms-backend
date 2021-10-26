@@ -6,11 +6,14 @@ import tj.abad.duobtms.database.model.Cargo;
 import tj.abad.duobtms.database.model.IncomeCargo;
 import tj.abad.duobtms.database.model.Road;
 import tj.abad.duobtms.database.model.Warehouse;
+import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
 import tj.abad.duobtms.database.repository.*;
+import tj.abad.duobtms.database.repository.application.ApplicationCargoIssueRepository;
 import tj.abad.duobtms.dto.CargoDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
 import tj.abad.duobtms.sync.projection.IncomeCargoResponse;
 
+import javax.persistence.EntityNotFoundException;
 import java.util.List;
 
 @Mapper(componentModel = "spring",
@@ -44,6 +47,8 @@ public abstract class IncomeCargoMapper {
     protected TariffRepository tariffRepository;
     @Autowired
     protected RoadRepository roadRepository;
+    @Autowired
+    protected ApplicationCargoIssueRepository applicationCargoIssueRepository;
 
     @Mappings({
             @Mapping(target = "createdBy", expression = "java(employeeRepository.getOne(source.getCreatedBy()))"),
@@ -71,14 +76,16 @@ public abstract class IncomeCargoMapper {
             @Mapping(ignore = true, target = "id"),
             @Mapping(target = "syncId", source = "id"),
             @Mapping(target = "warehouse", expression = "java(getWarehouse(cargoDto.getWarehouseId()))"),
-            @Mapping(target = "road", expression = "java(getRoad(cargoDto.getRoadId()))")
+            @Mapping(target = "road", expression = "java(getRoad(cargoDto.getRoadId()))"),
+            @Mapping(target = "application", expression = "java(getApplicationCargoIssue(cargoDto.getApplicationId()))")
     })
     public abstract Cargo cargoDtoToCargo(CargoDto cargoDto);
 
     @Mappings({
             @Mapping(target = "id", source = "syncId"),
             @Mapping(target = "warehouseId", source = "warehouse.id"),
-            @Mapping(target = "roadId", source = "road.id")
+            @Mapping(target = "roadId", source = "road.id"),
+            @Mapping(target = "applicationId", source = "application.syncId")
     })
     public abstract CargoDto cargoToCargoDto(Cargo cargo);
 
@@ -86,7 +93,8 @@ public abstract class IncomeCargoMapper {
             @Mapping(ignore = true, target = "id"),
             @Mapping(target = "syncId", source = "id"),
             @Mapping(target = "warehouse", expression = "java(getWarehouse(cargoDto.getWarehouseId()))"),
-            @Mapping(target = "road", expression = "java(getRoad(cargoDto.getRoadId()))")
+            @Mapping(target = "road", expression = "java(getRoad(cargoDto.getRoadId()))"),
+            @Mapping(target = "application", expression = "java(getApplicationCargoIssue(cargoDto.getApplicationId()))")
     })
     public abstract Cargo applyCargo(CargoDto cargoDto, @MappingTarget Cargo cargo);
 
@@ -96,5 +104,10 @@ public abstract class IncomeCargoMapper {
 
     protected Road getRoad(Long roadId) {
         return (roadId != null) ? roadRepository.getById(roadId) : null;
+    }
+
+    protected ApplicationCargoIssue getApplicationCargoIssue(String id) {
+        return (id != null) ? applicationCargoIssueRepository.findBySyncId(id)
+                .orElseThrow(() -> new EntityNotFoundException("Application with syncId=" + id + " does not exist")) : null;
     }
 }

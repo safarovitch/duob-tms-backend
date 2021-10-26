@@ -14,5 +14,7 @@ public interface MoneyTransactionService {
 
     ApplicationMoneyTransferResponse transactionMoneyTransferDelivered(Long applicationId);
 
+    ApplicationResponse transactionCargoIssue(Long applicationId);
+
     boolean checkUserBelongWarehouse(Long applicationId);
 }

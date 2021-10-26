@@ -4,9 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tj.abad.duobtms.database.model.MoneyTransaction;
-import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.TransactionType;
-import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.model.application.Application;
 import tj.abad.duobtms.database.model.application.ApplicationMoneyTransfer;
 import tj.abad.duobtms.database.model.application.ApplicationStatus;
@@ -14,30 +12,33 @@ import tj.abad.duobtms.database.model.application.ApplicationType;
 import tj.abad.duobtms.database.repository.ClientRepository;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
 import tj.abad.duobtms.database.repository.MoneyTransactionRepository;
-import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.database.repository.application.ApplicationArticleRepository;
+import tj.abad.duobtms.database.repository.application.ApplicationCargoIssueRepository;
 import tj.abad.duobtms.database.repository.application.ApplicationClientBalanceRepository;
 import tj.abad.duobtms.database.repository.application.ApplicationMoneyTransferRepository;
 import tj.abad.duobtms.mapper.ApplicationMapper;
 import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
 import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
+import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
 import tj.abad.duobtms.response.application.ApplicationResponse;
 import tj.abad.duobtms.service.MoneyTransactionService;
+import tj.abad.duobtms.service.WarehouseService;
 import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.persistence.EntityNotFoundException;
 import java.math.BigDecimal;
 
-@Transactional
-@RequiredArgsConstructor
 @Service
+@RequiredArgsConstructor
+@Transactional
 public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     private final MoneyTransactionRepository repository;
     private final ApplicationClientBalanceRepository aCBRepository;
     private final ApplicationArticleRepository aARepository;
     private final ApplicationMoneyTransferRepository aMTRepository;
+    private final ApplicationCargoIssueRepository aCIRepository;
     private final ClientRepository clientRepository;
-    private final WarehouseRepository warehouseRepository;
+    private final WarehouseService warehouseService;
     private final EmployeeRepository employeeRepository;
     private final ApplicationMapper applicationMapper;
 
@@ -47,7 +48,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
                 .orElseThrow(() -> new EntityNotFoundException("Application with id=" + applicationId + " does not exist"));
         checkRepeatAttempt(application.getStatus(), applicationId);
         var currentUser = SessionUtils.currentEmployee();
-        var warehouse = warehouseRepository.findByEmployee(currentUser.getId());
+        var warehouse = warehouseService.findByEmployeeId(currentUser.getId());
         var client = clientRepository.findById(application.getClient().getId())
                 .orElseThrow(() -> new EntityNotFoundException("Client with id=" + applicationId + " does not exist"));
         var cbTransaction = initTransaction(application)
@@ -57,7 +58,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
 
         if (application.getType().equals(ApplicationType.INCOME)) {
             cbTransaction.setType(TransactionType.INCOME);
-            incomeToWarehouse(application.getActualMoneyUnit(), warehouse, application.getActualAmount());
+            warehouseService.incomeToWarehouse(application.getActualMoneyUnit(), warehouse, application.getActualAmount());
             var convertedAmount = BigDecimal.ZERO;
             if (application.isConvert()) {
                 convertedAmount = application.getConvertAmount();
@@ -68,31 +69,24 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
 
         } else {
             cbTransaction.setType(TransactionType.OUTCOME);
-            outcomeFromWarehouse(application.getActualMoneyUnit(), warehouse, application.getActualAmount());
+            warehouseService.outcomeFromWarehouse(application.getActualMoneyUnit(), warehouse, application.getActualAmount());
 
             var convertedAmount = BigDecimal.ZERO;
             if (application.isConvert()) {
-
                 convertedAmount = application.getConvertAmount();
             } else {
                 convertedAmount = application.getActualAmount();
             }
-            if (application.getConvertAmount().compareTo(BigDecimal.valueOf(client.getBalance()))>0) {
+            if (application.getConvertAmount().compareTo(BigDecimal.valueOf(client.getBalance())) > 0) {
                 throw new IllegalArgumentException("Your balance not enough for returning");
             }
             client.setBalance(BigDecimal.valueOf(client.getBalance()).subtract(convertedAmount).doubleValue());
         }
         application.setStatus(ApplicationStatus.PAID);
         clientRepository.save(client);
-        warehouseRepository.save(warehouse);
         repository.save(cbTransaction);
         return applicationMapper.toBalanceClientResponse(aCBRepository.save(application));
     }
-
-//    public ApplicationResponse transactionByArticle(Long applicationId) {
-//
-//    }
-
 
     @Override
     public ApplicationResponse transactionByArticle(Long applicationId) {
@@ -101,30 +95,27 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
 
         checkRepeatAttempt(application.getStatus(), applicationId);
         var currentUser = SessionUtils.currentEmployee();
-        var employeeWarehouse = warehouseRepository.findByEmployee(currentUser.getId());
+        var employeeWarehouse = warehouseService.findByEmployeeId(currentUser.getId());
         var aInTransaction = initTransaction(application)
                 .warehouse(employeeWarehouse)
                 .createdBy(currentUser)
                 .build();
         application.setStatus(ApplicationStatus.PAID);
         if (application.getType().equals(ApplicationType.INCOME)) {
-            incomeToWarehouse(application.getActualMoneyUnit(), employeeWarehouse, application.getActualAmount());
-            warehouseRepository.save(employeeWarehouse);
+            warehouseService.incomeToWarehouse(application.getActualMoneyUnit(), employeeWarehouse, application.getActualAmount());
             aInTransaction.setType(TransactionType.INCOME);
             repository.save(aInTransaction);
             return applicationMapper.toArticleInResponse(aARepository.save(application));
 
         } else if (application.getType().equals(ApplicationType.OUTCOME)) {
-            outcomeFromWarehouse(application.getActualMoneyUnit(), employeeWarehouse, application.getActualAmount());
+            warehouseService.outcomeFromWarehouse(application.getActualMoneyUnit(), employeeWarehouse, application.getActualAmount());
             aInTransaction.setType(TransactionType.OUTCOME);
             repository.save(aInTransaction);
-            warehouseRepository.save(employeeWarehouse);
             return applicationMapper.toArticleOutResponse(aARepository.save(application));
         } else {
             throw new IllegalArgumentException("Choose correct application type");
         }
     }
-
 
     @Override
     public ApplicationMoneyTransferResponse transactionMoneyTransferOnRoad(Long applicationId) {
@@ -132,7 +123,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
                 .orElseThrow(() -> new EntityNotFoundException("Application with id=" + applicationId + " does not exist"));
         checkRepeatAttempt(application, applicationId);
         var currentUser = SessionUtils.currentEmployee();
-        var employeeWarehouse = warehouseRepository.findByEmployee(currentUser.getId());
+        var employeeWarehouse = warehouseService.findByEmployeeId(currentUser.getId());
 
         var aMTTransaction = initTransaction(application)
                 .warehouse(employeeWarehouse)
@@ -148,8 +139,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
         }
 
         application.setTransferBy(currentUser);
-        outcomeFromWarehouse(application.getActualMoneyUnit(), employeeWarehouse, application.getActualAmount());
-        warehouseRepository.save(employeeWarehouse);
+        warehouseService.outcomeFromWarehouse(application.getActualMoneyUnit(), employeeWarehouse, application.getActualAmount());
         application.setStatus(ApplicationStatus.ON_ROAD);
         repository.save(aMTTransaction);
         return applicationMapper.toMoneyTransferResponse(aMTRepository.save(application));
@@ -168,7 +158,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
             throw new IllegalArgumentException("Current user isn't belong to this warehouse id=" + toWarehouse.getId());
         }
 
-        if (application.getAmountOnRoad() != null && application.getOnRoadMoneyUnit() !=null) {
+        if (application.getAmountOnRoad() != null && application.getOnRoadMoneyUnit() != null) {
             var incomeTransaction = MoneyTransaction.moneyTransactionBuilder().application(application)
                     .application(application)
                     .warehouse(toWarehouse)
@@ -179,13 +169,39 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
                     .build();
             application.setStatus(ApplicationStatus.PAID);
             application.setDelivered(true);
-            incomeToWarehouse(application.getOnRoadMoneyUnit(), toWarehouse, application.getAmountOnRoad());
-            warehouseRepository.save(toWarehouse);
+            warehouseService.incomeToWarehouse(application.getOnRoadMoneyUnit(), toWarehouse, application.getAmountOnRoad());
             repository.save(incomeTransaction);
             return applicationMapper.toMoneyTransferResponse(aMTRepository.save(application));
         } else {
             throw new IllegalArgumentException("Choose correct application type");
         }
+    }
+
+    @Override
+    public ApplicationCargoIssueResponse transactionCargoIssue(Long applicationId) {
+        var application = aCIRepository.findById(applicationId)
+                .orElseThrow(() -> new EntityNotFoundException("Application with id=" + applicationId + " does not exist"));
+
+        checkRepeatAttempt(application.getStatus(), applicationId);
+        var currentUser = SessionUtils.currentEmployee();
+        var employeeWarehouse = warehouseService.findByEmployeeId(currentUser.getId());
+        var client = application.getClient();
+        var aCITransaction = initTransaction(application)
+                .warehouse(employeeWarehouse)
+                .createdBy(currentUser)
+                .client(client)
+                .build();
+        application.setStatus(ApplicationStatus.PAID);
+
+        if (application.getActualAmount().compareTo(BigDecimal.valueOf(client.getBalance())) > 0) {
+            throw new IllegalArgumentException("Your balance not enough");
+        }
+
+        client.setBalance(BigDecimal.valueOf(client.getBalance()).subtract(application.getActualAmount()).doubleValue());
+
+        repository.save(aCITransaction);
+        clientRepository.save(client);
+        return applicationMapper.toCargoIssueResponse(aCIRepository.save(application));
     }
 
     @Override
@@ -197,56 +213,6 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
         return employeeRepository.existsByWarehouseIdAndId(toWarehouse.getId(), currentUser.getId());
     }
 
-    private void incomeToWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
-        switch (moneyUnit) {
-            case RUB:
-                warehouse.setMoneyBalanceRUB(warehouse.getMoneyBalanceRUB().add(amount));
-                break;
-            case TJS:
-                warehouse.setMoneyBalanceTJS(warehouse.getMoneyBalanceTJS().add(amount));
-                break;
-            case USD:
-                warehouse.setMoneyBalanceUSD(warehouse.getMoneyBalanceUSD().add(amount));
-                break;
-            case CNY:
-                warehouse.setMoneyBalanceCNY(warehouse.getMoneyBalanceCNY().add(amount));
-                break;
-        }
-    }
-
-    private void outcomeFromWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
-        switch (moneyUnit) {
-            case RUB:
-                if (!checkWarehouseBalance(warehouse.getMoneyBalanceRUB(), amount)) {
-                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
-                }
-                warehouse.setMoneyBalanceRUB(warehouse.getMoneyBalanceRUB().subtract(amount));
-                break;
-            case TJS:
-                if (!checkWarehouseBalance(warehouse.getMoneyBalanceTJS(), amount)) {
-                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
-                }
-                warehouse.setMoneyBalanceTJS(warehouse.getMoneyBalanceTJS().subtract(amount));
-                break;
-            case USD:
-                if (!checkWarehouseBalance(warehouse.getMoneyBalanceUSD(), amount)) {
-                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
-                }
-                warehouse.setMoneyBalanceUSD(warehouse.getMoneyBalanceUSD().subtract(amount));
-                break;
-            case CNY:
-                if (!checkWarehouseBalance(warehouse.getMoneyBalanceCNY(), amount)) {
-                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
-                }
-                warehouse.setMoneyBalanceCNY(warehouse.getMoneyBalanceCNY().subtract(amount));
-                break;
-        }
-    }
-
-    private boolean checkWarehouseBalance(BigDecimal warehouseBalance, BigDecimal amount) {
-        return warehouseBalance.compareTo(amount) >= 0;
-    }
-
     private void checkRepeatAttempt(ApplicationStatus status, Long applicationId) {
         if (status.equals(ApplicationStatus.PAID)) {
             throw new IllegalArgumentException("Application with id= " + applicationId + " already accepted");
@@ -254,7 +220,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     }
 
     private void checkRepeatAttempt(ApplicationMoneyTransfer application, Long applicationId) {
-        if (application.getAmountOnRoad() != null && application.getOnRoadMoneyUnit() !=null) {
+        if (application.getAmountOnRoad() != null && application.getOnRoadMoneyUnit() != null) {
             throw new IllegalArgumentException("Application with id=" + applicationId + " already accepted");
         }
     }
