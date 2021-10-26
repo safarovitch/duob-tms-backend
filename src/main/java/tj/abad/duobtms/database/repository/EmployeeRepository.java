@@ -5,6 +5,8 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import tj.abad.duobtms.database.model.Employee;
+import tj.abad.duobtms.database.model.EmployeeAccount;
+import tj.abad.duobtms.response.EmployeeAccountProjection;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,4 +19,5 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long>, JpaSp
 
     boolean existsByWarehouseIdAndId(Long warehouseId, Long id);
 
+    List<EmployeeAccountProjection> findAllByAccountabilityTrueOrderById();
 }

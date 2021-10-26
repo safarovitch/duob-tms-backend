@@ -42,6 +42,17 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     private final EmployeeRepository employeeRepository;
     private final ApplicationMapper applicationMapper;
 
+
+    @Override
+    public MoneyTransaction income(MoneyTransaction moneyTransaction) {
+        return repository.save(moneyTransaction);
+    }
+
+    @Override
+    public MoneyTransaction outcome(MoneyTransaction moneyTransaction) {
+        return repository.save(moneyTransaction);
+    }
+
     @Override
     public ApplicationClientBalanceResponse transactionClientBalance(Long applicationId) {
         var application = aCBRepository.findById(applicationId)
