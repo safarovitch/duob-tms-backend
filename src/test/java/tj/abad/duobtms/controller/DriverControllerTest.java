@@ -33,7 +33,7 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.applicationStatus;
 
 
 @WebMvcTest(value = DriverController.class, excludeFilters = {@ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE,
@@ -73,7 +73,7 @@ class DriverControllerTest {
                 .accept(MediaType.APPLICATION_JSON)
                 .content(mapper.writeValueAsString(driverDto)))
                 .andDo(print())
-                .andExpect(status().isCreated())
+                .andExpect(applicationStatus().isCreated())
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.name").value("Test"));
 
@@ -93,7 +93,7 @@ class DriverControllerTest {
                 .accept(MediaType.APPLICATION_JSON)
                 .content(mapper.writeValueAsString(expected)))
                 .andDo(print())
-                .andExpect(status().isOk())
+                .andExpect(applicationStatus().isOk())
                 .andExpect(jsonPath("$.name").value("Test"));
 
     }
@@ -102,7 +102,7 @@ class DriverControllerTest {
     void delete() throws Exception {
         mockMvc.perform(MockMvcRequestBuilders.delete(URL + "/{id}", 1))
                 .andDo(print())
-                .andExpect(status().isNoContent());
+                .andExpect(applicationStatus().isNoContent());
     }
 
     @Test
@@ -116,7 +116,7 @@ class DriverControllerTest {
 
         mockMvc.perform(get(URL + "/{id}", 1).contentType(MediaType.APPLICATION_JSON))
                 .andDo(print())
-                .andExpect(status().isOk())
+                .andExpect(applicationStatus().isOk())
                 .andExpect(jsonPath("$.id").value(1L))
                 .andExpect(jsonPath("$.name").value("Test"));
 
@@ -131,7 +131,7 @@ class DriverControllerTest {
 
         mockMvc.perform(get(URL).queryParam("search", "Tes").contentType(MediaType.APPLICATION_JSON_VALUE))
                 .andDo(print())
-                .andExpect(status().isOk())
+                .andExpect(applicationStatus().isOk())
                 .andExpect(jsonPath("$.content[*].id").isNotEmpty());
     }
 

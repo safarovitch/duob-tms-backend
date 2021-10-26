@@ -1,0 +1,82 @@
+package tj.abad.duobtms.database.model.application;
+
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import tj.abad.duobtms.database.model.*;
+
+import javax.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Objects;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
+@Table(name = "application_cargo_issues")
+public class ApplicationCargoIssue extends Application {
+    @Column(unique = true)
+    private String syncId;
+    private Long syncDate;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "client_id")
+    private Client client;
+
+    @OneToMany(mappedBy = "application")
+    private List<Cargo> cargos;
+
+    @Builder(builderMethodName = "applicationCargoIssueBuilder")
+    public ApplicationCargoIssue(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
+                                 Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit, BigDecimal actualAmount,
+                                 boolean convert, MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount,
+                                 ApplicationStatus status, boolean adminApproval, String description, String images,
+                                 String syncId, Long syncDate, Client client) {
+        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount,
+                convert, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
+        this.syncId = syncId;
+        this.syncDate = syncDate;
+        this.client = client;
+    }
+
+    public void addCargo(Cargo cargo) {
+        this.getCargos().add(cargo);
+        cargo.setApplication(this);
+    }
+
+    public void removeCargo(Cargo cargo) {
+        this.getCargos().remove(cargo);
+        cargo.setApplication(null);
+    }
+
+    public void removeCargos() {
+        Iterator<Cargo> iterator = this.cargos.iterator();
+        while (iterator.hasNext()) {
+            var cargo = iterator.next();
+            cargo.setApplication(null);
+            iterator.remove();
+        }
+    }
+
+    public void removeAllCargo() {
+
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        ApplicationCargoIssue that = (ApplicationCargoIssue) o;
+        return Objects.equals(syncId, that.syncId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), syncId);
+    }
+}

@@ -12,6 +12,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class CargoDto {
     private String id;
+    private String applicationId;
     private String barcode;
     private Long syncDate;
     private String incomeCargoId;
@@ -23,9 +24,10 @@ public class CargoDto {
     private LocalDateTime dateOfIssue;
 
     @Builder(builderMethodName = "cargoDtoBuilder")
-    public CargoDto(String id, String barcode, Long syncDate, String incomeCargoId, Long warehouseId, Long roadId,
+    public CargoDto(String id, String applicationId, String barcode, Long syncDate, String incomeCargoId, Long warehouseId, Long roadId,
                     String description, CargoStatus status, LocalDateTime arrivalDate, LocalDateTime dateOfIssue) {
         this.id = id;
+        this.applicationId = applicationId;
         this.barcode = barcode;
         this.syncDate = syncDate;
         this.incomeCargoId = incomeCargoId;

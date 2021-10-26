@@ -105,12 +105,8 @@ public class IncomeCargo {
         this.provider = provider;
         this.cargoType = cargoType;
         this.tariff = tariff;
-//        this.cargos = cargos;
         cargos.forEach(this::addCargo);
-//        this.cargos = cargos.stream().map(e -> {
-//            e.setIncomeCargo(this);
-//            return e;
-//        }).collect(Collectors.toList());
+
     }
 
     public void addCargo(Cargo cargo) {

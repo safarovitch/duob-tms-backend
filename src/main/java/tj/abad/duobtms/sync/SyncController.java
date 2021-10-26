@@ -3,8 +3,11 @@ package tj.abad.duobtms.sync;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
 import tj.abad.duobtms.dto.CargoDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
+import tj.abad.duobtms.request.application.ApplicationCargoIssueRequest;
+import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
 import tj.abad.duobtms.sync.projection.*;
 
 import javax.validation.Valid;
@@ -72,7 +75,7 @@ public class SyncController {
     }
 
     @GetMapping("/cargos")
-    public ResponseEntity<List<CargoProjection>> getAllCargos(@RequestParam Long lastPoint, @RequestParam Long warehouseId) {
+    public ResponseEntity<List<CargoProjection>> getAllCargos(@RequestParam Long lastPoint, @RequestParam(required=false) Long warehouseId) {
         var result = service.getAllNewCargos(lastPoint, warehouseId);
         return ResponseEntity.ok(result);
     }
@@ -88,4 +91,21 @@ public class SyncController {
         service.updateCargo(cargoDto);
         return ResponseEntity.accepted().build();
     }
+
+    @PostMapping("/applications")
+    public ResponseEntity applicationCargoIssue(@Valid @RequestBody ApplicationCargoIssueRequest application) {
+        return ResponseEntity.ok(service.createApplicationCargoIssue(application));
+    }
+
+    @PutMapping("/applications")
+    public ResponseEntity updateApplicationCargoIssue(@Valid @RequestBody ApplicationCargoIssueRequest application) {
+        return ResponseEntity.ok(service.updateApplicationCargoIssue(application));
+    }
+
+    @GetMapping("/applications")
+    public ResponseEntity<List<ApplicationCargoIssueSyncResponse>> getAllCargoIssues(@RequestParam Long lastPoint) {
+        var result = service.getAllCargoIssues(lastPoint);
+        return ResponseEntity.ok(result);
+    }
+
 }
