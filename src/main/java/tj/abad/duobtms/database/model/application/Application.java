@@ -4,6 +4,8 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
 import tj.abad.duobtms.database.model.*;
 
 import javax.persistence.*;
@@ -16,6 +18,8 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name = "applications")
+@SQLDelete(sql = "UPDATE users SET deleted = true WHERE id=?")
+@Where(clause = "deleted = false")
 @Inheritance(strategy = InheritanceType.JOINED)
 public class Application extends AbstractEntity {
     @ManyToOne(fetch = FetchType.LAZY)

@@ -9,6 +9,7 @@ import tj.abad.duobtms.database.model.*;
 import javax.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 
@@ -50,6 +51,19 @@ public class ApplicationCargoIssue extends Application {
     public void removeCargo(Cargo cargo) {
         this.getCargos().remove(cargo);
         cargo.setApplication(null);
+    }
+
+    public void removeCargos() {
+        Iterator<Cargo> iterator = this.cargos.iterator();
+        while (iterator.hasNext()) {
+            var cargo = iterator.next();
+            cargo.setApplication(null);
+            iterator.remove();
+        }
+    }
+
+    public void removeAllCargo() {
+
     }
 
     @Override

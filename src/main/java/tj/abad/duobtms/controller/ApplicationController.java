@@ -144,6 +144,12 @@ public class ApplicationController {
         return ResponseEntity.ok(service.getAllByCargoIssueId(id));
     }
 
+    @DeleteMapping("cargo-issues/{id}")
+    public ResponseEntity<ApplicationCargoIssueResponse> deleteCargoIssueById(@PathVariable Long id) {
+        service.deleteCargoIssueById(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @PutMapping("{id}/image/upload")
     public ResponseEntity<String> uploadImage(@RequestParam("file") MultipartFile file, @PathVariable Long id) {
         return ResponseEntity.ok(service.uploadImage(file, id));

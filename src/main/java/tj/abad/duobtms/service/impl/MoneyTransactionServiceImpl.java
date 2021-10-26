@@ -201,7 +201,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
 
         repository.save(aCITransaction);
         clientRepository.save(client);
-        return applicationMapper.toCargoIssueResponse(aCIRepository.save(application));
+        return applicationMapper.toCargoDetailsIssueResponse(aCIRepository.save(application));
     }
 
     @Override

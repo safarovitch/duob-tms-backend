@@ -2,6 +2,7 @@ package tj.abad.duobtms.service;
 
 import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
 import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
+import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
 import tj.abad.duobtms.response.application.ApplicationResponse;
 
 public interface MoneyTransactionService {
@@ -14,7 +15,7 @@ public interface MoneyTransactionService {
 
     ApplicationMoneyTransferResponse transactionMoneyTransferDelivered(Long applicationId);
 
-    ApplicationResponse transactionCargoIssue(Long applicationId);
+    ApplicationCargoIssueResponse transactionCargoIssue(Long applicationId);
 
     boolean checkUserBelongWarehouse(Long applicationId);
 }

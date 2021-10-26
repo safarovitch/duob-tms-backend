@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
 import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
+import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
 import tj.abad.duobtms.response.application.ApplicationResponse;
 import tj.abad.duobtms.service.MoneyTransactionService;
 
@@ -39,5 +40,10 @@ public class MoneyTransactionController {
         } else {
             return ResponseEntity.ok(service.transactionMoneyTransferOnRoad(applicationId));
         }
+    }
+
+    @GetMapping("cargo-issue/{applicationId}")
+    public ResponseEntity<ApplicationCargoIssueResponse> cargoIssue(@PathVariable Long applicationId) {
+        return ResponseEntity.ok(service.transactionCargoIssue(applicationId));
     }
 }

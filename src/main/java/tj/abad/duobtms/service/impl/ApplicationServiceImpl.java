@@ -155,7 +155,6 @@ public class ApplicationServiceImpl implements ApplicationService {
         var mappedEntity = mapper.apply(applicationRequest, entity);
         mappedEntity.setActualMoneyUnit(MoneyUnit.USD);
         mappedEntity.setSyncDate(Instant.now().toEpochMilli());
-        mappedEntity.setStatus(ApplicationStatus.PAID);
         return applicationCargoIssueRepository.save(mappedEntity).getSyncId();
     }
 
@@ -181,12 +180,25 @@ public class ApplicationServiceImpl implements ApplicationService {
     }
 
     public void deleteById(Long id) {
-        var application = repository.getImageNameById(id);
-        if (application.get("image", String.class) != null) {
-            var imagesName = List.of(application.get("image", String.class).split(","));
+        var applicationImage = repository.getImageNameById(id);
+        if (applicationImage.get("image", String.class) != null) {
+            var imagesName = List.of(applicationImage.get("image", String.class).split(","));
             imagesName.forEach(fileStorageService::delete);
         }
         repository.deleteById(id);
+    }
+
+    public void deleteCargoIssueById(Long id) {
+        var application = applicationCargoIssueRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Application with id=" + id + " does not exist"));
+        if (application.getStatus().equals(ApplicationStatus.WAITING)) {
+            if (application.getImages() != null) {
+                var imagesName = List.of(application.getImages().split(","));
+                imagesName.forEach(fileStorageService::delete);
+            }
+            application.removeCargos();
+            repository.delete(application);
+        }
     }
 
     @Override
