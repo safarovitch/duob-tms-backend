@@ -20,4 +20,8 @@ public interface EmployeeAccountService {
     List<EmployeeAccountProjection> getAll();
 
     List<EmployeeAccountDetailProjection> getAllByEmployeeId(Long employeeId, EmployeeAccountGetRequest request);
+
+    void cashierConfirmation(Long employeeAccountId);
+
+    void adminConfirmation(Long employeeAccountId);
 }

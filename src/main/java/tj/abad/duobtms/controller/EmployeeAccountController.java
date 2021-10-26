@@ -3,8 +3,6 @@ package tj.abad.duobtms.controller;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import tj.abad.duobtms.database.model.EmployeeAccount;
-import tj.abad.duobtms.database.model.EmployeeAccountType;
 import tj.abad.duobtms.request.EmployeeAccountGetRequest;
 import tj.abad.duobtms.request.EmployeeAccountRequest;
 import tj.abad.duobtms.response.EmployeeAccountDetailProjection;
@@ -12,7 +10,6 @@ import tj.abad.duobtms.response.EmployeeAccountProjection;
 import tj.abad.duobtms.service.EmployeeAccountService;
 
 import javax.validation.Valid;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -47,13 +44,15 @@ public class EmployeeAccountController {
         return ResponseEntity.ok(employeeAccountService.getAll());
     }
 
-    @PutMapping("cashier-confirmation")
-    public void cashierConfirmation() {
-
+    @PutMapping("cashier-confirmation/{id}")
+    public ResponseEntity cashierConfirmation(@PathVariable Long id) {
+        employeeAccountService.cashierConfirmation(id);
+        return ResponseEntity.ok().build();
     }
 
-    @PutMapping("admin-confirmation")
-    public void adminConfirmation() {
-
+    @PutMapping("admin-confirmation/{id}")
+    public ResponseEntity adminConfirmation(@PathVariable Long id) {
+        employeeAccountService.adminConfirmation(id);
+        return ResponseEntity.ok().build();
     }
 }
