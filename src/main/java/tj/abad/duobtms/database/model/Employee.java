@@ -3,6 +3,7 @@ package tj.abad.duobtms.database.model;
 import lombok.*;
 
 import javax.persistence.*;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,10 +21,18 @@ public class Employee extends User {
     private String phoneNumber;
     private String birthdate;
     private String address;
+    private boolean accountability = Boolean.FALSE;
+    @Column(columnDefinition = "numeric(12, 2) default 0.00")
+    private BigDecimal balanceTJS;
+    @Column(columnDefinition = "numeric(12, 2) default 0.00")
+    private BigDecimal balanceUSD;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "warehouse_id")
     private Warehouse warehouse;
+
+    @OneToMany(mappedBy = "employee", fetch = FetchType.LAZY)
+    List<EmployeeAccount> employeeAccounts = new ArrayList<>();
 
     @OneToMany(mappedBy = "createdBy")
     private List<IncomeCargo> employeeIncomeCargos = new ArrayList<>();
