@@ -75,7 +75,7 @@ public class SyncController {
     }
 
     @GetMapping("/cargos")
-    public ResponseEntity<List<CargoProjection>> getAllCargos(@RequestParam Long lastPoint, @RequestParam Long warehouseId) {
+    public ResponseEntity<List<CargoProjection>> getAllCargos(@RequestParam Long lastPoint, @RequestParam(required=false) Long warehouseId) {
         var result = service.getAllNewCargos(lastPoint, warehouseId);
         return ResponseEntity.ok(result);
     }

@@ -248,11 +248,15 @@ public abstract class ApplicationMapper {
                 CargoDetailsDto.cargoDetailsDtoBuilder()
                         .barcode(e.getBarcode())
                         .groupCargo(e.getIncomeCargo().isGroupCargo())
+                        .product(e.getIncomeCargo().getProduct().getName())
+                        .type(e.getIncomeCargo().getCargoType().getName())
                         .lengthCargo(e.getIncomeCargo().getLengthCargo())
                         .widthCargo(e.getIncomeCargo().getWidthCargo())
                         .heightCargo(e.getIncomeCargo().getHeightCargo())
                         .wightCargo(e.getIncomeCargo().getWightCargo())
-                        .totalVolume(e.getIncomeCargo().getTotalVolume()).build()
+                        .totalVolume(e.getIncomeCargo().getTotalVolume())
+                        .createdDate(e.getIncomeCargo().getCreatedDate())
+                        .build()
         ).collect(Collectors.toList());
     }
 }
