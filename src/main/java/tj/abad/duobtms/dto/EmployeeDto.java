@@ -18,6 +18,7 @@ public class EmployeeDto extends AbstractDto {
     private String username;
     private String password;
     private String avatar;
+    private boolean accountability;
     private String birthdate;
     private String phoneNumber;
     private String address;
@@ -29,13 +30,14 @@ public class EmployeeDto extends AbstractDto {
 
     @Builder(builderMethodName = "employeeDtoBuilder")
     public EmployeeDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, @NotBlank @Size(max = 255, message = "Size must not be bigger than 255") String name,
-                       String username, String password, String avatar, String birthdate, String phoneNumber, String address,
+                       String username, String password, String avatar, boolean accountability, String birthdate, String phoneNumber, String address,
                        Long warehouseId, WarehouseDto warehouseDto, List<Long> rolesId, String code, List<RoleDto> roles) {
         super(id, createdDate, updatedDate);
         this.name = name;
         this.username = username;
         this.password = password;
         this.avatar = avatar;
+        this.accountability = accountability;
         this.birthdate = birthdate;
         this.phoneNumber = phoneNumber;
         this.address = address;

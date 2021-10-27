@@ -44,6 +44,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         employee.setPhoneNumber(employeeDto.getPhoneNumber());
         employee.setUsername(employeeDto.getUsername());
         employee.setName(employeeDto.getName());
+        employee.setAccountability(employeeDto.isAccountability());
         employee.setCreatedDate(null);
         employee.setUpdatedDate(employeeDto.getUpdatedDate());
         employee.setCode(employeeDto.getCode());

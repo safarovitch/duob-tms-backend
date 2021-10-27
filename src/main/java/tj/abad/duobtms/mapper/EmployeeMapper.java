@@ -28,6 +28,7 @@ public class EmployeeMapper {
         employeeDto.username(employee.getUsername());
         employeeDto.birthdate(employee.getBirthdate());
         employeeDto.phoneNumber(employee.getPhoneNumber());
+        employeeDto.accountability(employee.isAccountability());
         employeeDto.address(employee.getAddress());
         employeeDto.avatar(employee.getAvatar());
         employeeDto.code(employee.getCode());
@@ -53,6 +54,7 @@ public class EmployeeMapper {
         employee.username(employeeDto.getUsername());
         employee.code(employeeDto.getCode());
         employee.phoneNumber(employeeDto.getPhoneNumber());
+        employee.accountability(employeeDto.isAccountability());
         employee.createdDate(employeeDto.getCreatedDate());
         employee.updatedDate(employeeDto.getUpdatedDate());
         employee.birthdate(employeeDto.getBirthdate());
