@@ -35,7 +35,7 @@ public class EmployeeAccountController {
     }
 
     @GetMapping("{employeeId}")
-    public ResponseEntity<List<EmployeeAccountDetailProjection>> getAllByEmployeeId(@PathVariable Long employeeId, @RequestBody EmployeeAccountGetRequest request) {
+    public ResponseEntity<List<EmployeeAccountDetailProjection>> getAllByEmployeeId(@PathVariable Long employeeId, @Valid EmployeeAccountGetRequest request) {
         return ResponseEntity.accepted().body(employeeAccountService.getAllByEmployeeId(employeeId, request));
     }
 
