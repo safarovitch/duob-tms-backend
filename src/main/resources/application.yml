@@ -29,5 +29,5 @@ logging:
 duob-tms:
   files:
 #    path: /documents
-    path: /Users/yorovqudratullo/Desktop/images
+    path: D:/Projects/Java/documents/documents
     base-url: http://192.168.1.169:8080
