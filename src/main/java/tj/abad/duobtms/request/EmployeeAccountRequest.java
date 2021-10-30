@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 public class EmployeeAccountRequest extends AbstractDto {
     private Long employeeId;
+    private String imagePath;
     private EmployeeAccountType type;
     private MoneyUnit moneyUnit;
     private BigDecimal amount;

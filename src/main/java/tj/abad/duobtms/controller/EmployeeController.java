@@ -65,6 +65,12 @@ public class EmployeeController {
         return ResponseEntity.ok(employeeService.getById(userDetails.getUser().getId()));
     }
 
+    @GetMapping("{id}")
+    public ResponseEntity<EmployeeDto> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(employeeService.getById(id));
+    }
+
+
     @PutMapping("avatar")
     public ResponseEntity<ImageResponse> uploadImage(@RequestParam("file") MultipartFile file, @AuthenticationPrincipal UserDetailsAdapter userDetails) {
         return ResponseEntity.ok(userService.uploadProfileImage(file, userDetails.getUser().getId()));

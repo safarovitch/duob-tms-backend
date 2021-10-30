@@ -1,7 +1,11 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.RandomStringUtils;
+import org.springframework.core.io.Resource;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.database.model.*;
 import tj.abad.duobtms.database.repository.EmployeeAccountRepository;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
@@ -11,11 +15,14 @@ import tj.abad.duobtms.request.EmployeeAccountGetRequest;
 import tj.abad.duobtms.request.EmployeeAccountRequest;
 import tj.abad.duobtms.response.EmployeeAccountDetailProjection;
 import tj.abad.duobtms.response.EmployeeAccountProjection;
+import tj.abad.duobtms.response.ImageResponse;
 import tj.abad.duobtms.service.EmployeeAccountService;
+import tj.abad.duobtms.service.FileStorageService;
 import tj.abad.duobtms.service.MoneyTransactionService;
 import tj.abad.duobtms.service.WarehouseService;
 import tj.abad.duobtms.utils.SessionUtils;
 
+import java.io.IOException;
 import java.util.List;
 
 @Service
@@ -27,6 +34,7 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
     private final WarehouseService warehouseService;
     private final MoneyTransactionService moneyTransactionService;
     private final WarehouseRepository warehouseRepository;
+    private final FileStorageService fileStorageService;
 
     @Override
     public EmployeeAccountDetailProjection save(EmployeeAccountRequest employeeAccountRequest) {
@@ -36,7 +44,7 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
 
     @Override
     public EmployeeAccountDetailProjection update(EmployeeAccountRequest employeeAccountRequest) {
-        var employeeAccount = employeeAccountMapper.apply(employeeAccountRequest, employeeAccountRepository.getById(employeeAccountRequest.getId()));
+        var employeeAccount = employeeAccountRepository.save(employeeAccountMapper.apply(employeeAccountRequest, employeeAccountRepository.getById(employeeAccountRequest.getId())));
         return employeeAccountRepository.findEmployeeAccountById(employeeAccount.getId());
     }
 
@@ -51,15 +59,15 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
     }
 
     @Override
-    public List<EmployeeAccountDetailProjection> getAllByEmployeeId(Long employeeId, EmployeeAccountGetRequest request) {
+    public Page<EmployeeAccountDetailProjection> getAllByEmployeeId(Long employeeId, EmployeeAccountGetRequest request) {
         if (request.getFrom() != null && request.getType() != null) {
-            return employeeAccountRepository.findAllByEmployeeIdAndCreatedDateBetweenAndType(employeeId, request.getFrom(), request.getTo(), request.getType());
+            return employeeAccountRepository.findAllByEmployeeIdAndUpdatedDateBetweenAndType(employeeId, request.parsedFrom(), request.parsedTo(), request.getType(), request.page());
         } else if (request.getFrom() != null) {
-            return employeeAccountRepository.findAllByEmployeeIdAndCreatedDateBetween(employeeId, request.getFrom(), request.getTo());
+            return employeeAccountRepository.findAllByEmployeeIdAndUpdatedDateBetween(employeeId, request.parsedFrom(), request.parsedTo(), request.page());
         } else if (request.getType() != null) {
-            return employeeAccountRepository.findAllByEmployeeIdAndType(employeeId, request.getType());
+            return employeeAccountRepository.findAllByEmployeeIdAndType(employeeId, request.getType(), request.page());
         } else {
-            return employeeAccountRepository.findAllByEmployeeId(employeeId);
+            return employeeAccountRepository.findAllByEmployeeId(employeeId, request.page());
         }
     }
 
@@ -133,5 +141,32 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
         var employeeAccount = employeeAccountRepository.getById(employeeAccountId);
         employeeAccount.setAdminConfirmation(true);
         employeeAccountRepository.save(employeeAccount);
+    }
+
+    @Override
+    public ImageResponse uploadFile(MultipartFile file, Long employeeAccountId) {
+        var employeeAccount = employeeAccountRepository.getById(employeeAccountId);
+        var fileName = RandomStringUtils.random(10, true, true);
+        try {
+            fileStorageService.upload(file, fileName);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        employeeAccount.setImagePath(fileName);
+        employeeAccountRepository.save(employeeAccount);
+        return new ImageResponse(fileName);
+    }
+
+    @Override
+    public void deleteFile(Long employeeAccountId) {
+        var employeeAccount = employeeAccountRepository.getById(employeeAccountId);
+        fileStorageService.delete(employeeAccount.getImagePath());
+        employeeAccount.setImagePath(null);
+        employeeAccountRepository.save(employeeAccount);
+    }
+
+    @Override
+    public Resource loadFile(String fileName) {
+        return fileStorageService.load(fileName);
     }
 }

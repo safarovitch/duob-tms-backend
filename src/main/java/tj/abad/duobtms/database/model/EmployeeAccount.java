@@ -34,10 +34,11 @@ public class EmployeeAccount extends AbstractEntity {
     private String description;
     private boolean cashierConfirmation = Boolean.FALSE;
     private boolean adminConfirmation = Boolean.FALSE;
+    private String imagePath;
 
     @Builder(builderMethodName = "employeeAccountBuilder")
     public EmployeeAccount(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Employee employee, Employee createdBy,
-                           EmployeeAccountType type, MoneyUnit moneyUnit, BigDecimal amount, String description, boolean cashierConfirmation, boolean adminConfirmation) {
+                           EmployeeAccountType type, MoneyUnit moneyUnit, BigDecimal amount, String description, boolean cashierConfirmation, boolean adminConfirmation, String imagePath) {
         super(id, deleted, createdDate, updatedDate);
         this.employee = employee;
         this.createdBy = createdBy;
@@ -47,5 +48,6 @@ public class EmployeeAccount extends AbstractEntity {
         this.description = description;
         this.cashierConfirmation = cashierConfirmation;
         this.adminConfirmation = adminConfirmation;
+        this.imagePath = imagePath;
     }
 }

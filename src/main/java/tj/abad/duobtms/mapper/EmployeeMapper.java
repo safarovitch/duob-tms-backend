@@ -28,9 +28,12 @@ public class EmployeeMapper {
         employeeDto.username(employee.getUsername());
         employeeDto.birthdate(employee.getBirthdate());
         employeeDto.phoneNumber(employee.getPhoneNumber());
+        employeeDto.accountability(employee.isAccountability());
         employeeDto.address(employee.getAddress());
         employeeDto.avatar(employee.getAvatar());
         employeeDto.code(employee.getCode());
+        employeeDto.balanceTJS(employee.getBalanceTJS());
+        employeeDto.balanceUSD(employee.getBalanceUSD());
         employeeDto.createdDate(employee.getCreatedDate());
         employeeDto.updatedDate(employee.getUpdatedDate());
         employeeDto.roles(employee.getRoles().stream().map(role ->
@@ -53,6 +56,7 @@ public class EmployeeMapper {
         employee.username(employeeDto.getUsername());
         employee.code(employeeDto.getCode());
         employee.phoneNumber(employeeDto.getPhoneNumber());
+        employee.accountability(employeeDto.isAccountability());
         employee.createdDate(employeeDto.getCreatedDate());
         employee.updatedDate(employeeDto.getUpdatedDate());
         employee.birthdate(employeeDto.getBirthdate());

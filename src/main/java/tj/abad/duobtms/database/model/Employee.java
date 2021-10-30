@@ -39,12 +39,13 @@ public class Employee extends User {
 
     @Builder(builderMethodName = "employeeBuilder")
     public Employee(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String username,
-                    String code, String password, String avatar, Set<Role> roles, String phoneNumber, String birthdate, String address,
+                    String code, String password, String avatar, Set<Role> roles, String phoneNumber, String birthdate, String address, boolean accountability,
                     Warehouse warehouse, List<IncomeCargo> employeeIncomeCargos) {
         super(id, deleted, createdDate, updatedDate, name, username, code, password, avatar, roles);
         this.phoneNumber = phoneNumber;
         this.birthdate = birthdate;
         this.address = address;
+        this.accountability = accountability;
         this.warehouse = warehouse;
         this.employeeIncomeCargos = employeeIncomeCargos;
     }
