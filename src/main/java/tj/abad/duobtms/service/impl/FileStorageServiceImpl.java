@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -23,9 +24,8 @@ public class FileStorageServiceImpl implements FileStorageService {
 
     @Override
     public void upload(MultipartFile file, String fileName) throws IOException {
-        var localPath = "D:/Projects/Java";
-        var currentPath = new File(localPath + filePath, fileName);
-        var format = file.getContentType().substring(file.getContentType().lastIndexOf("/") + 1);
+        var currentPath = new File(filePath, fileName);
+        var format = Objects.requireNonNull(file.getContentType()).substring(file.getContentType().lastIndexOf("/") + 1);
         var image = ImageIO.read(file.getInputStream());
         ImageIO.write(image, format, currentPath);
     }
@@ -44,8 +44,7 @@ public class FileStorageServiceImpl implements FileStorageService {
     @Override
     public Resource load(String fileName) {
         try {
-            var localPath = "D:/Projects/Java/documents";
-            var file = Paths.get(localPath).resolve(fileName);
+            var file = Paths.get(filePath).resolve(fileName);
             var resource = new UrlResource(file.toUri());
             if (resource.exists() || resource.isReadable()) {
                 return resource;

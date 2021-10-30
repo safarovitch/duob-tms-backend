@@ -1,5 +1,7 @@
 package tj.abad.duobtms.database.repository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import tj.abad.duobtms.database.model.Employee;
@@ -11,10 +13,10 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface EmployeeAccountRepository extends JpaRepository<EmployeeAccount, Long>, JpaSpecificationExecutor<EmployeeAccount> {
-    List<EmployeeAccountDetailProjection> findAllByEmployeeIdAndCreatedDateBetweenAndType(Long employeeId, LocalDateTime from, LocalDateTime to, EmployeeAccountType type);
-    List<EmployeeAccountDetailProjection> findAllByEmployeeIdAndType(Long employeeId, EmployeeAccountType type);
-    List<EmployeeAccountDetailProjection> findAllByEmployeeIdAndCreatedDateBetween(Long employeeId, LocalDateTime from, LocalDateTime to);
-    List<EmployeeAccountDetailProjection> findAllByEmployeeId(Long employeeId);
+    Page<EmployeeAccountDetailProjection> findAllByEmployeeIdAndUpdatedDateBetweenAndType(Long employeeId, LocalDateTime from, LocalDateTime to, EmployeeAccountType type, Pageable pageable);
+    Page<EmployeeAccountDetailProjection> findAllByEmployeeIdAndType(Long employeeId, EmployeeAccountType type, Pageable pageable);
+    Page<EmployeeAccountDetailProjection> findAllByEmployeeIdAndUpdatedDateBetween(Long employeeId, LocalDateTime from, LocalDateTime to, Pageable pageable);
+    Page<EmployeeAccountDetailProjection> findAllByEmployeeId(Long employeeId, Pageable pageable);
 
     EmployeeAccountDetailProjection findEmployeeAccountById(Long id);
 }
