@@ -19,6 +19,7 @@
         <org.lombok.version>1.18.20</org.lombok.version>
         <jjwt.version>0.9.1</jjwt.version>
         <springdoc.version>1.5.7</springdoc.version>
+        <apache.pio.version>5.0.0</apache.pio.version>
     </properties>
     <dependencies>
         <dependency>
@@ -73,6 +74,16 @@
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>
             <version>${org.mapstruct.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi</artifactId>
+            <version>${apache.pio.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>${apache.pio.version}</version>
         </dependency>
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
