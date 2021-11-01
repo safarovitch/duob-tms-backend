@@ -40,12 +40,7 @@ public class CustomsInvoiceController {
                     .contentType(MediaType.parseMediaType("application/octet-stream"))
                     .body(new InputStreamResource(new FileInputStream(file)));
         } finally {
-            var result=file.delete();
-            if (result ) {
-                System.out.println("true");
-            }else {
-                System.out.println("false");
-            }
+            file.delete();
         }
     }
 
