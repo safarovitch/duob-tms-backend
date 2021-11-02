@@ -10,4 +10,6 @@ public interface ClientReconciliationProjection {
     Double getIncomeQuantity();
     BigDecimal getOutcome();
     Double getOutcomeQuantity();
+    Double getDiscount();
+    Double getDiscountQuantity();
 }

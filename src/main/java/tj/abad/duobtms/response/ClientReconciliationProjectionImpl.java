@@ -12,6 +12,8 @@ public class ClientReconciliationProjectionImpl {
     private Double income;
     private Double incomeQuantity;
     private Double outcomeQuantity;
+    private Double discount;
+    private Double discountQuantity;
     private Double balance = 0.0;
     private Double balanceQuantity = 0.0;
 
@@ -21,6 +23,8 @@ public class ClientReconciliationProjectionImpl {
         this.income = projection.getIncome();
         this.incomeQuantity = projection.getIncomeQuantity();
         this.outcomeQuantity = projection.getOutcomeQuantity();
+        this.discount = projection.getDiscount();
+        this.discountQuantity = projection.getDiscountQuantity();
     }
 
 

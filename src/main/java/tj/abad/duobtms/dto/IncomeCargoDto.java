@@ -32,6 +32,7 @@ public class IncomeCargoDto {
     private int qtyInGroup;
     private String typeCalculation;
     private double priceOne;
+    private double discount;
     private double totalWeight;
     private double amount;
     private double priceOneVolume;
