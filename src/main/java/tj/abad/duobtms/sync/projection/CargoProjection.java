@@ -10,7 +10,7 @@ public interface CargoProjection {
     @Value("#{target.syncId}")
     String getId();
 
-    @Value("#{target.application.syncId}")
+    @Value("#{target.application !=null ? target.application.syncId : null}")
     String getApplicationId();
 
     String getBarcode();

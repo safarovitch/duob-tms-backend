@@ -23,6 +23,9 @@ public interface EmployeeAccountDetailProjection {
 
     BigDecimal getAmount();
 
+    @Value(value = "#{target.imagePath}")
+    String getFilePath();
+
     String getDescription();
 
     boolean getCashierConfirmation();
@@ -30,5 +33,5 @@ public interface EmployeeAccountDetailProjection {
     boolean getAdminConfirmation();
 
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-    LocalDateTime getCreatedDate();
+    LocalDateTime getUpdatedDate();
 }

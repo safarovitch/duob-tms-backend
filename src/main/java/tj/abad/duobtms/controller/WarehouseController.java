@@ -2,6 +2,7 @@ package tj.abad.duobtms.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -10,20 +11,23 @@ import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
+import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.validation.Valid;
+import java.math.BigDecimal;
 import java.net.URI;
+import java.util.HashMap;
 import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/warehouses")
 public class WarehouseController {
-    private final WarehouseService warehouseService;
+    private final WarehouseService service;
 
     @PostMapping("")
     public ResponseEntity<WarehouseDto> create(@Valid @RequestBody WarehouseDto warehouseDto) throws DuplicateException {
-        var warehouse = warehouseService.create(warehouseDto);
+        var warehouse = service.create(warehouseDto);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(warehouse.getId())
@@ -33,27 +37,39 @@ public class WarehouseController {
 
     @PutMapping("/{id}")
     public ResponseEntity<WarehouseDto> update(@PathVariable Long id, @Valid @RequestBody WarehouseDto warehouseDto) throws DuplicateException {
-        return ResponseEntity.ok(warehouseService.update(id, warehouseDto));
+        return ResponseEntity.ok(service.update(id, warehouseDto));
     }
 
     @GetMapping("")
     public ResponseEntity<Page<WarehouseDto>> getAll(GetAllRequestParams requestParams) {
-        return ResponseEntity.ok(warehouseService.getAll(requestParams));
+        return ResponseEntity.ok(service.getAll(requestParams));
     }
 
     @GetMapping("all")
     public ResponseEntity<List<WarehouseDto>> getAll() {
-        return ResponseEntity.accepted().body(warehouseService.getAll());
+        return ResponseEntity.accepted().body(service.getAll());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<WarehouseDto> getById(@PathVariable Long id) {
-        return ResponseEntity.of(warehouseService.getById(id));
+        return ResponseEntity.of(service.getById(id));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity delete(@PathVariable Long id) throws ConflictToDeleteException {
-        warehouseService.deleteById(id);
+        service.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping(value = "/balances", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Object> getBalances() {
+        var currentUser = SessionUtils.currentUser();
+        var warehouse = service.findByEmployeeId(currentUser.getId());
+        var balances = new HashMap<String, BigDecimal>();
+        balances.put("moneyBalanceTJS", warehouse.getMoneyBalanceTJS());
+        balances.put("moneyBalanceRUB", warehouse.getMoneyBalanceRUB());
+        balances.put("moneyBalanceUSD", warehouse.getMoneyBalanceUSD());
+        balances.put("moneyBalanceCNY", warehouse.getMoneyBalanceCNY());
+        return ResponseEntity.ok(balances);
     }
 }
