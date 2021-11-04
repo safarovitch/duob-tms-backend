@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.core.io.Resource;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -12,7 +13,6 @@ import tj.abad.duobtms.database.repository.RoleRepository;
 import tj.abad.duobtms.database.repository.UserRepository;
 import tj.abad.duobtms.dto.RoleDto;
 import tj.abad.duobtms.dto.UserDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.UserMapper;
 import tj.abad.duobtms.request.ChangePasswordRequest;
 import tj.abad.duobtms.response.ImageResponse;
@@ -31,15 +31,15 @@ public class UserServiceImpl implements UserService {
     private final RoleRepository roleRepository;
     private final UserMapper userMapper;
     private final FileStorageService fileStorageService;
-    private BCryptPasswordEncoder bCryptPasswordEncoder;
+    private final BCryptPasswordEncoder bCryptPasswordEncoder;
 
     @Override
-    public UserDto save(UserDto userDto) throws DuplicateException {
+    public UserDto save(UserDto userDto) throws DuplicateKeyException {
         try {
             var user = userRepository.save(userMapper.userDtoToUser(userDto));
             return userMapper.userToUserDto(user);
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(userDto.getUsername(), null, null);
+            throw new DuplicateKeyException(userDto.getUsername());
         }
     }
 
@@ -75,7 +75,6 @@ public class UserServiceImpl implements UserService {
         var user = userRepository.getById(userId);
         user.setAvatar(null);
         userRepository.save(user);
-
     }
 
     @Override
@@ -90,9 +89,7 @@ public class UserServiceImpl implements UserService {
             user.setPassword(bCryptPasswordEncoder.encode(changePasswordRequest.getNewPassword()));
             userRepository.save(user);
         } else {
-            throw new BadCredentialsException("Password incorrect");
+            throw new BadCredentialsException("Неправильный пароль");
         }
     }
-
-
 }

@@ -1,11 +1,13 @@
 package tj.abad.duobtms.controller;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -23,6 +25,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequiredArgsConstructor
+@Slf4j
 public class JwtAuthenticationController {
 
     private final AuthenticationManager authenticationManager;
@@ -40,14 +43,20 @@ public class JwtAuthenticationController {
             }
         }
 
-        var authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword()));
-        var user = (UserDetailsAdapter) authentication.getPrincipal();
-        var employee = (user.getUser() instanceof Employee) ? ((Employee) user.getUser()) : null;
-        var warehouseId = (employee != null && employee.getWarehouse() != null) ? employee.getWarehouse().getId() : null;
-        var jwt = jwtTokenUtil.generateToken(user);
-        return ResponseEntity.ok(new AuthenticationResponse(jwt, user.getUser().getId(), user.getUser().getName(), user.getUser().getAvatar(),
-                user.getAuthorities().stream().map(e -> e.getAuthority()).collect(Collectors.toList()), warehouseId));
+        try {
+            var authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword()));
+            var user = (UserDetailsAdapter) authentication.getPrincipal();
+            var employee = (user.getUser() instanceof Employee) ? ((Employee) user.getUser()) : null;
+            var warehouseId = (employee != null && employee.getWarehouse() != null) ? employee.getWarehouse().getId() : null;
+            var jwt = jwtTokenUtil.generateToken(user);
+            return ResponseEntity.ok(new AuthenticationResponse(jwt, user.getUser().getId(), user.getUser().getName(), user.getUser().getAvatar(),
+                    user.getAuthorities().stream().map(e -> e.getAuthority()).collect(Collectors.toList()), warehouseId));
+        } catch (AuthenticationException exception) {
+            log.error("Login user is failed");
+            throw new BadCredentialsException("Введен неверный логин или пароль");
+        }
+
     }
 
     private List<SimpleGrantedAuthority> roles() {

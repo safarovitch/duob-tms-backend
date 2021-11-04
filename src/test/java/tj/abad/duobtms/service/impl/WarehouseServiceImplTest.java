@@ -6,6 +6,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mapstruct.factory.Mappers;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -14,7 +15,6 @@ import org.springframework.data.jpa.domain.Specification;
 import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.dto.WarehouseDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.WarehouseMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
@@ -42,7 +42,7 @@ class WarehouseServiceImplTest {
     }
 
     @Test
-    void test_create_should_return_newWarehouse() throws DuplicateException {
+    void test_create_should_return_newWarehouse() throws DuplicateKeyException {
         var warehouse = Warehouse.warehouseBuilder()
                 .id(1L)
                 .name("Skladi Dushanbe")

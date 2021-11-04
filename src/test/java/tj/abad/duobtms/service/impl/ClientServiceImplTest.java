@@ -6,6 +6,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mapstruct.factory.Mappers;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -18,7 +19,6 @@ import tj.abad.duobtms.database.repository.IncomeCargoRepository;
 import tj.abad.duobtms.database.repository.RoleRepository;
 import tj.abad.duobtms.database.repository.UserRepository;
 import tj.abad.duobtms.dto.ClientDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.ClientMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ClientService;
@@ -58,7 +58,7 @@ class ClientServiceImplTest {
     }
 
     @Test
-    void save() throws DuplicateException {
+    void save() throws DuplicateKeyException {
 
         var expected = Client.clientBuilder()
                 .name("TestClient")

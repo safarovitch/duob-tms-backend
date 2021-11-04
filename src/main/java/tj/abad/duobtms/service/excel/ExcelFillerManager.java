@@ -10,8 +10,8 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Road;
 import tj.abad.duobtms.database.repository.RoadRepository;
-import tj.abad.duobtms.exception.EntityNotFoundException;
 
+import javax.persistence.EntityNotFoundException;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -19,6 +19,7 @@ import java.util.UUID;
 
 @Service
 public class ExcelFillerManager {
+    public static final String EXCEL_PATH = "/tmpfiles/duobtms";
     private final RoadRepository roadRepository;
 
     public ExcelFillerManager(RoadRepository roadRepository) {
@@ -28,7 +29,7 @@ public class ExcelFillerManager {
     public String createExcelFile(Long roadId) throws IOException {
         Workbook workbook = new XSSFWorkbook();
         var road = roadRepository.findById(roadId)
-                .orElseThrow(() -> new EntityNotFoundException("Road witn this id= " + roadId + " does not exist"));
+                .orElseThrow(() -> new EntityNotFoundException("Рейс " + roadId + " не найден"));
         var fillerModel = getFillerModel(road, workbook);
         var sheet = workbook.createSheet("INVOICE ROAD № " + UUID.randomUUID() + roadId);
 
@@ -51,7 +52,7 @@ public class ExcelFillerManager {
         }
         var fileName = generateFileName();
 
-        try (var fos = new FileOutputStream(new File("/tmpfiles/duobtms", fileName))) {
+        try (var fos = new FileOutputStream(new File(EXCEL_PATH, fileName))) {
             workbook.write(fos);
             workbook.close();
         }
@@ -59,7 +60,7 @@ public class ExcelFillerManager {
     }
 
     public File downloadReport(String fileName) {
-        return new File("/tmpfiles/duobtms", fileName);
+        return new File(EXCEL_PATH, fileName);
     }
 
     private FillerModel getFillerModel(Road road, Workbook workbook) {

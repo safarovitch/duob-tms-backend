@@ -9,46 +9,43 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.RoadIncomeCargosProjection;
 import tj.abad.duobtms.response.RoadProjection;
 import tj.abad.duobtms.service.RoadService;
-import tj.abad.duobtms.sync.projection.IncomeCargoProjection;
 
 import javax.validation.Valid;
-import java.sql.ResultSet;
-import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("roads")
 public class RoadController {
-    private final RoadService roadService;
+    private final RoadService service;
 
     @PostMapping("")
-    public ResponseEntity<RoadDto> create(@RequestBody RoadDto roadDto) {
-        return ResponseEntity.ok(roadService.save(roadDto));
+    public ResponseEntity<RoadDto> create(@Valid @RequestBody RoadDto roadDto) {
+        return ResponseEntity.ok(service.save(roadDto));
     }
 
     @PutMapping("{part}")
-    public ResponseEntity<RoadDto> update(@RequestBody RoadDto roadDto, @PathVariable int part) {
-        return ResponseEntity.ok(roadService.update(roadDto, part));
+    public ResponseEntity<RoadDto> update(@Valid @RequestBody RoadDto roadDto, @PathVariable int part) {
+        return ResponseEntity.ok(service.update(roadDto, part));
     }
 
     @DeleteMapping("{roadId}")
     public ResponseEntity delete(@PathVariable Long roadId) {
-        roadService.delete(roadId);
+        service.delete(roadId);
         return ResponseEntity.ok().build();
     }
 
     @GetMapping("")
-    public ResponseEntity<Page<RoadProjection>> getAll(@Valid GetAllRequestParams requestParams) {
-        return ResponseEntity.ok(roadService.getAll(requestParams));
+    public ResponseEntity<Page<RoadProjection>> getAll(GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getAll(requestParams));
     }
 
     @GetMapping("{id}")
     public ResponseEntity<RoadProjection> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(roadService.getById(id));
+        return ResponseEntity.ok(service.getById(id));
     }
 
     @GetMapping("{id}/income-cargos")
     public ResponseEntity<Page<RoadIncomeCargosProjection>> getAllIncomeCargoById(@PathVariable Long id, GetAllRequestParams requestParams) {
-        return ResponseEntity.ok(roadService.getAllIncomeCargosById(id,requestParams));
+        return ResponseEntity.ok(service.getAllIncomeCargosById(id,requestParams));
     }
 }

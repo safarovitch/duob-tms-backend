@@ -6,6 +6,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mapstruct.factory.Mappers;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -14,7 +15,6 @@ import org.springframework.data.jpa.domain.Specification;
 import tj.abad.duobtms.database.model.Provider;
 import tj.abad.duobtms.database.repository.ProviderRepository;
 import tj.abad.duobtms.dto.ProviderDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.ProviderMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ProviderService;
@@ -42,7 +42,7 @@ class ProviderServiceImplTest {
     }
 
     @Test
-    void create() throws DuplicateException {
+    void create() throws DuplicateKeyException {
         ProviderDto providerDto = ProviderDto.providerDtoBuilder()
                 .name("Test")
                 .code("t0001")
@@ -63,7 +63,7 @@ class ProviderServiceImplTest {
     }
 
     @Test
-    void update() throws DuplicateException {
+    void update() throws DuplicateKeyException {
         ProviderDto providerDto = ProviderDto.providerDtoBuilder()
                 .name("Test2")
                 .code("t0001")

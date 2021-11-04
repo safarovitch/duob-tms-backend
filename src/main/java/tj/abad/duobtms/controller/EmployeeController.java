@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.database.projection.EmployeeOptionProjection;
 import tj.abad.duobtms.dto.EmployeeDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.ChangePasswordRequest;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.ImageResponse;
@@ -29,12 +28,12 @@ public class EmployeeController {
     private final UserService userService;
 
     @PostMapping("")
-    public ResponseEntity<EmployeeDto> create(@Valid @RequestBody EmployeeDto employeeDto) throws DuplicateException {
+    public ResponseEntity<EmployeeDto> create(@Valid @RequestBody EmployeeDto employeeDto) {
         return ResponseEntity.accepted().body(employeeService.save(employeeDto));
     }
 
     @PutMapping("")
-    public ResponseEntity<EmployeeDto> update(@Valid @RequestBody EmployeeDto employeeDto) throws DuplicateException {
+    public ResponseEntity<EmployeeDto> update(@Valid @RequestBody EmployeeDto employeeDto) {
         return ResponseEntity.accepted().body(employeeService.update(employeeDto));
     }
 

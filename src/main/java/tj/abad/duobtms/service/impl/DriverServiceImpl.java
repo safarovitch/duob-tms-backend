@@ -2,12 +2,12 @@ package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Driver;
 import tj.abad.duobtms.database.projection.DriverOptionProjection;
 import tj.abad.duobtms.database.repository.DriverRepository;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.TruckMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.DriverService;
@@ -23,22 +23,21 @@ public class DriverServiceImpl implements DriverService {
     private final TruckMapper truckMapper;
 
     @Override
-    public Driver create(Driver driver) throws DuplicateException {
-
+    public Driver create(Driver driver) throws DuplicateKeyException {
         try {
             return repository.save(driver);
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(null, driver.getName(), null);
+            throw new DuplicateKeyException(driver.getName());
         }
     }
 
     @Override
-    public Optional<Driver> update(Long id, Driver newDriver) throws DuplicateException {
+    public Optional<Driver> update(Long id, Driver newDriver) throws DuplicateKeyException {
         try {
             return repository.findById(id).map(driver -> repository.save(
                     truckMapper.applyTrailer(newDriver, driver)));
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(null, null, newDriver.getName());
+            throw new DuplicateKeyException(newDriver.getName());
         }
     }
 

@@ -44,7 +44,7 @@ public class FuelTransactionServiceImpl implements FuelTransactionService {
     public void outcome(RequestOutcomeFuel outcomeFuel, User employee) {
         var warehouse = warehouseRepository.getById(1L);
         if (warehouse.getFuelBalance().compareTo(outcomeFuel.getVolume()) < 1) {
-            throw new BalanceNotEnoughException();
+            throw new BalanceNotEnoughException(outcomeFuel.getVolume()+" больше чем в складе");
         }
         warehouse.setFuelBalance(warehouse.getFuelBalance().subtract(outcomeFuel.getVolume()));
         var truck = truckRepository.getById(outcomeFuel.getToTruckId());

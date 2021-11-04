@@ -11,18 +11,17 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TruckTypeService;
 
 import java.net.URI;
-import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("truck-types")
 public class TruckTypeController {
 
-    private final TruckTypeService truckTypeService;
+    private final TruckTypeService service;
 
     @PostMapping("")
     public ResponseEntity create(@RequestBody TruckType truckType) {
-        var type = truckTypeService.create(truckType);
+        var type = service.create(truckType);
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -34,27 +33,27 @@ public class TruckTypeController {
 
     @PutMapping("/{id}")
     public ResponseEntity update(@PathVariable Long id, @RequestBody TruckType truckType) {
-        return ResponseEntity.of(truckTypeService.update(id, truckType));
+        return ResponseEntity.of(service.update(id, truckType));
     }
 
     @DeleteMapping("{id}")
     public ResponseEntity delete(@PathVariable Long id) throws ConflictToDeleteException {
-        truckTypeService.delete(id);
+        service.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity getById(@PathVariable Long id) {
-        return ResponseEntity.of(truckTypeService.getById(id));
+        return ResponseEntity.of(service.getById(id));
     }
 
     @GetMapping("")
     public ResponseEntity<Page<TruckType>> getAll(GetAllRequestParams requestParams) {
-        return ResponseEntity.ok(truckTypeService.getAll(requestParams));
+        return ResponseEntity.ok(service.getAll(requestParams));
     }
 
     @GetMapping("/all")
     public ResponseEntity getAll() {
-        return ResponseEntity.ok(truckTypeService.getAll());
+        return ResponseEntity.ok(service.getAll());
     }
 }

@@ -16,6 +16,8 @@ import tj.abad.duobtms.database.repository.application.ApplicationArticleReposit
 import tj.abad.duobtms.database.repository.application.ApplicationCargoIssueRepository;
 import tj.abad.duobtms.database.repository.application.ApplicationClientBalanceRepository;
 import tj.abad.duobtms.database.repository.application.ApplicationMoneyTransferRepository;
+import tj.abad.duobtms.exception.BalanceNotEnoughException;
+import tj.abad.duobtms.exception.RepeatAttemptException;
 import tj.abad.duobtms.mapper.ApplicationMapper;
 import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
 import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
@@ -56,12 +58,12 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     @Override
     public ApplicationClientBalanceResponse transactionClientBalance(Long applicationId) {
         var application = aCBRepository.findById(applicationId)
-                .orElseThrow(() -> new EntityNotFoundException("Application with id=" + applicationId + " does not exist"));
+                .orElseThrow(() -> new EntityNotFoundException("Заявка " + applicationId + " не найден"));
         checkRepeatAttempt(application.getStatus(), applicationId);
         var currentUser = SessionUtils.currentEmployee();
         var warehouse = warehouseService.findByEmployeeId(currentUser.getId());
         var client = clientRepository.findById(application.getClient().getId())
-                .orElseThrow(() -> new EntityNotFoundException("Client with id=" + applicationId + " does not exist"));
+                .orElseThrow(() -> new EntityNotFoundException("Клиент " + application.getClient().getId() + " не найден"));
         var cbTransaction = initTransaction(application)
                 .warehouse(warehouse)
                 .createdBy(currentUser)
@@ -89,7 +91,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
                 convertedAmount = application.getActualAmount();
             }
             if (application.getConvertAmount().compareTo(BigDecimal.valueOf(client.getBalance())) > 0) {
-                throw new IllegalArgumentException("Your balance not enough for returning");
+                throw new BalanceNotEnoughException("Ваш баланс не достаточно");
             }
             client.setBalance(BigDecimal.valueOf(client.getBalance()).subtract(convertedAmount).doubleValue());
         }
@@ -102,7 +104,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     @Override
     public ApplicationResponse transactionByArticle(Long applicationId) {
         var application = aARepository.findById(applicationId)
-                .orElseThrow(() -> new EntityNotFoundException("Application with id=" + applicationId + " does not exist"));
+                .orElseThrow(() -> new EntityNotFoundException("Заявка " + applicationId + " не найден"));
 
         checkRepeatAttempt(application.getStatus(), applicationId);
         var currentUser = SessionUtils.currentEmployee();
@@ -131,7 +133,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     @Override
     public ApplicationMoneyTransferResponse transactionMoneyTransferOnRoad(Long applicationId) {
         var application = aMTRepository.findById(applicationId)
-                .orElseThrow(() -> new EntityNotFoundException("Application with id=" + applicationId + " does not exist"));
+                .orElseThrow(() -> new EntityNotFoundException("Заявка " + applicationId + " не найден"));
         checkRepeatAttempt(application, applicationId);
         var currentUser = SessionUtils.currentEmployee();
         var employeeWarehouse = warehouseService.findByEmployeeId(currentUser.getId());
@@ -160,7 +162,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     @Override
     public ApplicationMoneyTransferResponse transactionMoneyTransferDelivered(Long applicationId) {
         var application = aMTRepository.findById(applicationId)
-                .orElseThrow(() -> new EntityNotFoundException("Application with id=" + applicationId + " does not exist"));
+                .orElseThrow(() -> new EntityNotFoundException("Заявка " + applicationId + " не найден"));
         checkRepeatAttempt(application.getStatus(), applicationId);
 
         var toWarehouse = application.getToWarehouse();
@@ -191,7 +193,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     @Override
     public ApplicationCargoIssueResponse transactionCargoIssue(Long applicationId) {
         var application = aCIRepository.findById(applicationId)
-                .orElseThrow(() -> new EntityNotFoundException("Application with id=" + applicationId + " does not exist"));
+                .orElseThrow(() -> new EntityNotFoundException("Заявка " + applicationId + " не найден"));
 
         checkRepeatAttempt(application.getStatus(), applicationId);
         var currentUser = SessionUtils.currentEmployee();
@@ -205,7 +207,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
         application.setStatus(ApplicationStatus.PAID);
 
         if (application.getActualAmount().compareTo(BigDecimal.valueOf(client.getBalance())) > 0) {
-            throw new IllegalArgumentException("Your balance not enough");
+            throw new IllegalArgumentException("Ваш баланс не достаточно");
         }
 
         client.setBalance(BigDecimal.valueOf(client.getBalance()).subtract(application.getActualAmount()).doubleValue());
@@ -218,7 +220,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     @Override
     public boolean checkUserBelongWarehouse(Long applicationId) {
         var application = aMTRepository.findById(applicationId)
-                .orElseThrow(() -> new EntityNotFoundException("Entity with this " + applicationId + " not found!"));
+                .orElseThrow(() -> new EntityNotFoundException("Заявка " + applicationId + " не найден"));
         var toWarehouse = application.getToWarehouse();
         var currentUser = SessionUtils.currentEmployee();
         return employeeRepository.existsByWarehouseIdAndId(toWarehouse.getId(), currentUser.getId());
@@ -226,13 +228,13 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
 
     private void checkRepeatAttempt(ApplicationStatus status, Long applicationId) {
         if (status.equals(ApplicationStatus.PAID)) {
-            throw new IllegalArgumentException("Application with id= " + applicationId + " already accepted");
+            throw new RepeatAttemptException("Заявка " + applicationId + " уже обработано");
         }
     }
 
     private void checkRepeatAttempt(ApplicationMoneyTransfer application, Long applicationId) {
         if (application.getAmountOnRoad() != null && application.getOnRoadMoneyUnit() != null) {
-            throw new IllegalArgumentException("Application with id=" + applicationId + " already accepted");
+            throw new RepeatAttemptException("Заявка " + applicationId + " уже обработано");
         }
     }
 

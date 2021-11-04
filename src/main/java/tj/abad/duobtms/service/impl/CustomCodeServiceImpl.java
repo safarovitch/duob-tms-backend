@@ -2,13 +2,13 @@ package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.repository.CustomCodeRepository;
 import tj.abad.duobtms.database.repository.ProductRepository;
 import tj.abad.duobtms.database.specification.CustomCodeSpecification;
 import tj.abad.duobtms.dto.CustomCodeDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.CustomCodeMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.CustomCodeService;
@@ -24,7 +24,7 @@ public class CustomCodeServiceImpl implements CustomCodeService {
     private final ProductRepository productRepository;
 
     @Override
-    public CustomCodeDto save(CustomCodeDto dto) throws DuplicateException {
+    public CustomCodeDto save(CustomCodeDto dto) throws DuplicateKeyException {
         var customCode = customCodeMapper.customCodeDtoToCustomCode(dto);
         var totalPrice = BigDecimal.valueOf(((dto.getBaseRate() + dto.getVat()) * dto.getPrice()) / 100).setScale(2, RoundingMode.CEILING).doubleValue();
         customCode.setTotalPrice(totalPrice);
@@ -32,12 +32,12 @@ public class CustomCodeServiceImpl implements CustomCodeService {
         try {
             return customCodeMapper.customCodeToCustomCodeDto(customCodeRepository.save(customCode));
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(null, dto.getCode(), null);
+            throw new DuplicateKeyException(dto.getCode());
         }
     }
 
     @Override
-    public CustomCodeDto update(CustomCodeDto dto) throws DuplicateException {
+    public CustomCodeDto update(CustomCodeDto dto) throws DuplicateKeyException {
         var customCode = customCodeMapper.customCodeDtoToCustomCode(dto);
         var totalPrice = BigDecimal.valueOf(((dto.getBaseRate() + dto.getVat()) * dto.getPrice()) / 100).setScale(2, RoundingMode.CEILING).doubleValue();
         customCode.setTotalPrice(totalPrice);
@@ -45,7 +45,7 @@ public class CustomCodeServiceImpl implements CustomCodeService {
         try {
             return customCodeMapper.customCodeToCustomCodeDto(customCodeRepository.save(customCode));
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(null, dto.getCode(), null);
+            throw new DuplicateKeyException(dto.getCode());
         }
     }
 

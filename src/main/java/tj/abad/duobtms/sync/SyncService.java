@@ -3,17 +3,16 @@ package tj.abad.duobtms.sync;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
 import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.dto.CargoDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
-import tj.abad.duobtms.exception.EntityNotFoundException;
 import tj.abad.duobtms.mapper.IncomeCargoMapper;
 import tj.abad.duobtms.request.application.ApplicationCargoIssueRequest;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
 import tj.abad.duobtms.service.ApplicationService;
 import tj.abad.duobtms.sync.projection.*;
 
+import javax.persistence.EntityNotFoundException;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -109,7 +108,7 @@ public class SyncService {
     @Transactional
     public void updateCargo(CargoDto cargoDto) {
         var oldCargo = cargoRepository.findBySyncId(cargoDto.getId())
-                .orElseThrow(() -> new EntityNotFoundException("Entity with this " + cargoDto.getId() + "not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Груз " + cargoDto.getId() + "не найден"));
         var updated = cargoRepository.save(incomeCargoMapper.applyCargo(cargoDto, oldCargo));
         var incomeCargo = updated.getIncomeCargo();
         incomeCargo.setSyncDate(updated.getSyncDate());

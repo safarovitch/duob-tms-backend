@@ -1,4 +1,10 @@
 package tj.abad.duobtms.exception;
 
-public class BalanceNotEnoughException extends RuntimeException {
+import lombok.NoArgsConstructor;
+
+@NoArgsConstructor
+public class BalanceNotEnoughException extends DuobTmsException {
+       public BalanceNotEnoughException(String message) {
+        super(message);
+    }
 }

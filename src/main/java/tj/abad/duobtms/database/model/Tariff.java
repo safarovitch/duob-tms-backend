@@ -1,15 +1,15 @@
 package tj.abad.duobtms.database.model;
 
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
+import java.util.Objects;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "tariffs")
@@ -70,5 +70,19 @@ public class Tariff extends AbstractEntity {
         this.maxRoadMass = maxRoadMass;
         this.warehouse = warehouse;
         this.cargoType = cargoType;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        Tariff tariff = (Tariff) o;
+        return Objects.equals(name, tariff.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), name);
     }
 }

@@ -8,10 +8,10 @@ import tj.abad.duobtms.dto.ArticleDto;
 @Mapper(componentModel = "spring")
 public interface ArticleMapper {
 
-    ArticleDto articleToArticleDto(Article article);
+    ArticleDto toDto(Article article);
 
-    Article articleDtoToArticle(ArticleDto articleDto);
+    Article toEntity(ArticleDto articleDto);
 
-    Article applyArticle(ArticleDto articleDto, @MappingTarget Article article);
+    Article apply(ArticleDto articleDto, @MappingTarget Article article);
 
 }

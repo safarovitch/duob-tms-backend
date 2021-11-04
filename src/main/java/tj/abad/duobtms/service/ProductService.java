@@ -1,17 +1,17 @@
 package tj.abad.duobtms.service;
 
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import tj.abad.duobtms.dto.ProductDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
 import java.util.List;
 
 public interface ProductService {
-    ProductDto save(ProductDto dto) throws DuplicateException;
+    ProductDto save(ProductDto dto) throws DuplicateKeyException;
 
-    ProductDto update(ProductDto dto) throws DuplicateException;
+    ProductDto update(ProductDto dto) throws DuplicateKeyException;
 
     void delete(Long productId) throws ConflictToDeleteException;
 

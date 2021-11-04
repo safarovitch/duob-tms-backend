@@ -1,6 +1,5 @@
 package tj.abad.duobtms.database.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,11 +14,11 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "articles")
+@Table(name = "articles", uniqueConstraints = @UniqueConstraint(name = "uk_article_name_type", columnNames = {"name","article_type"}))
 @SQLDelete(sql = "UPDATE articles SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Article extends AbstractEntity {
-
+    @Column(name = "article_type")
     @Enumerated(EnumType.STRING)
     private ArticleType articleType;
     private String name;
