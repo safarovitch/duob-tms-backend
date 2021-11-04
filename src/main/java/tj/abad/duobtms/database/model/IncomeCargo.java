@@ -34,6 +34,7 @@ public class IncomeCargo {
     private int qtyInGroup;
     private String typeCalculation;
     private double priceOne;
+    private double discount;
     private double totalWeight;
     private double amount;
     private double priceOneVolume;
@@ -75,7 +76,7 @@ public class IncomeCargo {
     @Builder(builderMethodName = "incomeCargoBuilder")
     public IncomeCargo(Long id, String syncId, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Long syncDate,
                        double wightCargo, double lengthCargo, double widthCargo, double heightCargo, boolean groupCargo,
-                       int qtyInGroup, String typeCalculation, double priceOne, double totalWeight, double amount,
+                       int qtyInGroup, String typeCalculation, double priceOne, double discount, double totalWeight, double amount,
                        double priceOneVolume, double totalVolume, Employee createdBy, Product product, CustomCode customCode,
                        Warehouse warehouse, Client client, Provider provider, CargoType cargoType,
                        Tariff tariff, List<Cargo> cargos) {
@@ -93,6 +94,7 @@ public class IncomeCargo {
         this.qtyInGroup = qtyInGroup;
         this.typeCalculation = typeCalculation;
         this.priceOne = priceOne;
+        this.discount = discount;
         this.totalWeight = totalWeight;
         this.amount = amount;
         this.priceOneVolume = priceOneVolume;

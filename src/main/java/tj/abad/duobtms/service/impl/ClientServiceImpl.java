@@ -3,6 +3,7 @@ package tj.abad.duobtms.service.impl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.CargoStatus;
@@ -16,11 +17,15 @@ import tj.abad.duobtms.dto.ClientDto;
 import tj.abad.duobtms.mapper.ClientMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.ClientCargosProjection;
+import tj.abad.duobtms.response.ClientReconciliationProjectionImpl;
 import tj.abad.duobtms.service.ClientService;
 import tj.abad.duobtms.utils.SessionUtils;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.text.DecimalFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.List;
 import java.util.Set;
 
@@ -111,6 +116,29 @@ public class ClientServiceImpl implements ClientService {
         } else {
             return incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, CargoStatus.ISSUED, requestParams.page());
         }
+    }
+
+    @Override
+    public Page<ClientReconciliationProjectionImpl> getClientReconciliation(Long clientId, GetAllRequestParams requestParams) throws ParseException {
+        DecimalFormat df = new DecimalFormat("###.##");
+        var projection =
+                clientRepository.getClientReconciliation(clientId,
+                        new SimpleDateFormat("yyyy-MM-dd").parse(requestParams.getStartDate()),
+                        new SimpleDateFormat("yyyy-MM-dd").parse(requestParams.getEndDate()),
+                        PageRequest.of(requestParams.getPage() - 1, requestParams.getSize()));
+
+        var projectionImpl = projection.map(ClientReconciliationProjectionImpl::new);
+        var last = 0.0;
+        var lastQuantity = 0.0;
+        for (ClientReconciliationProjectionImpl item : projectionImpl) {
+            item.setIncome(Long.valueOf((Math.round(item.getIncome() * 100))).doubleValue() / 100);
+            item.setOutcome(item.getOutcome().setScale(2, RoundingMode.HALF_EVEN));
+            item.setBalance(Long.valueOf(Math.round((last + item.getIncome() - item.getOutcome().doubleValue()) * 100)).doubleValue() / 100);
+            item.setBalanceQuantity(lastQuantity + item.getIncomeQuantity() - item.getOutcomeQuantity());
+            last += item.getIncome() - item.getOutcome().doubleValue();
+            lastQuantity += item.getIncomeQuantity() - item.getOutcomeQuantity();
+        }
+        return projectionImpl;
     }
 
     @Override

@@ -35,6 +35,8 @@ public interface IncomeCargoProjection {
 
     double getTotalWeight();
 
+    double getDiscount();
+
     double getAmount();
 
     double getPriceOneVolume();

@@ -1,15 +1,19 @@
 package tj.abad.duobtms.database.repository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import tj.abad.duobtms.database.model.CargoStatus;
 import tj.abad.duobtms.database.model.Client;
+import tj.abad.duobtms.database.projection.ClientReconciliationProjection;
 import tj.abad.duobtms.sync.projection.ClientProjection;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -26,4 +30,53 @@ public interface ClientRepository extends JpaRepository<Client, Long>, JpaSpecif
 
     @Query("select c.balance from Client c where c.id = :id")
     BigDecimal getBalanceById(@Param("id") Long id);
+
+    @Query(value = "SELECT a.date,\n" +
+            "       sum(a.income)           income,\n" +
+            "       sum(a.incomeQuantity)  incomeQuantity,\n" +
+            "       sum(a.outcome)          outcome,\n" +
+            "       sum(a.outcomeQuantity) outcomeQuantity,\n" +
+            "       sum(a.discount) as discount,\n" +
+            "       sum(a.discountQuantity) as discountQuantity\n" +
+            "FROM (\n" +
+            "         SELECT distinct date(created_date) date,\n" +
+            "                         sum(amount) as     income,\n" +
+            "                         sum(qty_in_group)  incomeQuantity,\n" +
+            "                         0           as     outcome,\n" +
+            "                         0           as     outcomeQuantity,\n" +
+            "                0 as discount,\n" +
+            "                0 as discountQuantity\n" +
+            "         FROM income_cargos\n" +
+            "         WHERE client_id = :clientId and date(created_date) between :from and :to\n" +
+            "         group by date(created_date)\n" +
+            "         UNION\n" +
+            "         SELECT distinct date(a.created_date)    date,\n" +
+            "                         0                    as income,\n" +
+            "                         0                       incomeQuantity,\n" +
+            "                         sum(a.actual_amount) as outcome,\n" +
+            "                         count(c3)            as outcomeQuantity,\n" +
+            "                0 as discount,\n" +
+            "                0 as discountQuantity\n" +
+            "         FROM application_cargo_issues aci\n" +
+            "                  JOIN applications a on aci.id = a.id\n" +
+            "                  JOIN cargos c3 on aci.id = c3.application_id\n" +
+            "         WHERE aci.client_id = :clientId and date(created_date) between :from and :to\n" +
+            "           and a.status = 'ISSUED'\n" +
+            "         group by date(a.created_date)\n" +
+            "UNION\n" +
+            "         SELECT date(created_date),\n" +
+            "                0 as income,\n" +
+            "                0 as incomeQuantity,\n" +
+            "                0 as outcome,\n" +
+            "                0 as outcomeQuantity,\n" +
+            "                sum(discount) as discount,\n" +
+            "                count(c2) as discountQuantity\n" +
+            "         from income_cargos ic\n" +
+            "                  JOIN cargos c2 on ic.id = c2.income_cargo_id\n" +
+            "         WHERE client_id = 8\n" +
+            "           AND ic.discount != 0 AND date(created_date) between :from and :to\n" +
+            "         group by date(created_date)" +
+            "     ) a\n" +
+            "group by a.date", nativeQuery = true)
+    Page<ClientReconciliationProjection> getClientReconciliation(Long clientId, Date from, Date to, Pageable pageable);
 }
