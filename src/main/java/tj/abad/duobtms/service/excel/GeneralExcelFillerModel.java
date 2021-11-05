@@ -100,9 +100,9 @@ public class GeneralExcelFillerModel implements FillerModel {
         else if (rowIndex == 17 && columnIndex == 1)
             return new CellAdapter("Общий вес  брутто /  Total Gross Weight:               ", reportExcelStyle.csLBBorderLSmall);
         else if (rowIndex == 17 && columnIndex == 6)
-            return new CellAdapter(" ", reportExcelStyle.csLBSmall);
+            return new CellAdapter(totalGross(), reportExcelStyle.csLBSmall);
         else if (rowIndex == 18 && columnIndex == 1)
-            return new CellAdapter("Общий вес Общий вес   нетто  /  Total  Net   Weight   :                                                                  ___________ ", reportExcelStyle.csLBBorderLSmall);
+            return new CellAdapter("Общий вес  нетто  /  Total  Net Weight   :                                                                  ___________ ", reportExcelStyle.csLBBorderLSmall);
         else if (rowIndex == 18 && columnIndex == 6)
             return new CellAdapter(totalWeight(), reportExcelStyle.csLBSmall);
         else if (rowIndex == 19 && columnIndex == 1)
@@ -266,13 +266,22 @@ public class GeneralExcelFillerModel implements FillerModel {
                 .setScale(2, RoundingMode.HALF_EVEN).doubleValue();
     }
 
+    private double totalGross() {
+        return BigDecimal.valueOf(totalWeight()).add(BigDecimal.valueOf(truckWeight()))
+                .setScale(2, RoundingMode.HALF_EVEN).doubleValue();
+    }
+
     private double totalPrice() {
         return BigDecimal.valueOf(tableRows.stream().mapToDouble(CargoTableRow::getTotalPrice).sum())
                 .setScale(2, RoundingMode.HALF_EVEN).doubleValue();
     }
 
     private String truckNumber() {
-        return road.getTruck().getNumber();
+        return road.getTruck() != null ? road.getTruck().getNumber() : "";
+    }
+
+    private Double truckWeight() {
+        return road.getTruck() != null ? road.getTruck().getWeight() : 0.0;
     }
 
     private double toBigDecimal(double value) {
