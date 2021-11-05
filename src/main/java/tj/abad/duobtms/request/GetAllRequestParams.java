@@ -12,7 +12,6 @@ import java.util.Map;
 
 @Data
 public class GetAllRequestParams {
-    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     private int size = 10;
     private int page = 1;
     private String type;
@@ -50,11 +49,13 @@ public class GetAllRequestParams {
     }
 
     public LocalDateTime parsedFrom() {
+        var formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         startDate += " 00:00";
         return LocalDateTime.parse(startDate, formatter);
     }
 
     public LocalDateTime parsedTo() {
+        var formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         endDate += " 23:59";
         return LocalDateTime.parse(endDate, formatter);
     }
