@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.database.projection.TruckProjection;
 import tj.abad.duobtms.dto.TruckDto;
-import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.TruckForRoadResponse;
 import tj.abad.duobtms.response.TruckResponse;
@@ -21,11 +20,11 @@ import java.util.List;
 @RequestMapping("/trucks")
 public class TruckController {
 
-    private final TruckService truckService;
+    private final TruckService service;
 
     @PostMapping("")
-    public ResponseEntity create(@RequestBody TruckDto truckDto) throws Exception {
-        var truck = truckService.create(truckDto);
+    public ResponseEntity create(@RequestBody TruckDto truckDto) {
+        var truck = service.create(truckDto);
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -36,38 +35,38 @@ public class TruckController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity update(@PathVariable Long id, @RequestBody TruckDto truckDto) throws Exception {
-        var truck = truckService.update(id, truckDto);
+    public ResponseEntity update(@PathVariable Long id, @RequestBody TruckDto truckDto) {
+        var truck = service.update(id, truckDto);
         return ResponseEntity.ok(truck);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity getById(@PathVariable Long id) {
-        var truck = truckService.getById(id);
+    public ResponseEntity<TruckDto> getById(@PathVariable Long id) {
+        var truck = service.getById(id);
         return ResponseEntity.of(truck);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity delete(@PathVariable Long id) throws ConflictToDeleteException {
-        truckService.delete(id);
+    public ResponseEntity delete(@PathVariable Long id) {
+        service.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("")
     public ResponseEntity<Page<TruckResponse>> getAll(GetAllRequestParams requestParams) {
-        var trucks = truckService.getAll(requestParams);
+        var trucks = service.getAll(requestParams);
         return ResponseEntity.ok(trucks);
     }
 
     @GetMapping("/all")
     public ResponseEntity<List<TruckProjection>> getAll() {
-        var trucks = truckService.getAll();
+        var trucks = service.getAll();
         return ResponseEntity.ok(trucks);
     }
 
     @GetMapping("/active")
     public ResponseEntity<List<TruckForRoadResponse>> getAllActiveTrucks() {
-        var trucks = truckService.getAllActiveTrucks();
+        var trucks = service.getAllActiveTrucks();
         return ResponseEntity.ok(trucks);
     }
 }

@@ -6,7 +6,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.dto.ProviderDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ProviderService;
 
@@ -17,22 +16,22 @@ import java.net.URI;
 @RestController
 @RequestMapping("/providers")
 public class ProviderController {
-    private final ProviderService providerService;
+    private final ProviderService service;
 
     @GetMapping("")
-    public ResponseEntity<Page<ProviderDto>> getAll(@Valid GetAllRequestParams requestParams) {
-        return ResponseEntity.accepted().body(providerService.getAll(requestParams));
+    public ResponseEntity<Page<ProviderDto>> getAll(GetAllRequestParams requestParams) {
+        return ResponseEntity.accepted().body(service.getAll(requestParams));
     }
 
     @DeleteMapping("{providerId}")
     public ResponseEntity delete(@PathVariable Long providerId) {
-        providerService.delete(providerId);
+        service.delete(providerId);
         return ResponseEntity.noContent().build();
     }
 
     @PostMapping("")
-    public ResponseEntity create(@Valid @RequestBody ProviderDto providerDto) throws DuplicateException {
-        ProviderDto providerReturned = providerService.create(providerDto);
+    public ResponseEntity create(@Valid @RequestBody ProviderDto providerDto) {
+        ProviderDto providerReturned = service.create(providerDto);
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -42,13 +41,13 @@ public class ProviderController {
     }
 
     @PutMapping("/{providerId}")
-    public ResponseEntity update(@PathVariable Long providerId, @Valid @RequestBody ProviderDto providerDto) throws DuplicateException {
-        return ResponseEntity.of(providerService.update(providerId, providerDto));
+    public ResponseEntity update(@PathVariable Long providerId, @Valid @RequestBody ProviderDto providerDto) {
+        return ResponseEntity.of(service.update(providerId, providerDto));
     }
 
     @GetMapping("/{providerId}")
     public ResponseEntity getById(@PathVariable Long providerId) {
-        return ResponseEntity.of(providerService.getById(providerId));
+        return ResponseEntity.of(service.getById(providerId));
     }
 
 

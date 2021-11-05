@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.database.model.Driver;
 import tj.abad.duobtms.database.projection.DriverOptionProjection;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.DriverService;
 
@@ -20,11 +19,11 @@ import java.util.List;
 @RequestMapping("/drivers")
 public class DriverController {
 
-    private final DriverService driverService;
+    private final DriverService service;
 
     @PostMapping("")
-    public ResponseEntity create(@Valid @RequestBody Driver driver) throws DuplicateException {
-        var saved = driverService.create(driver);
+    public ResponseEntity create(@Valid @RequestBody Driver driver) {
+        var saved = service.create(driver);
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -34,29 +33,29 @@ public class DriverController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity update(@PathVariable Long id, @Valid @RequestBody Driver driver) throws DuplicateException {
-        return ResponseEntity.of(driverService.update(id, driver));
+    public ResponseEntity update(@PathVariable Long id, @Valid @RequestBody Driver driver) {
+        return ResponseEntity.of(service.update(id, driver));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity delete(@PathVariable Long id) {
-        driverService.delete(id);
+        service.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity getById(@PathVariable Long id) {
-        return ResponseEntity.of(driverService.getById(id));
+        return ResponseEntity.of(service.getById(id));
     }
 
     @GetMapping("")
     public ResponseEntity<Page<Driver>> getAll(GetAllRequestParams requestParams) {
-        var drivers = driverService.getAll(requestParams);
+        var drivers = service.getAll(requestParams);
         return ResponseEntity.ok(drivers);
     }
 
     @GetMapping("/all")
     public ResponseEntity<List<DriverOptionProjection>> getAll() {
-        return ResponseEntity.ok(driverService.getAll());
+        return ResponseEntity.ok(service.getAll());
     }
 }

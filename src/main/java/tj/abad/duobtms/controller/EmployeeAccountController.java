@@ -21,60 +21,60 @@ import java.util.List;
 @RestController
 @RequestMapping("employee-accounts")
 public class EmployeeAccountController {
-    private final EmployeeAccountService employeeAccountService;
+    private final EmployeeAccountService service;
 
     @PostMapping("")
     public ResponseEntity<EmployeeAccountDetailProjection> create(@Valid @RequestBody EmployeeAccountRequest request) {
-        return ResponseEntity.accepted().body(employeeAccountService.save(request));
+        return ResponseEntity.accepted().body(service.save(request));
     }
 
     @PutMapping("")
     public ResponseEntity<EmployeeAccountDetailProjection> update(@Valid @RequestBody EmployeeAccountRequest request) {
-        return ResponseEntity.accepted().body(employeeAccountService.update(request));
+        return ResponseEntity.accepted().body(service.update(request));
     }
 
     @DeleteMapping("{employeeAccountId}")
     public ResponseEntity delete(@PathVariable Long employeeAccountId) {
-        employeeAccountService.delete(employeeAccountId);
+        service.delete(employeeAccountId);
         return ResponseEntity.ok().build();
     }
 
     @GetMapping("{employeeId}")
     public ResponseEntity<Page<EmployeeAccountDetailProjection>> getAllByEmployeeId(@PathVariable Long employeeId, @Valid EmployeeAccountGetRequest request) {
-        return ResponseEntity.accepted().body(employeeAccountService.getAllByEmployeeId(employeeId, request));
+        return ResponseEntity.accepted().body(service.getAllByEmployeeId(employeeId, request));
     }
 
     @GetMapping("")
     public ResponseEntity<List<EmployeeAccountProjection>> getAll() {
-        return ResponseEntity.ok(employeeAccountService.getAll());
+        return ResponseEntity.ok(service.getAll());
     }
 
     @PutMapping("cashier-confirmation/{id}")
     public ResponseEntity cashierConfirmation(@PathVariable Long id) {
-        employeeAccountService.cashierConfirmation(id);
+        service.cashierConfirmation(id);
         return ResponseEntity.ok().build();
     }
 
     @PutMapping("admin-confirmation/{id}")
     public ResponseEntity adminConfirmation(@PathVariable Long id) {
-        employeeAccountService.adminConfirmation(id);
+        service.adminConfirmation(id);
         return ResponseEntity.ok().build();
     }
 
     @PutMapping("{employeeAccountId}/file")
     public ResponseEntity<ImageResponse> uploadFile(@RequestParam("file") MultipartFile file, @PathVariable Long employeeAccountId) {
-        return ResponseEntity.ok(employeeAccountService.uploadFile(file, employeeAccountId));
+        return ResponseEntity.ok(service.uploadFile(file, employeeAccountId));
     }
 
     @DeleteMapping("{employeeAccountId}/file")
     public ResponseEntity deleteFile(@PathVariable Long employeeAccountId) {
-        employeeAccountService.deleteFile(employeeAccountId);
+        service.deleteFile(employeeAccountId);
         return ResponseEntity.ok().build();
     }
 
     @GetMapping("file/{name}")
     public ResponseEntity<Resource> loadFile(@PathVariable String name) {
-        var file = employeeAccountService.loadFile(name);
+        var file = service.loadFile(name);
         return ResponseEntity
                 .ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"$name\"")

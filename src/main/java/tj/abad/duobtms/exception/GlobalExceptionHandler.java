@@ -1,7 +1,11 @@
 package tj.abad.duobtms.exception;
 
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.exception.ExceptionUtils;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,78 +18,151 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import tj.abad.duobtms.response.ErrorResponse;
 
-import java.util.HashMap;
-import java.util.Map;
+import javax.persistence.EntityNotFoundException;
+import java.util.Objects;
 
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @RestControllerAdvice
+@Slf4j
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
+    public static final String TRACE = "trace";
+    public static final String DUPLICATE_KEY_EXCEPTION_PREFIX = " уже существует";
+
+    @Value("${abad.trace:false}")
+    private boolean printStackTrace;
+
     @ExceptionHandler(BadCredentialsException.class)
-    public ResponseEntity<ErrorResponse> handleBadCredentialsException(BadCredentialsException exc) {
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(
-                new ErrorResponse("errors/incorrect-user-pass",
-                        "Username or password is incorrect", HttpStatus.FORBIDDEN.value(), exc.getMessage())
-        );
+    public ResponseEntity<Object> handleBadCredentialsException(BadCredentialsException exception, WebRequest request) {
+        return buildErrorResponse("Bad credentials exception", exception, HttpStatus.FORBIDDEN, request);
     }
 
     @ExceptionHandler(ConflictToDeleteException.class)
-    public ResponseEntity<ErrorResponse> handleConflictToDeleteException(ConflictToDeleteException exc) {
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(
-                new ErrorResponse("delete/multi-relations",
-                        "Невозможно удалить " + exc.attribute + " " + exc.attributeName + "!", HttpStatus.CONFLICT.value(), exc.getMessage())
+    public ResponseEntity<Object> handleConflictToDelete(ConflictToDeleteException exception, WebRequest request) {
+        return buildErrorResponse(
+                "Entity used as reference occurred",
+                exception,
+                HttpStatus.CONFLICT,
+                request
         );
     }
 
-    @ExceptionHandler(DuplicateException.class)
-    public ResponseEntity<ErrorResponse> handleDuplicateException(DuplicateException exc) {
-        StringBuilder st = new StringBuilder();
-        if (exc.getUsername() != null) {
-            st.append("Логин ").append(exc.getUsername());
-        }
-        if (exc.getCode() != null) {
-            if (st.equals("")) st.append("или ");
-            st.append("Код ").append(exc.getCode());
-        }
-        if (exc.getName() != null) {
-            if (st.equals("")) st.append("или ");
-            st.append("Имя ").append(exc.getName());
-        }
-        st.append(" уже существует!");
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(
-                new ErrorResponse("duplicate/unique-constraint",
-                        st.toString(), HttpStatus.CONFLICT.value(), exc.getMessage())
+    @ExceptionHandler(RepeatAttemptException.class)
+    public ResponseEntity<Object> handleConflictToDelete(RepeatAttemptException exception, WebRequest request) {
+        return buildErrorResponse(
+                "Repeat attempt occurred",
+                exception,
+                HttpStatus.CONFLICT,
+                request
+        );
+    }
+
+    @ExceptionHandler(DuplicateKeyException.class)
+    public ResponseEntity<Object> handleDuplicateKey(DuplicateKeyException exception, WebRequest request) {
+        return buildErrorResponse(
+                exception.getMessage() + DUPLICATE_KEY_EXCEPTION_PREFIX,
+                "Entity key duplicate occurred",
+                exception,
+                HttpStatus.CONFLICT,
+                request
+        );
+    }
+
+    @ExceptionHandler(TruckExistOnRoadException.class)
+    public ResponseEntity<Object> handleEntityNotFound(TruckExistOnRoadException exception, WebRequest request) {
+        return buildErrorResponse(
+                "Truck exist on road occurred",
+                exception,
+                HttpStatus.CONFLICT,
+                request
+        );
+    }
+
+    @ExceptionHandler(BalanceNotEnoughException.class)
+    public ResponseEntity<Object> handleBalanceNotEnough(BalanceNotEnoughException exception, WebRequest request) {
+        return buildErrorResponse(
+                "Not enough money error occurred",
+                exception,
+                HttpStatus.NOT_ACCEPTABLE,
+                request
+        );
+    }
+
+    @ExceptionHandler(EntityNotFoundException.class)
+    public ResponseEntity<Object> handleBalanceNotEnough(EntityNotFoundException exception, WebRequest request) {
+        return buildErrorResponse(
+                "Entity not found occurred",
+                exception,
+                HttpStatus.NOT_FOUND,
+                request
+        );
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Object> handleAllUncaughtException(Exception exception, WebRequest request) {
+        log.error("Unknown error occurred", exception);
+        return buildErrorResponse(
+                "Unknown error occurred",
+                exception,
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                request
         );
     }
 
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
                                                                   HttpHeaders headers, HttpStatus status, WebRequest request) {
-        Map<String, String> errors = new HashMap<>();
-        ex.getBindingResult().getAllErrors().forEach((error) -> {
-            String fieldName = ((FieldError) error).getField();
-            String errorMessage = error.getDefaultMessage();
-            errors.put(fieldName, errorMessage);
-        });
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(
-                new ErrorResponse("errors/validation",
-                        "Validation errors", HttpStatus.BAD_REQUEST.value(), errors.toString()));
+
+        var errorResponse = new ErrorResponse("Validation errors", status.value(), "Validation error. Check 'errors' field for details");
+
+        for (FieldError fieldError : ex.getBindingResult().getFieldErrors()) {
+            errorResponse.addValidationError(fieldError.getField(), fieldError.getDefaultMessage());
+        }
+
+        return ResponseEntity.unprocessableEntity().body(errorResponse);
     }
 
-    @ExceptionHandler(TrackExistOnRoadException.class)
-    public ResponseEntity<ErrorResponse> handleEntityNotFound(TrackExistOnRoadException ex) {
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(
-                new ErrorResponse("errors/server-error", ex.getMessage(),
-                        HttpStatus.CONFLICT.value(), null)
-        );
+    @Override
+    protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body, HttpHeaders headers, HttpStatus status, WebRequest request) {
+        return buildErrorResponse("Errors", ex, status, request);
     }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleEntityNotFound(Exception ex) {
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-                new ErrorResponse("errors/server-error", "Server error",
-                        HttpStatus.INTERNAL_SERVER_ERROR.value(), ex.getMessage())
-        );
+
+    private ResponseEntity<Object> buildErrorResponse(
+            String massage,
+            Exception exception,
+            HttpStatus httpStatus,
+            WebRequest request
+    ) {
+
+        return buildErrorResponse(exception.getMessage(), massage, exception, httpStatus, request);
     }
+
+    private ResponseEntity<Object> buildErrorResponse(
+            String title,
+            String massage,
+            Exception exception,
+            HttpStatus httpStatus,
+            WebRequest request
+    ) {
+        var errorResponse = new ErrorResponse(
+                title,
+                httpStatus.value(),
+                massage
+        );
+
+        if (printStackTrace && isTraceOn(request)) {
+            errorResponse.setStackTrace(ExceptionUtils.getStackTrace(exception));
+        }
+        return ResponseEntity.status(httpStatus).body(errorResponse);
+    }
+
+    private boolean isTraceOn(WebRequest request) {
+        String[] value = request.getParameterValues(TRACE);
+        return Objects.nonNull(value)
+                && value.length > 0
+                && value[0].contentEquals("true");
+    }
+
 
 }

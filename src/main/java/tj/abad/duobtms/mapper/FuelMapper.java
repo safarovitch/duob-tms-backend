@@ -19,7 +19,7 @@ public abstract class FuelMapper {
     protected RoadRepository roadRepository;
 
     @Mapping(target = "road", expression = "java(roadRepository.findById(source.getRoadId()).orElseThrow(() " +
-            "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getRoadId() + \"not found\")))")
+            "-> new javax.persistence.EntityNotFoundException(\"Рейс \" + source.getRoadId() + \" не найден\")))")
     public abstract Fuel fuelDtoToFuel(FuelDto source);
 
     public abstract FuelDto fuelToFuelDto(Fuel fuel);

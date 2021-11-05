@@ -3,7 +3,6 @@ package tj.abad.duobtms.service;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.web.multipart.MultipartFile;
-import tj.abad.duobtms.database.projection.ApplicationRoadAndDriverProjection;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.request.application.*;
 import tj.abad.duobtms.response.ApplicationArticleInResponse;

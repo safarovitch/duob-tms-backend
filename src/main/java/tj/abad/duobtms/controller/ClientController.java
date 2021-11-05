@@ -1,7 +1,6 @@
 package tj.abad.duobtms.controller;
 
 import lombok.RequiredArgsConstructor;
-import lombok.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
@@ -10,9 +9,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.database.projection.ClientOptionProjection;
-import tj.abad.duobtms.database.projection.ClientReconciliationProjection;
 import tj.abad.duobtms.dto.ClientDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.ChangePasswordRequest;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.ClientCargosProjection;
@@ -25,7 +22,6 @@ import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.validation.Valid;
 import java.math.BigDecimal;
-import java.text.ParseException;
 import java.util.List;
 import java.util.Objects;
 
@@ -33,38 +29,38 @@ import java.util.Objects;
 @RestController
 @RequestMapping("clients")
 public class ClientController {
-    private final ClientService clientService;
+    private final ClientService service;
     private final UserService userService;
 
     @PostMapping("")
-    public ResponseEntity<ClientDto> create(@RequestBody ClientDto clientDto) throws DuplicateException {
-        return ResponseEntity.accepted().body(clientService.save(clientDto));
+    public ResponseEntity<ClientDto> create(@RequestBody ClientDto clientDto) {
+        return ResponseEntity.accepted().body(service.save(clientDto));
     }
 
     @PutMapping("")
-    public ResponseEntity<ClientDto> update(@RequestBody ClientDto clientDto) throws DuplicateException {
-        return ResponseEntity.accepted().body(clientService.update(clientDto));
+    public ResponseEntity<ClientDto> update(@RequestBody ClientDto clientDto) {
+        return ResponseEntity.accepted().body(service.update(clientDto));
     }
 
     @DeleteMapping("{clientId}")
     public ResponseEntity delete(@PathVariable Long clientId) {
-        clientService.delete(clientId);
+        service.delete(clientId);
         return ResponseEntity.ok().build();
     }
 
     @GetMapping("")
     public ResponseEntity<Page<ClientDto>> getAll(@Valid GetAllRequestParams requestParams) {
-        return ResponseEntity.accepted().body(clientService.getAll(requestParams));
+        return ResponseEntity.accepted().body(service.getAll(requestParams));
     }
 
     @GetMapping("/all")
     public ResponseEntity<List<ClientOptionProjection>> getAll() {
-        return ResponseEntity.ok(clientService.getAll());
+        return ResponseEntity.ok(service.getAll());
     }
 
     @GetMapping("profile")
     public ResponseEntity<ClientDto> getById(@AuthenticationPrincipal UserDetailsAdapter userDetails) {
-        return ResponseEntity.ok(clientService.getById(userDetails.getUser().getId()));
+        return ResponseEntity.ok(service.getById(userDetails.getUser().getId()));
     }
 
     @PutMapping("avatar")
@@ -96,31 +92,31 @@ public class ClientController {
 
     @GetMapping("{id}")
     public ResponseEntity<ClientDto> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(clientService.getById(id));
+        return ResponseEntity.ok(service.getById(id));
     }
 
     @GetMapping("balance")
-    public ResponseEntity<BigDecimal> balance(@AuthenticationPrincipal UserDetailsAdapter userDetails){
-        return ResponseEntity.ok(clientService.getBalance(userDetails.getUser().getId()));
+    public ResponseEntity<BigDecimal> balance(@AuthenticationPrincipal UserDetailsAdapter userDetails) {
+        return ResponseEntity.ok(service.getBalance(userDetails.getUser().getId()));
     }
 
     @GetMapping("income-cargos")
     public ResponseEntity<Page<ClientCargosProjection>> getAllIncomeCargos(GetAllRequestParams requestParams) {
-        return ResponseEntity.ok(clientService.getAllIncomeCargos(requestParams));
+        return ResponseEntity.ok(service.getAllIncomeCargos(requestParams));
     }
 
     @GetMapping("income-cargos/{id}")
     public ResponseEntity<Page<ClientCargosProjection>> getAllIncomeCargosById(@PathVariable Long id, GetAllRequestParams requestParams) {
-        return ResponseEntity.ok(clientService.getAllIncomeCargosByClientId(id, requestParams));
+        return ResponseEntity.ok(service.getAllIncomeCargosByClientId(id, requestParams));
     }
 
     @GetMapping("reconciliation")
-    public ResponseEntity<Page<ClientReconciliationProjectionImpl>> getClientReconciliation(@Valid GetAllRequestParams requestParams) throws ParseException {
-        return ResponseEntity.ok(clientService.getClientReconciliation(Objects.requireNonNull(SessionUtils.currentClient()).getId(), requestParams));
+    public ResponseEntity<Page<ClientReconciliationProjectionImpl>> getClientReconciliation(@Valid GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getClientReconciliation(Objects.requireNonNull(SessionUtils.currentClient()).getId(), requestParams));
     }
 
     @GetMapping("reconciliation/{id}")
-    public ResponseEntity<Page<ClientReconciliationProjectionImpl>> getClientReconciliation(@PathVariable Long id, @Valid GetAllRequestParams requestParams) throws ParseException {
-        return ResponseEntity.ok(clientService.getClientReconciliation(id, requestParams));
+    public ResponseEntity<Page<ClientReconciliationProjectionImpl>> getClientReconciliation(@PathVariable Long id, @Valid GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getClientReconciliation(id, requestParams));
     }
 }

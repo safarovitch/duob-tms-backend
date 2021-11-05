@@ -1,6 +1,7 @@
 package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -13,7 +14,6 @@ import tj.abad.duobtms.database.repository.UserRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.database.specification.EmployeeSpecification;
 import tj.abad.duobtms.dto.EmployeeDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.EmployeeMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.EmployeeService;
@@ -58,15 +58,15 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public EmployeeDto save(EmployeeDto dto) throws DuplicateException {
+    public EmployeeDto save(EmployeeDto dto) throws DuplicateKeyException {
         var employee = employeeMapper.employeeDtoToEmployee(dto);
         employee.setPassword(bCryptPasswordEncoder.encode(dto.getPassword()));
 
         if (userRepository.findByUsername(dto.getUsername()) != null) {
-            throw new DuplicateException(dto.getUsername(), null, null);
+            throw new DuplicateKeyException(dto.getUsername());
         }
         if (userRepository.findByCode(dto.getCode()) != null) {
-            throw new DuplicateException(null, dto.getCode(), null);
+            throw new DuplicateKeyException(dto.getCode());
         }
         if (!dto.getRolesId().isEmpty())
             employee.setRoles(Set.copyOf(roleRepository.findAllByIdIn(dto.getRolesId())));
@@ -75,14 +75,14 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public EmployeeDto update(EmployeeDto dto) throws DuplicateException {
+    public EmployeeDto update(EmployeeDto dto) throws DuplicateKeyException {
         var oldEmployee = employeeRepository.findById(dto.getId());
 
         if (userRepository.findByUsernameAndIdNotIn(dto.getUsername(), List.of(dto.getId())) != null) {
-            throw new DuplicateException(dto.getUsername(), null, null);
+            throw new DuplicateKeyException(dto.getUsername());
         }
         if (userRepository.findByCodeAndIdNotIn(dto.getCode(), List.of(dto.getId())) != null) {
-            throw new DuplicateException(null, dto.getCode(), null);
+            throw new DuplicateKeyException(dto.getCode());
         }
         var employee = apply(oldEmployee.get(), dto);
         if (!dto.getRolesId().isEmpty()) {

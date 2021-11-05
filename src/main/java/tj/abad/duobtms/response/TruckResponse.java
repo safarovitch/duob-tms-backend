@@ -23,11 +23,12 @@ public class TruckResponse extends AbstractDto {
     private Double liftingCapacity;
     private Double totalBodyCapacity;
     private BigDecimal residueOfTank;
+    private Double weight;
 
     @Builder(builderMethodName = "truckResponseBuilder")
     public TruckResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String model,
                          TruckTypeOptionDto type, TrailerOptionDto trailer, DriverOptionDto driver, String number,
-                         Double tankCapacity, Double liftingCapacity, Double totalBodyCapacity, BigDecimal residueOfTank) {
+                         Double tankCapacity, Double liftingCapacity, Double totalBodyCapacity, BigDecimal residueOfTank, Double weight) {
         super(id, createdDate, updatedDate);
         this.model = model;
         this.type = type;
@@ -38,6 +39,7 @@ public class TruckResponse extends AbstractDto {
         this.liftingCapacity = liftingCapacity;
         this.totalBodyCapacity = totalBodyCapacity;
         this.residueOfTank = residueOfTank;
+        this.weight = weight;
     }
 }
 

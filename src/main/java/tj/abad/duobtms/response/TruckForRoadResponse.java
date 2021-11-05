@@ -13,5 +13,5 @@ public class TruckForRoadResponse {
     private String number;
     private String driverName;
     private String trailerNumber;
-
+    private Double weight;
 }

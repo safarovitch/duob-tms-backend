@@ -14,21 +14,21 @@ import java.util.List;
 @RestController
 @RequestMapping("road-fuels")
 public class FuelController {
-    private final FuelService fuelService;
+    private final FuelService service;
 
     @PostMapping("")
     public ResponseEntity<FuelDto> create(@Valid @RequestBody FuelDto dto) {
-        return ResponseEntity.accepted().body(fuelService.save(dto));
+        return ResponseEntity.accepted().body(service.save(dto));
     }
 
     @PutMapping("")
     public ResponseEntity<FuelDto> update(@Valid @RequestBody FuelDto dto) {
-        return ResponseEntity.accepted().body(fuelService.update(dto));
+        return ResponseEntity.accepted().body(service.update(dto));
     }
 
     @DeleteMapping("{fuelId}")
     public ResponseEntity delete(@PathVariable Long fuelId) {
-        fuelService.delete(fuelId);
+        service.delete(fuelId);
         return ResponseEntity.ok().build();
     }
 
@@ -39,6 +39,6 @@ public class FuelController {
 
     @GetMapping("")
     public ResponseEntity<List<FuelDto>> getAll(@RequestParam Long roadId, @RequestParam RefuelingType type) {
-        return ResponseEntity.accepted().body(fuelService.getAll(roadId, type));
+        return ResponseEntity.accepted().body(service.getAll(roadId, type));
     }
 }

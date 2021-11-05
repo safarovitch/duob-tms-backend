@@ -2,13 +2,13 @@ package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Provider;
 import tj.abad.duobtms.database.repository.ProviderRepository;
 import tj.abad.duobtms.database.specification.ProviderSpecification;
 import tj.abad.duobtms.dto.ProviderDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.ProviderMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ProviderService;
@@ -22,18 +22,18 @@ public class ProviderServiceImpl implements ProviderService {
     private final ProviderMapper providerMapper;
 
     @Override
-    public ProviderDto create(ProviderDto providerDto) throws DuplicateException {
+    public ProviderDto create(ProviderDto providerDto) throws DuplicateKeyException {
         Provider provider = providerMapper.providerDtoToProvider(providerDto);
         try {
             providerRepository.save(provider);
             return providerMapper.providerToProviderDto(provider);
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(null, providerDto.getCode(), null);
+            throw new DuplicateKeyException(providerDto.getCode());
         }
     }
 
     @Override
-    public Optional<ProviderDto> update(Long id, ProviderDto newProviderDto) throws DuplicateException {
+    public Optional<ProviderDto> update(Long id, ProviderDto newProviderDto) throws DuplicateKeyException {
         try {
             return providerRepository.findById(id)
                     .map(oldProvider -> {
@@ -41,7 +41,7 @@ public class ProviderServiceImpl implements ProviderService {
                         return providerMapper.providerToProviderDto(providerRepository.save(oldProvider));
                     });
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(null, newProviderDto.getCode(), null);
+            throw new DuplicateKeyException(newProviderDto.getCode());
         }
     }
 

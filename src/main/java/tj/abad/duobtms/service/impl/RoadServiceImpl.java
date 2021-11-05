@@ -9,7 +9,6 @@ import tj.abad.duobtms.database.repository.IncomeCargoRepository;
 import tj.abad.duobtms.database.repository.RoadRepository;
 import tj.abad.duobtms.database.repository.TruckRepository;
 import tj.abad.duobtms.dto.RoadDto;
-import tj.abad.duobtms.exception.EntityNotFoundException;
 import tj.abad.duobtms.mapper.RoadMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.RoadIncomeCargosProjection;
@@ -19,6 +18,8 @@ import tj.abad.duobtms.utils.RoadUtils;
 
 import java.math.BigDecimal;
 import java.util.List;
+
+import javax.persistence.EntityNotFoundException;
 
 @Service
 @RequiredArgsConstructor
@@ -48,7 +49,8 @@ public class RoadServiceImpl implements RoadService {
         road.road(roadDto.getRoad());
         road.description(roadDto.getDescription());
         if (!roadDto.isPrivateTruck()) {
-            road.truck(truckRepository.findById(roadDto.getTruckId()).orElseThrow(() -> new EntityNotFoundException("Entity with " + roadDto.getTruckId() + "not found")));
+            road.truck(truckRepository.findById(roadDto.getTruckId())
+                    .orElseThrow(() -> new EntityNotFoundException("Машина " + roadDto.getTruckId() + "не найден")));
         } else {
             road.truck(null);
         }

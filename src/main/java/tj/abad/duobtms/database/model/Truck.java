@@ -30,6 +30,8 @@ public class Truck extends AbstractEntity {
     private Double totalBodyCapacity;
     @Column(columnDefinition = "numeric(10, 2)")
     private BigDecimal residueOfTank;
+    @Column(columnDefinition = "numeric(10, 2)")
+    private Double weight;
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "trailer_id")
     private Trailer trailer;
@@ -45,7 +47,7 @@ public class Truck extends AbstractEntity {
     @Builder(builderMethodName = "truckBuilder")
     public Truck(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String number,
                  String model, Double tankCapacity, Double liftingCapacity, Double totalBodyCapacity,
-                 BigDecimal residueOfTank, Trailer trailer, Driver driver, TruckType type) {
+                 BigDecimal residueOfTank, Double weight, Trailer trailer, Driver driver, TruckType type) {
         super(id, deleted, createdDate, updatedDate);
         this.number = number;
         this.model = model;
@@ -53,6 +55,7 @@ public class Truck extends AbstractEntity {
         this.liftingCapacity = liftingCapacity;
         this.totalBodyCapacity = totalBodyCapacity;
         this.residueOfTank = residueOfTank;
+        this.weight = weight;
         this.trailer = trailer;
         this.driver = driver;
         this.type = type;

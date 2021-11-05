@@ -20,8 +20,7 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint, Se
 
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException, ServletException {
-        final var apiResponse = new ErrorResponse("errors/security-auth", "Unauthorised",
-                HttpServletResponse.SC_UNAUTHORIZED, "Unauthorised request");
+        final var apiResponse = new ErrorResponse("Unauthorised", HttpServletResponse.SC_UNAUTHORIZED, "Unauthorised request");
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
         var outputStream = response.getOutputStream();

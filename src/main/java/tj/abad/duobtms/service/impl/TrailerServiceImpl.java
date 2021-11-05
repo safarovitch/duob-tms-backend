@@ -2,12 +2,12 @@ package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Trailer;
 import tj.abad.duobtms.database.projection.TrailerOptionProjection;
 import tj.abad.duobtms.database.repository.TrailerRepository;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.TruckMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TrailerService;
@@ -22,21 +22,21 @@ public class TrailerServiceImpl implements TrailerService {
     private final TruckMapper truckMapper;
 
     @Override
-    public Trailer create(Trailer trailer) throws DuplicateException {
+    public Trailer create(Trailer trailer) throws DuplicateKeyException {
         try {
             return repository.save(trailer);
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(null, trailer.getNumber(), null);
+            throw new DuplicateKeyException(trailer.getNumber());
         }
     }
 
     @Override
-    public Optional<Trailer> update(Long id, Trailer newTrailer) throws DuplicateException {
+    public Optional<Trailer> update(Long id, Trailer newTrailer) throws DuplicateKeyException {
         try {
             return repository.findById(id).map(trailer -> repository.save(
                     truckMapper.applyTrailer(newTrailer, trailer)));
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(null, newTrailer.getNumber(), null);
+            throw new DuplicateKeyException(newTrailer.getNumber());
         }
     }
 
