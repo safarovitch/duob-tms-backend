@@ -1,10 +1,11 @@
 package tj.abad.duobtms.service;
 
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import tj.abad.duobtms.database.projection.ClientOptionProjection;
 import tj.abad.duobtms.database.projection.ClientReconciliationProjection;
 import tj.abad.duobtms.dto.ClientDto;
-import tj.abad.duobtms.exception.DuplicateException;
+import tj.abad.duobtms.exception.DuobTmsException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.ClientCargosProjection;
 import tj.abad.duobtms.response.ClientReconciliationProjectionImpl;
@@ -14,9 +15,9 @@ import java.text.ParseException;
 import java.util.List;
 
 public interface ClientService {
-    ClientDto save(ClientDto dto) throws DuplicateException;
+    ClientDto save(ClientDto dto) throws DuplicateKeyException;
 
-    ClientDto update(ClientDto dto) throws DuplicateException;
+    ClientDto update(ClientDto dto) throws DuplicateKeyException;
 
     void delete(Long clientId);
 
@@ -32,5 +33,5 @@ public interface ClientService {
 
     Page<ClientCargosProjection> getAllIncomeCargosByClientId(Long clientId, GetAllRequestParams requestParams);
 
-    Page<ClientReconciliationProjectionImpl> getClientReconciliation(Long clientId, GetAllRequestParams requestParams) throws ParseException;
+    Page<ClientReconciliationProjectionImpl> getClientReconciliation(Long clientId, GetAllRequestParams requestParams) throws DuobTmsException;
 }

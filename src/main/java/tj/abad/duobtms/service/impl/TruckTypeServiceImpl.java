@@ -35,7 +35,8 @@ public class TruckTypeServiceImpl implements TruckTypeService {
     @Override
     public void delete(Long id) throws ConflictToDeleteException {
         var type = truckTypeRepository.getById(id);
-        if (!type.getTrucks().isEmpty()) throw new ConflictToDeleteException("Вид транспорта", type.getName());
+        if (!type.getTrucks().isEmpty())
+            throw new ConflictToDeleteException(type.getName() + "  используется в машинах!");
         truckTypeRepository.deleteById(id);
     }
 

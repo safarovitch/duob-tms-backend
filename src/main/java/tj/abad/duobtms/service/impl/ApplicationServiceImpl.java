@@ -42,11 +42,11 @@ import java.util.stream.Collectors;
 @Transactional
 public class ApplicationServiceImpl implements ApplicationService {
     private final ApplicationRepository repository;
+    private final ApplicationMapper mapper;
     private final ApplicationArticleRepository applicationArticleRepository;
     private final ApplicationCargoIssueRepository applicationCargoIssueRepository;
     private final ApplicationClientBalanceRepository applicationClientBalanceRepository;
     private final ApplicationMoneyTransferRepository applicationMoneyTransferRepository;
-    private final ApplicationMapper mapper;
     private final FileStorageService fileStorageService;
     private final EmployeeRepository employeeRepository;
     private final ClientRepository clientRepository;
@@ -68,7 +68,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     @Override
     public void updateClientBalance(Long id, ApplicationClientBalanceRequest applicationRequest) {
         var oldEntity = applicationClientBalanceRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Application with " + id + " not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Заявка " + id + " не найден"));
 
         if (oldEntity.getStatus().equals(ApplicationStatus.WAITING)) {
             var mappedEntity = mapper.apply(applicationRequest, oldEntity);
@@ -100,7 +100,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     @Override
     public void updateByArticleIn(Long id, ApplicationArticleInRequest applicationRequest) {
         var oldEntity = applicationArticleRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Application with " + id + " not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Заявка " + id + " не найден"));
 
         if (oldEntity.getStatus().equals(ApplicationStatus.WAITING)) {
             var mappedEntity = mapper.apply(applicationRequest, oldEntity);
@@ -151,7 +151,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     @Override
     public String updateApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest) {
         var entity = applicationCargoIssueRepository.findBySyncId(applicationRequest.getId())
-                .orElseThrow(() -> new EntityNotFoundException("Application with syncId=" + applicationRequest.getId() + " does not exist"));
+                .orElseThrow(() -> new EntityNotFoundException("Заявка " + applicationRequest.getId() + " не найден"));
         var mappedEntity = mapper.apply(applicationRequest, entity);
         mappedEntity.setActualMoneyUnit(MoneyUnit.USD);
         mappedEntity.setSyncDate(Instant.now().toEpochMilli());
@@ -175,7 +175,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     @Override
     public ApplicationCargoIssueResponse getAllByCargoIssueId(Long id) {
         var entity = applicationCargoIssueRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Application with id=" + id + " does not exist"));
+                .orElseThrow(() -> new EntityNotFoundException("Заявка " + id + " не найден"));
         return mapper.toCargoDetailsIssueResponse(entity);
     }
 
@@ -190,7 +190,7 @@ public class ApplicationServiceImpl implements ApplicationService {
 
     public void deleteCargoIssueById(Long id) {
         var application = applicationCargoIssueRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Application with id=" + id + " does not exist"));
+                .orElseThrow(() -> new EntityNotFoundException("Заявка " + id + " не найден"));
         if (application.getStatus().equals(ApplicationStatus.WAITING)) {
             if (application.getImages() != null) {
                 var imagesName = List.of(application.getImages().split(","));
@@ -204,7 +204,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     @Override
     public void adminApproval(Long id) {
         var oldEntity = repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Application with " + id + " not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Заявка " + id + " не найден"));
         oldEntity.setAdminApproval(true);
         repository.save(oldEntity);
     }
@@ -234,7 +234,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     @Override
     public String uploadImage(MultipartFile file, Long id) {
         var application = repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Entity with this " + id + "not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Заявка " + id + " не найден"));
         var fileName = RandomStringUtils.random(10, true, true);
         try {
             fileStorageService.upload(file, fileName);
@@ -279,7 +279,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     private Warehouse inWarehouse() {
         var currentUser = SessionUtils.currentEmployee();
         var employee = employeeRepository.findById(currentUser.getId())
-                .orElseThrow(() -> new EntityNotFoundException("Entity with this " + currentUser.getId() + " not found!"));
+                .orElseThrow(() -> new EntityNotFoundException("Сотрудник " + currentUser.getName() + " не найден"));
         return employee.getWarehouse();
     }
 }

@@ -14,7 +14,7 @@ public interface TariffMapper {
             @Mapping(target = "warehouseDto", source = "warehouse"),
             @Mapping(target = "cargoTypeDto", source = "cargoType")
     })
-    TariffDto tariffToTariffDto(Tariff tariff);
+    TariffDto toDto(Tariff tariff);
 
-    Tariff tariffDtoToTariff(TariffDto tariffDto);
+    Tariff toEntity(TariffDto tariffDto);
 }

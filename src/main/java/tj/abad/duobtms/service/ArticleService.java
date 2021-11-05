@@ -1,10 +1,9 @@
 package tj.abad.duobtms.service;
 
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
-import tj.abad.duobtms.database.model.Article;
 import tj.abad.duobtms.database.model.ArticleType;
 import tj.abad.duobtms.dto.ArticleDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
 import java.util.List;
@@ -12,11 +11,9 @@ import java.util.Optional;
 
 public interface ArticleService {
 
-    ArticleDto income(ArticleDto articleDto) throws DuplicateException;
+    ArticleDto create(String type, ArticleDto articleDto);
 
-    ArticleDto outcome(ArticleDto articleDto) throws DuplicateException;
-
-    Optional<ArticleDto> update(Long id, ArticleDto articleDto) throws DuplicateException;
+    Optional<ArticleDto> update(Long id, ArticleDto articleDto) throws DuplicateKeyException;
 
     Optional<ArticleDto> getById(Long id);
 

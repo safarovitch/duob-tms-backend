@@ -2,6 +2,7 @@ package tj.abad.duobtms.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -10,8 +11,8 @@ import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.model.Warehouse_;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.dto.WarehouseDto;
+import tj.abad.duobtms.exception.BalanceNotEnoughException;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.WarehouseMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
@@ -28,7 +29,7 @@ public class WarehouseServiceImpl implements WarehouseService {
     private final WarehouseMapper warehouseMapper;
 
     @Override
-    public WarehouseDto create(WarehouseDto warehouseDto) throws DuplicateException {
+    public WarehouseDto create(WarehouseDto warehouseDto) throws DuplicateKeyException {
         try {
             var warehouse = warehouseMapper.warehouseDtoToWarehouse(warehouseDto);
             warehouse.setFuelBalance(BigDecimal.ZERO);
@@ -38,16 +39,16 @@ public class WarehouseServiceImpl implements WarehouseService {
             warehouse.setMoneyBalanceCNY(BigDecimal.ZERO);
             return warehouseMapper.warehouseToWarehouseDto(warehouseRepository.save(warehouse));
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(null, null, warehouseDto.getName());
+            throw new DuplicateKeyException(warehouseDto.getName());
         }
     }
 
     @Override
-    public WarehouseDto update(Long id, WarehouseDto newWarehouse) throws DuplicateException {
+    public WarehouseDto update(Long id, WarehouseDto newWarehouse) throws DuplicateKeyException {
         try {
             return warehouseMapper.warehouseToWarehouseDto(warehouseRepository.save(warehouseMapper.apply(newWarehouse, warehouseRepository.getById(id))));
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateException(null, null, newWarehouse.getName());
+            throw new DuplicateKeyException(newWarehouse.getName());
         }
     }
 
@@ -66,8 +67,10 @@ public class WarehouseServiceImpl implements WarehouseService {
     @Override
     public void deleteById(Long id) throws ConflictToDeleteException {
         var warehouse = warehouseRepository.getById(id);
-        if (!warehouse.getTariffs().isEmpty()) throw new ConflictToDeleteException("Склад", warehouse.getName());
-        if (!warehouse.getEmployees().isEmpty()) throw new ConflictToDeleteException("Склад", warehouse.getName());
+        if (!warehouse.getTariffs().isEmpty())
+            throw new ConflictToDeleteException(warehouse.getName() + "  используется в тарифах!");
+        if (!warehouse.getEmployees().isEmpty())
+            throw new ConflictToDeleteException(warehouse.getName() + "  имеет сотрудники!");
         warehouseRepository.deleteById(id);
     }
 
@@ -102,35 +105,28 @@ public class WarehouseServiceImpl implements WarehouseService {
     public void outcomeFromWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
         switch (moneyUnit) {
             case RUB:
-                if (!checkWarehouseBalance(warehouse.getMoneyBalanceRUB(), amount)) {
-                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
-                }
+                checkWarehouseBalance(warehouse.getMoneyBalanceCNY(), amount);
                 warehouse.setMoneyBalanceRUB(warehouse.getMoneyBalanceRUB().subtract(amount));
                 break;
             case TJS:
-                if (!checkWarehouseBalance(warehouse.getMoneyBalanceTJS(), amount)) {
-                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
-                }
+                checkWarehouseBalance(warehouse.getMoneyBalanceCNY(), amount);
                 warehouse.setMoneyBalanceTJS(warehouse.getMoneyBalanceTJS().subtract(amount));
                 break;
             case USD:
-                if (!checkWarehouseBalance(warehouse.getMoneyBalanceUSD(), amount)) {
-                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
-                }
+                checkWarehouseBalance(warehouse.getMoneyBalanceCNY(), amount);
                 warehouse.setMoneyBalanceUSD(warehouse.getMoneyBalanceUSD().subtract(amount));
                 break;
             case CNY:
-                if (!checkWarehouseBalance(warehouse.getMoneyBalanceCNY(), amount)) {
-                    throw new IllegalArgumentException("This " + amount + "greeter then warehouse balance");
-                }
+                checkWarehouseBalance(warehouse.getMoneyBalanceCNY(), amount);
                 warehouse.setMoneyBalanceCNY(warehouse.getMoneyBalanceCNY().subtract(amount));
                 break;
         }
         warehouseRepository.save(warehouse);
     }
 
-    private boolean checkWarehouseBalance(BigDecimal warehouseBalance, BigDecimal amount) {
-        return warehouseBalance.compareTo(amount) >= 0;
+    private void checkWarehouseBalance(BigDecimal warehouseBalance, BigDecimal amount) {
+        if (warehouseBalance.compareTo(amount) < 0)
+            throw new BalanceNotEnoughException(amount + "больше чем остаток в складе");
     }
 }
 

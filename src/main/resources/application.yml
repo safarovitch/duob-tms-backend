@@ -25,6 +25,8 @@ jwt:
 logging:
   level:
     org.springframework.security: INFO
+abad:
+  trace: false
 
 duob-tms:
   files:

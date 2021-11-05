@@ -1,17 +1,17 @@
 package tj.abad.duobtms.service;
 
 import org.springframework.core.io.Resource;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.dto.RoleDto;
 import tj.abad.duobtms.dto.UserDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.ChangePasswordRequest;
 import tj.abad.duobtms.response.ImageResponse;
 
 import java.util.List;
 
 public interface UserService {
-    UserDto save(UserDto userDto) throws DuplicateException;
+    UserDto save(UserDto userDto) throws DuplicateKeyException;
 
     List<UserDto> getAll();
 

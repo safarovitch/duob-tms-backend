@@ -16,7 +16,7 @@ import java.io.IOException;
 public class RestAccessDeniedHandler implements AccessDeniedHandler {
     @Override
     public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException) throws IOException, ServletException {
-        final var apiResponse = new ErrorResponse("errors/security-access-denied", "Unauthorised",
+        final var apiResponse = new ErrorResponse("Unauthorised",
                 HttpServletResponse.SC_FORBIDDEN, "Access denied request");
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setStatus(HttpServletResponse.SC_FORBIDDEN);

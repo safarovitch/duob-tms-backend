@@ -24,7 +24,7 @@ public abstract class RoadMapper {
 
 
     @Mapping(target = "truck", expression = "java(truckRepository.findById(source.getTruckId()).orElseThrow(() " +
-            "-> new tj.abad.duobtms.exception.EntityNotFoundException(\"Entity with \" + source.getTruckId() + \"not found\")))")
+            "-> new javax.persistence.EntityNotFoundException(\"Машина \" + source.getTruckId() + \" не найден\")))")
     public abstract Road roadDtoToRoad(RoadDto source);
 
     public abstract RoadDto roadToRoadDto(Road road);

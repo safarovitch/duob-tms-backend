@@ -7,6 +7,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mapstruct.factory.Mappers;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -18,7 +19,6 @@ import tj.abad.duobtms.database.model.Unit;
 import tj.abad.duobtms.database.repository.CustomCodeRepository;
 import tj.abad.duobtms.database.repository.ProductRepository;
 import tj.abad.duobtms.dto.CustomCodeDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.CustomCodeMapper;
 import tj.abad.duobtms.mapper.CustomCodeMapperImpl;
 import tj.abad.duobtms.mapper.ProductMapper;
@@ -53,7 +53,7 @@ class CustomCodeServiceImplTest {
 
 
     @Test
-    void save() throws DuplicateException {
+    void save() throws DuplicateKeyException {
         var product = Product.productBuilder().id(1L)
                 .name("Test Product")
                 .build();
@@ -90,7 +90,7 @@ class CustomCodeServiceImplTest {
     }
 
     @Test
-    void update() throws DuplicateException {
+    void update() throws DuplicateKeyException {
 
         var product = Product.productBuilder().id(1L)
                 .name("Test Product")

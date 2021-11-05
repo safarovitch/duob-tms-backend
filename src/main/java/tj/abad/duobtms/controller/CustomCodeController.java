@@ -6,7 +6,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.CustomCodeDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.CustomCodeService;
 
@@ -16,26 +15,26 @@ import javax.validation.Valid;
 @RestController
 @RequestMapping("customs-codes")
 public class CustomCodeController {
-    private final CustomCodeService customCodeService;
+    private final CustomCodeService service;
 
     @PostMapping("")
-    public ResponseEntity<CustomCodeDto> create(@Valid @RequestBody CustomCodeDto customCodeDto) throws DuplicateException {
-        return ResponseEntity.accepted().body(customCodeService.save(customCodeDto));
+    public ResponseEntity<CustomCodeDto> create(@Valid @RequestBody CustomCodeDto customCodeDto){
+        return ResponseEntity.accepted().body(service.save(customCodeDto));
     }
 
     @PutMapping("")
-    public ResponseEntity<CustomCodeDto> update(@Valid @RequestBody CustomCodeDto customCodeDto) throws DuplicateException {
-        return ResponseEntity.accepted().body(customCodeService.update(customCodeDto));
+    public ResponseEntity<CustomCodeDto> update(@Valid @RequestBody CustomCodeDto customCodeDto){
+        return ResponseEntity.accepted().body(service.update(customCodeDto));
     }
 
     @DeleteMapping("{customCodeId}")
     public ResponseEntity delete(@PathVariable Long customCodeId) throws ConflictToDeleteException {
-        customCodeService.delete(customCodeId);
+        service.delete(customCodeId);
         return ResponseEntity.ok().build();
     }
 
     @GetMapping("")
     public ResponseEntity<Page<CustomCodeDto>> getAll(@Valid GetAllRequestParams requestParams) {
-        return ResponseEntity.accepted().body(customCodeService.getAll(requestParams));
+        return ResponseEntity.accepted().body(service.getAll(requestParams));
     }
 }

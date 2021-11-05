@@ -5,9 +5,6 @@ import org.springframework.beans.factory.annotation.Value;
 public interface TruckProjection {
     Long getId();
 
-//    @Value("#{target.type.name}")
-//    String getType();
-
     String getNumber();
 
     @Value("#{target.trailer?.number ?: null}")
@@ -17,5 +14,7 @@ public interface TruckProjection {
     String getDriverName();
 
     double getResidueOfTank();
+
+    Double getWeight();
 }
 

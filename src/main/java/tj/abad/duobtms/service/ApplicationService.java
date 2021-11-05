@@ -3,7 +3,6 @@ package tj.abad.duobtms.service;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.web.multipart.MultipartFile;
-import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.request.application.*;
 import tj.abad.duobtms.response.ApplicationArticleInResponse;
@@ -12,7 +11,6 @@ import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
 import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
-import tj.abad.duobtms.response.application.ApplicationResponse;
 
 import java.util.List;
 

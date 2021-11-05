@@ -6,6 +6,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mapstruct.factory.Mappers;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -14,7 +15,6 @@ import org.springframework.data.jpa.domain.Specification;
 import tj.abad.duobtms.database.model.CargoType;
 import tj.abad.duobtms.database.repository.CargoTypeRepository;
 import tj.abad.duobtms.dto.CargoTypeDto;
-import tj.abad.duobtms.exception.DuplicateException;
 import tj.abad.duobtms.mapper.CargoTypeMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.CargoTypeService;
@@ -41,7 +41,7 @@ class CargoTypeServiceImplTest {
 
 
     @Test
-    void save() throws DuplicateException {
+    void save() throws DuplicateKeyException {
 
         CargoType expected = CargoType.cargoTypeBuilder()
                 .name("Test")
@@ -64,7 +64,7 @@ class CargoTypeServiceImplTest {
     }
 
     @Test
-    void update() throws DuplicateException {
+    void update() throws DuplicateKeyException {
 
         CargoType expected = CargoType.cargoTypeBuilder()
                 .name("Test")

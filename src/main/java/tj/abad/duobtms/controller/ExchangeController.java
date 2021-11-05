@@ -13,26 +13,26 @@ import java.util.List;
 @RestController
 @RequestMapping("exchanges")
 public class ExchangeController {
-    private final ExchangeService exchangeService;
+    private final ExchangeService service;
 
     @PostMapping("")
     public ResponseEntity<ExchangeDto> create(@Valid @RequestBody ExchangeDto dto) {
-        return ResponseEntity.accepted().body(exchangeService.save(dto));
+        return ResponseEntity.accepted().body(service.save(dto));
     }
 
     @PutMapping("")
     public ResponseEntity<ExchangeDto> update(@Valid @RequestBody ExchangeDto dto) {
-        return ResponseEntity.accepted().body(exchangeService.update(dto));
+        return ResponseEntity.accepted().body(service.update(dto));
     }
 
     @DeleteMapping("{exchangeId}")
     public ResponseEntity delete(@PathVariable Long exchangeId) {
-        exchangeService.delete(exchangeId);
+        service.delete(exchangeId);
         return ResponseEntity.ok().build();
     }
 
     @GetMapping("")
     public ResponseEntity<List<ExchangeDto>> getAll() {
-        return ResponseEntity.accepted().body(exchangeService.getAll());
+        return ResponseEntity.accepted().body(service.getAll());
     }
 }
