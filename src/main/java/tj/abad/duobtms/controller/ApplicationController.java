@@ -8,11 +8,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import tj.abad.duobtms.database.projection.ApplicationRoadAndDriverProjection;
 import tj.abad.duobtms.request.GetAllRequestParams;
-import tj.abad.duobtms.request.application.ApplicationArticleInRequest;
-import tj.abad.duobtms.request.application.ApplicationArticleOutRequest;
-import tj.abad.duobtms.request.application.ApplicationClientBalanceRequest;
-import tj.abad.duobtms.request.application.ApplicationMoneyTransferRequest;
+import tj.abad.duobtms.request.application.*;
 import tj.abad.duobtms.response.ApplicationArticleInResponse;
 import tj.abad.duobtms.response.ApplicationArticleOutResponse;
 import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
@@ -22,6 +20,7 @@ import tj.abad.duobtms.service.ApplicationService;
 
 import javax.validation.Valid;
 import java.net.URI;
+import java.text.ParseException;
 
 @RequiredArgsConstructor
 @RestController
@@ -169,4 +168,26 @@ public class ApplicationController {
         service.adminApproval(id);
         return ResponseEntity.accepted().build();
     }
+
+    @PostMapping("road-and-driver")
+    public ResponseEntity<ApplicationRoadAndDriverProjection> createRoadAndDriverApplication(@RequestBody ApplicationRoadAndDriverRequest request) {
+        return ResponseEntity.ok(service.createRoadAndDriverApplication(request));
+    }
+
+    @PutMapping("road-and-driver/{id}")
+    public ResponseEntity<ApplicationRoadAndDriverProjection> confirmRoadAndDriverApplication(@PathVariable Long id) {
+        return ResponseEntity.ok(service.confirmRoadAndDriverApplication(id));
+    }
+
+    @GetMapping("road-and-driver")
+    public ResponseEntity<Page<ApplicationRoadAndDriverProjection>> getAllRoadAndDriverApplication(GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getAllApplicationRoadAndDriver(requestParams));
+    }
+
+    @DeleteMapping("road-and-driver/{applicationId}")
+    public ResponseEntity deleteRoadAndDriverApplication(@PathVariable Long applicationId) {
+        service.deleteApplicationRoadAndDriver(applicationId);
+        return ResponseEntity.ok().build();
+    }
+
 }

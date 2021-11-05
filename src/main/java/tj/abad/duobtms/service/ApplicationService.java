@@ -3,6 +3,7 @@ package tj.abad.duobtms.service;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.web.multipart.MultipartFile;
+import tj.abad.duobtms.database.projection.ApplicationRoadAndDriverProjection;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.request.application.*;
 import tj.abad.duobtms.response.ApplicationArticleInResponse;
@@ -12,6 +13,7 @@ import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
 
+import java.text.ParseException;
 import java.util.List;
 
 public interface ApplicationService {
@@ -55,5 +57,10 @@ public interface ApplicationService {
     String uploadImage(MultipartFile file, Long id);
 
     Resource loadImage(String fileName);
+
+    ApplicationRoadAndDriverProjection createRoadAndDriverApplication(ApplicationRoadAndDriverRequest request);
+    ApplicationRoadAndDriverProjection confirmRoadAndDriverApplication(Long applicationId);
+    Page<ApplicationRoadAndDriverProjection> getAllApplicationRoadAndDriver(GetAllRequestParams requestParams) ;
+    void deleteApplicationRoadAndDriver(Long applicationId);
 
 }

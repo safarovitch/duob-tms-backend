@@ -6,14 +6,18 @@ import tj.abad.duobtms.database.model.Fuel;
 import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.RefuelingType;
 import tj.abad.duobtms.database.model.Road;
+import tj.abad.duobtms.database.model.application.ApplicationType;
 import tj.abad.duobtms.database.repository.FuelRepository;
+import tj.abad.duobtms.database.repository.application.ApplicationRoadAndDriverRepository;
 
+import java.math.BigDecimal;
 import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
 public class RoadUtils {
     private final FuelRepository fuelRepository;
+    private final ApplicationRoadAndDriverRepository applicationRoadAndDriverRepository;
 
     public Double total(Double first, Double second) {
         var total = 0.0;
@@ -146,5 +150,61 @@ public class RoadUtils {
 
     public Double getTankBalanceAfterArrival(Road road) {
         return totalRefueling(road) - getTotalFuelOutcome(road) - additionalRefueling(road);
+    }
+
+    public BigDecimal getIncomeBalanceTjs(Road road) {
+        var application = applicationRoadAndDriverRepository.getTopByRoadAndTypeOrderByIdDesc(road, ApplicationType.INCOME);
+        if (application == null) {
+            return BigDecimal.valueOf(road.getContractPriceTjs());
+        } else {
+            if (application.getActualMoneyUnit() == MoneyUnit.TJS) {
+                return application.getBalanceTjs().subtract(application.getActualAmount());
+            } else {
+                return application.getBalanceTjs();
+            }
+        }
+    }
+
+    public BigDecimal getIncomeBalanceUsd(Road road) {
+        var application = applicationRoadAndDriverRepository.getTopByRoadAndTypeOrderByIdDesc(road, ApplicationType.INCOME);
+        if (application == null) {
+            return BigDecimal.valueOf(road.getContractPriceUsd());
+        } else {
+            if (application.getActualMoneyUnit() == MoneyUnit.USD) {
+                return application.getBalanceUsd().subtract(application.getActualAmount());
+            } else {
+                return application.getBalanceUsd();
+            }
+        }
+    }
+
+    public BigDecimal getOutcomeBalanceTjs(Road road) {
+        var application = applicationRoadAndDriverRepository.getTopByRoadAndTypeOrderByIdDesc(road, ApplicationType.OUTCOME);
+        if (application == null) {
+            return BigDecimal.valueOf(totalContractPrice(road.getRoadCostsTjs(), road.getRoadPriceTjs(), road.getRetentionTjs(), road.getDriverPriceTjs(), refuelingOnRoadPriceTjs(road.getId())));
+        } else {
+            if (application.getActualMoneyUnit() == MoneyUnit.TJS) {
+                return application.getBalanceTjs().subtract(application.getActualAmount());
+            } else {
+                return application.getBalanceTjs();
+            }
+        }
+    }
+
+    public BigDecimal getOutcomeBalanceUsd(Road road) {
+        var application = applicationRoadAndDriverRepository.getTopByRoadAndTypeOrderByIdDesc(road, ApplicationType.OUTCOME);
+        if (application == null) {
+            return BigDecimal.valueOf(totalContractPrice(road.getRoadCostsUsd(), road.getRoadPriceUsd(), road.getRetentionUsd(), road.getDriverPriceUsd(), refuelingOnRoadPriceUsd(road.getId())));
+        } else {
+            if (application.getActualMoneyUnit() == MoneyUnit.USD) {
+                return application.getBalanceUsd().subtract(application.getActualAmount());
+            } else {
+                return application.getBalanceUsd();
+            }
+        }
+    }
+
+    public String roadWithId(Long id, String road) {
+        return "Рейс " + id + " - " + road;
     }
 }
