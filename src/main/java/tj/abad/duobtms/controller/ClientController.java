@@ -1,7 +1,6 @@
 package tj.abad.duobtms.controller;
 
 import lombok.RequiredArgsConstructor;
-import lombok.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
@@ -10,7 +9,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.database.projection.ClientOptionProjection;
-import tj.abad.duobtms.database.projection.ClientReconciliationProjection;
 import tj.abad.duobtms.dto.ClientDto;
 import tj.abad.duobtms.request.ChangePasswordRequest;
 import tj.abad.duobtms.request.GetAllRequestParams;
@@ -24,7 +22,6 @@ import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.validation.Valid;
 import java.math.BigDecimal;
-import java.text.ParseException;
 import java.util.List;
 import java.util.Objects;
 
@@ -114,12 +111,12 @@ public class ClientController {
     }
 
     @GetMapping("reconciliation")
-    public ResponseEntity<Page<ClientReconciliationProjectionImpl>> getClientReconciliation(@Valid GetAllRequestParams requestParams) throws ParseException {
-        return ResponseEntity.ok(clientService.getClientReconciliation(Objects.requireNonNull(SessionUtils.currentClient()).getId(), requestParams));
+    public ResponseEntity<Page<ClientReconciliationProjectionImpl>> getClientReconciliation(@Valid GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getClientReconciliation(Objects.requireNonNull(SessionUtils.currentClient()).getId(), requestParams));
     }
 
     @GetMapping("reconciliation/{id}")
-    public ResponseEntity<Page<ClientReconciliationProjectionImpl>> getClientReconciliation(@PathVariable Long id, @Valid GetAllRequestParams requestParams) throws ParseException {
-        return ResponseEntity.ok(clientService.getClientReconciliation(id, requestParams));
+    public ResponseEntity<Page<ClientReconciliationProjectionImpl>> getClientReconciliation(@PathVariable Long id, @Valid GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getClientReconciliation(id, requestParams));
     }
 }

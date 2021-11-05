@@ -14,6 +14,7 @@ import tj.abad.duobtms.database.repository.RoleRepository;
 import tj.abad.duobtms.database.repository.UserRepository;
 import tj.abad.duobtms.database.specification.ClientSpecification;
 import tj.abad.duobtms.dto.ClientDto;
+import tj.abad.duobtms.exception.DuobTmsException;
 import tj.abad.duobtms.mapper.ClientMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.ClientCargosProjection;
@@ -119,26 +120,29 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    public Page<ClientReconciliationProjectionImpl> getClientReconciliation(Long clientId, GetAllRequestParams requestParams) throws ParseException {
+    public Page<ClientReconciliationProjectionImpl> getClientReconciliation(Long clientId, GetAllRequestParams requestParams) throws DuobTmsException {
         DecimalFormat df = new DecimalFormat("###.##");
-        var projection =
-                clientRepository.getClientReconciliation(clientId,
-                        new SimpleDateFormat("yyyy-MM-dd").parse(requestParams.getStartDate()),
-                        new SimpleDateFormat("yyyy-MM-dd").parse(requestParams.getEndDate()),
-                        PageRequest.of(requestParams.getPage() - 1, requestParams.getSize()));
-
-        var projectionImpl = projection.map(ClientReconciliationProjectionImpl::new);
-        var last = 0.0;
-        var lastQuantity = 0.0;
-        for (ClientReconciliationProjectionImpl item : projectionImpl) {
-            item.setIncome(Long.valueOf((Math.round(item.getIncome() * 100))).doubleValue() / 100);
-            item.setOutcome(item.getOutcome().setScale(2, RoundingMode.HALF_EVEN));
-            item.setBalance(Long.valueOf(Math.round((last + item.getIncome() - item.getOutcome().doubleValue()) * 100)).doubleValue() / 100);
-            item.setBalanceQuantity(lastQuantity + item.getIncomeQuantity() - item.getOutcomeQuantity());
-            last += item.getIncome() - item.getOutcome().doubleValue();
-            lastQuantity += item.getIncomeQuantity() - item.getOutcomeQuantity();
+        try {
+            var projection =
+                    clientRepository.getClientReconciliation(clientId,
+                            new SimpleDateFormat("yyyy-MM-dd").parse(requestParams.getStartDate()),
+                            new SimpleDateFormat("yyyy-MM-dd").parse(requestParams.getEndDate()),
+                            PageRequest.of(requestParams.getPage() - 1, requestParams.getSize()));
+            var projectionImpl = projection.map(ClientReconciliationProjectionImpl::new);
+            var last = 0.0;
+            var lastQuantity = 0.0;
+            for (ClientReconciliationProjectionImpl item : projectionImpl) {
+                item.setIncome(Long.valueOf((Math.round(item.getIncome() * 100))).doubleValue() / 100);
+                item.setOutcome(item.getOutcome().setScale(2, RoundingMode.HALF_EVEN));
+                item.setBalance(Long.valueOf(Math.round((last + item.getIncome() - item.getOutcome().doubleValue()) * 100)).doubleValue() / 100);
+                item.setBalanceQuantity(lastQuantity + item.getIncomeQuantity() - item.getOutcomeQuantity());
+                last += item.getIncome() - item.getOutcome().doubleValue();
+                lastQuantity += item.getIncomeQuantity() - item.getOutcomeQuantity();
+            }
+            return projectionImpl;
+        } catch (ParseException exception) {
+            throw new DuobTmsException("Невозможно форматировать дату", exception);
         }
-        return projectionImpl;
     }
 
     @Override
