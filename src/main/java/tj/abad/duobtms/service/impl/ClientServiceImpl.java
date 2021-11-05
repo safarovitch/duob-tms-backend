@@ -120,7 +120,6 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     public Page<ClientReconciliationProjectionImpl> getClientReconciliation(Long clientId, GetAllRequestParams requestParams) throws ParseException {
-        DecimalFormat df = new DecimalFormat("###.##");
         var projection =
                 clientRepository.getClientReconciliation(clientId,
                         new SimpleDateFormat("yyyy-MM-dd").parse(requestParams.getStartDate()),

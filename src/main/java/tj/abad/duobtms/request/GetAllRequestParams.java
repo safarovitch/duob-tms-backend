@@ -1,18 +1,18 @@
 package tj.abad.duobtms.request;
 
 import lombok.Data;
-import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @Data
 public class GetAllRequestParams {
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     private int size = 10;
     private int page = 1;
     private String type;
@@ -47,5 +47,15 @@ public class GetAllRequestParams {
             }
         }
         return sortQuery;
+    }
+
+    public LocalDateTime parsedFrom() {
+        startDate += " 00:00";
+        return LocalDateTime.parse(startDate, formatter);
+    }
+
+    public LocalDateTime parsedTo() {
+        endDate += " 23:59";
+        return LocalDateTime.parse(endDate, formatter);
     }
 }

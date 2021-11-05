@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Road;
-import tj.abad.duobtms.database.repository.DriverRepository;
+import tj.abad.duobtms.database.projection.RoadWithBalanceResponse;
 import tj.abad.duobtms.database.repository.IncomeCargoRepository;
 import tj.abad.duobtms.database.repository.RoadRepository;
 import tj.abad.duobtms.database.repository.TruckRepository;
@@ -15,6 +15,10 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.RoadIncomeCargosProjection;
 import tj.abad.duobtms.response.RoadProjection;
 import tj.abad.duobtms.service.RoadService;
+import tj.abad.duobtms.utils.RoadUtils;
+
+import java.math.BigDecimal;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -22,8 +26,8 @@ public class RoadServiceImpl implements RoadService {
     private final RoadMapper roadMapper;
     private final RoadRepository roadRepository;
     private final TruckRepository truckRepository;
-    private final DriverRepository driverRepository;
     private final IncomeCargoRepository incomeCargoRepository;
+    private final RoadUtils roadUtils;
 
 
     private Road toEntity(RoadDto roadDto) {
@@ -95,7 +99,6 @@ public class RoadServiceImpl implements RoadService {
         } else {
             return roadMapper.roadToRoadDto(roadRepository.save(roadMapper.applyCargo(dto, road)));
         }
-
     }
 
     @Override
@@ -115,7 +118,29 @@ public class RoadServiceImpl implements RoadService {
 
     @Override
     public Page<RoadIncomeCargosProjection> getAllIncomeCargosById(Long id, GetAllRequestParams requestParams) {
-        Page<RoadIncomeCargosProjection> incomeCargos = incomeCargoRepository.findAllByRoadId(id, requestParams.page());
-        return incomeCargos;
+        return incomeCargoRepository.findAllByRoadId(id, requestParams.page());
+    }
+
+    @Override
+    public List<RoadWithBalanceResponse> getRoadWithBalance() {
+        var response = roadRepository.findAllByStatusIsFalse();
+        return response;
+    }
+
+    @Override
+    public void closeRoad(Long id) {
+        var road = roadRepository.getById(id);
+        var incomeTjs = roadUtils.getIncomeBalanceTjs(road);
+        var incomeUsd = roadUtils.getIncomeBalanceUsd(road);
+        var outcomeTjs = roadUtils.getOutcomeBalanceTjs(road);
+        var outcomeUsd = roadUtils.getOutcomeBalanceUsd(road);
+        var fuelBalance = roadUtils.getTankBalanceAfterArrival(road);
+        if (incomeTjs.equals(0) && incomeUsd.equals(0) && outcomeTjs.equals(0) && outcomeUsd.equals(0)) {
+            road.setStatus(true);
+            var truck = road.getTruck();
+            truck.setResidueOfTank(BigDecimal.valueOf(fuelBalance));
+            truckRepository.save(truck);
+            roadRepository.save(road);
+        }
     }
 }
