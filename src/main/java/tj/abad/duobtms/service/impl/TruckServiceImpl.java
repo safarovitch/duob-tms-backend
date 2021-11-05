@@ -50,7 +50,7 @@ public class TruckServiceImpl implements TruckService {
     @Override
     public TruckDto update(Long id, TruckDto truckDto) throws DuobTmsException {
         var oldTruck = repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Truck with id= " + id + " not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Машина с номером " + truckDto.getNumber() + " не найден"));
         if (existInRoad(oldTruck))
             throw new TruckExistOnRoadException("Машина с номером" + oldTruck.getNumber() + " находится в активном рейсе!");
 

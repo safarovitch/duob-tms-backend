@@ -68,7 +68,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     @Override
     public void updateClientBalance(Long id, ApplicationClientBalanceRequest applicationRequest) {
         var oldEntity = applicationClientBalanceRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Application with " + id + " not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Заявка " + id + " не найден"));
 
         if (oldEntity.getStatus().equals(ApplicationStatus.WAITING)) {
             var mappedEntity = mapper.apply(applicationRequest, oldEntity);
@@ -279,7 +279,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     private Warehouse inWarehouse() {
         var currentUser = SessionUtils.currentEmployee();
         var employee = employeeRepository.findById(currentUser.getId())
-                .orElseThrow(() -> new EntityNotFoundException("Сотрудник " + currentUser.getId() + " не найден"));
+                .orElseThrow(() -> new EntityNotFoundException("Сотрудник " + currentUser.getName() + " не найден"));
         return employee.getWarehouse();
     }
 }
