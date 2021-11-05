@@ -52,7 +52,6 @@ public class ApplicationServiceImpl implements ApplicationService {
     private final ApplicationClientBalanceRepository applicationClientBalanceRepository;
     private final ApplicationMoneyTransferRepository applicationMoneyTransferRepository;
     private final ApplicationRoadAndDriverRepository applicationRoadAndDriverRepository;
-    private final ApplicationMapper mapper;
     private final FileStorageService fileStorageService;
     private final EmployeeRepository employeeRepository;
     private final ClientRepository clientRepository;
