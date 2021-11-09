@@ -5,6 +5,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -19,6 +20,9 @@ import tj.abad.duobtms.service.UserService;
 
 import javax.validation.Valid;
 import java.util.List;
+
+import static tj.abad.duobtms.utils.DuobConstants.ROLE_ADMIN;
+import static tj.abad.duobtms.utils.DuobConstants.ROLE_MANAGER;
 
 @RequiredArgsConstructor
 @RestController
@@ -48,27 +52,20 @@ public class EmployeeController {
         return ResponseEntity.accepted().body(employeeService.getAll(requestParams));
     }
 
-    @GetMapping("/all")
-    public ResponseEntity<List<EmployeeOptionProjection>> getAll() {
-        return ResponseEntity.ok(employeeService.getAll());
-    }
-
-//    @PutMappingping("avatar")
-//    public ResponseEntity uploadImage(@RequestParam("file") MultipartFile file, @AuthenticationPrincipal UserDetailsAdapter userDetails) {
-//        employeeService.uploadProfileImage(file, userDetails.getUser().getId());
-//        return ResponseEntity.ok().build();
-//    }
-
-    @GetMapping("profile")
-    public ResponseEntity<EmployeeDto> getById(@AuthenticationPrincipal UserDetailsAdapter userDetails) {
-        return ResponseEntity.ok(employeeService.getById(userDetails.getUser().getId()));
-    }
-
     @GetMapping("{id}")
     public ResponseEntity<EmployeeDto> getById(@PathVariable Long id) {
         return ResponseEntity.ok(employeeService.getById(id));
     }
 
+    @GetMapping("/all")
+    public ResponseEntity<List<EmployeeOptionProjection>> getAll() {
+        return ResponseEntity.ok(employeeService.getAll());
+    }
+
+    @GetMapping("profile")
+    public ResponseEntity<EmployeeDto> getById(@AuthenticationPrincipal UserDetailsAdapter userDetails) {
+        return ResponseEntity.ok(employeeService.getById(userDetails.getUser().getId()));
+    }
 
     @PutMapping("avatar")
     public ResponseEntity<ImageResponse> uploadImage(@RequestParam("file") MultipartFile file, @AuthenticationPrincipal UserDetailsAdapter userDetails) {

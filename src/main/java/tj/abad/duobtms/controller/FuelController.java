@@ -32,11 +32,6 @@ public class FuelController {
         return ResponseEntity.ok().build();
     }
 
-//    @GetMapping("")
-//    public ResponseEntity<Page<CargoTypeDto>> getAll(@Valid GetAllRequestParams requestParams) {
-//        return ResponseEntity.accepted().body(cargoTypeService.getAll(requestParams));
-//    }
-
     @GetMapping("")
     public ResponseEntity<List<FuelDto>> getAll(@RequestParam Long roadId, @RequestParam RefuelingType type) {
         return ResponseEntity.accepted().body(service.getAll(roadId, type));
