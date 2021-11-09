@@ -20,6 +20,9 @@ public interface RoadProjection {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd.MM.yyyy", timezone = "Asia/Dushanbe")
     Date getUpdatedDate();
 
+    @Value("#{target.cargo.size()}")
+    int getCargoCount();
+
     @Value("#{target.truck != null ? target.truck : null}")
     TruckOptionProjection getTruck();
 

@@ -9,6 +9,7 @@ import tj.abad.duobtms.database.repository.IncomeCargoRepository;
 import tj.abad.duobtms.database.repository.RoadRepository;
 import tj.abad.duobtms.database.repository.TruckRepository;
 import tj.abad.duobtms.dto.RoadDto;
+import tj.abad.duobtms.exception.MoneyOrCargoBalanceOnRoadExistException;
 import tj.abad.duobtms.mapper.RoadMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.RoadIncomeCargosProjection;
@@ -16,10 +17,9 @@ import tj.abad.duobtms.response.RoadProjection;
 import tj.abad.duobtms.service.RoadService;
 import tj.abad.duobtms.utils.RoadUtils;
 
+import javax.persistence.EntityNotFoundException;
 import java.math.BigDecimal;
 import java.util.List;
-
-import javax.persistence.EntityNotFoundException;
 
 @Service
 @RequiredArgsConstructor
@@ -43,7 +43,7 @@ public class RoadServiceImpl implements RoadService {
         } else {
             road.withTrailer(false);
         }
-        road.status(roadDto.isStatus());
+        road.status(false);
         road.departureDate(roadDto.getDepartureDate());
         road.arrivalDate(roadDto.getArrivalDate());
         road.road(roadDto.getRoad());
@@ -129,19 +129,21 @@ public class RoadServiceImpl implements RoadService {
     }
 
     @Override
-    public void closeRoad(Long id) {
+    public void closeRoad(Long id) throws MoneyOrCargoBalanceOnRoadExistException {
         var road = roadRepository.getById(id);
         var incomeTjs = roadUtils.getIncomeBalanceTjs(road);
         var incomeUsd = roadUtils.getIncomeBalanceUsd(road);
         var outcomeTjs = roadUtils.getOutcomeBalanceTjs(road);
         var outcomeUsd = roadUtils.getOutcomeBalanceUsd(road);
         var fuelBalance = roadUtils.getTankBalanceAfterArrival(road);
-        if (incomeTjs.equals(0) && incomeUsd.equals(0) && outcomeTjs.equals(0) && outcomeUsd.equals(0)) {
+        if (road.getCargo().isEmpty() && incomeTjs.equals(0) && incomeUsd.equals(0) && outcomeTjs.equals(0) && outcomeUsd.equals(0)) {
             road.setStatus(true);
             var truck = road.getTruck();
             truck.setResidueOfTank(BigDecimal.valueOf(fuelBalance));
             truckRepository.save(truck);
             roadRepository.save(road);
+        } else {
+            throw new MoneyOrCargoBalanceOnRoadExistException("В рейсе №" + road.getId() + " есть денежный долг или активный груз");
         }
     }
 }

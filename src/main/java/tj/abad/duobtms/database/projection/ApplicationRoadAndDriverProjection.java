@@ -18,6 +18,9 @@ public interface ApplicationRoadAndDriverProjection {
     @Value(value = "#{!target.road.privateTruck ? target.road.truck.driver.name : 'Частная'}")
     String getDriverName();
 
+    @Value(value = "#{!target.road.privateTruck ? target.road.truck.driver.id : null}")
+    Long getDriverId();
+
     @Value(value = "#{target.createdBy.name}")
     String getCreatedByName();
 
@@ -37,7 +40,6 @@ public interface ApplicationRoadAndDriverProjection {
     ApplicationStatus getStatus();
 
     String getDescription();
-
 
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     LocalDateTime getCreatedDate();
