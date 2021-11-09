@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import tj.abad.duobtms.database.model.Road;
+import tj.abad.duobtms.database.projection.RoadWithBalanceResponse;
 import tj.abad.duobtms.response.RoadProjection;
 import tj.abad.duobtms.sync.projection.RoadSyncProjection;
 
@@ -20,4 +21,5 @@ public interface RoadRepository extends JpaRepository<Road, Long>, JpaSpecificat
     RoadProjection findRoadById(Long id);
 
     List<RoadSyncProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
+    List<RoadWithBalanceResponse> findAllByStatusIsFalse();
 }

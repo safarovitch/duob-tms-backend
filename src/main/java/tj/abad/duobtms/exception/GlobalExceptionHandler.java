@@ -47,6 +47,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         );
     }
 
+    @ExceptionHandler(MoneyOrCargoBalanceOnRoadExistException.class)
+    public ResponseEntity<Object> handleMoneyOrCargoBalanceOnRoad(MoneyOrCargoBalanceOnRoadExistException exception, WebRequest request) {
+        return buildErrorResponse(
+                "Money or cargo balance exception",
+                exception,
+                HttpStatus.CONFLICT,
+                request
+        );
+    }
+
     @ExceptionHandler(RepeatAttemptException.class)
     public ResponseEntity<Object> handleConflictToDelete(RepeatAttemptException exception, WebRequest request) {
         return buildErrorResponse(

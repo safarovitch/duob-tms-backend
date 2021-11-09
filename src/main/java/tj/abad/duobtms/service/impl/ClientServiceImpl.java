@@ -121,7 +121,6 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     public Page<ClientReconciliationProjectionImpl> getClientReconciliation(Long clientId, GetAllRequestParams requestParams) throws DuobTmsException {
-        DecimalFormat df = new DecimalFormat("###.##");
         try {
             var projection =
                     clientRepository.getClientReconciliation(clientId,

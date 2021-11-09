@@ -7,15 +7,16 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import tj.abad.duobtms.database.model.MoneyTransaction;
 import tj.abad.duobtms.database.model.MoneyUnit;
+import tj.abad.duobtms.database.model.TransactionType;
 import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.model.application.Application;
+import tj.abad.duobtms.database.model.application.ApplicationRoadAndDriver;
 import tj.abad.duobtms.database.model.application.ApplicationStatus;
 import tj.abad.duobtms.database.model.application.ApplicationType;
-import tj.abad.duobtms.database.repository.ArticleRepository;
-import tj.abad.duobtms.database.repository.ClientRepository;
-import tj.abad.duobtms.database.repository.EmployeeRepository;
-import tj.abad.duobtms.database.repository.WarehouseRepository;
+import tj.abad.duobtms.database.projection.ApplicationRoadAndDriverProjection;
+import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.database.repository.application.*;
 import tj.abad.duobtms.database.specification.*;
 import tj.abad.duobtms.mapper.ApplicationMapper;
@@ -29,12 +30,15 @@ import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
 import tj.abad.duobtms.service.ApplicationService;
 import tj.abad.duobtms.service.FileStorageService;
+import tj.abad.duobtms.service.MoneyTransactionService;
+import tj.abad.duobtms.service.WarehouseService;
 import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.persistence.EntityNotFoundException;
 import java.io.IOException;
 import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
@@ -47,11 +51,15 @@ public class ApplicationServiceImpl implements ApplicationService {
     private final ApplicationCargoIssueRepository applicationCargoIssueRepository;
     private final ApplicationClientBalanceRepository applicationClientBalanceRepository;
     private final ApplicationMoneyTransferRepository applicationMoneyTransferRepository;
+    private final ApplicationRoadAndDriverRepository applicationRoadAndDriverRepository;
     private final FileStorageService fileStorageService;
     private final EmployeeRepository employeeRepository;
     private final ClientRepository clientRepository;
     private final ArticleRepository articleRepository;
     private final WarehouseRepository warehouseRepository;
+    private final RoadRepository roadRepository;
+    private final MoneyTransactionService moneyTransactionService;
+    private final WarehouseService warehouseService;
 
     @Override
     public Long createClientBalance(ApplicationClientBalanceRequest applicationRequest) {
@@ -257,6 +265,63 @@ public class ApplicationServiceImpl implements ApplicationService {
     @Override
     public Resource loadImage(String fileName) {
         return fileStorageService.load(fileName);
+    }
+
+    @Override
+    public ApplicationRoadAndDriverProjection createRoadAndDriverApplication(ApplicationRoadAndDriverRequest request) {
+        var application = ApplicationRoadAndDriver.applicationRoadAndDriverBuilder()
+                .createdBy(SessionUtils.currentEmployee())
+                .inWarehouse(Objects.requireNonNull(SessionUtils.currentEmployee()).getWarehouse())
+                .actualAmount(request.getActualAmount())
+                .actualMoneyUnit(request.getActualMoneyUnit())
+                .description(request.getDescription())
+                .balanceTjs(request.getBalanceTjs())
+                .balanceUsd(request.getBalanceUsd())
+                .status(ApplicationStatus.WAITING)
+                .type(request.getType())
+                .road(roadRepository.getById(request.getRoadId())).build();
+        return applicationRoadAndDriverRepository.getApplicationById(applicationRoadAndDriverRepository.save(application).getId());
+    }
+
+    @Override
+    public ApplicationRoadAndDriverProjection confirmRoadAndDriverApplication(Long applicationId) {
+        var application = applicationRoadAndDriverRepository.getById(applicationId);
+        application.setAdminApproval(true);
+        application.setStatus(ApplicationStatus.PAID);
+        moneyTransactionService.income(
+                MoneyTransaction.moneyTransactionBuilder()
+                        .application(application)
+                        .type(TransactionType.valueOf(application.getType().name()))
+                        .createdBy(application.getCreatedBy())
+                        .actualMoneyUnit(application.getActualMoneyUnit())
+                        .actualAmount(application.getActualAmount())
+                        .warehouse(application.getInWarehouse())
+                        .build()
+        );
+        if (application.getType() == ApplicationType.INCOME) {
+            warehouseService.incomeToWarehouse(application.getActualMoneyUnit(), application.getInWarehouse(), application.getActualAmount());
+        } else {
+            warehouseService.outcomeFromWarehouse(application.getActualMoneyUnit(), application.getInWarehouse(), application.getActualAmount());
+        }
+        return applicationRoadAndDriverRepository.getApplicationById(applicationRoadAndDriverRepository.save(application).getId());
+    }
+
+    @Override
+    public Page<ApplicationRoadAndDriverProjection> getAllApplicationRoadAndDriver(GetAllRequestParams requestParams) {
+        if (requestParams.getStartDate() != null)
+            return applicationRoadAndDriverRepository.findAllByUpdatedDateBetween(
+                    requestParams.parsedFrom(),
+                    requestParams.parsedTo(),
+                    requestParams.page());
+        else
+            return applicationRoadAndDriverRepository.getAllApplication(requestParams.page());
+    }
+
+    @Override
+    public void deleteApplicationRoadAndDriver(Long applicationId) {
+        var application = applicationRoadAndDriverRepository.getById(applicationId);
+        application.setDeleted(true);
+        applicationRoadAndDriverRepository.save(application);
     }
 
     private void setConvertInfo(Application entity, ApplicationRequest applicationRequest) {

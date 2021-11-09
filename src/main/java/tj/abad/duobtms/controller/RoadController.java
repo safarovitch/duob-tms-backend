@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tj.abad.duobtms.database.projection.RoadWithBalanceResponse;
 import tj.abad.duobtms.dto.RoadDto;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.RoadIncomeCargosProjection;
@@ -11,6 +12,7 @@ import tj.abad.duobtms.response.RoadProjection;
 import tj.abad.duobtms.service.RoadService;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -47,5 +49,16 @@ public class RoadController {
     @GetMapping("{id}/income-cargos")
     public ResponseEntity<Page<RoadIncomeCargosProjection>> getAllIncomeCargoById(@PathVariable Long id, GetAllRequestParams requestParams) {
         return ResponseEntity.ok(service.getAllIncomeCargosById(id,requestParams));
+    }
+
+    @GetMapping("balance")
+    public ResponseEntity<List<RoadWithBalanceResponse>> getRoadWithBalance() {
+        return ResponseEntity.ok(service.getRoadWithBalance());
+    }
+
+    @PutMapping("{id}/complete")
+    public ResponseEntity closeRoad(@PathVariable Long id) {
+        service.closeRoad(id);
+        return ResponseEntity.ok().build();
     }
 }
