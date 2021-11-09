@@ -3,6 +3,7 @@ package tj.abad.duobtms.service;
 import org.springframework.data.domain.Page;
 import tj.abad.duobtms.database.projection.RoadWithBalanceResponse;
 import tj.abad.duobtms.dto.RoadDto;
+import tj.abad.duobtms.exception.MoneyOrCargoBalanceOnRoadExistException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.RoadIncomeCargosProjection;
 import tj.abad.duobtms.response.RoadProjection;
@@ -23,5 +24,5 @@ public interface RoadService {
     Page<RoadIncomeCargosProjection> getAllIncomeCargosById(Long id, GetAllRequestParams requestParams);
 
     List<RoadWithBalanceResponse> getRoadWithBalance();
-    void closeRoad(Long id);
+    void closeRoad(Long id) throws MoneyOrCargoBalanceOnRoadExistException;
 }

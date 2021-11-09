@@ -56,7 +56,7 @@ public class RoadController {
         return ResponseEntity.ok(service.getRoadWithBalance());
     }
 
-    @PutMapping("{id}")
+    @PutMapping("{id}/complete")
     public ResponseEntity closeRoad(@PathVariable Long id) {
         service.closeRoad(id);
         return ResponseEntity.ok().build();
