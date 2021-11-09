@@ -46,7 +46,7 @@ public class ProviderController {
     }
 
     @GetMapping("/{providerId}")
-    public ResponseEntity getById(@PathVariable Long providerId) {
+    public ResponseEntity<ProviderDto> getById(@PathVariable Long providerId) {
         return ResponseEntity.of(service.getById(providerId));
     }
 

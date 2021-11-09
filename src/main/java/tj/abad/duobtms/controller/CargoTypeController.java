@@ -41,6 +41,6 @@ public class CargoTypeController {
 
     @GetMapping("all")
     public ResponseEntity<List<CargoTypeDto>> getAll() {
-        return ResponseEntity.accepted().body(service.getAll());
+        return ResponseEntity.ok(service.getAll());
     }
 }

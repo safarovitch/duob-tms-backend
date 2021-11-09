@@ -4,12 +4,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
+import tj.abad.duobtms.utils.DuobConstants;
 import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.validation.Valid;
@@ -64,6 +66,9 @@ public class WarehouseController {
     public ResponseEntity<Object> getBalances() {
         var currentUser = SessionUtils.currentUser();
         var warehouse = service.findByEmployeeId(currentUser.getId());
+        if (warehouse == null) {
+            return ResponseEntity.ok(null);
+        }
         var balances = new HashMap<String, BigDecimal>();
         balances.put("moneyBalanceTJS", warehouse.getMoneyBalanceTJS());
         balances.put("moneyBalanceRUB", warehouse.getMoneyBalanceRUB());

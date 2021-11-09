@@ -73,7 +73,7 @@ public interface ClientRepository extends JpaRepository<Client, Long>, JpaSpecif
             "                count(c2) as discountQuantity\n" +
             "         from income_cargos ic\n" +
             "                  JOIN cargos c2 on ic.id = c2.income_cargo_id\n" +
-            "         WHERE client_id = 8\n" +
+            "         WHERE client_id = :clientId\n" +
             "           AND ic.discount != 0 AND date(created_date) between :from and :to\n" +
             "         group by date(created_date)" +
             "     ) a\n" +
