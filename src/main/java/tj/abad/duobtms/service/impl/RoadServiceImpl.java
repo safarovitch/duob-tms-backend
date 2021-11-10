@@ -136,7 +136,7 @@ public class RoadServiceImpl implements RoadService {
         var outcomeTjs = roadUtils.getOutcomeBalanceTjs(road);
         var outcomeUsd = roadUtils.getOutcomeBalanceUsd(road);
         var fuelBalance = roadUtils.getTankBalanceAfterArrival(road);
-        if (road.getCargo().isEmpty() && incomeTjs.equals(0) && incomeUsd.equals(0) && outcomeTjs.equals(0) && outcomeUsd.equals(0)) {
+        if (road.getCargo().isEmpty() && incomeTjs.doubleValue() == 0.0 && incomeUsd.doubleValue() == 0.0 && outcomeTjs.doubleValue() == 0.0 && outcomeUsd.doubleValue() == 0.0) {
             road.setStatus(true);
             var truck = road.getTruck();
             truck.setResidueOfTank(BigDecimal.valueOf(fuelBalance));
