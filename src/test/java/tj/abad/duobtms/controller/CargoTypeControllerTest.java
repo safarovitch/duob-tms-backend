@@ -120,16 +120,16 @@ class CargoTypeControllerTest {
                 .andExpect(jsonPath("$.content[*].id", containsInAnyOrder(1, 2, 3)));
     }
 
-    @Test
-    void testGetAll() throws Exception {
-
-        when(cargoTypeService.getAll()).thenReturn(createPage().getContent());
-        mockMvc.perform(get(URL + "/all").contentType(MediaType.APPLICATION_JSON))
-                .andDo(print())
-                .andExpect(status().isAccepted())
-                .andExpect(jsonPath("$", hasSize(3)))
-                .andExpect(jsonPath("$[*].id", containsInAnyOrder(1, 2, 3)));
-    }
+//    @Test
+//    void testGetAll() throws Exception {
+//
+//        when(cargoTypeService.getAll()).thenReturn(createPage().getContent());
+//        mockMvc.perform(get(URL + "/all").contentType(MediaType.APPLICATION_JSON))
+//                .andDo(print())
+//                .andExpect(status().isAccepted())
+//                .andExpect(jsonPath("$", hasSize(3)))
+//                .andExpect(jsonPath("$[*].id", containsInAnyOrder(1, 2, 3)));
+//    }
 
     private Page<CargoTypeDto> createPage() {
         var content = List.of(CargoTypeDto.cargoTypeBuilder().id(1L)
