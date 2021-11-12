@@ -138,9 +138,11 @@ public class RoadServiceImpl implements RoadService {
         var fuelBalance = roadUtils.getTankBalanceAfterArrival(road);
         if (road.getCargo().isEmpty() && incomeTjs.doubleValue() == 0.0 && incomeUsd.doubleValue() == 0.0 && outcomeTjs.doubleValue() == 0.0 && outcomeUsd.doubleValue() == 0.0) {
             road.setStatus(true);
-            var truck = road.getTruck();
-            truck.setResidueOfTank(BigDecimal.valueOf(fuelBalance));
-            truckRepository.save(truck);
+            if(!road.isPrivateTruck()) {
+                var truck = road.getTruck();
+                truck.setResidueOfTank(BigDecimal.valueOf(fuelBalance));
+                truckRepository.save(truck);
+            }
             roadRepository.save(road);
         } else {
             throw new MoneyOrCargoBalanceOnRoadExistException("В рейсе №" + road.getId() + " есть денежный долг или активный груз");
