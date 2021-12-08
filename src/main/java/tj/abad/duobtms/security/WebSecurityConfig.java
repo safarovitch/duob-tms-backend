@@ -52,7 +52,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .mvcMatchers("/fuels/**").hasAnyAuthority(ROLE_ADMIN, ROLE_ENGINEER)
                 // Cash
                 .mvcMatchers("/articles/**").hasAnyAuthority(ROLE_ADMIN, ROLE_CASHIER)
-                .mvcMatchers("/exchanges/**").hasAnyAuthority(ROLE_ADMIN, ROLE_CASHIER)
+                .mvcMatchers("/exchanges/**").hasAnyAuthority(ROLE_ADMIN, ROLE_CASHIER, ROLE_MANAGER)
                 .mvcMatchers(HttpMethod.GET, "/applications/**").hasAnyAuthority(ROLE_ADMIN, ROLE_MANAGER, ROLE_CASHIER, ROLE_WAREHOUSEMAN, ROLE_ENGINEER)
                 .mvcMatchers(HttpMethod.PUT, "/applications/*/admin-approval").hasAnyAuthority(ROLE_ADMIN)
                 .mvcMatchers("/applications/**").hasAnyAuthority(ROLE_ADMIN, ROLE_MANAGER)
