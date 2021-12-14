@@ -27,15 +27,13 @@ public class TariffDto extends AbstractDto {
     private double totalCube;
     private double totalPrice;
     private Long warehouseId;
-    private Long cargoTypeId;
-    private CargoTypeDto cargoTypeDto;
     private WarehouseDto warehouseDto;
 
     @Builder(builderMethodName = "tariffDtoBuilder")
     public TariffDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String description, double cubedPrice,
                      double kgNegotiatedPrice, double kgPrice, double bottomMassInCube, double middleMassInCube, double topMassInCube,
                      double bottomDiscount, double middleDiscount, double kgNormInCube, double maxRoadMassInCube, double maxRoadCube, double totalMass,
-                     double totalCube, double maxRoadMass, double totalPrice, Long warehouseId, Long cargoTypeId, CargoTypeDto cargoTypeDto, WarehouseDto warehouseDto) {
+                     double totalCube, double maxRoadMass, double totalPrice, Long warehouseId, WarehouseDto warehouseDto) {
         super(id, createdDate, updatedDate);
         this.name = name;
         this.description = description;
@@ -55,8 +53,6 @@ public class TariffDto extends AbstractDto {
         this.maxRoadMass = maxRoadMass;
         this.totalPrice = totalPrice;
         this.warehouseId = warehouseId;
-        this.cargoTypeId = cargoTypeId;
-        this.cargoTypeDto = cargoTypeDto;
         this.warehouseDto = warehouseDto;
     }
 }

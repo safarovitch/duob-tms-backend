@@ -28,18 +28,14 @@ public class CargoType extends AbstractEntity {
     private boolean calculationRateWeight = false;
     private boolean discount = false;
 
-    @OneToMany(mappedBy = "warehouse")
-    private List<Tariff> tariffs = new ArrayList<>();
-
     @Builder(builderMethodName = "cargoTypeBuilder")
     public CargoType(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name,
-                     boolean manualPrice, boolean negotiatedPrice, boolean calculationRateWeight, boolean discount, List<Tariff> tariffs) {
+                     boolean manualPrice, boolean negotiatedPrice, boolean calculationRateWeight, boolean discount) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.manualPrice = manualPrice;
         this.negotiatedPrice = negotiatedPrice;
         this.calculationRateWeight = calculationRateWeight;
         this.discount = discount;
-        this.tariffs = tariffs;
     }
 }

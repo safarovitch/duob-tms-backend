@@ -15,11 +15,9 @@ import org.springframework.data.jpa.domain.Specification;
 import tj.abad.duobtms.database.model.CargoType;
 import tj.abad.duobtms.database.model.Tariff;
 import tj.abad.duobtms.database.model.Warehouse;
-import tj.abad.duobtms.database.repository.CargoTypeRepository;
 import tj.abad.duobtms.database.repository.TariffRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.dto.TariffDto;
-import tj.abad.duobtms.mapper.CargoTypeMapper;
 import tj.abad.duobtms.mapper.TariffMapper;
 import tj.abad.duobtms.mapper.TariffMapperImpl;
 import tj.abad.duobtms.mapper.WarehouseMapper;
@@ -39,19 +37,16 @@ import static org.mockito.Mockito.verify;
 @ExtendWith({MockitoExtension.class})
 class TariffServiceImplTest {
     private final WarehouseMapper warehouseMapper = Mappers.getMapper(WarehouseMapper.class);
-    private final CargoTypeMapper cargoTypeMapper = Mappers.getMapper(CargoTypeMapper.class);
-    private final TariffMapper mapper = new TariffMapperImpl(warehouseMapper, cargoTypeMapper);
+    private final TariffMapper mapper = new TariffMapperImpl(warehouseMapper);
     private TariffService service;
     @Mock
     private TariffRepository repository;
     @Mock
     private WarehouseRepository warehouseRepository;
-    @Mock
-    private CargoTypeRepository cargoTypeRepository;
 
     @BeforeEach
     void setUp() {
-        service = new TariffServiceImpl(repository, mapper, warehouseRepository, cargoTypeRepository);
+        service = new TariffServiceImpl(repository, mapper, warehouseRepository);
     }
 
     @Test
@@ -85,7 +80,6 @@ class TariffServiceImplTest {
                 .maxRoadCube(300)
                 .maxRoadMass(500)
                 .warehouseId(1L)
-                .cargoTypeId(1L)
                 .build();
         var warehouse = Warehouse.warehouseBuilder()
                 .id(1L)
@@ -100,7 +94,6 @@ class TariffServiceImplTest {
                 .updatedDate(LocalDateTime.now())
                 .build();
         given(warehouseRepository.getById(anyLong())).willReturn(warehouse);
-        given(cargoTypeRepository.getById(anyLong())).willReturn(cargoType);
         given(repository.save(any(Tariff.class))).willReturn(tariff);
         var actual = service.save(tariffDto);
 
@@ -109,7 +102,6 @@ class TariffServiceImplTest {
         assertThat(actual.getName()).isEqualTo(tariffDto.getName());
 
         verify(warehouseRepository, times(1)).getById(anyLong());
-        verify(cargoTypeRepository, times(1)).getById(anyLong());
         verify(repository, times(1)).save(any(Tariff.class));
 
     }
