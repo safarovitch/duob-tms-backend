@@ -17,11 +17,8 @@ import java.util.List;
 public interface IncomeCargoRepository extends JpaRepository<IncomeCargo, String>, JpaSpecificationExecutor<IncomeCargo> {
     List<IncomeCargoProjection> findAllBySyncDateIsGreaterThan(Long lastPoint);
 
-    @Query("SELECT distinct ic FROM IncomeCargo ic LEFT JOIN  ic.cargos c where ic.client.id = :clientId and c.status = :cargoStatus")
-    Page<ClientCargosProjection> findAllByClientIdAndCargoStatus(Long clientId, CargoStatus cargoStatus, Pageable pageable);
-
-    @Query("SELECT distinct ic FROM IncomeCargo ic LEFT JOIN  ic.cargos c where ic.client.id = :clientId and c.status <> :cargoStatus")
-    Page<ClientCargosProjection> findAllByClientIdAndNotCargoStatus(Long clientId, CargoStatus cargoStatus, Pageable pageable);
+    @Query("SELECT distinct ic FROM IncomeCargo ic LEFT JOIN  ic.cargos c where ic.client.id = :clientId and c.status in (:cargoStatuses)")
+    Page<ClientCargosProjection> findAllByClientIdAndCargoStatus(Long clientId, List<CargoStatus> cargoStatuses, Pageable pageable);
 
     @Query("SELECT distinct ic  FROM IncomeCargo ic LEFT JOIN  ic.cargos c  where c.road.id = :roadId")
     Page<RoadIncomeCargosProjection> findAllByRoadId(Long roadId, Pageable pageable);

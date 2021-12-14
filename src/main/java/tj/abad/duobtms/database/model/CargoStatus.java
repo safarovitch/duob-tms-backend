@@ -4,7 +4,8 @@ public enum CargoStatus {
     FORMALIZED("formalized", "Груз оформлен"),
     ONROAD("onroad", "Груз в пути"),
     ARRIVED("arrived", "Груз прибыл в конечном складе"),
-    ISSUED("issued", "Груз выдано клиентом");
+    ISSUED("issued", "Груз выдано клиентом"),
+    RETURNED("return", "Возврать груза");
     private String value;
     private String description;
 

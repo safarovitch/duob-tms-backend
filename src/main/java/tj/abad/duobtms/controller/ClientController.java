@@ -50,7 +50,7 @@ public class ClientController {
 
     @GetMapping("")
     public ResponseEntity<Page<ClientDto>> getAll(@Valid GetAllRequestParams requestParams) {
-        return ResponseEntity.accepted().body(service.getAll(requestParams));
+        return ResponseEntity.ok(service.getAll(requestParams));
     }
 
     @GetMapping("/all")
