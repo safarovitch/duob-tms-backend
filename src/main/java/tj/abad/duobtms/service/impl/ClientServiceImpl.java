@@ -24,11 +24,12 @@ import tj.abad.duobtms.utils.SessionUtils;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.List;
 import java.util.Set;
+
+import static tj.abad.duobtms.database.model.CargoStatus.*;
 
 @Service
 @RequiredArgsConstructor
@@ -79,11 +80,10 @@ public class ClientServiceImpl implements ClientService {
     @Override
     public Page<ClientDto> getAll(GetAllRequestParams requestParams) {
         var clients = clientRepository.findAll(ClientSpecification.getSpecification(requestParams), requestParams.page());
-        var cargoStatus = String.valueOf(requestParams.getExtraParams().get("cargoStatus"));
         var clientsDtoList = clients.map(clientMapper::clientToClientDto);
         for (ClientDto clientDto : clientsDtoList) {
-            clientDto.setPlaceNumber(clientRepository.findPlaceNumber(clientDto.getId(), CargoStatus.ISSUED));
-            clientDto.setAmount(clientRepository.amountOfCargos(clientDto.getId(), CargoStatus.ISSUED.name())
+            clientDto.setPlaceNumber(clientRepository.findPlaceNumber(clientDto.getId(), List.of(CargoStatus.ISSUED, CargoStatus.RETURNED)));
+            clientDto.setAmount(clientRepository.amountOfCargos(clientDto.getId(), List.of(CargoStatus.ISSUED.name(), CargoStatus.RETURNED.name()))
                     .orElse(BigDecimal.ZERO).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
         }
         return clientsDtoList;
@@ -103,9 +103,11 @@ public class ClientServiceImpl implements ClientService {
     public Page<ClientCargosProjection> getAllIncomeCargos(GetAllRequestParams requestParams) {
         var cargoStatus = String.valueOf(requestParams.getExtraParams().get("cargoStatus"));
         if (cargoStatus.equals("ACTIVE")) {
-            return incomeCargoRepository.findAllByClientIdAndNotCargoStatus(SessionUtils.currentClient().getId(), CargoStatus.ISSUED, requestParams.page());
+            return incomeCargoRepository.findAllByClientIdAndCargoStatus(SessionUtils.currentClient().getId(), List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page());
+        } else if (cargoStatus.equals("RETURNED")) {
+            return incomeCargoRepository.findAllByClientIdAndCargoStatus(SessionUtils.currentClient().getId(), List.of(RETURNED), requestParams.page());
         } else {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(SessionUtils.currentClient().getId(), CargoStatus.ISSUED, requestParams.page());
+            return incomeCargoRepository.findAllByClientIdAndCargoStatus(SessionUtils.currentClient().getId(), List.of(ISSUED), requestParams.page());
         }
     }
 
@@ -113,9 +115,11 @@ public class ClientServiceImpl implements ClientService {
     public Page<ClientCargosProjection> getAllIncomeCargosByClientId(Long clientId, GetAllRequestParams requestParams) {
         var cargoStatus = String.valueOf(requestParams.getExtraParams().get("cargoStatus"));
         if (cargoStatus.equals("ACTIVE")) {
-            return incomeCargoRepository.findAllByClientIdAndNotCargoStatus(clientId, CargoStatus.ISSUED, requestParams.page());
+            return incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page());
+        } else if (cargoStatus.equals("RETURNED")) {
+            return incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, List.of(RETURNED), requestParams.page());
         } else {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, CargoStatus.ISSUED, requestParams.page());
+            return incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, List.of(ISSUED), requestParams.page());
         }
     }
 

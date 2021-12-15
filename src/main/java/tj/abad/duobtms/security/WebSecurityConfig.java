@@ -35,6 +35,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers("/v3/api-docs/**",
                         "/configuration/**",
                         "/swagger-ui*/**",
+                        "/sync/**",
                         "/authenticate",
                         "/applications/image/load/**",
                         "/employees/image/**",
