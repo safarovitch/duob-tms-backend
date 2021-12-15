@@ -3,7 +3,6 @@ package tj.abad.duobtms.database.model;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
@@ -31,13 +30,11 @@ public class CargoType extends AbstractEntity {
     @ColumnDefault("false")
     private boolean defaultValue;
 
-    @OneToMany(mappedBy = "warehouse")
-    private List<Tariff> tariffs = new ArrayList<>();
-
     @Builder(builderMethodName = "cargoTypeBuilder")
     public CargoType(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name,
+                     boolean manualPrice, boolean negotiatedPrice, boolean calculationRateWeight, boolean discount) {
                      boolean manualPrice, boolean negotiatedPrice, boolean calculationRateWeight, boolean discount,
-                     boolean defaultValue, List<Tariff> tariffs) {
+                     boolean defaultValue) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.manualPrice = manualPrice;
@@ -45,6 +42,5 @@ public class CargoType extends AbstractEntity {
         this.calculationRateWeight = calculationRateWeight;
         this.discount = discount;
         this.defaultValue = defaultValue;
-        this.tariffs = tariffs;
     }
 }

@@ -38,6 +38,4 @@ public interface TariffProjection extends CommonProjection {
     double getTotalPrice();
 
     Long getWarehouseId();
-
-    Long getCargoTypeId();
 }

@@ -25,13 +25,11 @@ public class TariffServiceImpl implements TariffService {
     private final TariffRepository tariffRepository;
     private final TariffMapper tariffMapper;
     private final WarehouseRepository warehouseRepository;
-    private final CargoTypeRepository cargoTypeRepository;
 
     @Override
     public TariffDto save(TariffDto dto) throws DuplicateKeyException {
         var tariff = tariffMapper.toEntity(dto);
         tariff.setWarehouse(warehouseRepository.getById(dto.getWarehouseId()));
-        tariff.setCargoType(cargoTypeRepository.getById(dto.getCargoTypeId()));
         try {
             return tariffMapper.toDto(tariffRepository.save(tariff));
         } catch (DataIntegrityViolationException e) {
@@ -43,7 +41,6 @@ public class TariffServiceImpl implements TariffService {
     public TariffDto update(TariffDto dto) throws DuplicateKeyException {
         var tariff = tariffMapper.toEntity(dto);
         tariff.setWarehouse(warehouseRepository.getById(dto.getWarehouseId()));
-        tariff.setCargoType(cargoTypeRepository.getById(dto.getCargoTypeId()));
         try {
             return tariffMapper.toDto(tariffRepository.save(tariff));
         } catch (DataIntegrityViolationException e) {

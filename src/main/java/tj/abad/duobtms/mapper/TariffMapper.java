@@ -11,8 +11,7 @@ import tj.abad.duobtms.dto.TariffDto;
         injectionStrategy = InjectionStrategy.CONSTRUCTOR)
 public interface TariffMapper {
     @Mappings({
-            @Mapping(target = "warehouseDto", source = "warehouse"),
-            @Mapping(target = "cargoTypeDto", source = "cargoType")
+            @Mapping(target = "warehouseDto", source = "warehouse")
     })
     TariffDto toDto(Tariff tariff);
 

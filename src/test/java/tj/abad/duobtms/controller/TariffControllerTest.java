@@ -61,7 +61,6 @@ class TariffControllerTest {
                 .maxRoadCube(300)
                 .maxRoadMass(500)
                 .warehouseId(1L)
-                .cargoTypeId(1L)
                 .build();
         var expected = TariffDto.tariffDtoBuilder()
                 .id(1L)
