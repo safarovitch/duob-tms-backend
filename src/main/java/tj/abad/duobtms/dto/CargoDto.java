@@ -22,10 +22,11 @@ public class CargoDto {
     private CargoStatus status;
     private LocalDateTime arrivalDate;
     private LocalDateTime dateOfIssue;
+    private String createdDate;
 
     @Builder(builderMethodName = "cargoDtoBuilder")
     public CargoDto(String id, String applicationId, String barcode, Long syncDate, String incomeCargoId, Long warehouseId, Long roadId,
-                    String description, CargoStatus status, LocalDateTime arrivalDate, LocalDateTime dateOfIssue) {
+                    String description, CargoStatus status, LocalDateTime arrivalDate, LocalDateTime dateOfIssue, String createdDate) {
         this.id = id;
         this.applicationId = applicationId;
         this.barcode = barcode;
@@ -37,5 +38,6 @@ public class CargoDto {
         this.status = status;
         this.arrivalDate = arrivalDate;
         this.dateOfIssue = dateOfIssue;
+        this.createdDate = createdDate;
     }
 }

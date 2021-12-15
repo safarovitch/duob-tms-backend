@@ -22,11 +22,11 @@ public interface ClientRepository extends JpaRepository<Client, Long>, JpaSpecif
 
     <T> List<T> findBy(Class<T> projection);
 
-    @Query("SELECT count(cg) FROM Client c JOIN c.clientIncomeCargos cic JOIN cic.cargos cg WHERE c.id = :clientId AND cg.status <> :cargoStatus")
-    double findPlaceNumber(Long clientId, CargoStatus cargoStatus);
+    @Query("SELECT count(cg) FROM Client c JOIN c.clientIncomeCargos cic JOIN cic.cargos cg WHERE c.id = :clientId AND cg.status NOT IN (:cargoStatuses)")
+    double findPlaceNumber(Long clientId, List<CargoStatus> cargoStatuses);
 
-    @Query(nativeQuery = true, value = "select sum(t1.am) as amount from (select ic.client_id as cl_id, ic.amount as am from income_cargos ic where ic.client_id = :clientId and ic.id not in (select distinct c2.income_cargo_id from cargos c2 where c2.status = :cargoStatus)) t1 group by t1.cl_id;")
-    Optional<BigDecimal> amountOfCargos(Long clientId, String cargoStatus);
+    @Query(nativeQuery = true, value = "select sum(t1.am) as amount from (select ic.client_id as cl_id, ic.amount as am from income_cargos ic where ic.client_id = :clientId and ic.id not in (select distinct c2.income_cargo_id from cargos c2 where c2.status in (:cargoStatuses))) t1 group by t1.cl_id;")
+    Optional<BigDecimal> amountOfCargos(Long clientId, List<String> cargoStatuses);
 
     @Query("select c.balance from Client c where c.id = :id")
     BigDecimal getBalanceById(@Param("id") Long id);
