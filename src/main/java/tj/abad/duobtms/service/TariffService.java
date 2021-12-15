@@ -10,6 +10,8 @@ public interface TariffService {
 
     TariffDto update(TariffDto dto) throws DuplicateKeyException;
 
+    boolean setDefault(Long tariffId);
+
     void delete(Long tariffId);
 
     Page<TariffDto> getAll(GetAllRequestParams requestParams);

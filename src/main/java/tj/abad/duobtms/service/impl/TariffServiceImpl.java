@@ -5,6 +5,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tj.abad.duobtms.database.repository.CargoTypeRepository;
 import tj.abad.duobtms.database.repository.TariffRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
@@ -14,6 +15,10 @@ import tj.abad.duobtms.mapper.TariffMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TariffService;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+@Transactional
 @Service
 @RequiredArgsConstructor
 public class TariffServiceImpl implements TariffService {
@@ -44,6 +49,23 @@ public class TariffServiceImpl implements TariffService {
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateKeyException(dto.getName());
         }
+    }
+
+    @Override
+    public boolean setDefault(Long tariffId) {
+        var tariff = tariffRepository.getById(tariffId);
+
+        var warehouse = tariff.getWarehouse();
+        var tariffTrue = tariffRepository.getByDefaultValueIsTrueAndWarehouseIs(warehouse);
+        if (tariffTrue != null) {
+            tariffTrue.setDefaultValue(false);
+            tariffRepository.save(tariffTrue);
+        }
+
+        tariff.setDefaultValue(true);
+        tariffRepository.save(tariff);
+
+        return true;
     }
 
     @Override

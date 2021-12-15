@@ -6,6 +6,7 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tj.abad.duobtms.database.model.Product;
 import tj.abad.duobtms.database.model.Product_;
 import tj.abad.duobtms.database.repository.ProductRepository;
@@ -18,6 +19,7 @@ import tj.abad.duobtms.service.ProductService;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Transactional
 @Service
 @RequiredArgsConstructor
 public class ProductServiceImpl implements ProductService {
@@ -42,6 +44,19 @@ public class ProductServiceImpl implements ProductService {
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateKeyException(dto.getName());
         }
+    }
+
+    @Override
+    public boolean setDefault(Long productId) {
+        var product = productRepository.getByDefaultValueIsTrue();
+        if (product != null) {
+            product.setDefaultValue(false);
+            productRepository.save(product);
+        }
+        var productTrue = productRepository.getById(productId);
+        productTrue.setDefaultValue(true);
+        productRepository.save(productTrue);
+        return true;
     }
 
     @Override

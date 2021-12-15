@@ -13,6 +13,8 @@ public interface CargoTypeService {
 
     CargoTypeDto update(CargoTypeDto dto) throws DuplicateKeyException;
 
+    boolean setDefault(Long cargoTypeId);
+
     void delete(Long cargoTypeId) throws ConflictToDeleteException;
 
     Page<CargoTypeDto> getAll(GetAllRequestParams requestParams);
