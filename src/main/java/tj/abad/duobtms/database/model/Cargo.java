@@ -50,10 +50,12 @@ public class Cargo {
     private CargoStatus status;
     private LocalDateTime arrivalDate;
     private LocalDateTime dateOfIssue;
+    private String createdDate;
 
     @Builder(builderMethodName = "cargoBuilder")
     public Cargo(Long id, String syncId, String barcode, Long syncDate, IncomeCargo incomeCargo, Warehouse warehouse,
-                 Road road, ApplicationCargoIssue application, String description, CargoStatus status, LocalDateTime arrivalDate, LocalDateTime dateOfIssue) {
+                 Road road, ApplicationCargoIssue application, String description, CargoStatus status,
+                 LocalDateTime arrivalDate, LocalDateTime dateOfIssue, String createdDate) {
         this.id = id;
         this.syncId = syncId;
         this.barcode = barcode;
@@ -66,6 +68,7 @@ public class Cargo {
         this.status = status;
         this.arrivalDate = arrivalDate;
         this.dateOfIssue = dateOfIssue;
+        this.createdDate = createdDate;
     }
 
     @Override

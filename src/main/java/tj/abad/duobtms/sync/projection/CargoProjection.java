@@ -38,4 +38,6 @@ public interface CargoProjection {
 
     @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
     LocalDateTime getDateOfIssue();
+
+    String getCreatedDate();
 }
