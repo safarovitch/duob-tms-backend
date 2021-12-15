@@ -64,8 +64,7 @@ class TariffRepositoryTest extends AbstractRepositoryTest {
                 .maxRoadMassInCube(600)
                 .maxRoadCube(300)
                 .maxRoadMass(500)
-                .warehouse(Warehouse.warehouseBuilder().name("Juybodom").build())
-                .cargoType(CargoType.cargoTypeBuilder().name("CargoTest").build()).build();
+                .warehouse(Warehouse.warehouseBuilder().name("Juybodom").build()).build();
         entityManager.persist(emp);
 
         var expected = Tariff.tariffBuilder()
@@ -80,8 +79,7 @@ class TariffRepositoryTest extends AbstractRepositoryTest {
                 .maxRoadMassInCube(600)
                 .maxRoadCube(300)
                 .maxRoadMass(500)
-                .warehouse(Warehouse.warehouseBuilder().name("Juybodom").build())
-                .cargoType(CargoType.cargoTypeBuilder().name("CargoTest").build()).build();
+                .warehouse(Warehouse.warehouseBuilder().name("Juybodom").build()).build();
         var emp2 = repository.getById(emp.getId());
 
         emp2.setName(expected.getName());
@@ -111,7 +109,6 @@ class TariffRepositoryTest extends AbstractRepositoryTest {
                 .maxRoadCube(300)
                 .maxRoadMass(500)
                 .warehouse(Warehouse.warehouseBuilder().name("Juybodom").build())
-                .cargoType(CargoType.cargoTypeBuilder().name("CargoTest").build())
                 .build();
         entityManager.persist(expected);
         var actual = repository.findById(expected.getId()).get();

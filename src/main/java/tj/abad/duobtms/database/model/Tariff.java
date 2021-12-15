@@ -44,15 +44,11 @@ public class Tariff extends AbstractEntity {
     @JoinColumn(name = "warehouse_id")
     Warehouse warehouse;
 
-    @ManyToOne
-    @JoinColumn(name = "cargo_type_id")
-    CargoType cargoType;
-
     @Builder(builderMethodName = "tariffBuilder")
     public Tariff(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String description, double cubedPrice,
                   double kgNegotiatedPrice, double kgPrice, double bottomMassInCube, double middleMassInCube, double topMassInCube, double bottomDiscount,
                   double middleDiscount, double kgNormInCube, double maxRoadMassInCube, double maxRoadCube, double totalMass, double totalCube,
-                  double totalPrice, double maxRoadMass, Warehouse warehouse, CargoType cargoType, boolean defaultValue) {
+                  double totalPrice, double maxRoadMass, Warehouse warehouse, boolean defaultValue) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.description = description;
@@ -72,7 +68,6 @@ public class Tariff extends AbstractEntity {
         this.totalPrice = totalPrice;
         this.maxRoadMass = maxRoadMass;
         this.warehouse = warehouse;
-        this.cargoType = cargoType;
         this.defaultValue = defaultValue;
     }
 
