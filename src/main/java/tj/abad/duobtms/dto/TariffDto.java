@@ -36,7 +36,6 @@ public class TariffDto extends AbstractDto {
                      double bottomDiscount, double middleDiscount, double kgNormInCube, double maxRoadMassInCube, double maxRoadCube, double totalMass,
                      double totalCube, double maxRoadMass, double totalPrice, Long warehouseId, Long cargoTypeId,
                      CargoTypeDto cargoTypeDto, WarehouseDto warehouseDto, boolean defaultValue) {
-                     double totalCube, double maxRoadMass, double totalPrice, Long warehouseId, WarehouseDto warehouseDto) {
         super(id, createdDate, updatedDate);
         this.name = name;
         this.description = description;

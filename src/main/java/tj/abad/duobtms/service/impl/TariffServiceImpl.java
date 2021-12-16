@@ -4,8 +4,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tj.abad.duobtms.database.model.Tariff;
 import tj.abad.duobtms.database.repository.CargoTypeRepository;
 import tj.abad.duobtms.database.repository.TariffRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
@@ -72,6 +75,14 @@ public class TariffServiceImpl implements TariffService {
 
     @Override
     public Page<TariffDto> getAll(GetAllRequestParams requestParams) {
-        return tariffRepository.findAll(TariffSpecification.getSpecification(requestParams), requestParams.page()).map(tariffMapper::toDto);
+
+        Sort.TypedSort<Tariff> tariffTypedSort = Sort.sort(Tariff.class);
+        var customSort = tariffTypedSort.by((Tariff tariff1) -> tariff1.getName()).ascending()
+                .and(tariffTypedSort.by((Tariff tariff2) -> tariff2.getWarehouse().getName()).ascending());
+
+        var tariff = tariffRepository.findAll(TariffSpecification.getSpecification(requestParams),
+                PageRequest.of(requestParams.getPage() - 1, requestParams.getSize(), customSort));
+
+        return tariff.map(tariffMapper::toDto);
     }
 }

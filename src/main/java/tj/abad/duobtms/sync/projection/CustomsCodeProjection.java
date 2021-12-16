@@ -17,4 +17,6 @@ public interface CustomsCodeProjection extends CommonProjection {
     String getUnit();
 
     Long getProductId();
+
+    boolean getDefaultValue();
 }

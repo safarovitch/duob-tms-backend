@@ -59,4 +59,16 @@ public class GetAllRequestParams {
         endDate += " 23:59";
         return LocalDateTime.parse(endDate, formatter);
     }
+
+    public void addSort(String sort) {
+        this.sort.add(sort);
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public int getPage() {
+        return page;
+    }
 }
