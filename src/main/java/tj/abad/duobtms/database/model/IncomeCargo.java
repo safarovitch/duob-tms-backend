@@ -1,6 +1,11 @@
 package tj.abad.duobtms.database.model;
 
 import lombok.*;
+import org.hibernate.annotations.Filter;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
+import org.hibernate.envers.Audited;
+import org.hibernate.envers.NotAudited;
 
 import javax.persistence.*;
 import java.time.Instant;
@@ -13,8 +18,11 @@ import java.util.List;
 @Setter
 @EntityListeners(IncomeCargoToPersistListener.class)
 @Entity
+@Audited
 @Table(name = "income_cargos")
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
+@SQLDelete(sql = "UPDATE income_cargos SET deleted = true WHERE id=?")
+@Where(clause = "deleted = false")
 public class IncomeCargo {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -41,36 +49,45 @@ public class IncomeCargo {
     private double totalVolume;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "createdBy")
+    @NotAudited
     private Employee createdBy;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id")
+    @NotAudited
     private Product product;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "custom_code_id")
+    @NotAudited
     private CustomCode customCode;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "warehouse_id")
+    @NotAudited
     private Warehouse warehouse;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id")
+    @NotAudited
     private Client client;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "provider_id")
+    @NotAudited
     private Provider provider;
+
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cargo_type_id")
+    @NotAudited
     private CargoType cargoType;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "tariff_id")
+    @NotAudited
     private Tariff tariff;
-
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "incomeCargo")
+    @NotAudited
     private List<Cargo> cargos = new ArrayList<>();
 
     @Builder(builderMethodName = "incomeCargoBuilder")

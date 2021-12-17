@@ -88,6 +88,20 @@ public class SyncService {
         return cargoRepository.findAllByWarehouseIdAndSyncDateIsGreaterThan(warehouseId, lastPoint);
     }
 
+    @Transactional
+    public void deleteCargo(String syncId) {
+        var cargo = cargoRepository.findBySyncId(syncId)
+                .orElseThrow(() -> new EntityNotFoundException("Груз " + syncId + "не найден"));
+        var incomeCargo = cargo.getIncomeCargo();
+        if (incomeCargo.isGroupCargo()) {
+            incomeCargo.setQtyInGroup(incomeCargo.getQtyInGroup() - 1);
+            incomeCargoRepository.save(incomeCargo);
+        } else {
+            incomeCargoRepository.delete(incomeCargo);
+        }
+        cargoRepository.delete(cargo);
+    }
+
 
     private LocalDateTime convertToLocalDateTime(Long lastPoint) {
         var localDateTime = Instant.ofEpochMilli(lastPoint).atZone(Clock.systemUTC().getZone()).toLocalDateTime();
@@ -106,6 +120,13 @@ public class SyncService {
     }
 
     @Transactional
+    public void updateIncomeCargo(IncomeCargoDto icDto) {
+        var oldIncomeCargo = incomeCargoRepository.findBySyncId(icDto.getId())
+                .orElseThrow(() -> new EntityNotFoundException("Груз " + icDto.getId() + "не найден"));
+        incomeCargoRepository.save(incomeCargoMapper.applyIncomeCargo(icDto, oldIncomeCargo));
+    }
+
+    @Transactional
     public void updateCargo(CargoDto cargoDto) {
         var oldCargo = cargoRepository.findBySyncId(cargoDto.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Груз " + cargoDto.getBarcode() + "не найден"));
@@ -113,9 +134,10 @@ public class SyncService {
         var incomeCargo = updated.getIncomeCargo();
         incomeCargo.setSyncDate(updated.getSyncDate());
     }
+
     @Transactional
     public Long createApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest) {
-       return applicationService.createCargoIssue(applicationRequest);
+        return applicationService.createCargoIssue(applicationRequest);
     }
 
     @Transactional

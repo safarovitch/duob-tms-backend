@@ -6,16 +6,18 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import tj.abad.duobtms.database.model.CargoStatus;
-import tj.abad.duobtms.database.model.Client;
 import tj.abad.duobtms.database.model.IncomeCargo;
 import tj.abad.duobtms.response.ClientCargosProjection;
 import tj.abad.duobtms.response.RoadIncomeCargosProjection;
 import tj.abad.duobtms.sync.projection.IncomeCargoProjection;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface IncomeCargoRepository extends JpaRepository<IncomeCargo, String>, JpaSpecificationExecutor<IncomeCargo> {
     List<IncomeCargoProjection> findAllBySyncDateIsGreaterThan(Long lastPoint);
+
+    Optional<IncomeCargo> findBySyncId(String syncId);
 
     @Query("SELECT distinct ic FROM IncomeCargo ic LEFT JOIN  ic.cargos c where ic.client.id = :clientId and c.status in (:cargoStatuses)")
     Page<ClientCargosProjection> findAllByClientIdAndCargoStatus(Long clientId, List<CargoStatus> cargoStatuses, Pageable pageable);

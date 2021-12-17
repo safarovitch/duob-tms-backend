@@ -4,6 +4,10 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
+import org.hibernate.envers.Audited;
+import org.hibernate.envers.NotAudited;
 import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
 
 import javax.persistence.*;
@@ -15,14 +19,17 @@ import java.util.Objects;
 @Setter
 @NoArgsConstructor
 @Entity
+@Audited
 @Table(name = "cargos")
+@SQLDelete(sql = "UPDATE cargos SET deleted = true WHERE id=?")
+@Where(clause = "deleted = false")
 @EntityListeners(CargoToPersistListener.class)
 public class Cargo {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
     private String syncId;
-
+    private boolean deleted = Boolean.FALSE;
     @Column(unique = true)
     private String barcode;
     private Long syncDate;
@@ -33,14 +40,17 @@ public class Cargo {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "warehouse_id")
+    @NotAudited
     private Warehouse warehouse;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "road_id")
+    @NotAudited
     private Road road;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "application_id")
+    @NotAudited
     private ApplicationCargoIssue application;
 
     @Column(columnDefinition = "text")
@@ -50,12 +60,13 @@ public class Cargo {
     private CargoStatus status;
     private LocalDateTime arrivalDate;
     private LocalDateTime dateOfIssue;
+    private LocalDateTime dateOfReturn;
     private String createdDate;
 
     @Builder(builderMethodName = "cargoBuilder")
     public Cargo(Long id, String syncId, String barcode, Long syncDate, IncomeCargo incomeCargo, Warehouse warehouse,
                  Road road, ApplicationCargoIssue application, String description, CargoStatus status,
-                 LocalDateTime arrivalDate, LocalDateTime dateOfIssue, String createdDate) {
+                 LocalDateTime arrivalDate, LocalDateTime dateOfIssue, LocalDateTime dateOfReturn, String createdDate) {
         this.id = id;
         this.syncId = syncId;
         this.barcode = barcode;
@@ -68,6 +79,7 @@ public class Cargo {
         this.status = status;
         this.arrivalDate = arrivalDate;
         this.dateOfIssue = dateOfIssue;
+        this.dateOfReturn = dateOfReturn;
         this.createdDate = createdDate;
     }
 

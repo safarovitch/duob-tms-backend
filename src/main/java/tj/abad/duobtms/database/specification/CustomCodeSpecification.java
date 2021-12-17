@@ -14,7 +14,7 @@ public class CustomCodeSpecification {
 
     public static Specification<CustomCode> getSpecification(GetAllRequestParams requestParams) {
 
-        Specification<CustomCode> specification = (root, query, builder) -> {
+        return (root, query, builder) -> {
             List<Predicate> predicates = new ArrayList<>();
             predicates.add(builder.like(builder.upper(root.get(CustomCode_.CODE)), "%" + requestParams.getSearch().toUpperCase() + "%"));
             query.distinct(true);
@@ -23,8 +23,6 @@ public class CustomCodeSpecification {
 
             return builder.or(predicates.toArray(new Predicate[0]));
         };
-
-        return specification;
     }
 }
 

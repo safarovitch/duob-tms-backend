@@ -3,7 +3,6 @@ package tj.abad.duobtms.sync;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
 import tj.abad.duobtms.dto.CargoDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
 import tj.abad.duobtms.request.application.ApplicationCargoIssueRequest;
@@ -75,15 +74,27 @@ public class SyncController {
     }
 
     @GetMapping("/cargos")
-    public ResponseEntity<List<CargoProjection>> getAllCargos(@RequestParam Long lastPoint, @RequestParam(required=false) Long warehouseId) {
+    public ResponseEntity<List<CargoProjection>> getAllCargos(@RequestParam Long lastPoint, @RequestParam(required = false) Long warehouseId) {
         var result = service.getAllNewCargos(lastPoint, warehouseId);
         return ResponseEntity.ok(result);
+    }
+
+    @DeleteMapping("/cargos/{syncId}")
+    public ResponseEntity deleteCargo(@PathVariable String syncId) {
+         service.deleteCargo(syncId);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/income-cargos")
     public ResponseEntity<List<IncomeCargoResponse>> incomeCargoInsert(@Valid @RequestBody List<IncomeCargoDto> icDtos) {
         var result = service.saveNewIncomeCargos(icDtos);
         return ResponseEntity.ok(result);
+    }
+
+    @PutMapping("income-cargos")
+    public ResponseEntity incomeCargoUpdate(@Valid @RequestBody IncomeCargoDto icDto) {
+        service.updateIncomeCargo(icDto);
+        return ResponseEntity.accepted().build();
     }
 
     @PutMapping("/cargos")

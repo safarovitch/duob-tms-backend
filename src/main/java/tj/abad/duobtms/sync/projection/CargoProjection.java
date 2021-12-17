@@ -39,5 +39,8 @@ public interface CargoProjection {
     @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
     LocalDateTime getDateOfIssue();
 
+    @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
+    LocalDateTime getDateOfReturn();
+
     String getCreatedDate();
 }
