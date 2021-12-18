@@ -8,6 +8,7 @@ import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 import org.hibernate.envers.Audited;
 import org.hibernate.envers.NotAudited;
+import org.hibernate.envers.RelationTargetAuditMode;
 import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
 
 import javax.persistence.*;
@@ -40,17 +41,17 @@ public class Cargo {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "warehouse_id")
-    @NotAudited
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Warehouse warehouse;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "road_id")
-    @NotAudited
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Road road;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "application_id")
-    @NotAudited
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private ApplicationCargoIssue application;
 
     @Column(columnDefinition = "text")

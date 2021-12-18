@@ -6,6 +6,7 @@ import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 import org.hibernate.envers.Audited;
 import org.hibernate.envers.NotAudited;
+import org.hibernate.envers.RelationTargetAuditMode;
 
 import javax.persistence.*;
 import java.time.Instant;
@@ -49,16 +50,16 @@ public class IncomeCargo {
     private double totalVolume;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "createdBy")
-    @NotAudited
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Employee createdBy;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id")
-    @NotAudited
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Product product;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "custom_code_id")
-    @NotAudited
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private CustomCode customCode;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -68,26 +69,26 @@ public class IncomeCargo {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id")
-    @NotAudited
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Client client;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "provider_id")
-    @NotAudited
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Provider provider;
 
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cargo_type_id")
-    @NotAudited
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private CargoType cargoType;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "tariff_id")
-    @NotAudited
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Tariff tariff;
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "incomeCargo")
-    @NotAudited
+//    @NotAudited
     private List<Cargo> cargos = new ArrayList<>();
 
     @Builder(builderMethodName = "incomeCargoBuilder")
