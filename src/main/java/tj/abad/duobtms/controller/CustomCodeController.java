@@ -27,6 +27,12 @@ public class CustomCodeController {
         return ResponseEntity.accepted().body(service.update(customCodeDto));
     }
 
+    @PutMapping("/{customCodeId}")
+    public ResponseEntity setDefault(@PathVariable Long customCodeId) {
+        service.setDefault(customCodeId);
+        return ResponseEntity.ok().build();
+    }
+
     @DeleteMapping("{customCodeId}")
     public ResponseEntity delete(@PathVariable Long customCodeId) throws ConflictToDeleteException {
         service.delete(customCodeId);

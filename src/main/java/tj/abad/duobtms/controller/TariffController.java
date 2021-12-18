@@ -26,6 +26,12 @@ public class TariffController {
         return ResponseEntity.accepted().body(tariffService.update(tariffDto));
     }
 
+    @PutMapping("/{tariffId}")
+    public ResponseEntity setDefault(@PathVariable Long tariffId) {
+        tariffService.setDefault(tariffId);
+        return ResponseEntity.ok().build();
+    }
+
     @DeleteMapping("{tariffId}")
     public ResponseEntity delete(@PathVariable Long tariffId) {
         tariffService.delete(tariffId);

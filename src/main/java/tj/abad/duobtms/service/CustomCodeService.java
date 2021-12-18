@@ -11,6 +11,8 @@ public interface CustomCodeService {
 
     CustomCodeDto update(CustomCodeDto dto) throws DuplicateKeyException;
 
+    boolean setDefault(Long customCodeId);
+
     void delete(Long customCodeId) throws ConflictToDeleteException;
 
     Page<CustomCodeDto> getAll(GetAllRequestParams requestParams);

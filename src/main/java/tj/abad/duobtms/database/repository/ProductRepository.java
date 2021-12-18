@@ -10,4 +10,6 @@ import java.util.List;
 
 public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpecificationExecutor<Product> {
     List<ProductProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
+
+    Product getByDefaultValueIsTrue();
 }

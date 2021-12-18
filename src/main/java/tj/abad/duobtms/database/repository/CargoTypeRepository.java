@@ -10,4 +10,6 @@ import java.util.List;
 
 public interface CargoTypeRepository extends JpaRepository<CargoType, Long>, JpaSpecificationExecutor<CargoType> {
     List<CargoTypeProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
+
+    CargoType getByDefaultValueIsTrue();
 }

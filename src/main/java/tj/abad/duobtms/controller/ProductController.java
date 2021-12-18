@@ -28,6 +28,12 @@ public class ProductController {
         return ResponseEntity.accepted().body(service.update(productDto));
     }
 
+    @PutMapping("/{productId}")
+    public ResponseEntity setDefault(@PathVariable Long productId) {
+        service.setDefault(productId);
+        return ResponseEntity.ok().build();
+    }
+
     @DeleteMapping("{productId}")
     public ResponseEntity delete(@PathVariable Long productId) throws ConflictToDeleteException {
         service.delete(productId);

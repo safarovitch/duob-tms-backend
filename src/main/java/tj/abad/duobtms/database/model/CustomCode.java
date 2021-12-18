@@ -4,6 +4,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
@@ -33,14 +34,17 @@ public class CustomCode extends AbstractEntity {
     String description;
     @Enumerated(EnumType.STRING)
     Unit unit;
+    @ColumnDefault("false")
+    private boolean defaultValue;
 
     @ManyToOne
     @JoinColumn(name = "product_id")
     Product product;
 
     @Builder(builderMethodName = "customCodeBuilder")
-    public CustomCode(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String code, double price,
-                      double baseRate, double vat, double totalPrice, String description, Unit unit, Product product) {
+    public CustomCode(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String code,
+                      double price, double baseRate, double vat, double totalPrice, String description, Unit unit,
+                      Product product, boolean defaultValue) {
         super(id, deleted, createdDate, updatedDate);
         this.code = code;
         this.price = price;
@@ -50,6 +54,7 @@ public class CustomCode extends AbstractEntity {
         this.description = description;
         this.unit = unit;
         this.product = product;
+        this.defaultValue = defaultValue;
     }
 
     @Override

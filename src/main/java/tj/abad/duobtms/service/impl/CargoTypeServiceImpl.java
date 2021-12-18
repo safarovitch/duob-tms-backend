@@ -6,6 +6,7 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tj.abad.duobtms.database.model.CargoType;
 import tj.abad.duobtms.database.model.CargoType_;
 import tj.abad.duobtms.database.repository.CargoTypeRepository;
@@ -18,6 +19,7 @@ import tj.abad.duobtms.service.CargoTypeService;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Transactional
 @RequiredArgsConstructor
 @Service
 public class CargoTypeServiceImpl implements CargoTypeService {
@@ -42,6 +44,19 @@ public class CargoTypeServiceImpl implements CargoTypeService {
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateKeyException(dto.getName());
         }
+    }
+
+    @Override
+    public boolean setDefault(Long cargoTypeId) {
+        var cargoType = repository.getByDefaultValueIsTrue();
+        if (cargoType != null) {
+            cargoType.setDefaultValue(false);
+            repository.save(cargoType);
+        }
+        var cargoTypeTrue = repository.getById(cargoTypeId);
+        cargoTypeTrue.setDefaultValue(true);
+        repository.save(cargoTypeTrue);
+        return true;
     }
 
     @Override

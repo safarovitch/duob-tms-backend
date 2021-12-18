@@ -10,10 +10,12 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class ProductDto extends AbstractDto {
     private String name;
+    private boolean defaultValue;
 
     @Builder(builderMethodName = "productDtoBuilder")
-    public ProductDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String name) {
+    public ProductDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String name, boolean defaultValue) {
         super(id, createdDate, updatedDate);
         this.name = name;
+        this.defaultValue = defaultValue;
     }
 }
