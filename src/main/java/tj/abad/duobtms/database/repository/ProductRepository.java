@@ -12,4 +12,6 @@ import java.util.List;
 public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpecificationExecutor<Product> {
     @Query(nativeQuery = true, value = "select p.*, p.updated_date as updatedDate from products p where p.updated_date>= :updated")
     List<ProductProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
+
+    Product getByDefaultValueIsTrue();
 }

@@ -54,4 +54,6 @@ public interface TariffProjection extends CommonProjection {
 
     @JsonProperty(value = "warehouseId")
     Long getwarehouse_id();
+    @JsonProperty(value = "defaultValue")
+    boolean getdefault_value();
 }

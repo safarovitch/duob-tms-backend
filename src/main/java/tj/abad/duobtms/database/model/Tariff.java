@@ -1,6 +1,7 @@
 package tj.abad.duobtms.database.model;
 
 import lombok.*;
+import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 
@@ -36,6 +37,8 @@ public class Tariff extends AbstractEntity {
     private double totalMass;
     private double totalCube;
     private double totalPrice;
+    @ColumnDefault("false")
+    private Boolean defaultValue;
 
     @ManyToOne
     @JoinColumn(name = "warehouse_id")
@@ -45,7 +48,7 @@ public class Tariff extends AbstractEntity {
     public Tariff(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String description, double cubedPrice,
                   double kgNegotiatedPrice, double kgPrice, double bottomMassInCube, double middleMassInCube, double topMassInCube, double bottomDiscount,
                   double middleDiscount, double kgNormInCube, double maxRoadMassInCube, double maxRoadCube, double totalMass, double totalCube,
-                  double totalPrice, double maxRoadMass, Warehouse warehouse) {
+                  double totalPrice, double maxRoadMass, Warehouse warehouse, Boolean defaultValue) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.description = description;
@@ -65,6 +68,7 @@ public class Tariff extends AbstractEntity {
         this.totalPrice = totalPrice;
         this.maxRoadMass = maxRoadMass;
         this.warehouse = warehouse;
+        this.defaultValue = defaultValue;
     }
 
     @Override

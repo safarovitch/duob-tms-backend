@@ -13,6 +13,8 @@ public interface ProductService {
 
     ProductDto update(ProductDto dto) throws DuplicateKeyException;
 
+    boolean setDefault(Long productId);
+
     void delete(Long productId) throws ConflictToDeleteException;
 
     Page<ProductDto> getAll(GetAllRequestParams requestParams);

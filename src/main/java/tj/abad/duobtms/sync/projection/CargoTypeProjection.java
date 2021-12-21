@@ -12,4 +12,6 @@ public interface CargoTypeProjection extends CommonProjection {
 
     boolean isDiscount();
 
+    boolean getDefaultValue();
+
 }

@@ -28,6 +28,12 @@ public class CargoTypeController {
         return ResponseEntity.accepted().body(service.update(cargoTypeDto));
     }
 
+    @PutMapping("/{cargoTypeId}")
+    public ResponseEntity setDefault(@PathVariable Long cargoTypeId) {
+        service.setDefault(cargoTypeId);
+        return ResponseEntity.ok().build();
+    }
+
     @DeleteMapping("{cargoTypeId}")
     public ResponseEntity delete(@PathVariable Long cargoTypeId) throws ConflictToDeleteException {
         service.delete(cargoTypeId);
