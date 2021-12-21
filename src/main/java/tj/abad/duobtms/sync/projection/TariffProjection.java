@@ -1,41 +1,57 @@
 package tj.abad.duobtms.sync.projection;
 
-import tj.abad.duobtms.database.model.Warehouse;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public interface TariffProjection extends CommonProjection {
     String getName();
 
     String getDescription();
 
-    double getCubedPrice();
+    @JsonProperty(value = "cubedPrice")
+    double getcubed_price();
 
-    double getKgNegotiatedPrice();
+    @JsonProperty(value = "kgNegotiatedPrice")
+    double getkg_negotiated_price();
 
-    double getKgPrice();
+    @JsonProperty(value = "kgPrice")
+    double getkg_price();
 
-    double getBottomMassInCube();
+    @JsonProperty(value = "bottomMassInCube")
+    double getbottom_mass_in_cube();
 
-    double getMiddleMassInCube();
+    @JsonProperty(value = "middleMassInCube")
+    double getmiddle_mass_in_cube();
 
-    double getTopMassInCube();
+    @JsonProperty(value = "topMassInCube")
+    double gettop_mass_in_cube();
 
-    double getBottomDiscount();
+    @JsonProperty(value = "bottomDiscount")
+    double getbottom_discount();
 
-    double getMiddleDiscount();
+    @JsonProperty(value = "middleDiscount")
+    double getmiddle_discount();
 
-    double getKgNormInCube();
+    @JsonProperty(value = "kgNormInCube")
+    double getkg_norm_in_cube();
 
-    double getMaxRoadMassInCube();
+    @JsonProperty(value = "maxRoadMassInCube")
+    double getmax_road_mass_in_cube();
 
-    double getMaxRoadCube();
+    @JsonProperty(value = "maxRoadCube")
+    double getmax_road_cube();
 
-    double getMaxRoadMass();
+    @JsonProperty(value = "maxRoadMass")
+    double getmax_road_mass();
 
-    double getTotalMass();
+    @JsonProperty(value = "totalMass")
+    double gettotal_mass();
 
-    double getTotalCube();
+    @JsonProperty(value = "totalCube")
+    double gettotal_cube();
 
-    double getTotalPrice();
+    @JsonProperty(value = "totalPrice")
+    double gettotal_price();
 
-    Long getWarehouseId();
+    @JsonProperty(value = "warehouseId")
+    Long getwarehouse_id();
 }

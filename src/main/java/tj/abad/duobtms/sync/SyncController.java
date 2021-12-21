@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tj.abad.duobtms.dto.CargoDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
+import tj.abad.duobtms.dto.IncomeCargoHistoryDto;
 import tj.abad.duobtms.request.application.ApplicationCargoIssueRequest;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
 import tj.abad.duobtms.sync.projection.*;
@@ -68,21 +69,21 @@ public class SyncController {
     }
 
     @GetMapping("/income-cargos")
-    public ResponseEntity<List<IncomeCargoProjection>> getAllIncomeCargos(@RequestParam Long lastPoint) {
+    public ResponseEntity<List<IncomeCargoSyncProjection>> getAllIncomeCargos(@RequestParam Long lastPoint) {
         var result = service.getAllIncomeCargos(lastPoint);
         return ResponseEntity.ok(result);
     }
 
-    @GetMapping("/cargos")
-    public ResponseEntity<List<CargoProjection>> getAllCargos(@RequestParam Long lastPoint, @RequestParam(required = false) Long warehouseId) {
-        var result = service.getAllNewCargos(lastPoint, warehouseId);
+    @GetMapping("/income-cargos/{id}/history")
+    public ResponseEntity<List<IncomeCargoHistoryDto>> getIncomeCargoHistory(@PathVariable Long id) {
+        var result = service.getIncomeCargoHistory(id);
         return ResponseEntity.ok(result);
     }
 
-    @DeleteMapping("/cargos/{syncId}")
-    public ResponseEntity deleteCargo(@PathVariable String syncId) {
-         service.deleteCargo(syncId);
-        return ResponseEntity.noContent().build();
+    @GetMapping("/cargos")
+    public ResponseEntity<List<CargoSyncProjection>> getAllCargos(@RequestParam Long lastPoint) {
+        var result = service.getAllNewCargos(lastPoint);
+        return ResponseEntity.ok(result);
     }
 
     @PostMapping("/income-cargos")
@@ -96,6 +97,7 @@ public class SyncController {
         service.updateIncomeCargo(icDto);
         return ResponseEntity.accepted().build();
     }
+
 
     @PutMapping("/cargos")
     public ResponseEntity cargoLoadRoad(@Valid @RequestBody CargoDto cargoDto) {

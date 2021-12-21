@@ -18,6 +18,7 @@ import java.util.List;
 public class ApplicationCargoIssueRequest {
     @EqualsAndHashCode.Include
     private String id;
+    private boolean deleted;
     private Long createdById;
     private Long clientId;
     private BigDecimal amount;

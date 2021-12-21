@@ -30,7 +30,7 @@ public class IncomeCargo {
     private Long id;
     @EqualsAndHashCode.Include
     private String syncId;
-    private boolean deleted = Boolean.FALSE;
+    private boolean deleted;
     private LocalDateTime createdDate;
     private LocalDateTime updatedDate;
     @EqualsAndHashCode.Include
@@ -88,7 +88,7 @@ public class IncomeCargo {
     @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Tariff tariff;
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "incomeCargo")
-//    @NotAudited
+    @NotAudited
     private List<Cargo> cargos = new ArrayList<>();
 
     @Builder(builderMethodName = "incomeCargoBuilder")
@@ -138,6 +138,20 @@ public class IncomeCargo {
         this.cargos.remove(cargo);
         cargo.setIncomeCargo(null);
     }
+
+    @Override
+    public String toString() {
+        return "IncomeCargo{" +
+                "syncId='" + syncId + '\'' +
+                ", lengthCargo=" + lengthCargo +
+                ", widthCargo=" + widthCargo +
+                ", heightCargo=" + heightCargo +
+                ", groupCargo=" + groupCargo +
+                ", qtyInGroup=" + qtyInGroup +
+                ", amount=" + amount +
+                ", cargos=" + cargos +
+                '}';
+    }
 }
 
 class IncomeCargoToPersistListener {
@@ -149,12 +163,14 @@ class IncomeCargoToPersistListener {
     @PreUpdate
     @PostUpdate
     public void preUpdate(IncomeCargo entity) {
+        entity.setUpdatedDate(LocalDateTime.now());
         entity.setSyncDate(Instant.now().toEpochMilli());
     }
 
     @PreRemove
     @PostRemove
     public void preDelete(IncomeCargo entity) {
+        entity.setUpdatedDate(LocalDateTime.now());
         entity.setSyncDate(Instant.now().toEpochMilli());
     }
 }

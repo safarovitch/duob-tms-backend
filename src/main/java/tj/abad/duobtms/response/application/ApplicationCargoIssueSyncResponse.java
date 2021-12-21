@@ -14,6 +14,7 @@ import java.math.BigDecimal;
 public class ApplicationCargoIssueSyncResponse {
     @EqualsAndHashCode.Include
     private String id;
+    private boolean deleted;
     private Long createdById;
     private Long clientId;
     private BigDecimal amount;
@@ -21,9 +22,10 @@ public class ApplicationCargoIssueSyncResponse {
     private Long syncDate;
 
     @Builder(builderMethodName = "applicationCargoIssueSyncResponseBuilder")
-    public ApplicationCargoIssueSyncResponse(String id, Long createdById, Long clientId, BigDecimal amount,
+    public ApplicationCargoIssueSyncResponse(String id, boolean deleted, Long createdById, Long clientId, BigDecimal amount,
                                              ApplicationStatus status, Long syncDate) {
         this.id = id;
+        this.deleted = deleted;
         this.createdById = createdById;
         this.clientId = clientId;
         this.amount = amount;

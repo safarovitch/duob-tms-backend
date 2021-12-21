@@ -189,7 +189,6 @@ public abstract class ApplicationMapper {
     })
     public abstract ApplicationCargoIssueSyncResponse toCargoIssueSyncResponse(ApplicationCargoIssue application);
 
-
     @Mappings({
             @Mapping(target = "createdBy", source = "createdBy"),
             @Mapping(target = "client", expression = "java(client(application))"),

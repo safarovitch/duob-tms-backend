@@ -18,6 +18,8 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ClientRepository extends JpaRepository<Client, Long>, JpaSpecificationExecutor<Client> {
+
+    @Query(nativeQuery = true, value = "select  u.*, c.address, c.balance, c.birthdate,c.phone_number as phoneNumber, u.updated_date as updatedDate from clients c inner join users u on c.id = u.id where u.updated_date>= :updated")
     List<ClientProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
 
     <T> List<T> findBy(Class<T> projection);

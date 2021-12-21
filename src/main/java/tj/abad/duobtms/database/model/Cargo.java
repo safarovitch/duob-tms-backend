@@ -6,10 +6,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
-import org.hibernate.envers.Audited;
-import org.hibernate.envers.NotAudited;
-import org.hibernate.envers.RelationTargetAuditMode;
 import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
+import tj.abad.duobtms.dto.CargoHistoryDto;
 
 import javax.persistence.*;
 import java.time.Instant;
@@ -20,7 +18,6 @@ import java.util.Objects;
 @Setter
 @NoArgsConstructor
 @Entity
-@Audited
 @Table(name = "cargos")
 @SQLDelete(sql = "UPDATE cargos SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
@@ -30,6 +27,7 @@ public class Cargo {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
     private String syncId;
+
     private boolean deleted = Boolean.FALSE;
     @Column(unique = true)
     private String barcode;
@@ -41,17 +39,14 @@ public class Cargo {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "warehouse_id")
-    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Warehouse warehouse;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "road_id")
-    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Road road;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "application_id")
-    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private ApplicationCargoIssue application;
 
     @Column(columnDefinition = "text")
@@ -65,11 +60,12 @@ public class Cargo {
     private String createdDate;
 
     @Builder(builderMethodName = "cargoBuilder")
-    public Cargo(Long id, String syncId, String barcode, Long syncDate, IncomeCargo incomeCargo, Warehouse warehouse,
+    public Cargo(Long id, String syncId, boolean deleted, String barcode, Long syncDate, IncomeCargo incomeCargo, Warehouse warehouse,
                  Road road, ApplicationCargoIssue application, String description, CargoStatus status,
                  LocalDateTime arrivalDate, LocalDateTime dateOfIssue, LocalDateTime dateOfReturn, String createdDate) {
         this.id = id;
         this.syncId = syncId;
+        this.deleted = deleted;
         this.barcode = barcode;
         this.syncDate = syncDate;
         this.incomeCargo = incomeCargo;

@@ -10,10 +10,13 @@ import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
 import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.database.repository.application.ApplicationCargoIssueRepository;
 import tj.abad.duobtms.dto.CargoDto;
+import tj.abad.duobtms.dto.CargoHistoryDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
+import tj.abad.duobtms.dto.IncomeCargoHistoryDto;
 import tj.abad.duobtms.sync.projection.IncomeCargoResponse;
 
 import javax.persistence.EntityNotFoundException;
+import java.util.Collection;
 import java.util.List;
 
 @Mapper(componentModel = "spring",
@@ -83,9 +86,19 @@ public abstract class IncomeCargoMapper {
     @Mapping(target = "id", source = "syncId")
     public abstract IncomeCargoResponse toDto(IncomeCargo source);
 
+    @Mappings({
+            @Mapping(target = "createdBy", source = "createdBy.name"),
+            @Mapping(target = "product", source = "product.name"),
+            @Mapping(target = "cargoType", source = "cargoType.name"),
+            @Mapping(target = "cargoDtos", ignore = true),
+    })
+    public abstract IncomeCargoHistoryDto toHistoryDto(IncomeCargo source);
+
     public abstract List<Cargo> toCargos(List<CargoDto> cargoDtos);
 
     public abstract List<CargoDto> toCargoDtos(List<Cargo> cargos);
+
+    public abstract Collection<CargoHistoryDto> toHistoryCargoDtos(Collection<Cargo> cargos);
 
     @Mappings({
             @Mapping(ignore = true, target = "id"),
