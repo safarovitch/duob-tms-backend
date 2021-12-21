@@ -82,7 +82,7 @@ public class CustomCodeServiceImpl implements CustomCodeService {
 
         Sort.TypedSort<CustomCode> codeTypedSort = Sort.sort(CustomCode.class);
         var customSort = codeTypedSort.by((CustomCode customCode1) -> customCode1.getProduct().getName()).ascending()
-                .and(codeTypedSort.by(AbstractEntity::getId).descending());
+                .and(codeTypedSort.by(CustomCode::getDefaultValue).descending());
 
         var customCode = customCodeRepository.findAll(CustomCodeSpecification.getSpecification(requestParams),
                 PageRequest.of(requestParams.getPage() - 1, requestParams.getSize(), customSort));
