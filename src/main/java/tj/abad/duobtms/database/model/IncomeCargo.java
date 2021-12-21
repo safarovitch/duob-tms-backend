@@ -70,7 +70,7 @@ public class IncomeCargo {
     @JoinColumn(name = "tariff_id")
     private Tariff tariff;
 
-    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "incomeCargo")
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, mappedBy = "incomeCargo")
     private List<Cargo> cargos = new ArrayList<>();
 
     @Builder(builderMethodName = "incomeCargoBuilder")

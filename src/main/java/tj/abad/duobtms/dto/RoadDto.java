@@ -49,11 +49,15 @@ public class RoadDto extends AbstractDto {
     private Double additionalFuelOutcome = 0.0;
 
     @Builder(builderMethodName = "roadDtoBuilder")
-    public RoadDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long truckId, boolean withTrailer, boolean privateTruck, boolean status, Date departureDate,
-                   Date arrivalDate, String road, String description, Double refuelingOnWay, Double refuelingOnBase, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture,
-                   Double totalKmArrival, Double kmDepartureWithCargo, Double kmArrivalWithCargo, Double arrivalCargoWeight, Double departureCargoWeight, Double arrivalTrailerCargoWeight, Double departureTrailerCargoWeight,
-                   Double contractPriceUsd, Double contractPriceTjs, Double driverPriceUsd, Double driverPriceTjs, Double roadCostsUsd, Double roadCostsTjs, Double roadPriceUsd, Double roadPriceTjs,
-                   Double retentionUsd, Double retentionTjs, Double fuelBalanceBeforeDeparture, Double additionalFuelOutcome) {
+    public RoadDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long truckId, boolean withTrailer,
+                   boolean privateTruck, boolean status, Date departureDate, Date arrivalDate, String road,
+                   String description, Double refuelingOnWay, Double refuelingOnBase, Double speedometerBefore,
+                   Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo,
+                   Double kmArrivalWithCargo, Double arrivalCargoWeight, Double departureCargoWeight,
+                   Double arrivalTrailerCargoWeight, Double departureTrailerCargoWeight, Double contractPriceUsd,
+                   Double contractPriceTjs, Double driverPriceUsd, Double driverPriceTjs, Double roadCostsUsd,
+                   Double roadCostsTjs, Double roadPriceUsd, Double roadPriceTjs, Double retentionUsd,
+                   Double retentionTjs, Double fuelBalanceBeforeDeparture, Double additionalFuelOutcome) {
         super(id, createdDate, updatedDate);
         this.truckId = truckId;
         this.withTrailer = withTrailer;

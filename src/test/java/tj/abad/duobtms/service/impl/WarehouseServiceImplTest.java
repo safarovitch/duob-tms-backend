@@ -13,8 +13,10 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import tj.abad.duobtms.database.model.Warehouse;
+import tj.abad.duobtms.database.repository.IncomeCargoRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.dto.WarehouseDto;
+import tj.abad.duobtms.mapper.IncomeCargoMapper;
 import tj.abad.duobtms.mapper.WarehouseMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
@@ -36,9 +38,15 @@ class WarehouseServiceImplTest {
     @Mock
     private WarehouseRepository repository;
 
+    @Mock
+    private IncomeCargoRepository incomeCargoRepository;
+
+    @Mock
+    private IncomeCargoMapper incomeCargoMapper;
+
     @BeforeEach
     void setUp() {
-        service = new WarehouseServiceImpl(repository, mapper);
+        service = new WarehouseServiceImpl(repository, mapper, incomeCargoRepository, incomeCargoMapper);
     }
 
     @Test

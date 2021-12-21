@@ -11,6 +11,7 @@ import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.database.repository.application.ApplicationCargoIssueRepository;
 import tj.abad.duobtms.dto.CargoDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
+import tj.abad.duobtms.dto.WarehouseStateResponse;
 import tj.abad.duobtms.sync.projection.IncomeCargoResponse;
 
 import javax.persistence.EntityNotFoundException;
@@ -68,6 +69,15 @@ public abstract class IncomeCargoMapper {
     @Mapping(target = "id", source = "syncId")
     public abstract IncomeCargoResponse toDto(IncomeCargo source);
 
+    @Mappings({
+            @Mapping(target = "productName", source = "product.name"),
+            @Mapping(target = "cargoTypeName", source = "cargoType.name"),
+            @Mapping(target = "clientCode", source = "client.code"),
+            @Mapping(target = "providerCode", source = "provider.code"),
+            @Mapping(target = "createdBy", source = "createdBy.name")
+    })
+    public abstract WarehouseStateResponse incomeCargoOfWarehouse(IncomeCargo incomeCargo);
+
     public abstract List<Cargo> toCargos(List<CargoDto> cargoDtos);
 
     public abstract List<CargoDto> toCargoDtos(List<Cargo> cargos);
@@ -110,4 +120,6 @@ public abstract class IncomeCargoMapper {
         return (id != null) ? applicationCargoIssueRepository.findBySyncId(id)
                 .orElseThrow(() -> new EntityNotFoundException("Application with syncId=" + id + " does not exist")) : null;
     }
+
+
 }

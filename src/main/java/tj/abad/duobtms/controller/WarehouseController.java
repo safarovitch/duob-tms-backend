@@ -4,14 +4,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
-import tj.abad.duobtms.utils.DuobConstants;
 import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.validation.Valid;
@@ -75,5 +73,21 @@ public class WarehouseController {
         balances.put("moneyBalanceUSD", warehouse.getMoneyBalanceUSD());
         balances.put("moneyBalanceCNY", warehouse.getMoneyBalanceCNY());
         return ResponseEntity.ok(balances);
+    }
+
+    @GetMapping("/total")
+    public ResponseEntity getTotal(GetAllRequestParams requestParams) {
+        if (requestParams.getExtraParams().get("warehouseId") != null) {
+            return ResponseEntity.ok(service.getTotalByStatusAndWarehouse((String) requestParams.getExtraParams().get("status"),
+                    Long.parseLong((String) requestParams.getExtraParams().get("warehouseId"))));
+        } else {
+            return ResponseEntity.ok(service.getTotalByStatusForAllWarehouses((String) requestParams.getExtraParams().get("status")));
+        }
+    }
+
+    @GetMapping("/state")
+    public ResponseEntity getWarehouseState(GetAllRequestParams requestParams) {
+        var response = service.getAllIncomeCargosFromWarehouseByStatus(requestParams);
+        return ResponseEntity.ok(response);
     }
 }
