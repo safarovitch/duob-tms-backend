@@ -26,7 +26,7 @@ public class CargoType extends AbstractEntity {
     private boolean calculationRateWeight = false;
     private boolean discount = false;
     @ColumnDefault("false")
-    private boolean defaultValue;
+    private Boolean defaultValue;
 
     @Builder(builderMethodName = "cargoTypeBuilder")
     public CargoType(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name,

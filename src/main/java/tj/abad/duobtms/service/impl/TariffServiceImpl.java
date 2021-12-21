@@ -77,7 +77,7 @@ public class TariffServiceImpl implements TariffService {
     public Page<TariffDto> getAll(GetAllRequestParams requestParams) {
 
         Sort.TypedSort<Tariff> tariffTypedSort = Sort.sort(Tariff.class);
-        var customSort = tariffTypedSort.by((Tariff tariff1) -> tariff1.getName()).ascending()
+        var customSort = tariffTypedSort.by(Tariff::getDefaultValue).descending()
                 .and(tariffTypedSort.by((Tariff tariff2) -> tariff2.getWarehouse().getName()).ascending());
 
         var tariff = tariffRepository.findAll(TariffSpecification.getSpecification(requestParams),

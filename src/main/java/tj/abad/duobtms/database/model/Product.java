@@ -21,7 +21,7 @@ public class Product extends AbstractEntity {
     @Column(unique = true)
     private String name;
     @ColumnDefault("false")
-    private boolean defaultValue;
+    private Boolean defaultValue;
 
     @OneToMany(mappedBy = "product", fetch = FetchType.LAZY)
     Set<CustomCode> customCodes = Set.of();
