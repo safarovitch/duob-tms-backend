@@ -17,14 +17,14 @@ import java.util.List;
 public class IncomeCargoDto {
     @EqualsAndHashCode.Include
     private String id;
-    private boolean deleted = Boolean.FALSE;
+    private boolean deleted;
     @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
     private LocalDateTime createdDate;
     @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
     private LocalDateTime updatedDate;
     @EqualsAndHashCode.Include
     private Long syncDate;
-    private double wightCargo;
+    private double weightCargo;
     private double lengthCargo;
     private double widthCargo;
     private double heightCargo;
@@ -38,6 +38,7 @@ public class IncomeCargoDto {
     private double priceOneVolume;
     private double totalVolume;
     private Long createdBy;
+    private String updatedBy;
     private Long productId;
     private Long customCodeId;
     private Long warehouseId;

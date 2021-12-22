@@ -2,10 +2,7 @@ package tj.abad.duobtms.mapper;
 
 import org.mapstruct.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import tj.abad.duobtms.database.model.Cargo;
-import tj.abad.duobtms.database.model.IncomeCargo;
-import tj.abad.duobtms.database.model.Road;
-import tj.abad.duobtms.database.model.Warehouse;
+import tj.abad.duobtms.database.model.*;
 import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
 import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.database.repository.application.ApplicationCargoIssueRepository;
@@ -95,9 +92,10 @@ public abstract class IncomeCargoMapper {
 
     @Mappings({
             @Mapping(target = "createdBy", source = "createdBy.name"),
-            @Mapping(target = "product", source = "product.name"),
-            @Mapping(target = "cargoType", source = "cargoType.name"),
-            @Mapping(target = "cargoDtos", ignore = true),
+            @Mapping(target = "productName", source = "product.name"),
+            @Mapping(target = "cargoTypeName", source = "cargoType.name"),
+            @Mapping(target = "date", source = "updatedDate"),
+            @Mapping(target = "cargos", ignore = true),
     })
     public abstract IncomeCargoHistoryDto toHistoryDto(IncomeCargo source);
 
@@ -144,5 +142,9 @@ public abstract class IncomeCargoMapper {
     protected ApplicationCargoIssue getApplicationCargoIssue(String id) {
         return (id != null) ? applicationCargoIssueRepository.findBySyncId(id)
                 .orElseThrow(() -> new EntityNotFoundException("Application with syncId=" + id + " does not exist")) : null;
+    }
+
+    protected String updatedBy(Employee employee) {
+        return (employee != null) ? employee.getName() : null;
     }
 }

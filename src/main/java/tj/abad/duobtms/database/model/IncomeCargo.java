@@ -1,7 +1,6 @@
 package tj.abad.duobtms.database.model;
 
 import lombok.*;
-import org.hibernate.annotations.Filter;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 import org.hibernate.envers.Audited;
@@ -35,7 +34,7 @@ public class IncomeCargo {
     private LocalDateTime updatedDate;
     @EqualsAndHashCode.Include
     private Long syncDate;
-    private double wightCargo;
+    private double weightCargo;
     private double lengthCargo;
     private double widthCargo;
     private double heightCargo;
@@ -52,7 +51,7 @@ public class IncomeCargo {
     @JoinColumn(name = "createdBy")
     @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Employee createdBy;
-
+    private String updatedBy;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id")
     @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
@@ -93,7 +92,7 @@ public class IncomeCargo {
 
     @Builder(builderMethodName = "incomeCargoBuilder")
     public IncomeCargo(Long id, String syncId, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Long syncDate,
-                       double wightCargo, double lengthCargo, double widthCargo, double heightCargo, boolean groupCargo,
+                       double weightCargo, double lengthCargo, double widthCargo, double heightCargo, boolean groupCargo,
                        int qtyInGroup, String typeCalculation, double priceOne, double discount, double totalWeight, double amount,
                        double priceOneVolume, double totalVolume, Employee createdBy, Product product, CustomCode customCode,
                        Warehouse warehouse, Client client, Provider provider, CargoType cargoType,
@@ -104,7 +103,7 @@ public class IncomeCargo {
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
         this.syncDate = syncDate;
-        this.wightCargo = wightCargo;
+        this.weightCargo = weightCargo;
         this.lengthCargo = lengthCargo;
         this.widthCargo = widthCargo;
         this.heightCargo = heightCargo;
@@ -163,14 +162,12 @@ class IncomeCargoToPersistListener {
     @PreUpdate
     @PostUpdate
     public void preUpdate(IncomeCargo entity) {
-        entity.setUpdatedDate(LocalDateTime.now());
         entity.setSyncDate(Instant.now().toEpochMilli());
     }
 
     @PreRemove
     @PostRemove
     public void preDelete(IncomeCargo entity) {
-        entity.setUpdatedDate(LocalDateTime.now());
         entity.setSyncDate(Instant.now().toEpochMilli());
     }
 }

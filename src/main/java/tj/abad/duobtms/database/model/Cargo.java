@@ -58,6 +58,7 @@ public class Cargo {
     private LocalDateTime dateOfIssue;
     private LocalDateTime dateOfReturn;
     private String createdDate;
+    private LocalDateTime updatedDate;
 
     @Builder(builderMethodName = "cargoBuilder")
     public Cargo(Long id, String syncId, boolean deleted, String barcode, Long syncDate, IncomeCargo incomeCargo, Warehouse warehouse,
@@ -102,12 +103,14 @@ public class Cargo {
 class CargoToPersistListener {
     @PrePersist
     public void prePersist(Cargo entity) {
+        entity.setUpdatedDate(LocalDateTime.now());
         entity.setSyncDate(Instant.now().toEpochMilli());
     }
 
     @PreUpdate
     @PostUpdate
     public void preUpdate(Cargo entity) {
+        entity.setUpdatedDate(LocalDateTime.now());
         entity.setSyncDate(Instant.now().toEpochMilli());
     }
 

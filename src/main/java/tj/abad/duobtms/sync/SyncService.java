@@ -13,6 +13,7 @@ import tj.abad.duobtms.request.application.ApplicationCargoIssueRequest;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
 import tj.abad.duobtms.service.ApplicationService;
 import tj.abad.duobtms.sync.projection.*;
+import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.persistence.EntityNotFoundException;
 import java.time.Clock;
@@ -97,7 +98,7 @@ public class SyncService {
         return historyList.stream().
                 map(e -> {
                     var temp = incomeCargoMapper.toHistoryDto(e);
-                    temp.getCargoDtos().addAll(incomeCargoMapper.toHistoryCargoDtos(cargoRepository.findByIncomeCargoId(e.getId())));
+                    temp.getCargos().addAll(incomeCargoMapper.toHistoryCargoDtos(cargoRepository.findByIncomeCargoId(e.getId())));
                     return temp;
                 }).collect(Collectors.toList());
     }

@@ -22,8 +22,8 @@ public interface IncomeCargoSyncProjection {
     @JsonProperty(value = "syncDate")
     Long getsync_date();
 
-    @JsonProperty(value = "wightCargo")
-    double getwight_cargo();
+    @JsonProperty(value = "weightCargo")
+    double getweight_cargo();
 
     @JsonProperty(value = "lengthCargo")
     double getlength_cargo();
@@ -61,6 +61,9 @@ public interface IncomeCargoSyncProjection {
 
     @JsonProperty(value = "createdBy")
     Long getcreated_by();
+
+    @JsonProperty(value = "updatedBy")
+    String getupdated_by();
 
     @JsonProperty(value = "productId")
     Long getproduct_id();

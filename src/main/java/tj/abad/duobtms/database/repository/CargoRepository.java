@@ -17,6 +17,7 @@ public interface CargoRepository extends JpaRepository<Cargo, Long>, JpaSpecific
 
     Optional<Cargo> findBySyncId(String syncId);
 
+    @Query(nativeQuery = true, value = "select c.* from cargos c  where c.income_cargo_id = :incomeCargoId")
     Collection<Cargo> findByIncomeCargoId(Long incomeCargoId);
 
 }
