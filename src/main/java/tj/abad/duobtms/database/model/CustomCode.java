@@ -35,7 +35,7 @@ public class CustomCode extends AbstractEntity {
     @Enumerated(EnumType.STRING)
     Unit unit;
     @ColumnDefault("false")
-    private boolean defaultValue;
+    private Boolean defaultValue;
 
     @ManyToOne
     @JoinColumn(name = "product_id")
