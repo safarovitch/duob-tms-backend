@@ -1,6 +1,8 @@
 package tj.abad.duobtms.database.model;
 
 import lombok.*;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 import java.time.Instant;
@@ -70,7 +72,7 @@ public class IncomeCargo {
     @JoinColumn(name = "tariff_id")
     private Tariff tariff;
 
-    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, mappedBy = "incomeCargo")
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "incomeCargo")
     private List<Cargo> cargos = new ArrayList<>();
 
     @Builder(builderMethodName = "incomeCargoBuilder")
