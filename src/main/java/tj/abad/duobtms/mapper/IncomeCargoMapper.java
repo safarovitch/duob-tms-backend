@@ -13,6 +13,7 @@ import tj.abad.duobtms.dto.CargoDto;
 import tj.abad.duobtms.dto.CargoHistoryDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
 import tj.abad.duobtms.dto.IncomeCargoHistoryDto;
+import tj.abad.duobtms.dto.WarehouseStateResponse;
 import tj.abad.duobtms.sync.projection.IncomeCargoResponse;
 
 import javax.persistence.EntityNotFoundException;
@@ -85,6 +86,15 @@ public abstract class IncomeCargoMapper {
 
     @Mapping(target = "id", source = "syncId")
     public abstract IncomeCargoResponse toDto(IncomeCargo source);
+
+    @Mappings({
+            @Mapping(target = "productName", source = "product.name"),
+            @Mapping(target = "cargoTypeName", source = "cargoType.name"),
+            @Mapping(target = "clientCode", source = "client.code"),
+            @Mapping(target = "providerCode", source = "provider.code"),
+            @Mapping(target = "createdBy", source = "createdBy.name")
+    })
+    public abstract WarehouseStateResponse incomeCargoOfWarehouse(IncomeCargo incomeCargo);
 
     @Mappings({
             @Mapping(target = "createdBy", source = "createdBy.name"),

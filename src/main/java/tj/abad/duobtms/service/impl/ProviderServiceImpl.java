@@ -52,8 +52,6 @@ public class ProviderServiceImpl implements ProviderService {
 
     @Override
     public Page<ProviderDto> getAll(GetAllRequestParams requestParams) {
-
-
         var providers = providerRepository.findAll(ProviderSpecification.getSpecification(requestParams), requestParams.page());
         return providers.map(providerMapper::providerToProviderDto);
     }

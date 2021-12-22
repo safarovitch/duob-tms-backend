@@ -9,10 +9,15 @@ import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.model.Warehouse_;
+import tj.abad.duobtms.database.projection.WarehouseStateProjection;
+import tj.abad.duobtms.database.repository.IncomeCargoRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
+import tj.abad.duobtms.database.specification.WarehouseStateSpecification;
 import tj.abad.duobtms.dto.WarehouseDto;
+import tj.abad.duobtms.dto.WarehouseStateResponse;
 import tj.abad.duobtms.exception.BalanceNotEnoughException;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
+import tj.abad.duobtms.mapper.IncomeCargoMapper;
 import tj.abad.duobtms.mapper.WarehouseMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
@@ -27,6 +32,9 @@ import java.util.stream.Collectors;
 public class WarehouseServiceImpl implements WarehouseService {
     private final WarehouseRepository warehouseRepository;
     private final WarehouseMapper warehouseMapper;
+
+    private final IncomeCargoRepository incomeCargoRepository;
+    private final IncomeCargoMapper incomeCargoMapper;
 
     @Override
     public WarehouseDto create(WarehouseDto warehouseDto) throws DuplicateKeyException {
@@ -127,6 +135,22 @@ public class WarehouseServiceImpl implements WarehouseService {
     private void checkWarehouseBalance(BigDecimal warehouseBalance, BigDecimal amount) {
         if (warehouseBalance.compareTo(amount) < 0)
             throw new BalanceNotEnoughException(amount + "больше чем остаток в складе");
+    }
+
+    @Override
+    public WarehouseStateProjection getTotalByStatusForAllWarehouses(String status) {
+        return incomeCargoRepository.getTotalByStatusForAllWarehouses(status);
+    }
+
+    @Override
+    public WarehouseStateProjection getTotalByStatusAndWarehouse(String status, Long warehouseId) {
+        return incomeCargoRepository.getTotalByStatusAndWarehouse(status, warehouseId);
+    }
+
+    @Override
+    public Page<WarehouseStateResponse> getAllIncomeCargosFromWarehouseByStatus(GetAllRequestParams requestParams) {
+        var cargos = incomeCargoRepository.findAll(WarehouseStateSpecification.findByRequestParams(requestParams), requestParams.page()).map(incomeCargoMapper::incomeCargoOfWarehouse);
+        return cargos;
     }
 }
 
