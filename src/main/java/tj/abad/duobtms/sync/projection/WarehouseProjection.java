@@ -6,7 +6,7 @@ public interface WarehouseProjection extends CommonProjection {
     String getName();
 
     @JsonProperty("fuelBalance")
-    double getFuel_Balance();
+    double getfuel_balance();
 
     boolean isDestination();
 }

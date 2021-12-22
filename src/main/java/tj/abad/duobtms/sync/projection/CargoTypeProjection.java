@@ -1,17 +1,23 @@
 package tj.abad.duobtms.sync.projection;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public interface CargoTypeProjection extends CommonProjection {
 
     String getName();
 
-    boolean isManualPrice();
+    @JsonProperty(value = "manualPrice")
+    boolean ismanual_price();
 
-    boolean isNegotiatedPrice();
+    @JsonProperty(value = "negotiatedPrice")
+    boolean isnegotiated_price();
 
-    boolean isCalculationRateWeight();
+    @JsonProperty(value = "calculationRateWeight")
+    boolean iscalculation_rate_weight();
 
     boolean isDiscount();
 
-    boolean getDefaultValue();
+    @JsonProperty(value = "defaultValue")
+    boolean getdefault_value();
 
 }

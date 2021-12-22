@@ -68,6 +68,18 @@ public class SyncController {
         return ResponseEntity.ok(result);
     }
 
+    @PostMapping("/income-cargos")
+    public ResponseEntity<List<IncomeCargoResponse>> incomeCargoInsert(@Valid @RequestBody List<IncomeCargoDto> icDtos) {
+        var result = service.saveNewIncomeCargos(icDtos);
+        return ResponseEntity.ok(result);
+    }
+
+    @PutMapping("income-cargos")
+    public ResponseEntity incomeCargoUpdate(@Valid @RequestBody IncomeCargoDto icDto) {
+        service.updateIncomeCargo(icDto);
+        return ResponseEntity.accepted().build();
+    }
+
     @GetMapping("/income-cargos")
     public ResponseEntity<List<IncomeCargoSyncProjection>> getAllIncomeCargos(@RequestParam Long lastPoint) {
         var result = service.getAllIncomeCargos(lastPoint);
@@ -85,19 +97,6 @@ public class SyncController {
         var result = service.getAllNewCargos(lastPoint);
         return ResponseEntity.ok(result);
     }
-
-    @PostMapping("/income-cargos")
-    public ResponseEntity<List<IncomeCargoResponse>> incomeCargoInsert(@Valid @RequestBody List<IncomeCargoDto> icDtos) {
-        var result = service.saveNewIncomeCargos(icDtos);
-        return ResponseEntity.ok(result);
-    }
-
-    @PutMapping("income-cargos")
-    public ResponseEntity incomeCargoUpdate(@Valid @RequestBody IncomeCargoDto icDto) {
-        service.updateIncomeCargo(icDto);
-        return ResponseEntity.accepted().build();
-    }
-
 
     @PutMapping("/cargos")
     public ResponseEntity cargoLoadRoad(@Valid @RequestBody CargoDto cargoDto) {

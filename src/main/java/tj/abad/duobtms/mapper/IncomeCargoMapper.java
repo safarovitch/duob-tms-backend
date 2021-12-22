@@ -9,11 +9,7 @@ import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
 import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.database.repository.application.ApplicationCargoIssueRepository;
-import tj.abad.duobtms.dto.CargoDto;
-import tj.abad.duobtms.dto.CargoHistoryDto;
-import tj.abad.duobtms.dto.IncomeCargoDto;
-import tj.abad.duobtms.dto.IncomeCargoHistoryDto;
-import tj.abad.duobtms.dto.WarehouseStateResponse;
+import tj.abad.duobtms.dto.*;
 import tj.abad.duobtms.sync.projection.IncomeCargoResponse;
 
 import javax.persistence.EntityNotFoundException;
@@ -79,6 +75,7 @@ public abstract class IncomeCargoMapper {
             @Mapping(target = "cargoType", expression = "java(cargoTypeRepository.getOne(source.getCargoTypeId()))"),
             @Mapping(target = "tariff", expression = "java(tariffRepository.getOne(source.getTariffId()))"),
             @Mapping(target = "cargos", ignore = true),
+            @Mapping(target = "deleted", source = "deleted"),
             @Mapping(target = "syncId", source = "id"),
             @Mapping(ignore = true, target = "id")
     })

@@ -1,22 +1,28 @@
 package tj.abad.duobtms.sync.projection;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public interface CustomsCodeProjection extends CommonProjection {
 
     String getCode();
 
     double getPrice();
 
-    double getBaseRate();
+    @JsonProperty(value = "baseRate")
+    double getbase_rate();
 
     double getVat();
 
-    double getTotalPrice();
+    @JsonProperty(value = "totalPrice")
+    double gettotal_price();
 
     String getDescription();
 
     String getUnit();
 
-    Long getProductId();
+    @JsonProperty(value = "productId")
+    Long getproduct_id();
 
-    boolean getDefaultValue();
+    @JsonProperty(value = "defaultValue")
+    boolean getdefault_value();
 }

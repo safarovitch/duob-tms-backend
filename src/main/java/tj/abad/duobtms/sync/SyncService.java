@@ -134,9 +134,7 @@ public class SyncService {
     public void updateCargo(CargoDto cargoDto) {
         var oldCargo = cargoRepository.findBySyncId(cargoDto.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Груз " + cargoDto.getBarcode() + "не найден"));
-        var updated = cargoRepository.save(incomeCargoMapper.applyCargo(cargoDto, oldCargo));
-        var incomeCargo = updated.getIncomeCargo();
-        incomeCargo.setSyncDate(updated.getSyncDate());
+        cargoRepository.save(incomeCargoMapper.applyCargo(cargoDto, oldCargo));
     }
 
     @Transactional
