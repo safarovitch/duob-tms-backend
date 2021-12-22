@@ -11,7 +11,6 @@ import tj.abad.duobtms.database.model.IncomeCargo;
 import tj.abad.duobtms.database.projection.WarehouseStateProjection;
 import tj.abad.duobtms.response.ClientCargosProjection;
 import tj.abad.duobtms.response.RoadIncomeCargosProjection;
-import tj.abad.duobtms.sync.projection.IncomeCargoProjection;
 import tj.abad.duobtms.sync.projection.IncomeCargoSyncProjection;
 
 import java.util.List;
