@@ -18,18 +18,20 @@ public class ApplicationCargoIssueSyncResponse {
     private Long createdById;
     private Long clientId;
     private BigDecimal amount;
+    private String numberVehicle;
     private ApplicationStatus status;
     private Long syncDate;
 
     @Builder(builderMethodName = "applicationCargoIssueSyncResponseBuilder")
     public ApplicationCargoIssueSyncResponse(String id, boolean deleted, Long createdById, Long clientId, BigDecimal amount,
-                                             ApplicationStatus status, Long syncDate) {
+                                             String numberVehicle, ApplicationStatus status, Long syncDate) {
         this.id = id;
         this.deleted = deleted;
         this.createdById = createdById;
         this.clientId = clientId;
         this.amount = amount;
         this.status = status;
+        this.numberVehicle = numberVehicle;
         this.syncDate = syncDate;
     }
 }
