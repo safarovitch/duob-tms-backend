@@ -17,7 +17,7 @@ public interface IncomeCargoProjection {
 
     Long getSyncDate();
 
-    double getWightCargo();
+    double getWeightCargo();
 
     double getLengthCargo();
 

@@ -16,15 +16,13 @@ public class CustomCodeSpecification {
 
     public static Specification<CustomCode> getSpecification(GetAllRequestParams requestParams) {
 
-        Specification<CustomCode> specification = (root, query, builder) -> {
+        return (root, query, builder) -> {
             List<Predicate> predicates = new ArrayList<>();
             predicates.add(builder.like(builder.upper(root.get(CustomCode_.CODE)), "%" + requestParams.getSearch().toUpperCase() + "%"));
             Join<CustomCode, Product> product = root.join(CustomCode_.PRODUCT, JoinType.INNER);
             predicates.add(builder.like(builder.upper(product.get("name")), "%" + requestParams.getSearch().toUpperCase() + "%"));
             return builder.or(predicates.toArray(new Predicate[0]));
         };
-
-        return specification;
     }
 }
 

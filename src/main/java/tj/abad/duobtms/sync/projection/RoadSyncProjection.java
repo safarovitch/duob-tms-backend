@@ -1,26 +1,26 @@
 package tj.abad.duobtms.sync.projection;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.util.Date;
 
-public interface RoadSyncProjection {
-    Long getId();
+public interface RoadSyncProjection extends CommonProjection {
 
-    @Value("#{target.truck !=null ? target.truck.number : ''}")
     String getTruckNumber();
 
-    @Value("#{target.truck !=null ? (target.truck.trailer != null ? target.truck.trailer.number : '') : ''}")
     String getTrailerNumber();
 
     boolean isStatus();
 
     @JsonFormat(pattern = "dd.MM.yyyy")
-    Date getDepartureDate();
+    @JsonProperty(value = "departureDate")
+    Date getdeparture_date();
 
     @JsonFormat(pattern = "dd.MM.yyyy")
-    Date getArrivalDate();
+    @JsonProperty(value = "arrivalDate")
+    Date getarrival_date();
 
     String getRoad();
 

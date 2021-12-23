@@ -3,14 +3,17 @@ package tj.abad.duobtms.sync;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tj.abad.duobtms.database.model.IncomeCargo;
 import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.dto.CargoDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
+import tj.abad.duobtms.dto.IncomeCargoHistoryDto;
 import tj.abad.duobtms.mapper.IncomeCargoMapper;
 import tj.abad.duobtms.request.application.ApplicationCargoIssueRequest;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
 import tj.abad.duobtms.service.ApplicationService;
 import tj.abad.duobtms.sync.projection.*;
+import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.persistence.EntityNotFoundException;
 import java.time.Clock;
@@ -18,6 +21,7 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @Service
@@ -80,14 +84,29 @@ public class SyncService {
         return roadRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
-    public List<IncomeCargoProjection> getAllIncomeCargos(Long lastPoint) {
+    public List<IncomeCargoSyncProjection> getAllIncomeCargos(Long lastPoint) {
         return incomeCargoRepository.findAllBySyncDateIsGreaterThan(lastPoint);
     }
 
-    public List<CargoProjection> getAllNewCargos(Long lastPoint, Long warehouseId) {
-        return cargoRepository.findAllByWarehouseIdAndSyncDateIsGreaterThan(warehouseId, lastPoint);
+    public List<IncomeCargoHistoryDto> getIncomeCargoHistory(Long id) {
+        List<IncomeCargo> historyList = new ArrayList<>();
+
+        incomeCargoRepository.findRevisions(id).get().forEach(x -> {
+            historyList.add(x.getEntity());
+        });
+
+        return historyList.stream().
+                map(e -> {
+                    var temp = incomeCargoMapper.toHistoryDto(e);
+                    temp.getCargos().addAll(incomeCargoMapper.toHistoryCargoDtos(cargoRepository.findByIncomeCargoId(e.getId())));
+                    return temp;
+                }).collect(Collectors.toList());
     }
 
+
+    public List<CargoSyncProjection> getAllNewCargos(Long lastPoint) {
+        return cargoRepository.findAllBySyncDateIsGreaterThan( lastPoint);
+    }
 
     private LocalDateTime convertToLocalDateTime(Long lastPoint) {
         var localDateTime = Instant.ofEpochMilli(lastPoint).atZone(Clock.systemUTC().getZone()).toLocalDateTime();
@@ -106,16 +125,22 @@ public class SyncService {
     }
 
     @Transactional
+    public void updateIncomeCargo(IncomeCargoDto icDto) {
+        var oldIncomeCargo = incomeCargoRepository.findBySyncId(icDto.getId())
+                .orElseThrow(() -> new EntityNotFoundException("Груз " + icDto.getId() + "не найден"));
+        incomeCargoRepository.save(incomeCargoMapper.applyIncomeCargo(icDto, oldIncomeCargo));
+    }
+
+    @Transactional
     public void updateCargo(CargoDto cargoDto) {
         var oldCargo = cargoRepository.findBySyncId(cargoDto.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Груз " + cargoDto.getBarcode() + "не найден"));
-        var updated = cargoRepository.save(incomeCargoMapper.applyCargo(cargoDto, oldCargo));
-        var incomeCargo = updated.getIncomeCargo();
-        incomeCargo.setSyncDate(updated.getSyncDate());
+        cargoRepository.save(incomeCargoMapper.applyCargo(cargoDto, oldCargo));
     }
+
     @Transactional
     public Long createApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest) {
-       return applicationService.createCargoIssue(applicationRequest);
+        return applicationService.createCargoIssue(applicationRequest);
     }
 
     @Transactional

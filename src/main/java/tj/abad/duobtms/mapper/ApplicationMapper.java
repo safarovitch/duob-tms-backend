@@ -189,7 +189,6 @@ public abstract class ApplicationMapper {
     })
     public abstract ApplicationCargoIssueSyncResponse toCargoIssueSyncResponse(ApplicationCargoIssue application);
 
-
     @Mappings({
             @Mapping(target = "createdBy", source = "createdBy"),
             @Mapping(target = "client", expression = "java(client(application))"),
@@ -253,7 +252,7 @@ public abstract class ApplicationMapper {
                         .lengthCargo(e.getIncomeCargo().getLengthCargo())
                         .widthCargo(e.getIncomeCargo().getWidthCargo())
                         .heightCargo(e.getIncomeCargo().getHeightCargo())
-                        .wightCargo(e.getIncomeCargo().getWightCargo())
+                        .wightCargo(e.getIncomeCargo().getWeightCargo())
                         .totalVolume(e.getIncomeCargo().getTotalVolume())
                         .createdDate(e.getIncomeCargo().getCreatedDate())
                         .build()

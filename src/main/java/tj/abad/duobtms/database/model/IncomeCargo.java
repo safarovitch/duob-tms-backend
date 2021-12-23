@@ -1,6 +1,11 @@
 package tj.abad.duobtms.database.model;
 
 import lombok.*;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
+import org.hibernate.envers.Audited;
+import org.hibernate.envers.NotAudited;
+import org.hibernate.envers.RelationTargetAuditMode;
 
 import javax.persistence.*;
 import java.time.Instant;
@@ -13,20 +18,23 @@ import java.util.List;
 @Setter
 @EntityListeners(IncomeCargoToPersistListener.class)
 @Entity
+@Audited
 @Table(name = "income_cargos")
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
+@SQLDelete(sql = "UPDATE income_cargos SET deleted = true WHERE id=?")
+@Where(clause = "deleted = false")
 public class IncomeCargo {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
     @EqualsAndHashCode.Include
     private String syncId;
-    private boolean deleted = Boolean.FALSE;
+    private boolean deleted;
     private LocalDateTime createdDate;
     private LocalDateTime updatedDate;
     @EqualsAndHashCode.Include
     private Long syncDate;
-    private double wightCargo;
+    private double weightCargo;
     private double lengthCargo;
     private double widthCargo;
     private double heightCargo;
@@ -41,41 +49,50 @@ public class IncomeCargo {
     private double totalVolume;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "createdBy")
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Employee createdBy;
-
+    private String updatedBy;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id")
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Product product;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "custom_code_id")
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private CustomCode customCode;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "warehouse_id")
+    @NotAudited
     private Warehouse warehouse;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id")
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Client client;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "provider_id")
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Provider provider;
+
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cargo_type_id")
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private CargoType cargoType;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "tariff_id")
+    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
     private Tariff tariff;
-
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "incomeCargo")
+    @NotAudited
     private List<Cargo> cargos = new ArrayList<>();
 
     @Builder(builderMethodName = "incomeCargoBuilder")
     public IncomeCargo(Long id, String syncId, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Long syncDate,
-                       double wightCargo, double lengthCargo, double widthCargo, double heightCargo, boolean groupCargo,
+                       double weightCargo, double lengthCargo, double widthCargo, double heightCargo, boolean groupCargo,
                        int qtyInGroup, String typeCalculation, double priceOne, double discount, double totalWeight, double amount,
                        double priceOneVolume, double totalVolume, Employee createdBy, Product product, CustomCode customCode,
                        Warehouse warehouse, Client client, Provider provider, CargoType cargoType,
@@ -86,7 +103,7 @@ public class IncomeCargo {
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
         this.syncDate = syncDate;
-        this.wightCargo = wightCargo;
+        this.weightCargo = weightCargo;
         this.lengthCargo = lengthCargo;
         this.widthCargo = widthCargo;
         this.heightCargo = heightCargo;
@@ -119,6 +136,20 @@ public class IncomeCargo {
     public void removeCargo(Cargo cargo) {
         this.cargos.remove(cargo);
         cargo.setIncomeCargo(null);
+    }
+
+    @Override
+    public String toString() {
+        return "IncomeCargo{" +
+                "syncId='" + syncId + '\'' +
+                ", lengthCargo=" + lengthCargo +
+                ", widthCargo=" + widthCargo +
+                ", heightCargo=" + heightCargo +
+                ", groupCargo=" + groupCargo +
+                ", qtyInGroup=" + qtyInGroup +
+                ", amount=" + amount +
+                ", cargos=" + cargos +
+                '}';
     }
 }
 

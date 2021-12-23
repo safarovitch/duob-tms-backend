@@ -4,7 +4,10 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
 import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
+import tj.abad.duobtms.dto.CargoHistoryDto;
 
 import javax.persistence.*;
 import java.time.Instant;
@@ -16,6 +19,8 @@ import java.util.Objects;
 @NoArgsConstructor
 @Entity
 @Table(name = "cargos")
+@SQLDelete(sql = "UPDATE cargos SET deleted = true WHERE id=?")
+@Where(clause = "deleted = false")
 @EntityListeners(CargoToPersistListener.class)
 public class Cargo {
     @Id
@@ -23,6 +28,7 @@ public class Cargo {
     private Long id;
     private String syncId;
 
+    private boolean deleted = Boolean.FALSE;
     @Column(unique = true)
     private String barcode;
     private Long syncDate;
@@ -50,14 +56,17 @@ public class Cargo {
     private CargoStatus status;
     private LocalDateTime arrivalDate;
     private LocalDateTime dateOfIssue;
+    private LocalDateTime dateOfReturn;
     private String createdDate;
+    private LocalDateTime updatedDate;
 
     @Builder(builderMethodName = "cargoBuilder")
-    public Cargo(Long id, String syncId, String barcode, Long syncDate, IncomeCargo incomeCargo, Warehouse warehouse,
+    public Cargo(Long id, String syncId, boolean deleted, String barcode, Long syncDate, IncomeCargo incomeCargo, Warehouse warehouse,
                  Road road, ApplicationCargoIssue application, String description, CargoStatus status,
-                 LocalDateTime arrivalDate, LocalDateTime dateOfIssue, String createdDate) {
+                 LocalDateTime arrivalDate, LocalDateTime dateOfIssue, LocalDateTime dateOfReturn, String createdDate) {
         this.id = id;
         this.syncId = syncId;
+        this.deleted = deleted;
         this.barcode = barcode;
         this.syncDate = syncDate;
         this.incomeCargo = incomeCargo;
@@ -68,6 +77,7 @@ public class Cargo {
         this.status = status;
         this.arrivalDate = arrivalDate;
         this.dateOfIssue = dateOfIssue;
+        this.dateOfReturn = dateOfReturn;
         this.createdDate = createdDate;
     }
 
@@ -93,12 +103,14 @@ public class Cargo {
 class CargoToPersistListener {
     @PrePersist
     public void prePersist(Cargo entity) {
+        entity.setUpdatedDate(LocalDateTime.now());
         entity.setSyncDate(Instant.now().toEpochMilli());
     }
 
     @PreUpdate
     @PostUpdate
     public void preUpdate(Cargo entity) {
+        entity.setUpdatedDate(LocalDateTime.now());
         entity.setSyncDate(Instant.now().toEpochMilli());
     }
 

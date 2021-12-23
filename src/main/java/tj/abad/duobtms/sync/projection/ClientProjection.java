@@ -1,9 +1,6 @@
 package tj.abad.duobtms.sync.projection;
 
-import org.springframework.beans.factory.annotation.Value;
-
 public interface ClientProjection extends CommonProjection {
-    Long getId();
 
     double getBalance();
 

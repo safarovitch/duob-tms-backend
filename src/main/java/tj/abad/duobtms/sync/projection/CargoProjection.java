@@ -28,7 +28,7 @@ public interface CargoProjection {
     @Value("#{target.incomeCargo.syncId}")
     String getIncomeCargoId();
 
-    @Value(value = "#{@clientUtils.getDueDay(target.warehouse, target.arrivalDate)}")
+    @Value(value = "#{@clientUtils.getDueDay2(target.warehouse, target.arrivalDate)}")
     Long getDueDays();
 
     CargoStatus getStatus();
@@ -38,6 +38,9 @@ public interface CargoProjection {
 
     @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
     LocalDateTime getDateOfIssue();
+
+    @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
+    LocalDateTime getDateOfReturn();
 
     String getCreatedDate();
 }

@@ -2,19 +2,15 @@ package tj.abad.duobtms.mapper;
 
 import org.mapstruct.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import tj.abad.duobtms.database.model.Cargo;
-import tj.abad.duobtms.database.model.IncomeCargo;
-import tj.abad.duobtms.database.model.Road;
-import tj.abad.duobtms.database.model.Warehouse;
+import tj.abad.duobtms.database.model.*;
 import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
 import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.database.repository.application.ApplicationCargoIssueRepository;
-import tj.abad.duobtms.dto.CargoDto;
-import tj.abad.duobtms.dto.IncomeCargoDto;
-import tj.abad.duobtms.dto.WarehouseStateResponse;
+import tj.abad.duobtms.dto.*;
 import tj.abad.duobtms.sync.projection.IncomeCargoResponse;
 
 import javax.persistence.EntityNotFoundException;
+import java.util.Collection;
 import java.util.List;
 
 @Mapper(componentModel = "spring",
@@ -66,6 +62,22 @@ public abstract class IncomeCargoMapper {
     })
     public abstract IncomeCargo toEntity(IncomeCargoDto source);
 
+    @Mappings({
+            @Mapping(target = "createdBy", expression = "java(employeeRepository.getOne(source.getCreatedBy()))"),
+            @Mapping(target = "product", expression = "java(productRepository.getOne(source.getProductId()))"),
+            @Mapping(target = "customCode", expression = "java(customCodeRepository.getOne(source.getCustomCodeId()))"),
+            @Mapping(target = "warehouse", expression = "java(warehouseRepository.getOne(source.getWarehouseId()))"),
+            @Mapping(target = "client", expression = "java(clientRepository.getOne(source.getClientId()))"),
+            @Mapping(target = "provider", expression = "java(providerRepository.getOne(source.getProviderId()))"),
+            @Mapping(target = "cargoType", expression = "java(cargoTypeRepository.getOne(source.getCargoTypeId()))"),
+            @Mapping(target = "tariff", expression = "java(tariffRepository.getOne(source.getTariffId()))"),
+            @Mapping(target = "cargos", ignore = true),
+            @Mapping(target = "deleted", source = "deleted"),
+            @Mapping(target = "syncId", source = "id"),
+            @Mapping(ignore = true, target = "id")
+    })
+    public abstract IncomeCargo applyIncomeCargo(IncomeCargoDto source, @MappingTarget IncomeCargo incomeCargo);
+
     @Mapping(target = "id", source = "syncId")
     public abstract IncomeCargoResponse toDto(IncomeCargo source);
 
@@ -78,9 +90,20 @@ public abstract class IncomeCargoMapper {
     })
     public abstract WarehouseStateResponse incomeCargoOfWarehouse(IncomeCargo incomeCargo);
 
+    @Mappings({
+            @Mapping(target = "createdBy", source = "createdBy.name"),
+            @Mapping(target = "productName", source = "product.name"),
+            @Mapping(target = "cargoTypeName", source = "cargoType.name"),
+            @Mapping(target = "date", source = "updatedDate"),
+            @Mapping(target = "cargos", ignore = true),
+    })
+    public abstract IncomeCargoHistoryDto toHistoryDto(IncomeCargo source);
+
     public abstract List<Cargo> toCargos(List<CargoDto> cargoDtos);
 
     public abstract List<CargoDto> toCargoDtos(List<Cargo> cargos);
+
+    public abstract Collection<CargoHistoryDto> toHistoryCargoDtos(Collection<Cargo> cargos);
 
     @Mappings({
             @Mapping(ignore = true, target = "id"),
@@ -121,5 +144,7 @@ public abstract class IncomeCargoMapper {
                 .orElseThrow(() -> new EntityNotFoundException("Application with syncId=" + id + " does not exist")) : null;
     }
 
-
+    protected String updatedBy(Employee employee) {
+        return (employee != null) ? employee.getName() : null;
+    }
 }
