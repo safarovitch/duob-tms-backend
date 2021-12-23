@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Road;
+import tj.abad.duobtms.database.model.RoadStatus;
 import tj.abad.duobtms.database.projection.RoadWithBalanceResponse;
 import tj.abad.duobtms.database.repository.IncomeCargoRepository;
 import tj.abad.duobtms.database.repository.RoadRepository;
@@ -43,7 +44,7 @@ public class RoadServiceImpl implements RoadService {
         } else {
             road.withTrailer(false);
         }
-        road.status(false);
+        road.status(RoadStatus.ACTIVE);
         road.departureDate(roadDto.getDepartureDate());
         road.arrivalDate(roadDto.getArrivalDate());
         road.road(roadDto.getRoad());
@@ -98,6 +99,11 @@ public class RoadServiceImpl implements RoadService {
         }
         if (part == 4) {
             return roadMapper.roadToRoadDto(roadRepository.save(roadMapper.applyKm(dto, road)));
+        }
+        if (part == 5) {
+            if (road.getStatus() == RoadStatus.ACTIVE)
+                road.setStatus(RoadStatus.ARRIVED);
+            return roadMapper.roadToRoadDto(roadRepository.save(road));
         } else {
             return roadMapper.roadToRoadDto(roadRepository.save(roadMapper.applyCargo(dto, road)));
         }
@@ -137,8 +143,8 @@ public class RoadServiceImpl implements RoadService {
         var outcomeUsd = roadUtils.getOutcomeBalanceUsd(road);
         var fuelBalance = roadUtils.getTankBalanceAfterArrival(road);
         if (road.getCargo().isEmpty() && incomeTjs.doubleValue() == 0.0 && incomeUsd.doubleValue() == 0.0 && outcomeTjs.doubleValue() == 0.0 && outcomeUsd.doubleValue() == 0.0) {
-            road.setStatus(true);
-            if(!road.isPrivateTruck()) {
+            road.setStatus(RoadStatus.COMPLETED);
+            if (!road.isPrivateTruck()) {
                 var truck = road.getTruck();
                 truck.setResidueOfTank(BigDecimal.valueOf(fuelBalance));
                 truckRepository.save(truck);

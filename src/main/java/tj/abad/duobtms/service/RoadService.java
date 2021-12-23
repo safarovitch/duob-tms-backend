@@ -24,5 +24,6 @@ public interface RoadService {
     Page<RoadIncomeCargosProjection> getAllIncomeCargosById(Long id, GetAllRequestParams requestParams);
 
     List<RoadWithBalanceResponse> getRoadWithBalance();
+
     void closeRoad(Long id) throws MoneyOrCargoBalanceOnRoadExistException;
 }

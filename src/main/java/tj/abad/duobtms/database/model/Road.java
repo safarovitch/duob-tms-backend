@@ -29,7 +29,8 @@ public class Road extends AbstractEntity {
     private List<Cargo> cargo = new ArrayList<>();
     private boolean privateTruck;
     private boolean withTrailer;
-    private boolean status;
+    @Enumerated(EnumType.STRING)
+    private RoadStatus status;
     private Date departureDate;
     private Date arrivalDate;
     private String road;
@@ -60,7 +61,7 @@ public class Road extends AbstractEntity {
 
     @Builder(builderMethodName = "roadBuilder")
     public Road(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck, boolean privateTruck,
-                boolean withTrailer, boolean status, Date departureDate, Date arrivalDate, String road, String description, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo, Double kmArrivalWithCargo,
+                boolean withTrailer, RoadStatus status, Date departureDate, Date arrivalDate, String road, String description, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo, Double kmArrivalWithCargo,
                 Double arrivalCargoWeight, Double departureCargoWeight, Double arrivalTrailerCargoWeight, Double departureTrailerCargoWeight, Double contractPriceUsd, Double contractPriceTjs,
                 Double driverPriceUsd, Double driverPriceTjs, Double roadCostsUsd, Double roadCostsTjs, Double roadPriceUsd, Double roadPriceTjs, Double retentionUsd,
                 Double retentionTjs) {

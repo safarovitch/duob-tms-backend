@@ -6,6 +6,7 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tj.abad.duobtms.database.model.RoadStatus;
 import tj.abad.duobtms.database.model.Truck;
 import tj.abad.duobtms.database.projection.TruckProjection;
 import tj.abad.duobtms.database.repository.TruckRepository;
@@ -111,7 +112,6 @@ public class TruckServiceImpl implements TruckService {
     }
 
     private boolean existInRoad(Truck truck) {
-        return !truck.getRoads().isEmpty() && truck.getRoads().stream().anyMatch(e -> !e.isStatus());
+        return !truck.getRoads().isEmpty() && truck.getRoads().stream().anyMatch(e -> e.getStatus() != RoadStatus.COMPLETED);
     }
-
 }
