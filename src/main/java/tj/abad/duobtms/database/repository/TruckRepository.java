@@ -23,6 +23,6 @@ public interface TruckRepository extends JpaRepository<Truck, Long>, JpaSpecific
     @Query("select sum(t.residueOfTank) from Truck t")
     Optional<BigDecimal> sumResidueOfTank();
 
-    @Query("SELECT distinct new tj.abad.duobtms.response.TruckForRoadResponse(t.id,t.number,dr.name,tr.number, t.weight) FROM Truck t  LEFT JOIN t.trailer tr JOIN t.driver dr WHERE t.id NOT IN (SELECT t1.id FROM Truck t1 JOIN t.roads r WHERE r.status = false) ")
+    @Query("SELECT distinct new tj.abad.duobtms.response.TruckForRoadResponse(t.id,t.number,dr.name,tr.number, t.weight) FROM Truck t  LEFT JOIN t.trailer tr JOIN t.driver dr WHERE t.id NOT IN (SELECT t1.id FROM Truck t1 JOIN t.roads r WHERE r.status = 'ACTIVE')")
     List<TruckForRoadResponse> getAllByDriverNotNullAndRoadsStatusIsFalse();
 }

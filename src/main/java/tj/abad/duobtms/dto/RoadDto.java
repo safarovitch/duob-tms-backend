@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import tj.abad.duobtms.database.model.RoadStatus;
 
 import java.time.LocalDateTime;
 import java.util.Date;
@@ -16,7 +17,7 @@ public class RoadDto extends AbstractDto {
     private Long truckId;
     private boolean withTrailer;
     private boolean privateTruck;
-    private boolean status;
+    private RoadStatus status;
     @JsonFormat(pattern = "yyyy-MM-dd")
     private Date departureDate;
     @JsonFormat(pattern = "yyyy-MM-dd")
@@ -50,7 +51,7 @@ public class RoadDto extends AbstractDto {
 
     @Builder(builderMethodName = "roadDtoBuilder")
     public RoadDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long truckId, boolean withTrailer,
-                   boolean privateTruck, boolean status, Date departureDate, Date arrivalDate, String road,
+                   boolean privateTruck, RoadStatus status, Date departureDate, Date arrivalDate, String road,
                    String description, Double refuelingOnWay, Double refuelingOnBase, Double speedometerBefore,
                    Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo,
                    Double kmArrivalWithCargo, Double arrivalCargoWeight, Double departureCargoWeight,
