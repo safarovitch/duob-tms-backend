@@ -2,6 +2,7 @@ package tj.abad.duobtms.response;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import org.springframework.beans.factory.annotation.Value;
+import tj.abad.duobtms.database.model.RoadStatus;
 import tj.abad.duobtms.database.projection.DriverOptionProjection;
 import tj.abad.duobtms.database.projection.TrailerOptionProjection;
 import tj.abad.duobtms.database.projection.TruckOptionProjection;
@@ -36,7 +37,7 @@ public interface RoadProjection {
 
     boolean getPrivateTruck();
 
-    boolean getStatus();
+    RoadStatus getStatus();
 
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd", timezone = "Asia/Dushanbe")
     Date getDepartureDate();
