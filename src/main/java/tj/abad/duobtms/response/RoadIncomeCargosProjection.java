@@ -1,6 +1,7 @@
 package tj.abad.duobtms.response;
 
 import org.springframework.beans.factory.annotation.Value;
+import tj.abad.duobtms.database.model.RoadStatus;
 
 import java.util.List;
 
@@ -25,8 +26,8 @@ public interface RoadIncomeCargosProjection {
 
     Long getAmount();
 
-    default Boolean getStatus() {
-        return true;
+    default RoadStatus getStatus() {
+        return RoadStatus.COMPLETED;
     }
 
     @Value("#{!target.groupCargo ? target.cargos[0].barcode : '-'}")
