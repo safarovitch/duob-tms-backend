@@ -207,4 +207,9 @@ public class RoadUtils {
     public String roadWithId(Long id, String road) {
         return "Рейс " + id + " - " + road;
     }
+
+    public double round(double value, int places) {
+        double scale = Math.pow(10, places);
+        return Math.round(value * scale) / scale;
+    }
 }
