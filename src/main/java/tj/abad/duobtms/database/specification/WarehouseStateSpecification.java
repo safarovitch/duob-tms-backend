@@ -16,8 +16,9 @@ public class WarehouseStateSpecification {
 
     public static Specification<IncomeCargo> equalWarehouse(Long warehouseId) {
         return (root, query, builder) -> {
-            Join<IncomeCargo, Warehouse> inWarehouseJoin = root.join(IncomeCargo_.WAREHOUSE, JoinType.LEFT);
-            return builder.equal(inWarehouseJoin.get(Warehouse_.ID), warehouseId);
+            Join<IncomeCargo, Cargo> cargoJoin = root.join(IncomeCargo_.CARGOS, JoinType.LEFT);
+            Join<Cargo, Warehouse> warehouseJoin = cargoJoin.join(Cargo_.WAREHOUSE, JoinType.LEFT);
+            return builder.equal(warehouseJoin.get(Warehouse_.ID), warehouseId);
         };
     }
 
