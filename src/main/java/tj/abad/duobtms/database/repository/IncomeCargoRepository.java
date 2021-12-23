@@ -30,7 +30,7 @@ public interface IncomeCargoRepository extends RevisionRepository<IncomeCargo, L
     @Query("SELECT distinct ic  FROM IncomeCargo ic LEFT JOIN  ic.cargos c  where c.road.id = :roadId")
     Page<RoadIncomeCargosProjection> findAllByRoadId(Long roadId, Pageable pageable);
 
-    @Query(value = "select sum(total_volume) as volume,sum(total_price) as price,sum(total_place) as place from (select distinct ic.total_volume total_volume,\n" +
+    @Query(value = "select round(sum(total_volume), 3) as volume, round(sum(total_price), 3) as price, round(sum(total_place), 3) as place from (select distinct ic.total_volume total_volume,\n" +
             "       ic.amount total_price,\n" +
             "       ic.qty_in_group total_place\n" +
             "from income_cargos ic\n" +
@@ -38,7 +38,7 @@ public interface IncomeCargoRepository extends RevisionRepository<IncomeCargo, L
             "where ic.deleted = 'false' and c.status = :status) as t1", nativeQuery = true)
     WarehouseStateProjection getTotalByStatusForAllWarehouses(String status);
 
-    @Query(value = "select sum(total_volume) as volume, sum(total_price) as price, sum(total_place) as place from (select distinct ic.total_volume total_volume,\n" +
+    @Query(value = "select round(sum(total_volume), 3) as volume, round(sum(total_price), 3) as price, round(sum(total_place), 3) as place from (select distinct ic.total_volume total_volume,\n" +
             "       ic.amount total_price,\n" +
             "       ic.qty_in_group total_place\n" +
             "from income_cargos ic\n" +
