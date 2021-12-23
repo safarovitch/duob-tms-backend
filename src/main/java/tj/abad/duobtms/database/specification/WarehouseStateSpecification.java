@@ -7,8 +7,6 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import javax.persistence.criteria.Join;
 import javax.persistence.criteria.JoinType;
 
-import java.util.Locale;
-
 import static org.springframework.data.jpa.domain.Specification.where;
 
 public class WarehouseStateSpecification {
