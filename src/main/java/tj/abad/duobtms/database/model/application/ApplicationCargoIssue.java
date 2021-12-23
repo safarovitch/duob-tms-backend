@@ -23,6 +23,7 @@ public class ApplicationCargoIssue extends Application {
     @Column(unique = true)
     private String syncId;
     private Long syncDate;
+    private String numberVehicle;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id")
@@ -36,11 +37,12 @@ public class ApplicationCargoIssue extends Application {
                                  Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit, BigDecimal actualAmount,
                                  boolean convert, MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount,
                                  ApplicationStatus status, boolean adminApproval, String description, String images,
-                                 String syncId, Long syncDate, Client client) {
+                                 String syncId, Long syncDate,String numberVehicle,  Client client) {
         super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount,
                 convert, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
         this.syncId = syncId;
         this.syncDate = syncDate;
+        this.numberVehicle = numberVehicle;
         this.client = client;
     }
 
@@ -61,10 +63,6 @@ public class ApplicationCargoIssue extends Application {
             cargo.setApplication(null);
             iterator.remove();
         }
-    }
-
-    public void removeAllCargo() {
-
     }
 
     @Override
