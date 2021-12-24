@@ -225,4 +225,8 @@ public class RoadUtils {
     public String roadWithId(Long id, String road) {
         return "Рейс " + id + " - " + road;
     }
+
+    public double round(double value, int places) {
+        return BigDecimal.valueOf(value).setScale(places, RoundingMode.HALF_EVEN).doubleValue();
+    }
 }

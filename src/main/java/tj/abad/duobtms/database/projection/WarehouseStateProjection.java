@@ -4,12 +4,12 @@ import org.springframework.beans.factory.annotation.Value;
 
 public interface WarehouseStateProjection {
 
-    @Value("#{target.volume != null ? target.volume : 0.0}")
+    @Value("#{target.volume != null ? @roadUtils.round(target.volume, 3) : 0.0}")
     double getVolume();
 
-    @Value("#{target.price != null ? target.price : 0.0}")
+    @Value("#{target.price != null ? @roadUtils.round(target.price, 3) : 0.0}")
     double getPrice();
 
-    @Value("#{target.place != null ? target.place : 0.0}")
+    @Value("#{target.place != null ? @roadUtils.round(target.place, 3) : 0.0}")
     double getPlace();
 }

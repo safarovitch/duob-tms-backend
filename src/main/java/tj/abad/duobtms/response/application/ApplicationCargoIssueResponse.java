@@ -16,6 +16,7 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 public class ApplicationCargoIssueResponse extends ApplicationResponse {
+    private String numberVehicle;
     private ClientOptionDto client;
     private EmployeeOptionDto approvalBy;
     private List<CargoDetailsDto> cargos;
@@ -25,9 +26,10 @@ public class ApplicationCargoIssueResponse extends ApplicationResponse {
                                          EmployeeOptionDto createdBy, String cashierName, ApplicationStatus status,
                                          boolean adminApproval, String description, MoneyUnit actualMoneyUnit,
                                          BigDecimal actualAmount, boolean convert, MoneyUnit convertMoneyUnit,
-                                         BigDecimal currency, BigDecimal convertAmount, String images, ClientOptionDto client, EmployeeOptionDto approvalBy, List<CargoDetailsDto> cargos) {
+                                         BigDecimal currency, BigDecimal convertAmount, String images, String numberVehicle, ClientOptionDto client, EmployeeOptionDto approvalBy, List<CargoDetailsDto> cargos) {
         super(id, createdDate, updatedDate, createdBy, cashierName, status, adminApproval, description,
                 actualMoneyUnit, actualAmount, convert, convertMoneyUnit, currency, convertAmount, images);
+        this.numberVehicle = numberVehicle;
         this.client = client;
         this.approvalBy = approvalBy;
         this.cargos = cargos;
