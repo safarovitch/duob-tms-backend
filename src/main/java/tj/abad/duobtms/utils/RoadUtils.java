@@ -209,6 +209,11 @@ public class RoadUtils {
         return incomeCargoRepository.getTotalAmountFromRoad(roadId);
     }
 
+    public Double getTotalPlaceFromRoad(Road road) {
+        Long roadId = road.getId();
+        return incomeCargoRepository.getTotalPlaceFromRoad(roadId);
+    }
+
     public BigDecimal getOutcomeBalanceUsd(Road road) {
         var application = applicationRoadAndDriverRepository.getTopByRoadAndTypeOrderByIdDesc(road, ApplicationType.OUTCOME);
         if (application == null) {

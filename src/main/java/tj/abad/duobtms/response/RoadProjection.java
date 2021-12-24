@@ -167,5 +167,8 @@ public interface RoadProjection {
 
     @Value(value = "#{@roadUtils.getTotalAmountFromRoad(target) != null ? @roadUtils.round(@roadUtils.getTotalAmountFromRoad(target), 3) : 0.0}")
     Double getTotalAmount();
+
+    @Value(value = "#{@roadUtils.getTotalPlaceFromRoad(target) != null ? @roadUtils.round(@roadUtils.getTotalPlaceFromRoad(target), 3) : 0.0}")
+    Double getTotalPlace();
 }
 
