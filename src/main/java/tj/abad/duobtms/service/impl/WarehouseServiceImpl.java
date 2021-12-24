@@ -6,6 +6,7 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import tj.abad.duobtms.database.model.CargoStatus;
 import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.model.Warehouse_;
@@ -63,7 +64,7 @@ public class WarehouseServiceImpl implements WarehouseService {
     @Override
     public Page<WarehouseDto> getAll(GetAllRequestParams requestParams) {
         return warehouseRepository.findAll((Specification<Warehouse>)
-                (root, cq, cb) -> cb.like(cb.upper(root.get(Warehouse_.NAME)), "%" + requestParams.getSearch().toUpperCase() + "%"), requestParams.page())
+                        (root, cq, cb) -> cb.like(cb.upper(root.get(Warehouse_.NAME)), "%" + requestParams.getSearch().toUpperCase() + "%"), requestParams.page())
                 .map(warehouseMapper::warehouseToWarehouseDto);
     }
 
@@ -149,8 +150,14 @@ public class WarehouseServiceImpl implements WarehouseService {
 
     @Override
     public Page<WarehouseStateResponse> getAllIncomeCargosFromWarehouseByStatus(GetAllRequestParams requestParams) {
-        var cargos = incomeCargoRepository.findAll(WarehouseStateSpecification.findByRequestParams(requestParams), requestParams.page()).map(incomeCargoMapper::incomeCargoOfWarehouse);
-        return cargos;
+        var cargos = incomeCargoRepository.findAll(WarehouseStateSpecification.findByRequestParams(requestParams), requestParams.page());
+        var incDto=cargos.map(incomeCargoMapper::incomeCargoOfWarehouse);
+        var result=incDto.map(entity->{
+            var cargoTemps= entity.getCargos().stream().filter(e ->e.getStatus() == CargoStatus.valueOf((String)requestParams.getExtraParams().get("status"))).collect(Collectors.toList());
+            entity.setCargos(cargoTemps);
+            return entity;
+        });
+        return result;
     }
 }
 
