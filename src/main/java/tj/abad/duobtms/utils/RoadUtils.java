@@ -204,9 +204,9 @@ public class RoadUtils {
         return incomeCargoRepository.getTotalVolumeFromRoad(roadId);
     }
 
-    public Double getTotalPlaceFromRoad(Road road) {
+    public Double getTotalAmountFromRoad(Road road) {
         Long roadId = road.getId();
-        return incomeCargoRepository.getTotalPlaceFromRoad(roadId);
+        return incomeCargoRepository.getTotalAmountFromRoad(roadId);
     }
 
     public BigDecimal getOutcomeBalanceUsd(Road road) {
@@ -226,7 +226,9 @@ public class RoadUtils {
         return "Рейс " + id + " - " + road;
     }
 
-    public double round(double value, int places) {
-        return BigDecimal.valueOf(value).setScale(places, RoundingMode.HALF_EVEN).doubleValue();
+    public Double round(Double value, int places) {
+        if (value != null)
+            return BigDecimal.valueOf(value).setScale(places, RoundingMode.HALF_EVEN).doubleValue();
+        return null;
     }
 }
