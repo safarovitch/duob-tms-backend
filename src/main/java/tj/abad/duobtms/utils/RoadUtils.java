@@ -8,9 +8,11 @@ import tj.abad.duobtms.database.model.RefuelingType;
 import tj.abad.duobtms.database.model.Road;
 import tj.abad.duobtms.database.model.application.ApplicationType;
 import tj.abad.duobtms.database.repository.FuelRepository;
+import tj.abad.duobtms.database.repository.IncomeCargoRepository;
 import tj.abad.duobtms.database.repository.application.ApplicationRoadAndDriverRepository;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.stream.Collectors;
 
 @Component
@@ -18,6 +20,7 @@ import java.util.stream.Collectors;
 public class RoadUtils {
     private final FuelRepository fuelRepository;
     private final ApplicationRoadAndDriverRepository applicationRoadAndDriverRepository;
+    private final IncomeCargoRepository incomeCargoRepository;
 
     public Double total(Double first, Double second) {
         var total = 0.0;
@@ -189,6 +192,21 @@ public class RoadUtils {
                 return application.getBalanceTjs();
             }
         }
+    }
+
+    public Double getTotalWeightFromRoad(Road road) {
+        Long roadId = road.getId();
+        return incomeCargoRepository.getTotalWeightFromRoad(roadId);
+    }
+
+    public Double getTotalVolumeFromRoad(Road road) {
+        Long roadId = road.getId();
+        return incomeCargoRepository.getTotalVolumeFromRoad(roadId);
+    }
+
+    public Double getTotalPlaceFromRoad(Road road) {
+        Long roadId = road.getId();
+        return incomeCargoRepository.getTotalPlaceFromRoad(roadId);
     }
 
     public BigDecimal getOutcomeBalanceUsd(Road road) {
