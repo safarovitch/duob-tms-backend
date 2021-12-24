@@ -11,6 +11,7 @@ import tj.abad.duobtms.database.repository.FuelRepository;
 import tj.abad.duobtms.database.repository.application.ApplicationRoadAndDriverRepository;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.stream.Collectors;
 
 @Component
@@ -209,7 +210,6 @@ public class RoadUtils {
     }
 
     public double round(double value, int places) {
-        double scale = Math.pow(10, places);
-        return Math.round(value * scale) / scale;
+        return BigDecimal.valueOf(value).setScale(places, RoundingMode.HALF_EVEN).doubleValue();
     }
 }
