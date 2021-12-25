@@ -13,6 +13,7 @@ import tj.abad.duobtms.response.ClientCargosProjection;
 import tj.abad.duobtms.response.RoadIncomeCargosProjection;
 import tj.abad.duobtms.sync.projection.IncomeCargoSyncProjection;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -46,4 +47,15 @@ public interface IncomeCargoRepository extends RevisionRepository<IncomeCargo, L
             "where ic.deleted = 'false' and c.status = ? and c.warehouse_id = ?) as t1", nativeQuery = true)
     WarehouseStateProjection getTotalByStatusAndWarehouse(String status, Long warehouseId);
 
+    @Query(nativeQuery = true, value = "select sum(t1.total_weight) from (select distinct ic.* from income_cargos ic join cargos c on ic.id = c.income_cargo_id where c.road_id = ?) as t1")
+    Double getTotalWeightFromRoad(Long roadId);
+
+    @Query(nativeQuery = true, value = "select sum(t1.total_volume) from (select distinct ic.* from income_cargos ic join cargos c on ic.id = c.income_cargo_id where c.road_id = ?) as t1")
+    Double getTotalVolumeFromRoad(Long roadId);
+
+    @Query(nativeQuery = true, value = "select sum(t1.amount) from (select distinct ic.* from income_cargos ic join cargos c on ic.id = c.income_cargo_id where c.road_id = ?) as t1")
+    Double getTotalAmountFromRoad(Long roadId);
+
+    @Query(nativeQuery = true, value = "select sum(t1.qty_in_group) from (select distinct ic.* from income_cargos ic join cargos c on ic.id = c.income_cargo_id where c.road_id = ?) as t1")
+    Double getTotalPlaceFromRoad(Long roadId);
 }

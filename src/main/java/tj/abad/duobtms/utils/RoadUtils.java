@@ -8,6 +8,7 @@ import tj.abad.duobtms.database.model.RefuelingType;
 import tj.abad.duobtms.database.model.Road;
 import tj.abad.duobtms.database.model.application.ApplicationType;
 import tj.abad.duobtms.database.repository.FuelRepository;
+import tj.abad.duobtms.database.repository.IncomeCargoRepository;
 import tj.abad.duobtms.database.repository.application.ApplicationRoadAndDriverRepository;
 
 import java.math.BigDecimal;
@@ -19,6 +20,7 @@ import java.util.stream.Collectors;
 public class RoadUtils {
     private final FuelRepository fuelRepository;
     private final ApplicationRoadAndDriverRepository applicationRoadAndDriverRepository;
+    private final IncomeCargoRepository incomeCargoRepository;
 
     public Double total(Double first, Double second) {
         var total = 0.0;
@@ -192,6 +194,26 @@ public class RoadUtils {
         }
     }
 
+    public Double getTotalWeightFromRoad(Road road) {
+        Long roadId = road.getId();
+        return incomeCargoRepository.getTotalWeightFromRoad(roadId);
+    }
+
+    public Double getTotalVolumeFromRoad(Road road) {
+        Long roadId = road.getId();
+        return incomeCargoRepository.getTotalVolumeFromRoad(roadId);
+    }
+
+    public Double getTotalAmountFromRoad(Road road) {
+        Long roadId = road.getId();
+        return incomeCargoRepository.getTotalAmountFromRoad(roadId);
+    }
+
+    public Double getTotalPlaceFromRoad(Road road) {
+        Long roadId = road.getId();
+        return incomeCargoRepository.getTotalPlaceFromRoad(roadId);
+    }
+
     public BigDecimal getOutcomeBalanceUsd(Road road) {
         var application = applicationRoadAndDriverRepository.getTopByRoadAndTypeOrderByIdDesc(road, ApplicationType.OUTCOME);
         if (application == null) {
@@ -209,7 +231,9 @@ public class RoadUtils {
         return "Рейс " + id + " - " + road;
     }
 
-    public double round(double value, int places) {
-        return BigDecimal.valueOf(value).setScale(places, RoundingMode.HALF_EVEN).doubleValue();
+    public Double round(Double value, int places) {
+        if (value != null)
+            return BigDecimal.valueOf(value).setScale(places, RoundingMode.HALF_EVEN).doubleValue();
+        return null;
     }
 }

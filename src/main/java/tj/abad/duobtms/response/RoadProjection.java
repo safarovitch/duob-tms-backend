@@ -158,5 +158,17 @@ public interface RoadProjection {
 
     @Value(value = "#{@roadUtils.getTankBalanceAfterArrival(target)}")
     Double getTankBalanceAfterArrival();
+
+    @Value(value = "#{@roadUtils.getTotalWeightFromRoad(target) != null ? @roadUtils.round(@roadUtils.getTotalWeightFromRoad(target), 3) : 0.0}")
+    Double getTotalWeight();
+
+    @Value(value = "#{@roadUtils.getTotalVolumeFromRoad(target) != null ? @roadUtils.round(@roadUtils.getTotalVolumeFromRoad(target), 3) : 0.0}")
+    Double getTotalVolume();
+
+    @Value(value = "#{@roadUtils.getTotalAmountFromRoad(target) != null ? @roadUtils.round(@roadUtils.getTotalAmountFromRoad(target), 3) : 0.0}")
+    Double getTotalAmount();
+
+    @Value(value = "#{@roadUtils.getTotalPlaceFromRoad(target) != null ? @roadUtils.round(@roadUtils.getTotalPlaceFromRoad(target), 3) : 0.0}")
+    Double getTotalPlace();
 }
 
