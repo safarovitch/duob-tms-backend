@@ -43,4 +43,7 @@ public interface CargoProjection {
     LocalDateTime getDateOfReturn();
 
     String getCreatedDate();
+
+    @Value(value = "#{@cargoUtils.getStoragePrice(target)}")
+    double getStoragePrice();
 }
