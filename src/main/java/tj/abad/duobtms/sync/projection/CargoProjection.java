@@ -44,6 +44,6 @@ public interface CargoProjection {
 
     String getCreatedDate();
 
-    @Value(value = "#{@cargoUtils.getStoragePrice(target)}")
+    @Value(value = "#{@roadUtils.round(@cargoUtils.getStoragePrice(target), 3)}")
     double getStoragePrice();
 }
