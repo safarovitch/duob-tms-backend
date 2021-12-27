@@ -13,7 +13,6 @@ import tj.abad.duobtms.request.application.ApplicationCargoIssueRequest;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
 import tj.abad.duobtms.service.ApplicationService;
 import tj.abad.duobtms.sync.projection.*;
-import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.persistence.EntityNotFoundException;
 import java.time.Clock;
@@ -53,8 +52,8 @@ public class SyncService {
 
     private final CargoStorageRepository cargoStorageRepository;
 
-    public List<CargoStorageProjection> getAllNewCargoStorages(Long lastPoint) {
-        return cargoStorageRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
+    public CargoStorageProjection getLastCargoStorage() {
+        return cargoStorageRepository.getByLastId();
     }
 
     public List<WarehouseProjection> getAllNewWarehouses(Long lastPoint) {
@@ -111,7 +110,7 @@ public class SyncService {
 
 
     public List<CargoSyncProjection> getAllNewCargos(Long lastPoint) {
-        return cargoRepository.findAllBySyncDateIsGreaterThan( lastPoint);
+        return cargoRepository.findAllBySyncDateIsGreaterThan(lastPoint);
     }
 
     private LocalDateTime convertToLocalDateTime(Long lastPoint) {

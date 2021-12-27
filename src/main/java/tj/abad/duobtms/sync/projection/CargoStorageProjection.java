@@ -1,13 +1,12 @@
 package tj.abad.duobtms.sync.projection;
 
-import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public interface CargoStorageProjection {
     Long getId();
 
-    LocalDateTime getCreatedDate();
-
-    int getFreeTime();
+    @JsonProperty(value = "freeTime")
+    int getfree_time();
 
     double getPrice();
 }
