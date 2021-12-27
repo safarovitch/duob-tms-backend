@@ -52,8 +52,8 @@ public class SyncService {
 
     private final CargoStorageRepository cargoStorageRepository;
 
-    public CargoStorageProjection getLastCargoStorage() {
-        return cargoStorageRepository.getByLastId();
+    public List<CargoStorageProjection> getAllCargoStorages(Long lastPoint) {
+        return cargoStorageRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
     public List<WarehouseProjection> getAllNewWarehouses(Long lastPoint) {

@@ -121,8 +121,8 @@ public class SyncController {
     }
 
     @GetMapping("/cargo-storages")
-    public ResponseEntity<CargoStorageProjection> getLastCargoStorage() {
-        var result = service.getLastCargoStorage();
+    public ResponseEntity<List<CargoStorageProjection>> getAllCargoStorages(@RequestParam Long lastPoint) {
+        var result = service.getAllCargoStorages(lastPoint);
         return ResponseEntity.ok(result);
     }
 }

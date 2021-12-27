@@ -29,6 +29,7 @@ public class CargoUtils {
     }
 
     public double getStoragePrice(Cargo cargo) {
+
         if (cargo.getStatus() == CargoStatus.ARRIVED) {
             if (cargo.getCargoStorage() != null) {
                 var hoursAfterExpiringFreeDays = getHoursAfterExpiringFreeDays(cargo);
@@ -36,7 +37,7 @@ public class CargoUtils {
                 var priceForOneHour = (cargo.getCargoStorage().getPrice() / HOURS_PER_DAY);
 
                 if (hoursAfterExpiringFreeDays > 0) {
-                    return hoursAfterExpiringFreeDays * priceForOneHour;
+                    return hoursAfterExpiringFreeDays * priceForOneHour * cargo.getIncomeCargo().getTotalVolume();
                 }
             }
         }

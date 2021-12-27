@@ -11,6 +11,6 @@ import java.util.List;
 
 public interface CargoStorageRepository extends JpaRepository<CargoStorage, Long> {
 
-    @Query(nativeQuery = true, value = "select * from cargo_storages order by id desc limit 1")
-    CargoStorageProjection getByLastId();
+    @Query(nativeQuery = true, value = "select cs.*, cs.updated_date as updatedDate from cargo_storages cs where cs.updated_date>= :updated")
+    List<CargoStorageProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
 }
