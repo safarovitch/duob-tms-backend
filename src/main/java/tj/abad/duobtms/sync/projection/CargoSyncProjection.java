@@ -50,4 +50,7 @@ public interface CargoSyncProjection {
 
     @JsonProperty(value = "createdDate")
     String getcreated_date();
+
+    @JsonProperty(value = "cargoStorageId")
+    Long getcargo_storage_id();
 }

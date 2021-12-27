@@ -14,11 +14,13 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class CargoUtils {
 
-    public long getHoursAfterExpiringFreeDays(Cargo cargo) {
+    public long getHoursAfterExpiringFreeDays(Cargo cargo, LocalDateTime dateTime) {
         var arrivalDate = cargo.getArrivalDate();
         var freeDays = cargo.getCargoStorage().getFreeTime();
         var expiredDate = arrivalDate.plusDays(freeDays);
         var now = LocalDateTime.now();
+        if (dateTime != null)
+            now = dateTime;
         if (expiredDate.toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli() < now.
                 toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli()) {
             var time = now.toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli() - expiredDate.
@@ -32,7 +34,17 @@ public class CargoUtils {
 
         if (cargo.getStatus() == CargoStatus.ARRIVED) {
             if (cargo.getCargoStorage() != null) {
-                var hoursAfterExpiringFreeDays = getHoursAfterExpiringFreeDays(cargo);
+                var hoursAfterExpiringFreeDays = getHoursAfterExpiringFreeDays(cargo, null);
+                int HOURS_PER_DAY = 24;
+                var priceForOneHour = (cargo.getCargoStorage().getPrice() / HOURS_PER_DAY);
+
+                if (hoursAfterExpiringFreeDays > 0) {
+                    return hoursAfterExpiringFreeDays * priceForOneHour * cargo.getIncomeCargo().getTotalVolume();
+                }
+            }
+        } else if (cargo.getStatus() == CargoStatus.ISSUED) {
+            if (cargo.getCargoStorage() != null) {
+                var hoursAfterExpiringFreeDays = getHoursAfterExpiringFreeDays(cargo, cargo.getDateOfIssue());
                 int HOURS_PER_DAY = 24;
                 var priceForOneHour = (cargo.getCargoStorage().getPrice() / HOURS_PER_DAY);
 
