@@ -16,6 +16,9 @@ import java.util.Optional;
 
 public interface CargoRepository extends JpaRepository<Cargo, Long>, JpaSpecificationExecutor<Cargo> {
 
+    @Query(nativeQuery = true, value = "select * from cargos c where c.id = :cargoId")
+    Cargo getByIdNative(Long cargoId);
+
     @Query(nativeQuery = true, value = "select t.*, ic.sync_id as incomeCargoUUID,aci.sync_id as applicationId from cargos t inner join income_cargos ic on ic.id = t.income_cargo_id left join application_cargo_issues aci on t.application_id = aci.id where t.sync_date >= :lastPoint")
     List<CargoSyncProjection> findAllBySyncDateIsGreaterThan(Long lastPoint);
 

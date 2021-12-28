@@ -56,42 +56,43 @@ public class CargoUtils {
                 }
             }
         }
-        return 0L;
+        return 0;
     }
 
     public double getDaysAfterExpiringFreeDays(Cargo cargo) {
         if (cargo != null) {
-            if (cargo.getStatus() == CargoStatus.ARRIVED) {
-                var arrivalDate = cargo.getArrivalDate();
-                var freeDays = cargo.getCargoStorage().getFreeTime();
-                var expiredDate = arrivalDate.plusDays(freeDays);
-                var now = LocalDateTime.now();
-                if (expiredDate.toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli() < now.
-                        toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli()) {
-                    var time = now.toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli() - expiredDate.
-                            toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli();
-                    return (TimeUnit.DAYS.convert(time, TimeUnit.MILLISECONDS));
-                }
-            } else if (cargo.getStatus() == CargoStatus.ISSUED) {
-                var arrivalDate = cargo.getArrivalDate();
-                var freeDays = cargo.getCargoStorage().getFreeTime();
-                var expiredDate = arrivalDate.plusDays(freeDays);
-                var now = LocalDateTime.now();
-                now = cargo.getDateOfIssue();
-                if (expiredDate.toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli() < now.
-                        toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli()) {
-                    var time = now.toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli() - expiredDate.
-                            toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli();
-                    return (TimeUnit.DAYS.convert(time, TimeUnit.MILLISECONDS));
+            if (cargo.getCargoStorage() != null) {
+                if (cargo.getStatus() == CargoStatus.ARRIVED) {
+                    var arrivalDate = cargo.getArrivalDate();
+                    var freeDays = cargo.getCargoStorage().getFreeTime();
+                    var expiredDate = arrivalDate.plusDays(freeDays);
+                    var now = LocalDateTime.now();
+                    if (expiredDate.toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli() < now.
+                            toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli()) {
+                        var time = now.toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli() - expiredDate.
+                                toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli();
+                        return (TimeUnit.DAYS.convert(time, TimeUnit.MILLISECONDS));
+                    }
+                } else if (cargo.getStatus() == CargoStatus.ISSUED) {
+                    var arrivalDate = cargo.getArrivalDate();
+                    var freeDays = cargo.getCargoStorage().getFreeTime();
+                    var expiredDate = arrivalDate.plusDays(freeDays);
+                    var now = LocalDateTime.now();
+                    now = cargo.getDateOfIssue();
+                    if (expiredDate.toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli() < now.
+                            toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli()) {
+                        var time = now.toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli() - expiredDate.
+                                toInstant(ZoneOffset.of(Clock.systemUTC().getZone().getId())).toEpochMilli();
+                        return (TimeUnit.DAYS.convert(time, TimeUnit.MILLISECONDS));
+                    }
                 }
             }
-
         }
-        return 0L;
+        return 0;
     }
 
     public double getDaysAfterExpiringFreeDays(Long cargoId) {
-        var cargo = cargoRepository.getById(cargoId);
+        var cargo = cargoRepository.getByIdNative(cargoId);
         return getDaysAfterExpiringFreeDays(cargo);
     }
 }
