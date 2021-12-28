@@ -52,6 +52,8 @@ public abstract class IncomeCargoMapper {
     protected CargoUtils cargoUtils;
     @Autowired
     protected RoadUtils roadUtils;
+    @Autowired
+    protected CargoStorageRepository cargoStorageRepository;
 
     @Mappings({
             @Mapping(target = "createdBy", expression = "java(employeeRepository.getOne(source.getCreatedBy()))"),
@@ -124,6 +126,7 @@ public abstract class IncomeCargoMapper {
             @Mapping(target = "warehouse", expression = "java(getWarehouse(cargoDto.getWarehouseId()))"),
             @Mapping(target = "road", expression = "java(getRoad(cargoDto.getRoadId()))"),
             @Mapping(target = "application", expression = "java(getApplicationCargoIssue(cargoDto.getApplicationId()))")
+
     })
     public abstract Cargo cargoDtoToCargo(CargoDto cargoDto);
 
@@ -134,7 +137,6 @@ public abstract class IncomeCargoMapper {
             @Mapping(target = "applicationId", source = "application.syncId"),
             @Mapping(target = "storagePrice", expression = "java(roadUtils.round(cargoUtils.getStoragePrice(cargo), 3))"),
             @Mapping(target = "dueDays", expression = "java(cargoUtils.getDaysAfterExpiringFreeDays(cargo))")
-
     })
     public abstract CargoDto cargoToCargoDto(Cargo cargo);
 
@@ -143,7 +145,8 @@ public abstract class IncomeCargoMapper {
             @Mapping(target = "syncId", source = "id"),
             @Mapping(target = "warehouse", expression = "java(getWarehouse(cargoDto.getWarehouseId()))"),
             @Mapping(target = "road", expression = "java(getRoad(cargoDto.getRoadId()))"),
-            @Mapping(target = "application", expression = "java(getApplicationCargoIssue(cargoDto.getApplicationId()))")
+            @Mapping(target = "application", expression = "java(getApplicationCargoIssue(cargoDto.getApplicationId()))"),
+            @Mapping(target = "cargoStorage", expression = "java(cargoStorage(cargoDto.getCargoStorageId()))")
     })
     public abstract Cargo applyCargo(CargoDto cargoDto, @MappingTarget Cargo cargo);
 
@@ -162,5 +165,10 @@ public abstract class IncomeCargoMapper {
 
     protected String updatedBy(Employee employee) {
         return (employee != null) ? employee.getName() : null;
+    }
+
+    protected CargoStorage cargoStorage(Long id) {
+        if (id == null) return null;
+        return cargoStorageRepository.getById(id);
     }
 }
