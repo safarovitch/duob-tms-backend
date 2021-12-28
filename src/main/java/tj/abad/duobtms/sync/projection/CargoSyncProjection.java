@@ -31,7 +31,7 @@ public interface CargoSyncProjection {
     @JsonProperty(value = "incomeCargoId")
     String getIncomeCargoUUID();
 
-    @Value(value = "#{@cargoUtils.getDaysAfterExpiringFreeDays(target.id)}")
+    @Value(value = "#{target.id != null ? @cargoUtils.getDaysAfterExpiringFreeDays(target.id) : 0}")
     Long getDueDays();
 
     String getStatus();
