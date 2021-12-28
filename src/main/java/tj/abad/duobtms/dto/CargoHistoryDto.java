@@ -20,4 +20,6 @@ public class CargoHistoryDto {
     private boolean deleted;
     @JsonFormat(pattern = "dd.MM.yyyy HH:mm")
     private LocalDateTime updatedDate;
+    private double storagePrice;
+    private double dueDays;
 }

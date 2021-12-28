@@ -69,7 +69,7 @@ public class NotificationServiceImpl implements NotificationService {
         var end = LocalDateTime.of(LocalDate.now(), timeGenerate);
         var clients = cargoRepository.findAllByArrivalDateBetween(start, end);
         for (ClientPhoneProjection client : clients) {
-            var message = "Прибыл " + client.getCargoQty() + " груз";
+            var message = "Уважаемый " + client.getName() + " завтра у Вас заканчивается срок бесплатного хранения Ваших грузов. ("  + client.getCargoQty() + "  место)";
 
             var notification = Notification.notificationBuilder()
                     .sender(sender)
@@ -105,7 +105,7 @@ public class NotificationServiceImpl implements NotificationService {
         }
         var clients = cargoRepository.findAllByExpiredDate(start, end);
         for (ClientPhoneProjection client : clients) {
-            var message = "Завтра " + client.getCargoQty() + " ваших грузов будут просроченный";
+            var message = "Уважаемый " + client.getName() + " прибыли Ваши грузы. ("  + client.getCargoQty() + "  место)";
 
             var notification = Notification.notificationBuilder()
                     .sender(sender)

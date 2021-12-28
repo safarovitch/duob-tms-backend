@@ -31,7 +31,7 @@ public interface CargoSyncProjection {
     @JsonProperty(value = "incomeCargoId")
     String getIncomeCargoUUID();
 
-    @Value(value = "#{@clientUtils.getDueDay(target.warehouse_id, target.arrival_date)}")
+    @Value(value = "#{@cargoUtils.getDaysAfterExpiringFreeDays(target.id)}")
     Long getDueDays();
 
     String getStatus();
@@ -50,4 +50,7 @@ public interface CargoSyncProjection {
 
     @JsonProperty(value = "createdDate")
     String getcreated_date();
+
+    @JsonProperty(value = "cargoStorageId")
+    Long getcargo_storage_id();
 }
