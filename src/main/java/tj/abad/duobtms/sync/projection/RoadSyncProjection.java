@@ -2,6 +2,7 @@ package tj.abad.duobtms.sync.projection;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import org.springframework.beans.factory.annotation.Value;
 import tj.abad.duobtms.database.model.RoadStatus;
 
 import java.util.Date;

@@ -13,7 +13,7 @@ public interface CargoSyncProjection {
     boolean isDeleted();
 
     @JsonProperty(value = "applicationId")
-    String getapplication_id();
+    String getApplicationId();
 
     String getBarcode();
 
