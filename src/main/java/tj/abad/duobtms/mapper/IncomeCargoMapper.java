@@ -109,6 +109,13 @@ public abstract class IncomeCargoMapper {
 
     public abstract List<CargoDto> toCargoDtos(List<Cargo> cargos);
 
+    @Mappings({
+            @Mapping(target = "storagePrice", expression = "java(roadUtils.round(cargoUtils.getStoragePrice(cargo), 3))"),
+            @Mapping(target = "dueDays", expression = "java(cargoUtils.getDaysAfterExpiringFreeDays(cargo))")
+    })
+    public abstract CargoHistoryDto cargoToCargoHistoryDto(Cargo cargo);
+
+
     public abstract Collection<CargoHistoryDto> toHistoryCargoDtos(Collection<Cargo> cargos);
 
     @Mappings({
@@ -125,7 +132,9 @@ public abstract class IncomeCargoMapper {
             @Mapping(target = "warehouseId", source = "warehouse.id"),
             @Mapping(target = "roadId", source = "road.id"),
             @Mapping(target = "applicationId", source = "application.syncId"),
-            @Mapping(target = "storagePrice", expression = "java(roadUtils.round(cargoUtils.getStoragePrice(cargo), 3))")
+            @Mapping(target = "storagePrice", expression = "java(roadUtils.round(cargoUtils.getStoragePrice(cargo), 3))"),
+            @Mapping(target = "dueDays", expression = "java(cargoUtils.getDaysAfterExpiringFreeDays(cargo))")
+
     })
     public abstract CargoDto cargoToCargoDto(Cargo cargo);
 
