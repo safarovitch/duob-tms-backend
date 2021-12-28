@@ -17,7 +17,7 @@ public interface NotificationRepository extends JpaRepository<Notification, Long
             "         inner join employees e on e.id = n.employee_id\n" +
             "         inner join users u on e.id = u.id\n" +
             "         where n.type=0 and (n.created_date >= :start and n.created_date <= :end)\n " +
-            "order by n.created_date", countQuery = "select count(*) from (select distinct n.message, u.name, n.created_date as createdDate\n" +
+            "order by n.created_date desc", countQuery = "select count(*) from (select distinct n.message, u.name, n.created_date as createdDate\n" +
             "from notifications n\n" +
             "         inner join employees e on e.id = n.employee_id\n" +
             "         inner join users u on e.id = u.id\n" +
