@@ -5,6 +5,8 @@ public interface ClientPhoneProjection {
 
     String getCode();
 
+    String getName();
+
     String getPhoneNumber();
 
     Long getCargoQty();
