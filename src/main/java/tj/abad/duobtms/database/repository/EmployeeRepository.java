@@ -12,6 +12,10 @@ import java.util.List;
 import java.util.Optional;
 
 public interface EmployeeRepository extends JpaRepository<Employee, Long>, JpaSpecificationExecutor<Employee> {
+
+    @Query("select distinct e from Employee e join e.roles r where r.name = 'ADMIN'")
+    Employee findFirstWithRoleAdmin();
+
     <T> List<T> findBy(Class<T> projection);
 
     @Query(value = "select distinct e from Employee e join fetch e.roles r where e.warehouse.id = :warehouseId and r.name = :roleName")
