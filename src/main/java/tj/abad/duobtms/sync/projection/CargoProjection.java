@@ -28,7 +28,7 @@ public interface CargoProjection {
     @Value("#{target.incomeCargo.syncId}")
     String getIncomeCargoId();
 
-    @Value(value = "#{@clientUtils.getDueDay2(target.warehouse, target.arrivalDate)}")
+    @Value(value = "#{@cargoUtils.getDaysAfterExpiringFreeDays(target)}")
     Long getDueDays();
 
     CargoStatus getStatus();
@@ -43,4 +43,7 @@ public interface CargoProjection {
     LocalDateTime getDateOfReturn();
 
     String getCreatedDate();
+
+    @Value(value = "#{@roadUtils.round(@cargoUtils.getStoragePrice(target), 3)}")
+    double getStoragePrice();
 }

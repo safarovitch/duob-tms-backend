@@ -8,6 +8,8 @@ import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.database.repository.application.ApplicationCargoIssueRepository;
 import tj.abad.duobtms.dto.*;
 import tj.abad.duobtms.sync.projection.IncomeCargoResponse;
+import tj.abad.duobtms.utils.CargoUtils;
+import tj.abad.duobtms.utils.RoadUtils;
 
 import javax.persistence.EntityNotFoundException;
 import java.util.Collection;
@@ -46,6 +48,12 @@ public abstract class IncomeCargoMapper {
     protected RoadRepository roadRepository;
     @Autowired
     protected ApplicationCargoIssueRepository applicationCargoIssueRepository;
+    @Autowired
+    protected CargoUtils cargoUtils;
+    @Autowired
+    protected RoadUtils roadUtils;
+    @Autowired
+    protected CargoStorageRepository cargoStorageRepository;
 
     @Mappings({
             @Mapping(target = "createdBy", expression = "java(employeeRepository.getOne(source.getCreatedBy()))"),
@@ -103,6 +111,13 @@ public abstract class IncomeCargoMapper {
 
     public abstract List<CargoDto> toCargoDtos(List<Cargo> cargos);
 
+    @Mappings({
+            @Mapping(target = "storagePrice", expression = "java(roadUtils.round(cargoUtils.getStoragePrice(cargo), 3))"),
+            @Mapping(target = "dueDays", expression = "java(cargoUtils.getDaysAfterExpiringFreeDays(cargo))")
+    })
+    public abstract CargoHistoryDto cargoToCargoHistoryDto(Cargo cargo);
+
+
     public abstract Collection<CargoHistoryDto> toHistoryCargoDtos(Collection<Cargo> cargos);
 
     @Mappings({
@@ -111,6 +126,7 @@ public abstract class IncomeCargoMapper {
             @Mapping(target = "warehouse", expression = "java(getWarehouse(cargoDto.getWarehouseId()))"),
             @Mapping(target = "road", expression = "java(getRoad(cargoDto.getRoadId()))"),
             @Mapping(target = "application", expression = "java(getApplicationCargoIssue(cargoDto.getApplicationId()))")
+
     })
     public abstract Cargo cargoDtoToCargo(CargoDto cargoDto);
 
@@ -118,7 +134,9 @@ public abstract class IncomeCargoMapper {
             @Mapping(target = "id", source = "syncId"),
             @Mapping(target = "warehouseId", source = "warehouse.id"),
             @Mapping(target = "roadId", source = "road.id"),
-            @Mapping(target = "applicationId", source = "application.syncId")
+            @Mapping(target = "applicationId", source = "application.syncId"),
+            @Mapping(target = "storagePrice", expression = "java(roadUtils.round(cargoUtils.getStoragePrice(cargo), 3))"),
+            @Mapping(target = "dueDays", expression = "java(cargoUtils.getDaysAfterExpiringFreeDays(cargo))")
     })
     public abstract CargoDto cargoToCargoDto(Cargo cargo);
 
@@ -127,7 +145,8 @@ public abstract class IncomeCargoMapper {
             @Mapping(target = "syncId", source = "id"),
             @Mapping(target = "warehouse", expression = "java(getWarehouse(cargoDto.getWarehouseId()))"),
             @Mapping(target = "road", expression = "java(getRoad(cargoDto.getRoadId()))"),
-            @Mapping(target = "application", expression = "java(getApplicationCargoIssue(cargoDto.getApplicationId()))")
+            @Mapping(target = "application", expression = "java(getApplicationCargoIssue(cargoDto.getApplicationId()))"),
+            @Mapping(target = "cargoStorage", expression = "java(cargoStorage(cargoDto.getCargoStorageId()))")
     })
     public abstract Cargo applyCargo(CargoDto cargoDto, @MappingTarget Cargo cargo);
 
@@ -146,5 +165,10 @@ public abstract class IncomeCargoMapper {
 
     protected String updatedBy(Employee employee) {
         return (employee != null) ? employee.getName() : null;
+    }
+
+    protected CargoStorage cargoStorage(Long id) {
+        if (id == null) return null;
+        return cargoStorageRepository.getById(id);
     }
 }

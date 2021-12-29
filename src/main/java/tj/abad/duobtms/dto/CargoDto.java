@@ -24,11 +24,15 @@ public class CargoDto {
     private LocalDateTime dateOfIssue;
     private LocalDateTime dateOfReturn;
     private String createdDate;
+    private double storagePrice;
+    private double dueDays;
+    private Long cargoStorageId;
 
     @Builder(builderMethodName = "cargoDtoBuilder")
-    public CargoDto(String id, boolean deleted, String applicationId, String barcode, Long syncDate, String incomeCargoId, Long warehouseId, Long roadId,
-                    String description, CargoStatus status, LocalDateTime arrivalDate, LocalDateTime dateOfIssue,
-                    LocalDateTime dateOfReturn, String createdDate) {
+    public CargoDto(String id, boolean deleted, String applicationId, String barcode, Long syncDate,
+                    String incomeCargoId, Long warehouseId, Long roadId, String description, CargoStatus status,
+                    LocalDateTime arrivalDate, LocalDateTime dateOfIssue, LocalDateTime dateOfReturn,
+                    String createdDate, double storagePrice, double dueDays, Long cargoStorageId) {
         this.id = id;
         this.deleted = deleted;
         this.applicationId = applicationId;
@@ -43,5 +47,8 @@ public class CargoDto {
         this.dateOfIssue = dateOfIssue;
         this.dateOfReturn = dateOfReturn;
         this.createdDate = createdDate;
+        this.storagePrice = storagePrice;
+        this.dueDays = dueDays;
+        this.cargoStorageId = cargoStorageId;
     }
 }

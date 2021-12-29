@@ -49,6 +49,10 @@ public class Cargo {
     @JoinColumn(name = "application_id")
     private ApplicationCargoIssue application;
 
+    @ManyToOne
+    @JoinColumn(name = "cargo_storageId")
+    private CargoStorage cargoStorage;
+
     @Column(columnDefinition = "text")
     private String description;
 
@@ -61,9 +65,10 @@ public class Cargo {
     private LocalDateTime updatedDate;
 
     @Builder(builderMethodName = "cargoBuilder")
-    public Cargo(Long id, String syncId, boolean deleted, String barcode, Long syncDate, IncomeCargo incomeCargo, Warehouse warehouse,
-                 Road road, ApplicationCargoIssue application, String description, CargoStatus status,
-                 LocalDateTime arrivalDate, LocalDateTime dateOfIssue, LocalDateTime dateOfReturn, String createdDate) {
+    public Cargo(Long id, String syncId, boolean deleted, String barcode, Long syncDate, IncomeCargo incomeCargo,
+                 Warehouse warehouse, Road road, ApplicationCargoIssue application, CargoStorage cargoStorage,
+                 String description, CargoStatus status, LocalDateTime arrivalDate, LocalDateTime dateOfIssue,
+                 LocalDateTime dateOfReturn, String createdDate, LocalDateTime updatedDate) {
         this.id = id;
         this.syncId = syncId;
         this.deleted = deleted;
@@ -73,12 +78,14 @@ public class Cargo {
         this.warehouse = warehouse;
         this.road = road;
         this.application = application;
+        this.cargoStorage = cargoStorage;
         this.description = description;
         this.status = status;
         this.arrivalDate = arrivalDate;
         this.dateOfIssue = dateOfIssue;
         this.dateOfReturn = dateOfReturn;
         this.createdDate = createdDate;
+        this.updatedDate = updatedDate;
     }
 
     @Override

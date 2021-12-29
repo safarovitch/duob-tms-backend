@@ -31,7 +31,7 @@ public class WarehouseStateResponse extends AbstractDto {
     public WarehouseStateResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String productName,
                                   String cargoTypeName, double lengthCargo, double widthCargo, double heightCargo,
                                   String clientCode, String providerCode, double totalVolume, double totalWeight,
-                                  double amount, String createdBy, List<CargoDto> cargos) {
+                                  double amount, String createdBy, boolean groupCargo, List<CargoDto> cargos) {
         super(id, createdDate, updatedDate);
         this.productName = productName;
         this.cargoTypeName = cargoTypeName;
@@ -44,6 +44,7 @@ public class WarehouseStateResponse extends AbstractDto {
         this.totalWeight = totalWeight;
         this.amount = amount;
         this.createdBy = createdBy;
+        this.groupCargo = groupCargo;
         this.cargos = cargos;
     }
 }
