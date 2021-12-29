@@ -11,6 +11,7 @@ import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.dto.WarehouseStateResponse;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.service.ExchangeService;
 import tj.abad.duobtms.service.WarehouseService;
 import tj.abad.duobtms.utils.SessionUtils;
 
@@ -25,6 +26,7 @@ import java.util.List;
 @RequestMapping("/warehouses")
 public class WarehouseController {
     private final WarehouseService service;
+    private final ExchangeService exchangeService;
 
     @PostMapping("")
     public ResponseEntity<WarehouseDto> create(@Valid @RequestBody WarehouseDto warehouseDto) {
@@ -75,6 +77,19 @@ public class WarehouseController {
         balances.put("moneyBalanceUSD", warehouse.getMoneyBalanceUSD());
         balances.put("moneyBalanceCNY", warehouse.getMoneyBalanceCNY());
         return ResponseEntity.ok(balances);
+    }
+
+    @GetMapping(value = "/secondary-money-unit", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Object> getSecondaryMoneyUnit() {
+        var currentUser = SessionUtils.currentUser();
+        var warehouse = service.findByEmployeeId(currentUser.getId());
+        if (warehouse == null) {
+            return ResponseEntity.ok(null);
+        }
+        var object = new HashMap<String, Object>();
+        object.put("secondaryMoneyUnit", warehouse.getSecondaryMoneyUnit());
+        object.put("secondaryMoneyCurrency", exchangeService.getCurrency(warehouse.getSecondaryMoneyUnit()));
+        return ResponseEntity.ok(object);
     }
 
     @GetMapping("/total")

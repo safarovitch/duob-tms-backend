@@ -5,7 +5,6 @@ import org.springframework.data.domain.Page;
 import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.projection.WarehouseStateProjection;
-import tj.abad.duobtms.dto.IncomeCargoDto;
 import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.dto.WarehouseStateResponse;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
@@ -27,6 +26,11 @@ public interface WarehouseService {
     void deleteById(Long id) throws ConflictToDeleteException;
 
     List<WarehouseDto> getAll();
+
+    void incomeMoney(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount);
+
+    void outcomeMoney(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount);
+
 
     void incomeToWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount);
 

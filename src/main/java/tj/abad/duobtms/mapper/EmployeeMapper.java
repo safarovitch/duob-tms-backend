@@ -39,7 +39,7 @@ public class EmployeeMapper {
         employeeDto.roles(employee.getRoles().stream().map(role ->
                 new RoleDto(role.getId(), role.getName())).collect(Collectors.toList()));
         if (employee.getWarehouse() != null)
-            employeeDto.warehouseDto(warehouseMapper.warehouseToWarehouseDto(employee.getWarehouse()));
+            employeeDto.warehouseDto(warehouseMapper.toDto(employee.getWarehouse()));
         return employeeDto.build();
     }
 

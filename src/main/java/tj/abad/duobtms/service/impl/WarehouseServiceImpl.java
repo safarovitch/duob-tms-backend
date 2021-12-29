@@ -32,21 +32,21 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class WarehouseServiceImpl implements WarehouseService {
     private final WarehouseRepository warehouseRepository;
-    private final WarehouseMapper warehouseMapper;
-
+    private final WarehouseMapper mapper;
     private final IncomeCargoRepository incomeCargoRepository;
     private final IncomeCargoMapper incomeCargoMapper;
 
     @Override
     public WarehouseDto create(WarehouseDto warehouseDto) throws DuplicateKeyException {
         try {
-            var warehouse = warehouseMapper.warehouseDtoToWarehouse(warehouseDto);
+            var warehouse = mapper.toEntity(warehouseDto);
             warehouse.setFuelBalance(BigDecimal.ZERO);
             warehouse.setMoneyBalanceTJS(BigDecimal.ZERO);
             warehouse.setMoneyBalanceUSD(BigDecimal.ZERO);
             warehouse.setMoneyBalanceRUB(BigDecimal.ZERO);
             warehouse.setMoneyBalanceCNY(BigDecimal.ZERO);
-            return warehouseMapper.warehouseToWarehouseDto(warehouseRepository.save(warehouse));
+            warehouse.setSecondaryMoneyBalance(BigDecimal.ZERO);
+            return mapper.toDto(warehouseRepository.save(warehouse));
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateKeyException(warehouseDto.getName());
         }
@@ -55,7 +55,7 @@ public class WarehouseServiceImpl implements WarehouseService {
     @Override
     public WarehouseDto update(Long id, WarehouseDto newWarehouse) throws DuplicateKeyException {
         try {
-            return warehouseMapper.warehouseToWarehouseDto(warehouseRepository.save(warehouseMapper.apply(newWarehouse, warehouseRepository.getById(id))));
+            return mapper.toDto(warehouseRepository.save(mapper.apply(newWarehouse, warehouseRepository.getById(id))));
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateKeyException(newWarehouse.getName());
         }
@@ -64,13 +64,13 @@ public class WarehouseServiceImpl implements WarehouseService {
     @Override
     public Page<WarehouseDto> getAll(GetAllRequestParams requestParams) {
         return warehouseRepository.findAll((Specification<Warehouse>)
-                        (root, cq, cb) -> cb.like(cb.upper(root.get(Warehouse_.NAME)), "%" + requestParams.getSearch().toUpperCase() + "%"), requestParams.page())
-                .map(warehouseMapper::warehouseToWarehouseDto);
+                (root, cq, cb) -> cb.like(cb.upper(root.get(Warehouse_.NAME)), "%" + requestParams.getSearch().toUpperCase() + "%"), requestParams.page())
+                .map(mapper::toDto);
     }
 
     @Override
     public Optional<WarehouseDto> getById(Long id) {
-        return warehouseRepository.findById(id).map(warehouseMapper::warehouseToWarehouseDto);
+        return warehouseRepository.findById(id).map(mapper::toDto);
     }
 
     @Override
@@ -90,7 +90,29 @@ public class WarehouseServiceImpl implements WarehouseService {
 
     @Override
     public List<WarehouseDto> getAll() {
-        return warehouseRepository.findAll().stream().map(warehouseMapper::warehouseToWarehouseDto).collect(Collectors.toList());
+        return warehouseRepository.findAll().stream().map(mapper::toDto).collect(Collectors.toList());
+    }
+
+    @Override
+    public void incomeMoney(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
+        if (moneyUnit == MoneyUnit.USD) {
+            warehouse.setMoneyBalanceUSD(warehouse.getMoneyBalanceUSD().add(amount));
+        } else {
+            warehouse.setSecondaryMoneyBalance(warehouse.getSecondaryMoneyBalance().add(amount));
+        }
+        warehouseRepository.save(warehouse);
+    }
+
+    @Override
+    public void outcomeMoney(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
+        if (moneyUnit == MoneyUnit.USD) {
+            checkWarehouseBalance(warehouse.getMoneyBalanceUSD(), amount);
+            warehouse.setMoneyBalanceUSD(warehouse.getMoneyBalanceUSD().subtract(amount));
+        } else {
+            checkWarehouseBalance(warehouse.getSecondaryMoneyBalance(), amount);
+            warehouse.setSecondaryMoneyBalance(warehouse.getSecondaryMoneyBalance().subtract(amount));
+        }
+        warehouseRepository.save(warehouse);
     }
 
     public void incomeToWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
@@ -151,9 +173,9 @@ public class WarehouseServiceImpl implements WarehouseService {
     @Override
     public Page<WarehouseStateResponse> getAllIncomeCargosFromWarehouseByStatus(GetAllRequestParams requestParams) {
         var cargos = incomeCargoRepository.findAll(WarehouseStateSpecification.findByRequestParams(requestParams), requestParams.page());
-        var incDto=cargos.map(incomeCargoMapper::incomeCargoOfWarehouse);
-        var result=incDto.map(entity->{
-            var cargoTemps= entity.getCargos().stream().filter(e ->e.getStatus() == CargoStatus.valueOf((String)requestParams.getExtraParams().get("status"))).collect(Collectors.toList());
+        var incDto = cargos.map(incomeCargoMapper::incomeCargoOfWarehouse);
+        var result = incDto.map(entity -> {
+            var cargoTemps = entity.getCargos().stream().filter(e -> e.getStatus() == CargoStatus.valueOf((String) requestParams.getExtraParams().get("status"))).collect(Collectors.toList());
             entity.setCargos(cargoTemps);
             return entity;
         });
