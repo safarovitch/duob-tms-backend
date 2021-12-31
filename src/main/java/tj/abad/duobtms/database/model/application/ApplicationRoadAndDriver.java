@@ -30,10 +30,13 @@ public class ApplicationRoadAndDriver extends Application {
     BigDecimal balanceUsd;
 
     @Builder(builderMethodName = "applicationRoadAndDriverBuilder")
-
-    public ApplicationRoadAndDriver(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit, BigDecimal actualAmount, boolean convert, MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount,
-                                    ApplicationStatus status, boolean adminApproval, String description, String images, Road road, ApplicationType type, BigDecimal balanceTjs, BigDecimal balanceUsd) {
-        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount, convert, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
+    public ApplicationRoadAndDriver(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
+                                    Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit,
+                                    BigDecimal actualAmount, BigDecimal totalAmount, MoneyUnit convertMoneyUnit,
+                                    BigDecimal currency, BigDecimal convertAmount, ApplicationStatus status,
+                                    boolean adminApproval, String description, String images, Road road,
+                                    ApplicationType type, BigDecimal balanceTjs, BigDecimal balanceUsd) {
+        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount, totalAmount, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
         this.road = road;
         this.type = type;
         this.balanceTjs = balanceTjs;

@@ -38,16 +38,28 @@ public class ApplicationMoneyTransfer extends Application {
     @Builder(builderMethodName = "applicationMoneyTransferBuilder")
     public ApplicationMoneyTransfer(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
                                     Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit, BigDecimal actualAmount,
-                                    boolean convert, MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount,
+                                    BigDecimal totalAmount, MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount,
                                     ApplicationStatus status, boolean adminApproval, String description, String images,
                                     Employee transferBy, Warehouse toWarehouse, BigDecimal amountOnRoad,
                                     MoneyUnit onRoadMoneyUnit, boolean delivered) {
-        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount, convert,
+        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount, totalAmount,
                 convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
         this.transferBy = transferBy;
         this.toWarehouse = toWarehouse;
         this.amountOnRoad = amountOnRoad;
         this.onRoadMoneyUnit = onRoadMoneyUnit;
         this.delivered = delivered;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        return super.equals(o);
+    }
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
     }
 }

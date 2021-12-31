@@ -1,18 +1,18 @@
 package tj.abad.duobtms.response.application;
 
 import lombok.Builder;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import tj.abad.duobtms.database.model.application.ApplicationStatus;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
-@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class ApplicationCargoIssueSyncResponse {
-    @EqualsAndHashCode.Include
     private String id;
     private boolean deleted;
     private Long createdById;
@@ -33,5 +33,18 @@ public class ApplicationCargoIssueSyncResponse {
         this.status = status;
         this.numberVehicle = numberVehicle;
         this.syncDate = syncDate;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        ApplicationCargoIssueSyncResponse that = (ApplicationCargoIssueSyncResponse) o;
+        return Objects.equals(id, that.id) && Objects.equals(createdById, that.createdById);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, createdById);
     }
 }

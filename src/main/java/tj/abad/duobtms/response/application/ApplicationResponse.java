@@ -2,7 +2,10 @@ package tj.abad.duobtms.response.application;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.*;
+import lombok.Builder;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.application.ApplicationStatus;
 import tj.abad.duobtms.dto.EmployeeOptionDto;
@@ -28,16 +31,16 @@ public class ApplicationResponse {
     private String description;
     private MoneyUnit actualMoneyUnit;
     private BigDecimal actualAmount;
-    private boolean convert;
+    private BigDecimal totalAmount;
     private MoneyUnit convertMoneyUnit;
     private BigDecimal currency;
     private BigDecimal convertAmount;
     private String images;
 
     @Builder(builderMethodName = "applicationResponseBuilder")
-    public ApplicationResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, EmployeeOptionDto createdBy,String cashierName,
+    public ApplicationResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, EmployeeOptionDto createdBy, String cashierName,
                                ApplicationStatus status, boolean adminApproval, String description, MoneyUnit actualMoneyUnit,
-                               BigDecimal actualAmount, boolean convert, MoneyUnit convertMoneyUnit, BigDecimal currency,
+                               BigDecimal actualAmount, BigDecimal totalAmount, MoneyUnit convertMoneyUnit, BigDecimal currency,
                                BigDecimal convertAmount, String images) {
         this.id = id;
         this.createdDate = createdDate;
@@ -49,7 +52,7 @@ public class ApplicationResponse {
         this.description = description;
         this.actualMoneyUnit = actualMoneyUnit;
         this.actualAmount = actualAmount;
-        this.convert = convert;
+        this.totalAmount = totalAmount;
         this.convertMoneyUnit = convertMoneyUnit;
         this.currency = currency;
         this.convertAmount = convertAmount;

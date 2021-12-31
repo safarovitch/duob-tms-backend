@@ -31,6 +31,9 @@ public interface WarehouseService {
 
     void outcomeMoney(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount);
 
+    void income(Warehouse warehouse, BigDecimal moneyBalanceUSD, BigDecimal secondaryAmount);
+
+    void outcome(Warehouse warehouse, BigDecimal amount, BigDecimal secondaryAmount);
 
     void incomeToWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount);
 

@@ -4,7 +4,6 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.envers.Audited;
 import tj.abad.duobtms.database.model.*;
 
 import javax.persistence.*;
@@ -35,11 +34,11 @@ public class ApplicationCargoIssue extends Application {
     @Builder(builderMethodName = "applicationCargoIssueBuilder")
     public ApplicationCargoIssue(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
                                  Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit, BigDecimal actualAmount,
-                                 boolean convert, MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount,
+                                 BigDecimal totalAmount, MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount,
                                  ApplicationStatus status, boolean adminApproval, String description, String images,
-                                 String syncId, Long syncDate,String numberVehicle,  Client client) {
+                                 String syncId, Long syncDate, String numberVehicle, Client client) {
         super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount,
-                convert, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
+                totalAmount, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
         this.syncId = syncId;
         this.syncDate = syncDate;
         this.numberVehicle = numberVehicle;

@@ -22,10 +22,10 @@ public class ApplicationArticleOutResponse extends ApplicationResponse {
     public ApplicationArticleOutResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, EmployeeOptionDto createdBy,
                                          String cashierName, ApplicationStatus status, boolean adminApproval,
                                          String description, MoneyUnit actualMoneyUnit, BigDecimal actualAmount,
-                                         boolean convert, MoneyUnit convertMoneyUnit, BigDecimal currency,
+                                         BigDecimal totalAmount, MoneyUnit convertMoneyUnit, BigDecimal currency,
                                          BigDecimal convertAmount, String images, ArticleDto article, EmployeeOptionDto employee) {
         super(id, createdDate, updatedDate, createdBy, cashierName, status, adminApproval, description, actualMoneyUnit,
-                actualAmount, convert, convertMoneyUnit, currency, convertAmount,images);
+                actualAmount, totalAmount, convertMoneyUnit, currency, convertAmount,images);
         this.article = article;
         this.employee = employee;
     }

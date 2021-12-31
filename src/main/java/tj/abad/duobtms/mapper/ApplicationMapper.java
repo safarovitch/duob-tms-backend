@@ -38,9 +38,6 @@ public abstract class ApplicationMapper {
             @Mapping(target = "inWarehouse", ignore = true),
             @Mapping(target = "client", ignore = true),
             @Mapping(target = "status", ignore = true),
-            @Mapping(target = "convertMoneyUnit", ignore = true),
-            @Mapping(target = "currency", ignore = true),
-            @Mapping(target = "convertAmount", ignore = true),
             @Mapping(target = "type", source = "actionType"),
     })
     public abstract ApplicationClientBalance toEntity(ApplicationClientBalanceRequest applicationRequest);
@@ -51,9 +48,6 @@ public abstract class ApplicationMapper {
             @Mapping(target = "article", ignore = true),
             @Mapping(target = "employee", ignore = true),
             @Mapping(target = "status", ignore = true),
-            @Mapping(target = "convertMoneyUnit", ignore = true),
-            @Mapping(target = "currency", ignore = true),
-            @Mapping(target = "convertAmount", ignore = true),
             @Mapping(target = "type", ignore = true),
     })
     public abstract ApplicationArticle toEntity(ApplicationArticleInRequest applicationRequest);
@@ -64,9 +58,6 @@ public abstract class ApplicationMapper {
             @Mapping(target = "article", ignore = true),
             @Mapping(target = "employee", ignore = true),
             @Mapping(target = "status", ignore = true),
-            @Mapping(target = "convertMoneyUnit", ignore = true),
-            @Mapping(target = "currency", ignore = true),
-            @Mapping(target = "convertAmount", ignore = true),
             @Mapping(target = "type", ignore = true),
     })
     public abstract ApplicationArticle toEntity(ApplicationArticleOutRequest applicationRequest);
@@ -80,9 +71,6 @@ public abstract class ApplicationMapper {
             @Mapping(target = "onRoadMoneyUnit", ignore = true),
             @Mapping(target = "delivered", ignore = true),
             @Mapping(target = "status", ignore = true),
-            @Mapping(target = "convertMoneyUnit", ignore = true),
-            @Mapping(target = "currency", ignore = true),
-            @Mapping(target = "convertAmount", ignore = true),
     })
     public abstract ApplicationMoneyTransfer toEntity(ApplicationMoneyTransferRequest applicationRequest);
 
@@ -90,7 +78,6 @@ public abstract class ApplicationMapper {
             @Mapping(target = "id", ignore = true),
             @Mapping(target = "createdBy", ignore = true),
             @Mapping(target = "client", ignore = true),
-            @Mapping(target = "convert", ignore = true),
             @Mapping(target = "convertMoneyUnit", ignore = true),
             @Mapping(target = "currency", ignore = true),
             @Mapping(target = "convertAmount", ignore = true),
@@ -98,15 +85,18 @@ public abstract class ApplicationMapper {
             @Mapping(target = "inWarehouse", ignore = true),
             @Mapping(target = "syncId", source = "id"),
             @Mapping(target = "actualAmount", source = "amount"),
+            @Mapping(target = "totalAmount", source = "amount"),
     })
     public abstract ApplicationCargoIssue toEntity(ApplicationCargoIssueRequest applicationRequest);
 
     @Mappings({
+            @Mapping(target = "createdDate", ignore = true),
             @Mapping(target = "id", ignore = true),
             @Mapping(target = "createdBy", ignore = true),
             @Mapping(target = "client", ignore = true),
-            @Mapping(target = "convert", ignore = true),
+            @Mapping(target = "totalAmount", ignore = true),
             @Mapping(target = "convertMoneyUnit", ignore = true),
+            @Mapping(target = "actualMoneyUnit", ignore = true),
             @Mapping(target = "currency", ignore = true),
             @Mapping(target = "convertAmount", ignore = true),
             @Mapping(target = "syncDate", ignore = true),
@@ -118,27 +108,23 @@ public abstract class ApplicationMapper {
                                                 @MappingTarget ApplicationCargoIssue application);
 
     @Mappings({
+            @Mapping(target = "createdDate", ignore = true),
             @Mapping(target = "createdBy", ignore = true),
             @Mapping(target = "inWarehouse", ignore = true),
             @Mapping(target = "client", ignore = true),
             @Mapping(target = "status", ignore = true),
-            @Mapping(target = "convertMoneyUnit", ignore = true),
-            @Mapping(target = "currency", ignore = true),
-            @Mapping(target = "convertAmount", ignore = true),
             @Mapping(target = "type", source = "actionType"),
     })
     public abstract ApplicationClientBalance apply(ApplicationClientBalanceRequest applicationRequest,
                                                    @MappingTarget ApplicationClientBalance application);
 
     @Mappings({
+            @Mapping(target = "createdDate", ignore = true),
             @Mapping(target = "createdBy", ignore = true),
             @Mapping(target = "inWarehouse", ignore = true),
             @Mapping(target = "article", ignore = true),
             @Mapping(target = "employee", ignore = true),
             @Mapping(target = "status", ignore = true),
-            @Mapping(target = "convertMoneyUnit", ignore = true),
-            @Mapping(target = "currency", ignore = true),
-            @Mapping(target = "convertAmount", ignore = true),
             @Mapping(target = "type", ignore = true),
     })
     public abstract ApplicationArticle apply(ApplicationArticleInRequest applicationRequest,

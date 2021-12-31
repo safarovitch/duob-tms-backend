@@ -37,7 +37,8 @@ public class MoneyTransaction extends AbstractEntity {
     private MoneyUnit actualMoneyUnit;
     @Column(columnDefinition = "numeric(10,2)")
     private BigDecimal actualAmount;
-    private boolean convert;
+    @Column(columnDefinition = "numeric(10,2)")
+    private BigDecimal totalAmount;
     @Enumerated(EnumType.STRING)
     private MoneyUnit convertMoneyUnit;
     @Column(columnDefinition = "numeric(6,3)")
@@ -48,7 +49,7 @@ public class MoneyTransaction extends AbstractEntity {
     @Builder(builderMethodName = "moneyTransactionBuilder")
     public MoneyTransaction(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
                             Application application, EmployeeAccount employeeAccount, Warehouse warehouse, Client client, Employee createdBy, TransactionType type,
-                            MoneyUnit actualMoneyUnit, BigDecimal actualAmount, boolean convert, MoneyUnit convertMoneyUnit,
+                            MoneyUnit actualMoneyUnit, BigDecimal actualAmount, BigDecimal totalAmount, MoneyUnit convertMoneyUnit,
                             BigDecimal currency, BigDecimal convertAmount) {
         super(id, deleted, createdDate, updatedDate);
         this.application = application;
@@ -59,7 +60,7 @@ public class MoneyTransaction extends AbstractEntity {
         this.type = type;
         this.actualMoneyUnit = actualMoneyUnit;
         this.actualAmount = actualAmount;
-        this.convert = convert;
+        this.totalAmount = totalAmount;
         this.convertMoneyUnit = convertMoneyUnit;
         this.currency = currency;
         this.convertAmount = convertAmount;

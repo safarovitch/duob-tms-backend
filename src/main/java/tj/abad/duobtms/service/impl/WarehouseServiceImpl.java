@@ -22,7 +22,6 @@ import tj.abad.duobtms.mapper.IncomeCargoMapper;
 import tj.abad.duobtms.mapper.WarehouseMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
-import tj.abad.duobtms.utils.CargoUtils;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -116,6 +115,23 @@ public class WarehouseServiceImpl implements WarehouseService {
         warehouseRepository.save(warehouse);
     }
 
+    @Override
+    public void income(Warehouse warehouse, BigDecimal amount, BigDecimal secondaryAmount) {
+        warehouse.setMoneyBalanceUSD(warehouse.getMoneyBalanceUSD().add(amount));
+        warehouse.setSecondaryMoneyBalance(warehouse.getSecondaryMoneyBalance().add(secondaryAmount));
+        warehouseRepository.save(warehouse);
+    }
+
+    @Override
+    public void outcome(Warehouse warehouse, BigDecimal amount, BigDecimal secondaryAmount) {
+        checkWarehouseBalance(warehouse.getMoneyBalanceUSD(), amount);
+        checkWarehouseBalance(warehouse.getSecondaryMoneyBalance(), secondaryAmount);
+        warehouse.setMoneyBalanceUSD(warehouse.getMoneyBalanceUSD().subtract(amount));
+        warehouse.setSecondaryMoneyBalance(warehouse.getSecondaryMoneyBalance().subtract(secondaryAmount));
+        warehouseRepository.save(warehouse);
+    }
+
+    @Override
     public void incomeToWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
         switch (moneyUnit) {
             case RUB:
@@ -134,6 +150,7 @@ public class WarehouseServiceImpl implements WarehouseService {
         warehouseRepository.save(warehouse);
     }
 
+    @Override
     public void outcomeFromWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
         switch (moneyUnit) {
             case RUB:

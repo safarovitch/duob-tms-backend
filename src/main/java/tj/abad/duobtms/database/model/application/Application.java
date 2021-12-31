@@ -32,28 +32,37 @@ public class Application extends AbstractEntity {
 
     @Enumerated(EnumType.STRING)
     private MoneyUnit actualMoneyUnit;
+
     @Column(columnDefinition = "numeric(10,2)")
     private BigDecimal actualAmount;
-    private boolean convert;
+
+    @Column(columnDefinition = "numeric(10,2)")
+    private BigDecimal totalAmount;
+
     @Enumerated(EnumType.STRING)
     private MoneyUnit convertMoneyUnit;
+
     @Column(columnDefinition = "numeric(6,3)")
     private BigDecimal currency;
+
     @Column(columnDefinition = "numeric(10,2)")
     private BigDecimal convertAmount;
+
+    @Enumerated(EnumType.STRING)
+    private ApplicationStatus status;
+
+    private boolean adminApproval = false;
+
+    private String description;
+
+    private String images;
 
     @OneToMany(mappedBy = "application", fetch = FetchType.LAZY)
     private List<MoneyTransaction> moneyTransactions;
 
-    @Enumerated(EnumType.STRING)
-    private ApplicationStatus status;
-    private boolean adminApproval = false;
-    private String description;
-    private String images;
-
     @Builder(builderMethodName = "applicationBuilder")
     public Application(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Employee createdBy,
-                       Warehouse inWarehouse, MoneyUnit actualMoneyUnit, BigDecimal actualAmount, boolean convert,
+                       Warehouse inWarehouse, MoneyUnit actualMoneyUnit, BigDecimal actualAmount, BigDecimal totalAmount,
                        MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount, ApplicationStatus status,
                        boolean adminApproval, String description, String images) {
         super(id, deleted, createdDate, updatedDate);
@@ -61,7 +70,7 @@ public class Application extends AbstractEntity {
         this.inWarehouse = inWarehouse;
         this.actualMoneyUnit = actualMoneyUnit;
         this.actualAmount = actualAmount;
-        this.convert = convert;
+        this.totalAmount = totalAmount;
         this.convertMoneyUnit = convertMoneyUnit;
         this.currency = currency;
         this.convertAmount = convertAmount;

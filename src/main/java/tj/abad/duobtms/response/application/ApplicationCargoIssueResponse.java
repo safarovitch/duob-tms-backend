@@ -25,10 +25,10 @@ public class ApplicationCargoIssueResponse extends ApplicationResponse {
     public ApplicationCargoIssueResponse(Long id, LocalDateTime createdDate, LocalDateTime updatedDate,
                                          EmployeeOptionDto createdBy, String cashierName, ApplicationStatus status,
                                          boolean adminApproval, String description, MoneyUnit actualMoneyUnit,
-                                         BigDecimal actualAmount, boolean convert, MoneyUnit convertMoneyUnit,
+                                         BigDecimal actualAmount, BigDecimal totalAmount, MoneyUnit convertMoneyUnit,
                                          BigDecimal currency, BigDecimal convertAmount, String images, String numberVehicle, ClientOptionDto client, EmployeeOptionDto approvalBy, List<CargoDetailsDto> cargos) {
         super(id, createdDate, updatedDate, createdBy, cashierName, status, adminApproval, description,
-                actualMoneyUnit, actualAmount, convert, convertMoneyUnit, currency, convertAmount, images);
+                actualMoneyUnit, actualAmount, totalAmount, convertMoneyUnit, currency, convertAmount, images);
         this.numberVehicle = numberVehicle;
         this.client = client;
         this.approvalBy = approvalBy;
