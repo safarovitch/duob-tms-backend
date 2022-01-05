@@ -31,20 +31,20 @@ public interface IncomeCargoRepository extends RevisionRepository<IncomeCargo, L
     @Query("SELECT distinct ic  FROM IncomeCargo ic LEFT JOIN  ic.cargos c  where c.road.id = :roadId")
     Page<RoadIncomeCargosProjection> findAllByRoadId(Long roadId, Pageable pageable);
 
-    @Query(value = "select sum(total_volume) as volume, sum(total_price) as price, sum(total_place) as place from (select distinct ic.total_volume total_volume,\n" +
-            "       ic.amount total_price,\n" +
-            "       ic.qty_in_group total_place\n" +
-            "from income_cargos ic\n" +
-            "         join cargos c on (ic.id = c.income_cargo_id)\n" +
-            "where ic.deleted = 'false' and c.status = :status) as t1", nativeQuery = true)
+    @Query(value = "select sum(t1.total_volume) as volume, sum(t1.amount) as price, sum(place) as place\n" +
+            " from (select distinct ic.*, count(distinct c.barcode) as place\n" +
+            "       from income_cargos ic\n" +
+            "                join cargos c on (ic.id = c.income_cargo_id)\n" +
+            "       where ic.deleted = 'false'\n" +
+            "         and c.status = :status group by ic.id) as t1", nativeQuery = true)
     WarehouseStateProjection getTotalByStatusForAllWarehouses(String status);
 
-    @Query(value = "select sum(total_volume) as volume, sum(total_price) as price, sum(total_place) as place from (select distinct ic.total_volume total_volume,\n" +
-            "       ic.amount total_price,\n" +
-            "       ic.qty_in_group total_place\n" +
-            "from income_cargos ic\n" +
-            "         join cargos c on (ic.id = c.income_cargo_id)\n" +
-            "where ic.deleted = 'false' and c.status = ? and c.warehouse_id = ?) as t1", nativeQuery = true)
+    @Query(value = "select sum(t1.total_volume) as volume, sum(t1.amount) as price, sum(place) as place\n" +
+            " from (select distinct ic.*, count(distinct c.barcode) as place\n" +
+            "       from income_cargos ic\n" +
+            "                join cargos c on (ic.id = c.income_cargo_id)\n" +
+            "       where ic.deleted = 'false'\n" +
+            "         and c.status = :status and c.warehouse_id = :warehouseId group by ic.id) as t1", nativeQuery = true)
     WarehouseStateProjection getTotalByStatusAndWarehouse(String status, Long warehouseId);
 
     @Query(nativeQuery = true, value = "select sum(t1.total_weight) from (select distinct ic.* from income_cargos ic join cargos c on ic.id = c.income_cargo_id where c.road_id = ?) as t1")
