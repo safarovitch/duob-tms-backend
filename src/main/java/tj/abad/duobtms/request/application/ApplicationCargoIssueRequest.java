@@ -19,4 +19,5 @@ public class ApplicationCargoIssueRequest {
     private BigDecimal amount;
     private String numberVehicle;
     private ApplicationStatus status;
+    private boolean credit;
 }

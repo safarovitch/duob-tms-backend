@@ -29,6 +29,7 @@ import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.persistence.EntityNotFoundException;
 import java.math.BigDecimal;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -206,7 +207,9 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
                 .build();
         application.setStatus(ApplicationStatus.PAID);
 
-        if (application.getActualAmount().compareTo(BigDecimal.valueOf(client.getBalance())) > 0) {
+        if (application.getActualAmount().compareTo(BigDecimal.valueOf(client.getBalance())) > 0 && !application.isCredit()) {
+            throw new IllegalArgumentException("Ваш баланс не достаточно");
+        } else if(application.getActualAmount().compareTo(BigDecimal.valueOf(client.getBalance())) > 0 && application.isCredit() && !SessionUtils.isAdmin(Objects.requireNonNull(SessionUtils.currentUser()))) {
             throw new IllegalArgumentException("Ваш баланс не достаточно");
         }
 

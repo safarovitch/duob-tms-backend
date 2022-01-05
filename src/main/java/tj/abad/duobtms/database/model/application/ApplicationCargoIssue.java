@@ -4,7 +4,6 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.envers.Audited;
 import tj.abad.duobtms.database.model.*;
 
 import javax.persistence.*;
@@ -24,6 +23,7 @@ public class ApplicationCargoIssue extends Application {
     private String syncId;
     private Long syncDate;
     private String numberVehicle;
+    private boolean credit;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id")
@@ -37,13 +37,14 @@ public class ApplicationCargoIssue extends Application {
                                  Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit, BigDecimal actualAmount,
                                  boolean convert, MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount,
                                  ApplicationStatus status, boolean adminApproval, String description, String images,
-                                 String syncId, Long syncDate,String numberVehicle,  Client client) {
+                                 String syncId, Long syncDate, String numberVehicle, boolean credit, Client client) {
         super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount,
                 convert, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
         this.syncId = syncId;
         this.syncDate = syncDate;
         this.numberVehicle = numberVehicle;
         this.client = client;
+        this.credit = credit;
     }
 
     public void addCargo(Cargo cargo) {
