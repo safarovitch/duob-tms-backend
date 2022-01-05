@@ -5,11 +5,11 @@ import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.database.model.*;
 import tj.abad.duobtms.database.repository.EmployeeAccountRepository;
 import tj.abad.duobtms.database.repository.EmployeeRepository;
-import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.mapper.EmployeeAccountMapper;
 import tj.abad.duobtms.request.EmployeeAccountGetRequest;
 import tj.abad.duobtms.request.EmployeeAccountRequest;
@@ -27,13 +27,13 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class EmployeeAccountServiceImpl implements EmployeeAccountService {
     private final EmployeeRepository employeeRepository;
     private final EmployeeAccountRepository employeeAccountRepository;
     private final EmployeeAccountMapper employeeAccountMapper;
     private final WarehouseService warehouseService;
     private final MoneyTransactionService moneyTransactionService;
-    private final WarehouseRepository warehouseRepository;
     private final FileStorageService fileStorageService;
 
     @Override
@@ -54,11 +54,13 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<EmployeeAccountProjection> getAll() {
         return employeeRepository.findAllByAccountabilityTrueOrderById();
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Page<EmployeeAccountDetailProjection> getAllByEmployeeId(Long employeeId, EmployeeAccountGetRequest request) {
         if (request.getFrom() != null && request.getType() != null) {
             return employeeAccountRepository.findAllByEmployeeIdAndUpdatedDateBetweenAndType(employeeId, request.parsedFrom(), request.parsedTo(), request.getType(), request.page());
@@ -88,11 +90,8 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
     }
 
     void moneyStatement(EmployeeAccount employeeAccount, Employee employee) {
-        if (employeeAccount.getMoneyUnit() == MoneyUnit.TJS) {
-            employee.setBalanceTJS(employee.getBalanceTJS().subtract(employeeAccount.getAmount()));
-        } else if (employeeAccount.getMoneyUnit() == MoneyUnit.USD) {
-            employee.setBalanceUSD(employee.getBalanceUSD().subtract(employeeAccount.getAmount()));
-        }
+        employee.setSecondaryBalance(employee.getSecondaryBalance().subtract(employeeAccount.getConvertAmount()));
+        employee.setBalanceUSD(employee.getBalanceUSD().subtract(employeeAccount.getActualAmount()));
         employeeRepository.save(employee);
     }
 
@@ -101,18 +100,20 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
                 MoneyTransaction.moneyTransactionBuilder()
                         .warehouse(warehouse)
                         .employeeAccount(employeeAccount)
-                        .actualAmount(employeeAccount.getAmount())
-                        .actualMoneyUnit(employeeAccount.getMoneyUnit())
+                        .actualAmount(employeeAccount.getActualAmount())
+                        .actualMoneyUnit(employeeAccount.getActualMoneyUnit())
+                        .convertAmount(employeeAccount.getConvertAmount())
+                        .convertMoneyUnit(employeeAccount.getConvertMoneyUnit())
+                        .currency(employeeAccount.getCurrency())
+                        .totalAmount(employeeAccount.getTotalAmount())
                         .createdBy(SessionUtils.currentEmployee())
                         .type(TransactionType.INCOME)
                         .build()
         );
-        warehouseService.incomeToWarehouse(employeeAccount.getMoneyUnit(), warehouse, employeeAccount.getAmount());
-        if (employeeAccount.getMoneyUnit() == MoneyUnit.TJS) {
-            employee.setBalanceTJS(employee.getBalanceTJS().subtract(employeeAccount.getAmount()));
-        } else if (employeeAccount.getMoneyUnit() == MoneyUnit.USD) {
-            employee.setBalanceUSD(employee.getBalanceUSD().subtract(employeeAccount.getAmount()));
-        }
+        warehouseService.income(warehouse, employeeAccount.getActualAmount(), employeeAccount.getConvertAmount());
+
+        employee.setSecondaryBalance(employee.getSecondaryBalance().subtract(employeeAccount.getConvertAmount()));
+        employee.setBalanceUSD(employee.getBalanceUSD().subtract(employeeAccount.getActualAmount()));
         employeeRepository.save(employee);
     }
 
@@ -121,18 +122,20 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
                 MoneyTransaction.moneyTransactionBuilder()
                         .warehouse(warehouse)
                         .employeeAccount(employeeAccount)
-                        .actualAmount(employeeAccount.getAmount())
-                        .actualMoneyUnit(employeeAccount.getMoneyUnit())
+                        .actualAmount(employeeAccount.getActualAmount())
+                        .actualMoneyUnit(employeeAccount.getActualMoneyUnit())
+                        .convertAmount(employeeAccount.getConvertAmount())
+                        .convertMoneyUnit(employeeAccount.getConvertMoneyUnit())
+                        .currency(employeeAccount.getCurrency())
+                        .totalAmount(employeeAccount.getTotalAmount())
                         .createdBy(SessionUtils.currentEmployee())
                         .type(TransactionType.OUTCOME)
                         .build()
         );
-        warehouseService.outcomeFromWarehouse(employeeAccount.getMoneyUnit(), warehouse, employeeAccount.getAmount());
-        if (employeeAccount.getMoneyUnit() == MoneyUnit.TJS) {
-            employee.setBalanceTJS(employee.getBalanceTJS().add(employeeAccount.getAmount()));
-        } else if (employeeAccount.getMoneyUnit() == MoneyUnit.USD) {
-            employee.setBalanceUSD(employee.getBalanceUSD().add(employeeAccount.getAmount()));
-        }
+        warehouseService.outcome(warehouse, employeeAccount.getActualAmount(), employeeAccount.getConvertAmount());
+
+        employee.setSecondaryBalance(employee.getSecondaryBalance().add(employeeAccount.getConvertAmount()));
+        employee.setBalanceUSD(employee.getBalanceUSD().add(employeeAccount.getActualAmount()));
         employeeRepository.save(employee);
     }
 

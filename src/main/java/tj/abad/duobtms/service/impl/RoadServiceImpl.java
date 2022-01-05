@@ -131,7 +131,7 @@ public class RoadServiceImpl implements RoadService {
 
     @Override
     public List<RoadWithBalanceResponse> getRoadWithBalance() {
-        return roadRepository.findAllByStatusIsFalse();
+        return roadRepository.findAllByStatus(RoadStatus.ACTIVE);
     }
 
     @Override

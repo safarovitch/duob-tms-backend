@@ -2,10 +2,8 @@ package tj.abad.duobtms.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import tj.abad.duobtms.request.ApplicationTransactionRequest;
 import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
 import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
@@ -18,19 +16,25 @@ import tj.abad.duobtms.service.MoneyTransactionService;
 public class MoneyTransactionController {
     private final MoneyTransactionService service;
 
-    @GetMapping("fill-client-balance/{applicationId}")
-    public ResponseEntity<ApplicationClientBalanceResponse> fillClientBalance(@PathVariable Long applicationId) {
-        return ResponseEntity.ok(service.transactionClientBalance(applicationId));
+    @PostMapping("fill-client-balance/{applicationId}")
+    public ResponseEntity<ApplicationClientBalanceResponse> fillClientBalance(@PathVariable Long applicationId,
+                                                                              @RequestBody ApplicationTransactionRequest request) {
+        return ResponseEntity.ok(service.transactionClientBalance(applicationId, request));
     }
 
-    @GetMapping("income-by-article/{applicationId}")
-    public ResponseEntity<ApplicationResponse> incomeByArticle(@PathVariable Long applicationId) {
-        return ResponseEntity.ok(service.transactionByArticle(applicationId));
+    @PostMapping("income-by-article/{applicationId}")
+    public ResponseEntity<ApplicationResponse> incomeByArticle(@PathVariable Long applicationId, @RequestBody ApplicationTransactionRequest request) {
+        return ResponseEntity.ok(service.transactionByArticle(applicationId, request));
     }
 
-    @GetMapping("outcome-by-article/{applicationId}")
-    public ResponseEntity<ApplicationResponse> outcomeByArticle(@PathVariable Long applicationId) {
-        return ResponseEntity.ok(service.transactionByArticle(applicationId));
+    @PostMapping("outcome-by-article/{applicationId}")
+    public ResponseEntity<ApplicationResponse> outcomeByArticle(@PathVariable Long applicationId, @RequestBody ApplicationTransactionRequest request) {
+        return ResponseEntity.ok(service.transactionByArticle(applicationId, request));
+    }
+
+    @PostMapping("transfer-to-warehouse/{applicationId}")
+    public ResponseEntity<ApplicationMoneyTransferResponse> transferMoneyInWarehouse(@PathVariable Long applicationId, @RequestBody ApplicationTransactionRequest request) {
+        return ResponseEntity.ok(service.transactionMoneyTransferOnRoad(applicationId, request));
     }
 
     @GetMapping("transfer-to-warehouse/{applicationId}")
@@ -38,7 +42,7 @@ public class MoneyTransactionController {
         if (service.checkUserBelongWarehouse(applicationId)) {
             return ResponseEntity.ok(service.transactionMoneyTransferDelivered(applicationId));
         } else {
-            return ResponseEntity.ok(service.transactionMoneyTransferOnRoad(applicationId));
+            return ResponseEntity.noContent().build();
         }
     }
 

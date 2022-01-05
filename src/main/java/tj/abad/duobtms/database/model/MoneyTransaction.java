@@ -37,7 +37,8 @@ public class MoneyTransaction extends AbstractEntity {
     private MoneyUnit actualMoneyUnit;
     @Column(columnDefinition = "numeric(10,2)")
     private BigDecimal actualAmount;
-    private boolean convert;
+    @Column(columnDefinition = "numeric(10,2)")
+    private BigDecimal totalAmount;
     @Enumerated(EnumType.STRING)
     private MoneyUnit convertMoneyUnit;
     @Column(columnDefinition = "numeric(6,3)")
@@ -45,11 +46,15 @@ public class MoneyTransaction extends AbstractEntity {
     @Column(columnDefinition = "numeric(10,2)")
     private BigDecimal convertAmount;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "exchange_transaction_id")
+    private ExchangeTransaction exchangeTransaction;
+
     @Builder(builderMethodName = "moneyTransactionBuilder")
     public MoneyTransaction(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
                             Application application, EmployeeAccount employeeAccount, Warehouse warehouse, Client client, Employee createdBy, TransactionType type,
-                            MoneyUnit actualMoneyUnit, BigDecimal actualAmount, boolean convert, MoneyUnit convertMoneyUnit,
-                            BigDecimal currency, BigDecimal convertAmount) {
+                            MoneyUnit actualMoneyUnit, BigDecimal actualAmount, BigDecimal totalAmount, MoneyUnit convertMoneyUnit,
+                            BigDecimal currency, BigDecimal convertAmount, ExchangeTransaction exchangeTransaction) {
         super(id, deleted, createdDate, updatedDate);
         this.application = application;
         this.employeeAccount = employeeAccount;
@@ -59,9 +64,10 @@ public class MoneyTransaction extends AbstractEntity {
         this.type = type;
         this.actualMoneyUnit = actualMoneyUnit;
         this.actualAmount = actualAmount;
-        this.convert = convert;
+        this.totalAmount = totalAmount;
         this.convertMoneyUnit = convertMoneyUnit;
         this.currency = currency;
         this.convertAmount = convertAmount;
+        this.exchangeTransaction = exchangeTransaction;
     }
 }

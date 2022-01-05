@@ -11,7 +11,6 @@ import tj.abad.duobtms.database.model.MoneyTransaction;
 import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.TransactionType;
 import tj.abad.duobtms.database.model.Warehouse;
-import tj.abad.duobtms.database.model.application.Application;
 import tj.abad.duobtms.database.model.application.ApplicationRoadAndDriver;
 import tj.abad.duobtms.database.model.application.ApplicationStatus;
 import tj.abad.duobtms.database.model.application.ApplicationType;
@@ -28,14 +27,13 @@ import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
 import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
-import tj.abad.duobtms.service.ApplicationService;
-import tj.abad.duobtms.service.FileStorageService;
-import tj.abad.duobtms.service.MoneyTransactionService;
-import tj.abad.duobtms.service.WarehouseService;
+import tj.abad.duobtms.service.*;
 import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.persistence.EntityNotFoundException;
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
@@ -60,6 +58,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     private final RoadRepository roadRepository;
     private final MoneyTransactionService moneyTransactionService;
     private final WarehouseService warehouseService;
+    private final ExchangeService exchangeService;
 
     @Override
     public Long createClientBalance(ApplicationClientBalanceRequest applicationRequest) {
@@ -68,7 +67,6 @@ public class ApplicationServiceImpl implements ApplicationService {
         entity.setInWarehouse(inWarehouse());
         entity.setStatus(ApplicationStatus.WAITING);
         entity.setClient(clientRepository.getById(applicationRequest.getClientId()));
-        setConvertInfo(entity, applicationRequest);
         var saved = applicationClientBalanceRepository.save(entity);
         return saved.getId();
     }
@@ -81,7 +79,6 @@ public class ApplicationServiceImpl implements ApplicationService {
         if (oldEntity.getStatus().equals(ApplicationStatus.WAITING)) {
             var mappedEntity = mapper.apply(applicationRequest, oldEntity);
             mappedEntity.setClient(clientRepository.getById(applicationRequest.getClientId()));
-            setConvertInfo(mappedEntity, applicationRequest);
             applicationClientBalanceRepository.save(mappedEntity);
         }
     }
@@ -100,7 +97,6 @@ public class ApplicationServiceImpl implements ApplicationService {
         entity.setStatus(ApplicationStatus.WAITING);
         entity.setType(ApplicationType.INCOME);
         entity.setArticle(articleRepository.getById(applicationRequest.getArticleId()));
-        setConvertInfo(entity, applicationRequest);
         var saved = applicationArticleRepository.save(entity);
         return saved.getId();
     }
@@ -113,11 +109,19 @@ public class ApplicationServiceImpl implements ApplicationService {
         if (oldEntity.getStatus().equals(ApplicationStatus.WAITING)) {
             var mappedEntity = mapper.apply(applicationRequest, oldEntity);
             mappedEntity.setArticle(articleRepository.getById(applicationRequest.getArticleId()));
-            setConvertInfo(mappedEntity, applicationRequest);
             applicationArticleRepository.save(mappedEntity);
         }
     }
 
+    @Override
+    public Page<ApplicationArticleInResponse> getAllByArticleIn(GetAllRequestParams requestParams) {
+        addWarehouseId(requestParams);
+        requestParams.getExtraParams()
+                .put(CommonFilterSpecification.APPLICATION_ACTION_TYPE, ApplicationType.INCOME.name());
+        return applicationArticleRepository.findAll(ApplicationArticleSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toArticleInResponse);
+    }
+
+    @Override
     public Long createByArticleOut(ApplicationArticleOutRequest applicationRequest) {
         var entity = mapper.toEntity(applicationRequest);
         entity.setCreatedBy(SessionUtils.currentEmployee());
@@ -126,31 +130,30 @@ public class ApplicationServiceImpl implements ApplicationService {
         entity.setType(ApplicationType.OUTCOME);
         entity.setArticle(articleRepository.getById(applicationRequest.getArticleId()));
         entity.setEmployee(employeeRepository.getById(applicationRequest.getEmployeeId()));
-        setConvertInfo(entity, applicationRequest);
         var saved = applicationArticleRepository.save(entity);
         return saved.getId();
     }
 
     @Override
-    public Long createMoneyTransfer(ApplicationMoneyTransferRequest applicationRequest) {
-        var entity = mapper.toEntity(applicationRequest);
-        entity.setCreatedBy(SessionUtils.currentEmployee());
-        entity.setInWarehouse(inWarehouse());
-        entity.setStatus(ApplicationStatus.WAITING);
-        entity.setToWarehouse(warehouseRepository.getById(applicationRequest.getToWarehouseId()));
-        entity.setDelivered(false);
-        setConvertInfo(entity, applicationRequest);
-        var saved = applicationMoneyTransferRepository.save(entity);
-        return saved.getId();
+    public Page<ApplicationArticleOutResponse> getAllByArticleOut(GetAllRequestParams requestParams) {
+        addWarehouseId(requestParams);
+        requestParams.getExtraParams()
+                .put(CommonFilterSpecification.APPLICATION_ACTION_TYPE, ApplicationType.OUTCOME.name());
+        return applicationArticleRepository.findAll(ApplicationArticleSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toArticleOutResponse);
     }
 
     @Override
     public Long createCargoIssue(ApplicationCargoIssueRequest applicationRequest) {
         var entity = mapper.toEntity(applicationRequest);
+        var inWarehouse = inWarehouse();
+        var currency = BigDecimal.valueOf(exchangeService.getCurrency(inWarehouse.getSecondaryMoneyUnit())).setScale(3, RoundingMode.HALF_EVEN);
         entity.setCreatedBy(employeeRepository.getById(applicationRequest.getCreatedById()));
-        entity.setInWarehouse(inWarehouse());
+        entity.setInWarehouse(inWarehouse);
         entity.setClient(clientRepository.getById(applicationRequest.getClientId()));
         entity.setActualMoneyUnit(MoneyUnit.USD);
+        entity.setConvertAmount(BigDecimal.ZERO);
+        entity.setConvertMoneyUnit(inWarehouse.getSecondaryMoneyUnit());
+        entity.setCurrency(currency);
         entity.setSyncDate(Instant.now().toEpochMilli());
         var saved = applicationCargoIssueRepository.save(entity);
         return saved.getId();
@@ -161,7 +164,6 @@ public class ApplicationServiceImpl implements ApplicationService {
         var entity = applicationCargoIssueRepository.findBySyncId(applicationRequest.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Заявка " + applicationRequest.getId() + " не найден"));
         var mappedEntity = mapper.apply(applicationRequest, entity);
-        mappedEntity.setActualMoneyUnit(MoneyUnit.USD);
         mappedEntity.setSyncDate(Instant.now().toEpochMilli());
         return applicationCargoIssueRepository.save(mappedEntity).getSyncId();
     }
@@ -218,19 +220,15 @@ public class ApplicationServiceImpl implements ApplicationService {
     }
 
     @Override
-    public Page<ApplicationArticleInResponse> getAllByArticleIn(GetAllRequestParams requestParams) {
-        addWarehouseId(requestParams);
-        requestParams.getExtraParams()
-                .put(CommonFilterSpecification.APPLICATION_ACTION_TYPE, ApplicationType.INCOME.name());
-        return applicationArticleRepository.findAll(ApplicationArticleSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toArticleInResponse);
-    }
-
-    @Override
-    public Page<ApplicationArticleOutResponse> getAllByArticleOut(GetAllRequestParams requestParams) {
-        addWarehouseId(requestParams);
-        requestParams.getExtraParams()
-                .put(CommonFilterSpecification.APPLICATION_ACTION_TYPE, ApplicationType.OUTCOME.name());
-        return applicationArticleRepository.findAll(ApplicationArticleSpecification.findByRequestParams(requestParams), requestParams.page()).map(mapper::toArticleOutResponse);
+    public Long createMoneyTransfer(ApplicationMoneyTransferRequest applicationRequest) {
+        var entity = mapper.toEntity(applicationRequest);
+        entity.setCreatedBy(SessionUtils.currentEmployee());
+        entity.setInWarehouse(inWarehouse());
+        entity.setStatus(ApplicationStatus.WAITING);
+        entity.setToWarehouse(warehouseRepository.getById(applicationRequest.getToWarehouseId()));
+        entity.setDelivered(false);
+        var saved = applicationMoneyTransferRepository.save(entity);
+        return saved.getId();
     }
 
     @Override
@@ -269,17 +267,33 @@ public class ApplicationServiceImpl implements ApplicationService {
 
     @Override
     public ApplicationRoadAndDriverProjection createRoadAndDriverApplication(ApplicationRoadAndDriverRequest request) {
+        var currencyTJS = BigDecimal.valueOf(exchangeService.getCurrency(MoneyUnit.TJS))
+                .setScale(3, RoundingMode.HALF_EVEN);
         var application = ApplicationRoadAndDriver.applicationRoadAndDriverBuilder()
                 .createdBy(SessionUtils.currentEmployee())
                 .inWarehouse(Objects.requireNonNull(SessionUtils.currentEmployee()).getWarehouse())
-                .actualAmount(request.getActualAmount())
-                .actualMoneyUnit(request.getActualMoneyUnit())
                 .description(request.getDescription())
                 .balanceTjs(request.getBalanceTjs())
                 .balanceUsd(request.getBalanceUsd())
+                .currency(currencyTJS)
                 .status(ApplicationStatus.WAITING)
                 .type(request.getType())
-                .road(roadRepository.getById(request.getRoadId())).build();
+                .road(roadRepository.getById(request.getRoadId()))
+                .build();
+        if (request.getActualMoneyUnit().equals(MoneyUnit.USD)) {
+            application.setActualAmount(request.getActualAmount());
+            application.setActualMoneyUnit(request.getActualMoneyUnit());
+            application.setConvertAmount(BigDecimal.ZERO);
+            application.setConvertMoneyUnit(MoneyUnit.TJS);
+            application.setTotalAmount(request.getActualAmount());
+        } else {
+            application.setActualAmount(BigDecimal.ZERO);
+            application.setActualMoneyUnit(MoneyUnit.USD);
+            application.setConvertAmount(request.getActualAmount());
+            application.setConvertMoneyUnit(request.getActualMoneyUnit());
+            application.setTotalAmount(request.getActualAmount());
+            application.setTotalAmount(request.getActualAmount().divide(currencyTJS, RoundingMode.HALF_EVEN));
+        }
         return applicationRoadAndDriverRepository.getApplicationById(applicationRoadAndDriverRepository.save(application).getId());
     }
 
@@ -295,13 +309,17 @@ public class ApplicationServiceImpl implements ApplicationService {
                         .createdBy(application.getCreatedBy())
                         .actualMoneyUnit(application.getActualMoneyUnit())
                         .actualAmount(application.getActualAmount())
+                        .totalAmount(application.getTotalAmount())
+                        .convertAmount(application.getConvertAmount())
+                        .convertMoneyUnit(application.getConvertMoneyUnit())
+                        .currency(application.getCurrency())
                         .warehouse(application.getInWarehouse())
                         .build()
         );
         if (application.getType() == ApplicationType.INCOME) {
-            warehouseService.incomeToWarehouse(application.getActualMoneyUnit(), application.getInWarehouse(), application.getActualAmount());
+            warehouseService.income(application.getInWarehouse(), application.getActualAmount(), application.getConvertAmount());
         } else {
-            warehouseService.outcomeFromWarehouse(application.getActualMoneyUnit(), application.getInWarehouse(), application.getActualAmount());
+            warehouseService.outcome(application.getInWarehouse(), application.getActualAmount(), application.getConvertAmount());
         }
         return applicationRoadAndDriverRepository.getApplicationById(applicationRoadAndDriverRepository.save(application).getId());
     }
@@ -322,14 +340,6 @@ public class ApplicationServiceImpl implements ApplicationService {
         var application = applicationRoadAndDriverRepository.getById(applicationId);
         application.setDeleted(true);
         applicationRoadAndDriverRepository.save(application);
-    }
-
-    private void setConvertInfo(Application entity, ApplicationRequest applicationRequest) {
-        if (applicationRequest.isConvert()) {
-            entity.setConvertMoneyUnit(applicationRequest.getConvertMoneyUnit());
-            entity.setConvertAmount(applicationRequest.getConvertAmount());
-            entity.setCurrency(applicationRequest.getCurrency());
-        }
     }
 
     private void addWarehouseId(GetAllRequestParams requestParams) {

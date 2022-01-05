@@ -32,14 +32,16 @@ public class EmployeeMapper {
         employeeDto.address(employee.getAddress());
         employeeDto.avatar(employee.getAvatar());
         employeeDto.code(employee.getCode());
-        employeeDto.balanceTJS(employee.getBalanceTJS());
+        employeeDto.secondaryBalance(employee.getSecondaryBalance());
         employeeDto.balanceUSD(employee.getBalanceUSD());
         employeeDto.createdDate(employee.getCreatedDate());
         employeeDto.updatedDate(employee.getUpdatedDate());
         employeeDto.roles(employee.getRoles().stream().map(role ->
                 new RoleDto(role.getId(), role.getName())).collect(Collectors.toList()));
-        if (employee.getWarehouse() != null)
-            employeeDto.warehouseDto(warehouseMapper.warehouseToWarehouseDto(employee.getWarehouse()));
+        if (employee.getWarehouse() != null) {
+            employeeDto.warehouseDto(warehouseMapper.toDto(employee.getWarehouse()));
+            employeeDto.secondaryMoneyUnit(employee.getWarehouse().getSecondaryMoneyUnit());
+        }
         return employeeDto.build();
     }
 

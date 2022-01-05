@@ -19,6 +19,7 @@ import tj.abad.duobtms.database.repository.application.ApplicationMoneyTransferR
 import tj.abad.duobtms.exception.BalanceNotEnoughException;
 import tj.abad.duobtms.exception.RepeatAttemptException;
 import tj.abad.duobtms.mapper.ApplicationMapper;
+import tj.abad.duobtms.request.ApplicationTransactionRequest;
 import tj.abad.duobtms.response.ApplicationClientBalanceResponse;
 import tj.abad.duobtms.response.ApplicationMoneyTransferResponse;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
@@ -56,10 +57,12 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     }
 
     @Override
-    public ApplicationClientBalanceResponse transactionClientBalance(Long applicationId) {
+    public ApplicationClientBalanceResponse transactionClientBalance(Long applicationId, ApplicationTransactionRequest request) {
         var application = aCBRepository.findById(applicationId)
                 .orElseThrow(() -> new EntityNotFoundException("Заявка " + applicationId + " не найден"));
         checkRepeatAttempt(application.getStatus(), applicationId);
+        initApplication(application, request);
+
         var currentUser = SessionUtils.currentEmployee();
         var warehouse = warehouseService.findByEmployeeId(currentUser.getId());
         var client = clientRepository.findById(application.getClient().getId())
@@ -71,29 +74,15 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
 
         if (application.getType().equals(ApplicationType.INCOME)) {
             cbTransaction.setType(TransactionType.INCOME);
-            warehouseService.incomeToWarehouse(application.getActualMoneyUnit(), warehouse, application.getActualAmount());
-            var convertedAmount = BigDecimal.ZERO;
-            if (application.isConvert()) {
-                convertedAmount = application.getConvertAmount();
-            } else {
-                convertedAmount = application.getActualAmount();
-            }
-            client.setBalance(BigDecimal.valueOf(client.getBalance()).add(convertedAmount).doubleValue());
-
+            warehouseService.income(warehouse, application.getActualAmount(), application.getConvertAmount());
+            client.setBalance(BigDecimal.valueOf(client.getBalance()).add(application.getTotalAmount()).doubleValue());
         } else {
             cbTransaction.setType(TransactionType.OUTCOME);
-            warehouseService.outcomeFromWarehouse(application.getActualMoneyUnit(), warehouse, application.getActualAmount());
-
-            var convertedAmount = BigDecimal.ZERO;
-            if (application.isConvert()) {
-                convertedAmount = application.getConvertAmount();
-            } else {
-                convertedAmount = application.getActualAmount();
-            }
-            if (application.getConvertAmount().compareTo(BigDecimal.valueOf(client.getBalance())) > 0) {
+            warehouseService.outcome(warehouse, application.getActualAmount(), application.getConvertAmount());
+            if (application.getTotalAmount().compareTo(BigDecimal.valueOf(client.getBalance())) > 0) {
                 throw new BalanceNotEnoughException("Ваш баланс не достаточно");
             }
-            client.setBalance(BigDecimal.valueOf(client.getBalance()).subtract(convertedAmount).doubleValue());
+            client.setBalance(BigDecimal.valueOf(client.getBalance()).subtract(application.getTotalAmount()).doubleValue());
         }
         application.setStatus(ApplicationStatus.PAID);
         clientRepository.save(client);
@@ -102,11 +91,12 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     }
 
     @Override
-    public ApplicationResponse transactionByArticle(Long applicationId) {
+    public ApplicationResponse transactionByArticle(Long applicationId, ApplicationTransactionRequest request) {
         var application = aARepository.findById(applicationId)
                 .orElseThrow(() -> new EntityNotFoundException("Заявка " + applicationId + " не найден"));
-
         checkRepeatAttempt(application.getStatus(), applicationId);
+        initApplication(application, request);
+
         var currentUser = SessionUtils.currentEmployee();
         var employeeWarehouse = warehouseService.findByEmployeeId(currentUser.getId());
         var aInTransaction = initTransaction(application)
@@ -115,13 +105,12 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
                 .build();
         application.setStatus(ApplicationStatus.PAID);
         if (application.getType().equals(ApplicationType.INCOME)) {
-            warehouseService.incomeToWarehouse(application.getActualMoneyUnit(), employeeWarehouse, application.getActualAmount());
+            warehouseService.income(employeeWarehouse, application.getActualAmount(), application.getConvertAmount());
             aInTransaction.setType(TransactionType.INCOME);
             repository.save(aInTransaction);
             return applicationMapper.toArticleInResponse(aARepository.save(application));
-
         } else if (application.getType().equals(ApplicationType.OUTCOME)) {
-            warehouseService.outcomeFromWarehouse(application.getActualMoneyUnit(), employeeWarehouse, application.getActualAmount());
+            warehouseService.outcome(employeeWarehouse, application.getActualAmount(), application.getConvertAmount());
             aInTransaction.setType(TransactionType.OUTCOME);
             repository.save(aInTransaction);
             return applicationMapper.toArticleOutResponse(aARepository.save(application));
@@ -131,29 +120,25 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
     }
 
     @Override
-    public ApplicationMoneyTransferResponse transactionMoneyTransferOnRoad(Long applicationId) {
+    public ApplicationMoneyTransferResponse transactionMoneyTransferOnRoad(Long applicationId, ApplicationTransactionRequest request) {
         var application = aMTRepository.findById(applicationId)
                 .orElseThrow(() -> new EntityNotFoundException("Заявка " + applicationId + " не найден"));
         checkRepeatAttempt(application, applicationId);
+        initApplication(application, request);
+        application.setOnRoadMoneyUnit(application.getActualMoneyUnit());
+        application.setAmountOnRoad(application.getTotalAmount());
         var currentUser = SessionUtils.currentEmployee();
         var employeeWarehouse = warehouseService.findByEmployeeId(currentUser.getId());
+        application.setTransferBy(currentUser);
+        application.setStatus(ApplicationStatus.ON_ROAD);
 
         var aMTTransaction = initTransaction(application)
                 .warehouse(employeeWarehouse)
                 .createdBy(currentUser)
                 .type(TransactionType.OUTCOME)
                 .build();
-        if (application.isConvert()) {
-            application.setOnRoadMoneyUnit(application.getConvertMoneyUnit());
-            application.setAmountOnRoad(application.getConvertAmount());
-        } else {
-            application.setOnRoadMoneyUnit(application.getActualMoneyUnit());
-            application.setAmountOnRoad(application.getActualAmount());
-        }
 
-        application.setTransferBy(currentUser);
-        warehouseService.outcomeFromWarehouse(application.getActualMoneyUnit(), employeeWarehouse, application.getActualAmount());
-        application.setStatus(ApplicationStatus.ON_ROAD);
+        warehouseService.outcome(employeeWarehouse, application.getActualAmount(), application.getConvertAmount());
         repository.save(aMTTransaction);
         return applicationMapper.toMoneyTransferResponse(aMTRepository.save(application));
 
@@ -172,17 +157,21 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
         }
 
         if (application.getAmountOnRoad() != null && application.getOnRoadMoneyUnit() != null) {
-            var incomeTransaction = MoneyTransaction.moneyTransactionBuilder().application(application)
+            var incomeTransaction = MoneyTransaction.moneyTransactionBuilder()
                     .application(application)
                     .warehouse(toWarehouse)
                     .createdBy(currentUser)
                     .actualMoneyUnit(application.getOnRoadMoneyUnit())
                     .actualAmount(application.getAmountOnRoad())
+                    .totalAmount(application.getTotalAmount())
+                    .convertMoneyUnit(application.getConvertMoneyUnit())
+                    .convertAmount(application.getConvertAmount())
+                    .currency(application.getCurrency())
                     .type(TransactionType.INCOME)
                     .build();
             application.setStatus(ApplicationStatus.PAID);
             application.setDelivered(true);
-            warehouseService.incomeToWarehouse(application.getOnRoadMoneyUnit(), toWarehouse, application.getAmountOnRoad());
+            warehouseService.income(toWarehouse, application.getAmountOnRoad(), application.getConvertAmount());
             repository.save(incomeTransaction);
             return applicationMapper.toMoneyTransferResponse(aMTRepository.save(application));
         } else {
@@ -206,11 +195,11 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
                 .build();
         application.setStatus(ApplicationStatus.PAID);
 
-        if (application.getActualAmount().compareTo(BigDecimal.valueOf(client.getBalance())) > 0) {
+        if (application.getTotalAmount().compareTo(BigDecimal.valueOf(client.getBalance())) > 0) {
             throw new IllegalArgumentException("Ваш баланс не достаточно");
         }
 
-        client.setBalance(BigDecimal.valueOf(client.getBalance()).subtract(application.getActualAmount()).doubleValue());
+        client.setBalance(BigDecimal.valueOf(client.getBalance()).subtract(application.getTotalAmount()).doubleValue());
 
         repository.save(aCITransaction);
         clientRepository.save(client);
@@ -238,15 +227,21 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
         }
     }
 
+    private void initApplication(Application application, ApplicationTransactionRequest request) {
+        application.setActualAmount(request.getActualAmount());
+        application.setConvertAmount(request.getConvertAmount());
+        application.setCurrency(request.getCurrency());
+        application.setTotalAmount(request.getTotalAmount());
+    }
+
     private MoneyTransaction.MoneyTransactionBuilder initTransaction(Application application) {
-        return MoneyTransaction.moneyTransactionBuilder().application(application)
+        return MoneyTransaction.moneyTransactionBuilder()
                 .application(application)
                 .actualMoneyUnit(application.getActualMoneyUnit())
                 .actualAmount(application.getActualAmount())
-                .convert(application.isConvert())
+                .totalAmount(application.getTotalAmount())
                 .convertMoneyUnit(application.getConvertMoneyUnit())
                 .convertAmount(application.getConvertAmount())
                 .currency(application.getCurrency());
     }
-
 }

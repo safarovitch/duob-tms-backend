@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import tj.abad.duobtms.database.model.Road;
+import tj.abad.duobtms.database.model.RoadStatus;
 import tj.abad.duobtms.database.projection.RoadWithBalanceResponse;
 import tj.abad.duobtms.response.RoadProjection;
 import tj.abad.duobtms.sync.projection.RoadSyncProjection;
@@ -24,5 +25,5 @@ public interface RoadRepository extends JpaRepository<Road, Long>, JpaSpecificat
             "left join trailers tr on tr.id = t.trailer_id where r.updated_date>= :updated", nativeQuery = true)
     List<RoadSyncProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
 
-    List<RoadWithBalanceResponse> findAllByStatusIsFalse();
+    List<RoadWithBalanceResponse> findAllByStatus(RoadStatus status);
 }

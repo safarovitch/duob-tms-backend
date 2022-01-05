@@ -21,22 +21,37 @@ import java.time.LocalDateTime;
 public class ApplicationRoadAndDriver extends Application {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "road_id")
-    Road road;
+    private Road road;
     @Enumerated(EnumType.STRING)
-    ApplicationType type;
+    private ApplicationType type;
     @Column(columnDefinition = "numeric(10,2)")
-    BigDecimal balanceTjs;
+    private BigDecimal balanceTjs;
     @Column(columnDefinition = "numeric(10,2)")
-    BigDecimal balanceUsd;
+    private BigDecimal balanceUsd;
 
     @Builder(builderMethodName = "applicationRoadAndDriverBuilder")
-
-    public ApplicationRoadAndDriver(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit, BigDecimal actualAmount, boolean convert, MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount,
-                                    ApplicationStatus status, boolean adminApproval, String description, String images, Road road, ApplicationType type, BigDecimal balanceTjs, BigDecimal balanceUsd) {
-        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount, convert, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
+    public ApplicationRoadAndDriver(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
+                                    Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit,
+                                    BigDecimal actualAmount, BigDecimal totalAmount, MoneyUnit convertMoneyUnit,
+                                    BigDecimal currency, BigDecimal convertAmount, ApplicationStatus status,
+                                    boolean adminApproval, String description, String images, Road road,
+                                    ApplicationType type, BigDecimal balanceTjs, BigDecimal balanceUsd) {
+        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount, totalAmount, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
         this.road = road;
         this.type = type;
         this.balanceTjs = balanceTjs;
         this.balanceUsd = balanceUsd;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        return super.equals(o);
+    }
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
     }
 }

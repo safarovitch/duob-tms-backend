@@ -30,12 +30,24 @@ public class ApplicationClientBalance extends Application {
     @Builder(builderMethodName = "applicationClientBalanceBuilder")
     public ApplicationClientBalance(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
                                     Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit,
-                                    BigDecimal actualAmount, boolean convert, MoneyUnit convertMoneyUnit,
+                                    BigDecimal actualAmount, BigDecimal totalAmount, MoneyUnit convertMoneyUnit,
                                     BigDecimal currency, BigDecimal convertAmount, ApplicationStatus status, boolean adminApproval,
                                     String description, String images, Client client, ApplicationType type) {
-        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount, convert,
+        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount, totalAmount,
                 convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
         this.client = client;
         this.type = type;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        return super.equals(o);
+    }
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
     }
 }

@@ -29,4 +29,10 @@ public class SessionUtils {
         }
         return null;
     }
+
+    public static boolean isAdmin(User user) {
+        return user.getRoles()
+                .stream()
+                .anyMatch(u -> u.getName().equals("ADMIN"));
+    }
 }
