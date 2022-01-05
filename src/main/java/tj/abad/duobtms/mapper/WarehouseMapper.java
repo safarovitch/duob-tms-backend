@@ -13,10 +13,8 @@ public interface WarehouseMapper {
 
     Warehouse toEntity(WarehouseDto warehouseDto);
 
-    @Mapping(ignore = true, target = "moneyBalanceTJS")
     @Mapping(ignore = true, target = "moneyBalanceUSD")
-    @Mapping(ignore = true, target = "moneyBalanceRUB")
-    @Mapping(ignore = true, target = "moneyBalanceCNY")
+    @Mapping(ignore = true, target = "secondaryMoneyBalance")
     @Mapping(ignore = true, target = "fuelBalance")
     @Mapping(ignore = true, target = "createdDate")
     Warehouse apply(WarehouseDto warehouseDto, @MappingTarget Warehouse warehouse);

@@ -21,8 +21,6 @@ public interface EmployeeAccountDetailProjection {
 
     MoneyUnit getActualMoneyUnit();
 
-    MoneyUnit getMoneyUnit();
-
     BigDecimal getActualAmount();
 
     MoneyUnit getConvertMoneyUnit();

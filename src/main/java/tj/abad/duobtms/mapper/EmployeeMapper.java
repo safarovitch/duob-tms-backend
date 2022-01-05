@@ -38,8 +38,10 @@ public class EmployeeMapper {
         employeeDto.updatedDate(employee.getUpdatedDate());
         employeeDto.roles(employee.getRoles().stream().map(role ->
                 new RoleDto(role.getId(), role.getName())).collect(Collectors.toList()));
-        if (employee.getWarehouse() != null)
+        if (employee.getWarehouse() != null) {
             employeeDto.warehouseDto(warehouseMapper.toDto(employee.getWarehouse()));
+            employeeDto.secondaryMoneyUnit(employee.getWarehouse().getSecondaryMoneyUnit());
+        }
         return employeeDto.build();
     }
 

@@ -38,7 +38,7 @@ public class MoneyTransactionController {
     }
 
     @GetMapping("transfer-to-warehouse/{applicationId}")
-    public ResponseEntity<ApplicationMoneyTransferResponse> transferMoneyToWarehouse(@PathVariable Long applicationId, @RequestBody ApplicationTransactionRequest request) {
+    public ResponseEntity<ApplicationMoneyTransferResponse> transferMoneyToWarehouse(@PathVariable Long applicationId) {
         if (service.checkUserBelongWarehouse(applicationId)) {
             return ResponseEntity.ok(service.transactionMoneyTransferDelivered(applicationId));
         } else {

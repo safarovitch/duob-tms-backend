@@ -21,6 +21,7 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.security.JwtRequestFilter;
+import tj.abad.duobtms.service.ExchangeService;
 import tj.abad.duobtms.service.WarehouseService;
 
 import java.time.LocalDateTime;
@@ -44,6 +45,8 @@ class WarehouseControllerTest {
     private final static String URI = "/warehouses";
     @MockBean
     private WarehouseService warehouseService;
+    @MockBean
+    private ExchangeService exchangeService;
     @Autowired
     private MockMvc mockMvc;
     @Autowired

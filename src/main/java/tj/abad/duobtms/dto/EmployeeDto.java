@@ -1,6 +1,10 @@
 package tj.abad.duobtms.dto;
 
-import lombok.*;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import tj.abad.duobtms.database.model.MoneyUnit;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
@@ -29,13 +33,14 @@ public class EmployeeDto extends AbstractDto {
     private String code;
     private BigDecimal secondaryBalance = new BigDecimal("0.00");
     private BigDecimal balanceUSD = new BigDecimal("0.00");
+    private MoneyUnit secondaryMoneyUnit;
     private List<RoleDto> roles = List.of();
 
     @Builder(builderMethodName = "employeeDtoBuilder")
     public EmployeeDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String username,
                        String password, String avatar, boolean accountability, String birthdate, String phoneNumber,
                        String address, Long warehouseId, WarehouseDto warehouseDto, List<Long> rolesId,
-                       String code, BigDecimal secondaryBalance, BigDecimal balanceUSD, List<RoleDto> roles) {
+                       String code, BigDecimal secondaryBalance, BigDecimal balanceUSD, MoneyUnit secondaryMoneyUnit, List<RoleDto> roles) {
         super(id, createdDate, updatedDate);
         this.name = name;
         this.username = username;
@@ -51,6 +56,7 @@ public class EmployeeDto extends AbstractDto {
         this.code = code;
         this.secondaryBalance = secondaryBalance;
         this.balanceUSD = balanceUSD;
+        this.secondaryMoneyUnit = secondaryMoneyUnit;
         this.roles = roles;
     }
 
