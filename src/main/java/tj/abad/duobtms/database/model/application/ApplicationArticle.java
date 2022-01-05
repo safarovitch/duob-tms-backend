@@ -34,13 +34,14 @@ public class ApplicationArticle extends Application{
     @Builder(builderMethodName = "applicationArticleBuilder")
     public ApplicationArticle(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
                               Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit,
-                              BigDecimal actualAmount, boolean convert, MoneyUnit convertMoneyUnit,
+                              BigDecimal actualAmount, BigDecimal totalAmount, MoneyUnit convertMoneyUnit,
                               BigDecimal currency, BigDecimal convertAmount, ApplicationStatus status,
                               boolean adminApproval, String description, String images, Article article,
                               Employee employee, ApplicationType type) {
-        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount, convert, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
+        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount, totalAmount, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
         this.article = article;
         this.employee = employee;
         this.type = type;
     }
+
 }

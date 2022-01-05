@@ -8,10 +8,7 @@ import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 import tj.abad.duobtms.database.model.application.Application;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -31,14 +28,13 @@ public class Warehouse extends AbstractEntity {
     private BigDecimal fuelBalance;
 
     @Column(columnDefinition = "numeric(12, 2) default 0.00")
-    private BigDecimal moneyBalanceTJS;
-    @Column(columnDefinition = "numeric(12, 2) default 0.00")
-    private BigDecimal moneyBalanceRUB;
-    @Column(columnDefinition = "numeric(12, 2) default 0.00")
     private BigDecimal moneyBalanceUSD;
 
     @Column(columnDefinition = "numeric(12, 2) default 0.00")
-    private BigDecimal moneyBalanceCNY;
+    private BigDecimal secondaryMoneyBalance;
+
+    @Enumerated(EnumType.STRING)
+    private MoneyUnit secondaryMoneyUnit;
 
     private boolean destination;
 
@@ -59,16 +55,26 @@ public class Warehouse extends AbstractEntity {
 
     @Builder(builderMethodName = "warehouseBuilder")
     public Warehouse(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name,
-                     BigDecimal fuelBalance, BigDecimal moneyBalanceTJS, BigDecimal moneyBalanceRUB,
-                     BigDecimal moneyBalanceUSD, BigDecimal moneyBalanceCNY, boolean destination) {
+                     BigDecimal fuelBalance, BigDecimal moneyBalanceUSD, BigDecimal secondaryMoneyBalance,
+                     MoneyUnit secondaryMoneyUnit, boolean destination) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.fuelBalance = fuelBalance;
-        this.moneyBalanceTJS = moneyBalanceTJS;
-        this.moneyBalanceRUB = moneyBalanceRUB;
         this.moneyBalanceUSD = moneyBalanceUSD;
-        this.moneyBalanceCNY = moneyBalanceCNY;
+        this.secondaryMoneyBalance = secondaryMoneyBalance;
+        this.secondaryMoneyUnit = secondaryMoneyUnit;
         this.destination = destination;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        return super.equals(o);
+    }
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 }

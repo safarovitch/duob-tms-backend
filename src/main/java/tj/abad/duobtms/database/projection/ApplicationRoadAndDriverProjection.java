@@ -37,6 +37,14 @@ public interface ApplicationRoadAndDriverProjection {
 
     MoneyUnit getActualMoneyUnit();
 
+    BigDecimal getTotalAmount();
+
+    MoneyUnit getConvertMoneyUnit();
+
+    BigDecimal getConvertAmount();
+
+    BigDecimal getCurrency();
+
     ApplicationStatus getStatus();
 
     String getDescription();

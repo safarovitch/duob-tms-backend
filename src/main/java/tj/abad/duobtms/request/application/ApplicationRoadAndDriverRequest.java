@@ -15,9 +15,9 @@ public class ApplicationRoadAndDriverRequest extends ApplicationRequest {
     private BigDecimal balanceUsd;
 
     @Builder(builderMethodName = "applicationRoadAndDriverRequestBuilder")
-    public ApplicationRoadAndDriverRequest(Long id, MoneyUnit actualMoneyUnit, BigDecimal actualAmount, boolean convert, MoneyUnit convertMoneyUnit, BigDecimal currency,
+    public ApplicationRoadAndDriverRequest(Long id, MoneyUnit actualMoneyUnit, BigDecimal actualAmount, BigDecimal totalAmount, MoneyUnit convertMoneyUnit, BigDecimal currency,
                                            BigDecimal convertAmount, String description, Long roadId, ApplicationType type, BigDecimal balanceTjs, BigDecimal balanceUsd) {
-        super(id, actualMoneyUnit, actualAmount, convert, convertMoneyUnit, currency, convertAmount, description);
+        super(id, actualMoneyUnit, actualAmount, totalAmount, convertMoneyUnit, currency, convertAmount, description);
         this.roadId = roadId;
         this.type = type;
         this.balanceTjs = balanceTjs;

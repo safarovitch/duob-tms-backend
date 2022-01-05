@@ -59,8 +59,11 @@ public interface ApplicationService {
     Resource loadImage(String fileName);
 
     ApplicationRoadAndDriverProjection createRoadAndDriverApplication(ApplicationRoadAndDriverRequest request);
+
     ApplicationRoadAndDriverProjection confirmRoadAndDriverApplication(Long applicationId);
+
     Page<ApplicationRoadAndDriverProjection> getAllApplicationRoadAndDriver(GetAllRequestParams requestParams) ;
+
     void deleteApplicationRoadAndDriver(Long applicationId);
 
 }

@@ -13,7 +13,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 
 @Getter
 @Setter
@@ -31,15 +30,14 @@ public class Client extends User {
     private List<IncomeCargo> clientIncomeCargos = new ArrayList<>();
 
     @Builder(builderMethodName = "clientBuilder")
-    public Client(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String username,
-                  String code, String password, String avatar, Set<Role> roles, double balance, double amount,
-                  String birthdate, String address, String phoneNumber, List<IncomeCargo> clientIncomeCargos) {
-        super(id, deleted, createdDate, updatedDate, name, username, code, password, avatar, roles);
+    public Client(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
+                  String name, String username, String code, String password, String avatar,
+                  double balance, String birthdate, String address, String phoneNumber) {
+        super(id, deleted, createdDate, updatedDate, name, username, code, password, avatar);
         this.balance = balance;
         this.birthdate = birthdate;
         this.address = address;
         this.phoneNumber = phoneNumber;
-        this.clientIncomeCargos = clientIncomeCargos;
     }
 
     @Override

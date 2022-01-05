@@ -74,6 +74,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .mvcMatchers("/sync/**").hasAnyAuthority(ROLE_ADMIN, ROLE_MANAGER, ROLE_CASHIER, ROLE_ENGINEER, ROLE_WAREHOUSEMAN)
                 // Setting
                 .mvcMatchers("/warehouses/balances").hasAnyAuthority(ROLE_MANAGER, ROLE_CASHIER)
+                .mvcMatchers("/warehouses/secondary-money-unit").hasAnyAuthority(ROLE_MANAGER, ROLE_CASHIER,ROLE_ADMIN)
                 .mvcMatchers("/warehouses/**").hasAnyAuthority(ROLE_ADMIN, ROLE_MANAGER)
                 .mvcMatchers("/providers/**").hasAnyAuthority(ROLE_ADMIN, ROLE_MANAGER)
                 .mvcMatchers("/employees/all").hasAnyAuthority(ROLE_ADMIN, ROLE_MANAGER, ROLE_CASHIER, ROLE_ENGINEER, ROLE_WAREHOUSEMAN)
