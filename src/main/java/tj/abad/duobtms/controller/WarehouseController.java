@@ -72,10 +72,8 @@ public class WarehouseController {
             return ResponseEntity.ok(null);
         }
         var balances = new HashMap<String, BigDecimal>();
-        balances.put("moneyBalanceTJS", warehouse.getMoneyBalanceTJS());
-        balances.put("moneyBalanceRUB", warehouse.getMoneyBalanceRUB());
         balances.put("moneyBalanceUSD", warehouse.getMoneyBalanceUSD());
-        balances.put("moneyBalanceCNY", warehouse.getMoneyBalanceCNY());
+        balances.put("secondaryMoneyBalance", warehouse.getSecondaryMoneyBalance());
         return ResponseEntity.ok(balances);
     }
 

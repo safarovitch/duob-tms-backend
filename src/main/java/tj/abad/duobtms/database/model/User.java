@@ -13,7 +13,6 @@ import java.util.Set;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
 @Table(name = "users")
@@ -35,16 +34,14 @@ public class User extends AbstractEntity {
 
     @Builder(builderMethodName = "userBuilder")
     public User(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
-                String name, String username, String code, String password, String avatar, Set<Role> roles) {
+                String name, String username, String code, String password, String avatar) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.username = username;
         this.code = code;
         this.password = password;
         this.avatar = avatar;
-        this.roles = roles;
     }
-
 
     public void addRole(Role role) {
         this.roles.add(role);

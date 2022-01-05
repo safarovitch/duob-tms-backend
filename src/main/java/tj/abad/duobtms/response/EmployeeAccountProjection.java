@@ -10,9 +10,9 @@ public interface EmployeeAccountProjection {
 
     String getName();
 
-    BigDecimal getBalanceTJS();
-
     BigDecimal getBalanceUSD();
+
+    BigDecimal getSecondaryBalance();
 
     @Value(value = "#{@employeeUtils.getCountOfUncheckedApplications(target.employeeAccounts)}")
     Long getCountOfUncheckedApplications();

@@ -24,5 +24,4 @@ public class WarehouseDto extends AbstractDto {
         this.destination = destination;
         this.secondaryMoneyUnit = secondaryMoneyUnit;
     }
-
 }

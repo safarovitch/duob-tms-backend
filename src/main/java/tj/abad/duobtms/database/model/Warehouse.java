@@ -28,14 +28,7 @@ public class Warehouse extends AbstractEntity {
     private BigDecimal fuelBalance;
 
     @Column(columnDefinition = "numeric(12, 2) default 0.00")
-    private BigDecimal moneyBalanceTJS;
-    @Column(columnDefinition = "numeric(12, 2) default 0.00")
-    private BigDecimal moneyBalanceRUB;
-    @Column(columnDefinition = "numeric(12, 2) default 0.00")
     private BigDecimal moneyBalanceUSD;
-
-    @Column(columnDefinition = "numeric(12, 2) default 0.00")
-    private BigDecimal moneyBalanceCNY;
 
     @Column(columnDefinition = "numeric(12, 2) default 0.00")
     private BigDecimal secondaryMoneyBalance;
@@ -62,16 +55,12 @@ public class Warehouse extends AbstractEntity {
 
     @Builder(builderMethodName = "warehouseBuilder")
     public Warehouse(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name,
-                     BigDecimal fuelBalance, BigDecimal moneyBalanceTJS, BigDecimal moneyBalanceRUB,
-                     BigDecimal moneyBalanceUSD, BigDecimal moneyBalanceCNY, BigDecimal secondaryMoneyBalance,
+                     BigDecimal fuelBalance, BigDecimal moneyBalanceUSD, BigDecimal secondaryMoneyBalance,
                      MoneyUnit secondaryMoneyUnit, boolean destination) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.fuelBalance = fuelBalance;
-        this.moneyBalanceTJS = moneyBalanceTJS;
-        this.moneyBalanceRUB = moneyBalanceRUB;
         this.moneyBalanceUSD = moneyBalanceUSD;
-        this.moneyBalanceCNY = moneyBalanceCNY;
         this.secondaryMoneyBalance = secondaryMoneyBalance;
         this.secondaryMoneyUnit = secondaryMoneyUnit;
         this.destination = destination;

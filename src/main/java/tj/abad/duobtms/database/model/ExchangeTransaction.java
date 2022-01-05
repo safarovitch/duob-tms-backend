@@ -8,6 +8,7 @@ import lombok.Setter;
 import javax.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Objects;
 
 @Getter
@@ -45,6 +46,9 @@ public class ExchangeTransaction {
     @JoinColumn(name = "warehouse_id")
     private Warehouse warehouse;
 
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "exchangeTransaction")
+    private List<MoneyTransaction> moneyTransactions;
+
     private String description;
 
     @Builder(builderMethodName = "exchangeTransactionBuilder")
@@ -61,6 +65,16 @@ public class ExchangeTransaction {
         this.createdBy = createdBy;
         this.warehouse = warehouse;
         this.description = description;
+    }
+
+    public void addMoneyTransaction(MoneyTransaction transaction) {
+        this.moneyTransactions.add(transaction);
+        transaction.setExchangeTransaction(this);
+    }
+
+    public void removeMoneyTransaction(MoneyTransaction transaction) {
+        this.moneyTransactions.remove(transaction);
+        transaction.setExchangeTransaction(null);
     }
 
     @Override

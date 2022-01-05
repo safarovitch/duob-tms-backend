@@ -32,7 +32,7 @@ public class EmployeeMapper {
         employeeDto.address(employee.getAddress());
         employeeDto.avatar(employee.getAvatar());
         employeeDto.code(employee.getCode());
-        employeeDto.balanceTJS(employee.getBalanceTJS());
+        employeeDto.secondaryBalance(employee.getSecondaryBalance());
         employeeDto.balanceUSD(employee.getBalanceUSD());
         employeeDto.createdDate(employee.getCreatedDate());
         employeeDto.updatedDate(employee.getUpdatedDate());

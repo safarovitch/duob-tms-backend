@@ -19,9 +19,19 @@ public interface EmployeeAccountDetailProjection {
 
     EmployeeAccountType getType();
 
+    MoneyUnit getActualMoneyUnit();
+
     MoneyUnit getMoneyUnit();
 
-    BigDecimal getAmount();
+    BigDecimal getActualAmount();
+
+    MoneyUnit getConvertMoneyUnit();
+
+    BigDecimal getConvertAmount();
+
+    BigDecimal getCurrency();
+
+    BigDecimal getTotalAmount();
 
     @Value(value = "#{target.imagePath}")
     String getFilePath();

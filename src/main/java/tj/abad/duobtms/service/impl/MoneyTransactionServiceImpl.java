@@ -171,7 +171,7 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
                     .build();
             application.setStatus(ApplicationStatus.PAID);
             application.setDelivered(true);
-            warehouseService.incomeToWarehouse(application.getOnRoadMoneyUnit(), toWarehouse, application.getAmountOnRoad());
+            warehouseService.income(toWarehouse, application.getAmountOnRoad(), application.getConvertAmount());
             repository.save(incomeTransaction);
             return applicationMapper.toMoneyTransferResponse(aMTRepository.save(application));
         } else {
@@ -234,7 +234,6 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
         application.setTotalAmount(request.getTotalAmount());
     }
 
-
     private MoneyTransaction.MoneyTransactionBuilder initTransaction(Application application) {
         return MoneyTransaction.moneyTransactionBuilder()
                 .application(application)
@@ -245,6 +244,4 @@ public class MoneyTransactionServiceImpl implements MoneyTransactionService {
                 .convertAmount(application.getConvertAmount())
                 .currency(application.getCurrency());
     }
-
-
 }

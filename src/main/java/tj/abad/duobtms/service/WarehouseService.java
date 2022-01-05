@@ -35,10 +35,6 @@ public interface WarehouseService {
 
     void outcome(Warehouse warehouse, BigDecimal amount, BigDecimal secondaryAmount);
 
-    void incomeToWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount);
-
-    void outcomeFromWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount);
-
     Warehouse findByEmployeeId(Long employeeId);
 
     WarehouseStateProjection getTotalByStatusForAllWarehouses(String status);

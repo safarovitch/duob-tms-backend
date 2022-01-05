@@ -41,10 +41,7 @@ public class WarehouseServiceImpl implements WarehouseService {
         try {
             var warehouse = mapper.toEntity(warehouseDto);
             warehouse.setFuelBalance(BigDecimal.ZERO);
-            warehouse.setMoneyBalanceTJS(BigDecimal.ZERO);
             warehouse.setMoneyBalanceUSD(BigDecimal.ZERO);
-            warehouse.setMoneyBalanceRUB(BigDecimal.ZERO);
-            warehouse.setMoneyBalanceCNY(BigDecimal.ZERO);
             warehouse.setSecondaryMoneyBalance(BigDecimal.ZERO);
             return mapper.toDto(warehouseRepository.save(warehouse));
         } catch (DataIntegrityViolationException e) {
@@ -128,48 +125,6 @@ public class WarehouseServiceImpl implements WarehouseService {
         checkWarehouseBalance(warehouse.getSecondaryMoneyBalance(), secondaryAmount);
         warehouse.setMoneyBalanceUSD(warehouse.getMoneyBalanceUSD().subtract(amount));
         warehouse.setSecondaryMoneyBalance(warehouse.getSecondaryMoneyBalance().subtract(secondaryAmount));
-        warehouseRepository.save(warehouse);
-    }
-
-    @Override
-    public void incomeToWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
-        switch (moneyUnit) {
-            case RUB:
-                warehouse.setMoneyBalanceRUB(warehouse.getMoneyBalanceRUB().add(amount));
-                break;
-            case TJS:
-                warehouse.setMoneyBalanceTJS(warehouse.getMoneyBalanceTJS().add(amount));
-                break;
-            case USD:
-                warehouse.setMoneyBalanceUSD(warehouse.getMoneyBalanceUSD().add(amount));
-                break;
-            case CNY:
-                warehouse.setMoneyBalanceCNY(warehouse.getMoneyBalanceCNY().add(amount));
-                break;
-        }
-        warehouseRepository.save(warehouse);
-    }
-
-    @Override
-    public void outcomeFromWarehouse(MoneyUnit moneyUnit, Warehouse warehouse, BigDecimal amount) {
-        switch (moneyUnit) {
-            case RUB:
-                checkWarehouseBalance(warehouse.getMoneyBalanceCNY(), amount);
-                warehouse.setMoneyBalanceRUB(warehouse.getMoneyBalanceRUB().subtract(amount));
-                break;
-            case TJS:
-                checkWarehouseBalance(warehouse.getMoneyBalanceCNY(), amount);
-                warehouse.setMoneyBalanceTJS(warehouse.getMoneyBalanceTJS().subtract(amount));
-                break;
-            case USD:
-                checkWarehouseBalance(warehouse.getMoneyBalanceCNY(), amount);
-                warehouse.setMoneyBalanceUSD(warehouse.getMoneyBalanceUSD().subtract(amount));
-                break;
-            case CNY:
-                checkWarehouseBalance(warehouse.getMoneyBalanceCNY(), amount);
-                warehouse.setMoneyBalanceCNY(warehouse.getMoneyBalanceCNY().subtract(amount));
-                break;
-        }
         warehouseRepository.save(warehouse);
     }
 

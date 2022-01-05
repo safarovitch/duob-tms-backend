@@ -21,13 +21,13 @@ import java.time.LocalDateTime;
 public class ApplicationRoadAndDriver extends Application {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "road_id")
-    Road road;
+    private Road road;
     @Enumerated(EnumType.STRING)
-    ApplicationType type;
+    private ApplicationType type;
     @Column(columnDefinition = "numeric(10,2)")
-    BigDecimal balanceTjs;
+    private BigDecimal balanceTjs;
     @Column(columnDefinition = "numeric(10,2)")
-    BigDecimal balanceUsd;
+    private BigDecimal balanceUsd;
 
     @Builder(builderMethodName = "applicationRoadAndDriverBuilder")
     public ApplicationRoadAndDriver(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
@@ -41,5 +41,17 @@ public class ApplicationRoadAndDriver extends Application {
         this.type = type;
         this.balanceTjs = balanceTjs;
         this.balanceUsd = balanceUsd;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        return super.equals(o);
+    }
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
     }
 }

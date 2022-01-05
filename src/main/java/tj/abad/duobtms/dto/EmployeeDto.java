@@ -1,16 +1,16 @@
 package tj.abad.duobtms.dto;
 
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 public class EmployeeDto extends AbstractDto {
     @NotBlank
@@ -27,14 +27,15 @@ public class EmployeeDto extends AbstractDto {
     private WarehouseDto warehouseDto;
     private List<Long> rolesId;
     private String code;
-    private BigDecimal balanceTJS = new BigDecimal("0.00");
+    private BigDecimal secondaryBalance = new BigDecimal("0.00");
     private BigDecimal balanceUSD = new BigDecimal("0.00");
     private List<RoleDto> roles = List.of();
 
     @Builder(builderMethodName = "employeeDtoBuilder")
-    public EmployeeDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, @NotBlank @Size(max = 255, message = "Size must not be bigger than 255") String name,
-                       String username, String password, String avatar, boolean accountability, String birthdate, String phoneNumber, String address,
-                       Long warehouseId, WarehouseDto warehouseDto, List<Long> rolesId, String code, BigDecimal balanceTJS, BigDecimal balanceUSD, List<RoleDto> roles) {
+    public EmployeeDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String username,
+                       String password, String avatar, boolean accountability, String birthdate, String phoneNumber,
+                       String address, Long warehouseId, WarehouseDto warehouseDto, List<Long> rolesId,
+                       String code, BigDecimal secondaryBalance, BigDecimal balanceUSD, List<RoleDto> roles) {
         super(id, createdDate, updatedDate);
         this.name = name;
         this.username = username;
@@ -48,8 +49,22 @@ public class EmployeeDto extends AbstractDto {
         this.warehouseDto = warehouseDto;
         this.rolesId = rolesId;
         this.code = code;
-        this.balanceTJS = balanceTJS;
+        this.secondaryBalance = secondaryBalance;
         this.balanceUSD = balanceUSD;
         this.roles = roles;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        EmployeeDto that = (EmployeeDto) o;
+        return Objects.equals(username, that.username);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), username);
     }
 }

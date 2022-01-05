@@ -267,17 +267,33 @@ public class ApplicationServiceImpl implements ApplicationService {
 
     @Override
     public ApplicationRoadAndDriverProjection createRoadAndDriverApplication(ApplicationRoadAndDriverRequest request) {
+        var currencyTJS = BigDecimal.valueOf(exchangeService.getCurrency(MoneyUnit.TJS))
+                .setScale(3, RoundingMode.HALF_EVEN);
         var application = ApplicationRoadAndDriver.applicationRoadAndDriverBuilder()
                 .createdBy(SessionUtils.currentEmployee())
                 .inWarehouse(Objects.requireNonNull(SessionUtils.currentEmployee()).getWarehouse())
-                .actualAmount(request.getActualAmount())
-                .actualMoneyUnit(request.getActualMoneyUnit())
                 .description(request.getDescription())
                 .balanceTjs(request.getBalanceTjs())
                 .balanceUsd(request.getBalanceUsd())
+                .currency(currencyTJS)
                 .status(ApplicationStatus.WAITING)
                 .type(request.getType())
-                .road(roadRepository.getById(request.getRoadId())).build();
+                .road(roadRepository.getById(request.getRoadId()))
+                .build();
+        if (request.getActualMoneyUnit().equals(MoneyUnit.USD)) {
+            application.setActualAmount(request.getActualAmount());
+            application.setActualMoneyUnit(request.getActualMoneyUnit());
+            application.setConvertAmount(BigDecimal.ZERO);
+            application.setConvertMoneyUnit(MoneyUnit.TJS);
+            application.setTotalAmount(request.getActualAmount());
+        } else {
+            application.setActualAmount(BigDecimal.ZERO);
+            application.setActualMoneyUnit(MoneyUnit.USD);
+            application.setConvertAmount(request.getActualAmount());
+            application.setConvertMoneyUnit(request.getActualMoneyUnit());
+            application.setTotalAmount(request.getActualAmount());
+            application.setTotalAmount(request.getActualAmount().divide(currencyTJS, RoundingMode.HALF_EVEN));
+        }
         return applicationRoadAndDriverRepository.getApplicationById(applicationRoadAndDriverRepository.save(application).getId());
     }
 
@@ -293,13 +309,17 @@ public class ApplicationServiceImpl implements ApplicationService {
                         .createdBy(application.getCreatedBy())
                         .actualMoneyUnit(application.getActualMoneyUnit())
                         .actualAmount(application.getActualAmount())
+                        .totalAmount(application.getTotalAmount())
+                        .convertAmount(application.getConvertAmount())
+                        .convertMoneyUnit(application.getConvertMoneyUnit())
+                        .currency(application.getCurrency())
                         .warehouse(application.getInWarehouse())
                         .build()
         );
         if (application.getType() == ApplicationType.INCOME) {
-            warehouseService.incomeToWarehouse(application.getActualMoneyUnit(), application.getInWarehouse(), application.getActualAmount());
+            warehouseService.income(application.getInWarehouse(), application.getActualAmount(), application.getConvertAmount());
         } else {
-            warehouseService.outcomeFromWarehouse(application.getActualMoneyUnit(), application.getInWarehouse(), application.getActualAmount());
+            warehouseService.outcome(application.getInWarehouse(), application.getActualAmount(), application.getConvertAmount());
         }
         return applicationRoadAndDriverRepository.getApplicationById(applicationRoadAndDriverRepository.save(application).getId());
     }
