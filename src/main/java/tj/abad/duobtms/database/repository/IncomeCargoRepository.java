@@ -58,4 +58,7 @@ public interface IncomeCargoRepository extends RevisionRepository<IncomeCargo, L
 
     @Query(nativeQuery = true, value = "select sum(t1.qty_in_group) from (select distinct ic.* from income_cargos ic join cargos c on ic.id = c.income_cargo_id where c.road_id = ?) as t1")
     Double getTotalPlaceFromRoad(Long roadId);
+
+    @Query(value = "select ic from IncomeCargo ic join ic.cargos c where c.barcode = :barcode")
+    IncomeCargo getByCargoBarcode(String barcode);
 }

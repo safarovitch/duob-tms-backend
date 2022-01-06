@@ -71,6 +71,19 @@ public abstract class IncomeCargoMapper {
     public abstract IncomeCargo toEntity(IncomeCargoDto source);
 
     @Mappings({
+            @Mapping(target = "createdBy", source = "createdBy.id"),
+            @Mapping(target = "productId", source = "product.id"),
+            @Mapping(target = "customCodeId", source = "customCode.id"),
+            @Mapping(target = "warehouseId", source = "warehouse.id"),
+            @Mapping(target = "clientId", source = "client.id"),
+            @Mapping(target = "providerId", source = "provider.id"),
+            @Mapping(target = "cargoTypeId", source = "cargoType.id"),
+            @Mapping(target = "tariffId", source = "tariff.id"),
+            @Mapping(target = "cargoDtos", expression = "java(toCargoDtos(incomeCargo.getCargos()))")
+    })
+    public abstract IncomeCargoDto incomeCargoToIncomeCargoDto(IncomeCargo incomeCargo);
+
+    @Mappings({
             @Mapping(target = "createdBy", expression = "java(employeeRepository.getOne(source.getCreatedBy()))"),
             @Mapping(target = "product", expression = "java(productRepository.getOne(source.getProductId()))"),
             @Mapping(target = "customCode", expression = "java(customCodeRepository.getOne(source.getCustomCodeId()))"),

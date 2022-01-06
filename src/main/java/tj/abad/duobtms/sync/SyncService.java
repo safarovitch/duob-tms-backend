@@ -13,6 +13,7 @@ import tj.abad.duobtms.request.application.ApplicationCargoIssueRequest;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
 import tj.abad.duobtms.service.ApplicationService;
 import tj.abad.duobtms.sync.projection.*;
+import tj.abad.duobtms.utils.CargoCalculations;
 
 import javax.persistence.EntityNotFoundException;
 import java.time.Clock;
@@ -51,6 +52,8 @@ public class SyncService {
     private final ApplicationService applicationService;
 
     private final CargoStorageRepository cargoStorageRepository;
+
+    private final CargoCalculations cargoCalculations;
 
     public List<CargoStorageProjection> getAllCargoStorages(Long lastPoint) {
         return cargoStorageRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
@@ -156,5 +159,20 @@ public class SyncService {
     @Transactional(readOnly = true)
     public List<ApplicationCargoIssueSyncResponse> getAllCargoIssues(Long syncDate) {
         return applicationService.getAllByCargoIssueAndSyncDate(syncDate);
+    }
+
+    public void editIncomeCargo(Long incomeCargoId, IncomeCargoDto incomeCargoDto) {
+
+        var incomeCargo = incomeCargoRepository.findById(incomeCargoId).get();
+
+        var result = incomeCargoMapper.applyIncomeCargo(incomeCargoDto, incomeCargo);
+
+        var updated = cargoCalculations.getCargoCalculations(result, incomeCargoDto.getManualPrice());
+
+        incomeCargoRepository.save(updated);
+    }
+
+    public IncomeCargoDto getByCargoBarcode(String barcode) {
+        return incomeCargoMapper.incomeCargoToIncomeCargoDto(incomeCargoRepository.getByCargoBarcode(barcode));
     }
 }
