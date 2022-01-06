@@ -13,7 +13,6 @@ import tj.abad.duobtms.response.ClientCargosProjection;
 import tj.abad.duobtms.response.RoadIncomeCargosProjection;
 import tj.abad.duobtms.sync.projection.IncomeCargoSyncProjection;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
