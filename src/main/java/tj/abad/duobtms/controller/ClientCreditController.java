@@ -41,18 +41,18 @@ public class ClientCreditController {
         return ResponseEntity.ok().body(service.getAll(clientId, requestParams));
     }
 
-    @GetMapping("/history/{clientCreditId}")
+    @GetMapping("/{clientCreditId}/history")
     public ResponseEntity<List<ClientCreditHistoryProjection>> getHistoryById(@PathVariable Long clientCreditId) {
         return ResponseEntity.ok().body(service.getHistoryById(clientCreditId));
     }
 
-    @PutMapping("/admin-approval/{clientCreditId}")
+    @PutMapping("/{clientCreditId}/admin-approval")
     public ResponseEntity adminApproval(@PathVariable Long clientCreditId) {
         service.adminApproval(clientCreditId);
         return ResponseEntity.ok().build();
     }
 
-    @PutMapping("/cashier-approval/{clientCreditId}")
+    @PutMapping("/{clientCreditId}/cashier-approval")
     public ResponseEntity cashierApproval(@PathVariable Long clientCreditId) {
         service.cashierApproval(clientCreditId);
         return ResponseEntity.ok().build();

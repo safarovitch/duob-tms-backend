@@ -9,6 +9,7 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +23,7 @@ import java.util.Objects;
 public class Client extends User {
     @Column(columnDefinition = "numeric(10, 2)")
     private double balance;
+    private BigDecimal creditBalance;
     private String birthdate;
     private String address;
     private String phoneNumber;

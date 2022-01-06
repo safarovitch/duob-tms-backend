@@ -7,14 +7,16 @@ import tj.abad.duobtms.database.model.*;
 import tj.abad.duobtms.database.projection.ClientCreditHistoryProjection;
 import tj.abad.duobtms.database.projection.ClientCreditProjection;
 import tj.abad.duobtms.database.repository.ClientCreditRepository;
-import tj.abad.duobtms.database.repository.WarehouseRepository;
+import tj.abad.duobtms.database.repository.ClientRepository;
 import tj.abad.duobtms.mapper.ClientCreditMapper;
 import tj.abad.duobtms.request.ClientCreditRequest;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ClientCreditService;
 import tj.abad.duobtms.service.MoneyTransactionService;
 import tj.abad.duobtms.service.WarehouseService;
+import tj.abad.duobtms.utils.SessionUtils;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -22,7 +24,7 @@ import java.util.List;
 public class ClientCreditServiceImpl implements ClientCreditService {
     private final ClientCreditRepository clientCreditRepository;
     private final ClientCreditMapper clientCreditMapper;
-    private final WarehouseRepository warehouseRepository;
+    private final ClientRepository clientRepository;
     private final WarehouseService warehouseService;
     private final MoneyTransactionService moneyTransactionService;
 
@@ -45,11 +47,29 @@ public class ClientCreditServiceImpl implements ClientCreditService {
         entity.setBalance(entity.getBalance().subtract(request.getAmount()));
         var newEntity = ClientCredit.clientCreditBuilder()
                 .amount(request.getAmount())
+                .createdBy(SessionUtils.currentEmployee())
                 .parent(entity)
                 .type(CreditType.PAY_DEBT).build();
-
-        warehouseService.incomeToWarehouse(MoneyUnit.USD, entity.getWarehouse(), request.getAmount());
         clientCreditRepository.save(newEntity);
+        clientCreditRepository.save(entity);
+
+        var client = entity.getClient();
+        client.setCreditBalance(client.getCreditBalance().subtract(request.getAmount()));
+        clientRepository.save(client);
+
+        moneyTransactionService.income(
+                MoneyTransaction.moneyTransactionBuilder()
+                        .clientCredit(newEntity)
+                        .warehouse(entity.getWarehouse())
+                        .client(entity.getClient())
+                        .type(TransactionType.INCOME)
+                        .actualAmount(newEntity.getAmount())
+                        .actualMoneyUnit(MoneyUnit.USD)
+                        .convertAmount(BigDecimal.ZERO)
+                        .convertMoneyUnit(entity.getWarehouse().getSecondaryMoneyUnit())
+                        .build()
+        );
+        warehouseService.incomeMoney(MoneyUnit.USD, entity.getWarehouse(), request.getAmount());
     }
 
     @Override
@@ -68,9 +88,26 @@ public class ClientCreditServiceImpl implements ClientCreditService {
     public void cashierApproval(Long clientCreditId) {
         var entity = clientCreditRepository.getById(clientCreditId);
         entity.setCashierApproval(true);
-        warehouseService.outcomeFromWarehouse(MoneyUnit.USD, entity.getWarehouse(), entity.getAmount());
         entity.setBalance(entity.getAmount());
         clientCreditRepository.save(entity);
+
+        var client = entity.getClient();
+        client.setCreditBalance(client.getCreditBalance().add(entity.getAmount()));
+        clientRepository.save(client);
+
+        moneyTransactionService.outcome(
+                MoneyTransaction.moneyTransactionBuilder()
+                        .clientCredit(entity)
+                        .warehouse(entity.getWarehouse())
+                        .client(entity.getClient())
+                        .type(TransactionType.OUTCOME)
+                        .actualAmount(entity.getAmount())
+                        .actualMoneyUnit(MoneyUnit.USD)
+                        .convertAmount(BigDecimal.ZERO)
+                        .convertMoneyUnit(entity.getWarehouse().getSecondaryMoneyUnit())
+                        .build()
+        );
+        warehouseService.outcomeMoney(MoneyUnit.USD, entity.getWarehouse(), entity.getAmount());
     }
 
     @Override
