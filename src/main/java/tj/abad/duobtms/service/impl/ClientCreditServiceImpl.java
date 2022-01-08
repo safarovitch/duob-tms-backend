@@ -54,7 +54,10 @@ public class ClientCreditServiceImpl implements ClientCreditService {
         clientCreditRepository.save(entity);
 
         var client = entity.getClient();
-        client.setCreditBalance(client.getCreditBalance().subtract(request.getAmount()));
+        if(client.getCreditBalance() != null)
+            client.setCreditBalance(client.getCreditBalance().subtract(request.getAmount()));
+        else
+            client.setCreditBalance(BigDecimal.ZERO.subtract(request.getAmount()));
         clientRepository.save(client);
 
         moneyTransactionService.income(
@@ -92,7 +95,11 @@ public class ClientCreditServiceImpl implements ClientCreditService {
         clientCreditRepository.save(entity);
 
         var client = entity.getClient();
-        client.setCreditBalance(client.getCreditBalance().add(entity.getAmount()));
+        if(client.getCreditBalance() != null)
+            client.setCreditBalance(client.getCreditBalance().add(entity.getAmount()));
+        else
+            client.setCreditBalance(BigDecimal.ZERO.add(entity.getAmount()));
+
         clientRepository.save(client);
 
         moneyTransactionService.outcome(
