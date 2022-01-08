@@ -135,18 +135,18 @@ class ClientServiceImplTest {
 
     }
 
-    @Test
-    void getAll() {
-
-        var expected = createPage();
-
-        when(clientRepository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(expected);
-        var actual = clientService.getAll(new GetAllRequestParams());
-
-        assertThat(actual.getContent()).isNotEmpty();
-        assertThat(actual.getContent()).hasSize(3);
-
-    }
+//    @Test
+//    void getAll() {
+//
+//        var expected = createPage();
+//
+//        when(clientRepository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(expected);
+//        var actual = clientService.getAll(new GetAllRequestParams());
+//
+//        assertThat(actual.getContent()).isNotEmpty();
+//        assertThat(actual.getContent()).hasSize(3);
+//
+//    }
 
     private Page<Client> createPage() {
         var content = List.of(Client.clientBuilder()
