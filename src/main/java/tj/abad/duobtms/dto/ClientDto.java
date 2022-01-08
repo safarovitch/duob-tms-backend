@@ -4,6 +4,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
@@ -19,11 +20,13 @@ public class ClientDto extends AbstractDto {
     private String address;
     private double balance = 0.0;
     private double placeNumber = 0.0;
+    private Long unconfirmedCredit = 0L;
     private double amount = 0.0;
+    private BigDecimal creditBalance = BigDecimal.ZERO;
 
     @Builder(builderMethodName = "clientDtoBuilder")
     public ClientDto(Long id, LocalDateTime createDate, LocalDateTime updateDate, String name, String username, String code, String password, String phoneNumber, String birthdate,
-                     String avatar, String address, double balance) {
+                     String avatar, String address, double balance, BigDecimal creditBalance) {
         super(id, createDate, updateDate);
         this.name = name;
         this.username = username;
@@ -34,6 +37,7 @@ public class ClientDto extends AbstractDto {
         this.avatar = avatar;
         this.address = address;
         this.balance = balance;
+        this.creditBalance = creditBalance;
     }
 }
 

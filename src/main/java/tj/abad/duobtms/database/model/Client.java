@@ -34,12 +34,13 @@ public class Client extends User {
     @Builder(builderMethodName = "clientBuilder")
     public Client(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
                   String name, String username, String code, String password, String avatar,
-                  double balance, String birthdate, String address, String phoneNumber) {
+                  double balance, String birthdate, String address, String phoneNumber, BigDecimal creditBalance) {
         super(id, deleted, createdDate, updatedDate, name, username, code, password, avatar);
         this.balance = balance;
         this.birthdate = birthdate;
         this.address = address;
         this.phoneNumber = phoneNumber;
+        this.creditBalance = creditBalance;
     }
 
     @Override

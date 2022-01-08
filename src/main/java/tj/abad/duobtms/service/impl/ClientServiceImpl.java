@@ -8,10 +8,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.CargoStatus;
 import tj.abad.duobtms.database.projection.ClientOptionProjection;
-import tj.abad.duobtms.database.repository.ClientRepository;
-import tj.abad.duobtms.database.repository.IncomeCargoRepository;
-import tj.abad.duobtms.database.repository.RoleRepository;
-import tj.abad.duobtms.database.repository.UserRepository;
+import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.database.specification.ClientSpecification;
 import tj.abad.duobtms.dto.ClientDto;
 import tj.abad.duobtms.exception.DuobTmsException;
@@ -27,6 +24,7 @@ import java.math.RoundingMode;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 import static tj.abad.duobtms.database.model.CargoStatus.*;
@@ -40,6 +38,7 @@ public class ClientServiceImpl implements ClientService {
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
     private final RoleRepository roleRepository;
     private final IncomeCargoRepository incomeCargoRepository;
+    private final ClientCreditRepository clientCreditRepository;
 
     @Override
     public ClientDto save(ClientDto dto) throws DuplicateKeyException {
@@ -82,6 +81,12 @@ public class ClientServiceImpl implements ClientService {
         var clients = clientRepository.findAll(ClientSpecification.getSpecification(requestParams), requestParams.page());
         var clientsDtoList = clients.map(clientMapper::clientToClientDto);
         for (ClientDto clientDto : clientsDtoList) {
+            if (SessionUtils.isAdmin(Objects.requireNonNull(SessionUtils.currentUser()))) {
+                clientDto.setUnconfirmedCredit(clientCreditRepository.findAllAdminUnconfirmedCredits(clientDto.getId()));
+            } else if (Objects.requireNonNull(SessionUtils.currentEmployee()).getRoles().stream().anyMatch(u -> u.getName().equals("CASHIER"))) {
+                clientDto.setUnconfirmedCredit(clientCreditRepository.findAllCashierUnconfirmedCredits(clientDto.getId()));
+            }
+
             clientDto.setPlaceNumber(clientRepository.findPlaceNumber(clientDto.getId(), List.of(CargoStatus.ISSUED, CargoStatus.RETURNED)));
             clientDto.setAmount(clientRepository.amountOfCargos(clientDto.getId(), List.of(CargoStatus.ISSUED.name(), CargoStatus.RETURNED.name()))
                     .orElse(BigDecimal.ZERO).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
