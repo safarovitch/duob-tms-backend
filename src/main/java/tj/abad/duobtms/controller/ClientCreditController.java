@@ -41,6 +41,11 @@ public class ClientCreditController {
         return ResponseEntity.ok().body(service.getAll(clientId, requestParams));
     }
 
+    @GetMapping("")
+    public ResponseEntity<Page<ClientCreditProjection>> getAll(GetAllRequestParams requestParams) {
+        return ResponseEntity.ok().body(service.getAll(requestParams));
+    }
+
     @GetMapping("/{clientCreditId}/history")
     public ResponseEntity<List<ClientCreditHistoryProjection>> getHistoryById(@PathVariable Long clientCreditId) {
         return ResponseEntity.ok().body(service.getHistoryById(clientCreditId));

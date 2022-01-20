@@ -163,6 +163,12 @@ public class ApplicationController {
                 .body(file);
     }
 
+    @PutMapping("cargo-issue/{id}/credit")
+    public ResponseEntity credit(@PathVariable Long id) {
+        service.credit(id);
+        return ResponseEntity.accepted().build();
+    }
+
     @PutMapping("{id}/admin-approval")
     public ResponseEntity adminApproval(@PathVariable Long id) {
         service.adminApproval(id);

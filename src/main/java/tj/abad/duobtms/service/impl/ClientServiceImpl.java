@@ -84,7 +84,7 @@ public class ClientServiceImpl implements ClientService {
             if (SessionUtils.isAdmin(Objects.requireNonNull(SessionUtils.currentUser()))) {
                 clientDto.setUnconfirmedCredit(clientCreditRepository.findAllAdminUnconfirmedCredits(clientDto.getId()));
             } else if (Objects.requireNonNull(SessionUtils.currentEmployee()).getRoles().stream().anyMatch(u -> u.getName().equals("CASHIER"))) {
-                clientDto.setUnconfirmedCredit(clientCreditRepository.findAllCashierUnconfirmedCredits(clientDto.getId()));
+                clientDto.setUnconfirmedCredit(clientCreditRepository.findAllCashierUnconfirmedCreditsByClientIdAndWarehouseId(clientDto.getId(), Objects.requireNonNull(SessionUtils.currentEmployee()).getWarehouse().getId()));
             }
 
             clientDto.setPlaceNumber(clientRepository.findPlaceNumber(clientDto.getId(), List.of(CargoStatus.ISSUED, CargoStatus.RETURNED)));
@@ -96,7 +96,17 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     public ClientDto getById(Long clientId) {
-        return clientMapper.clientToClientDto(clientRepository.getById(clientId));
+        var client = clientMapper.clientToClientDto(clientRepository.getById(clientId));
+        if (SessionUtils.isAdmin(Objects.requireNonNull(SessionUtils.currentUser()))) {
+            client.setUnconfirmedCredit(clientCreditRepository.findAllAdminUnconfirmedCredits(client.getId()));
+        } else if (SessionUtils.isEmployee(Objects.requireNonNull(SessionUtils.currentUser())) && Objects.requireNonNull(SessionUtils.currentEmployee()).getRoles().stream().anyMatch(u -> u.getName().equals("CASHIER"))) {
+            client.setUnconfirmedCredit(clientCreditRepository.findAllCashierUnconfirmedCreditsByClientIdAndWarehouseId(client.getId(), Objects.requireNonNull(SessionUtils.currentEmployee()).getWarehouse().getId()));
+        } else if (SessionUtils.isClient(Objects.requireNonNull(SessionUtils.currentUser()))) {
+            var admin = clientCreditRepository.findAllAdminUnconfirmedCredits(client.getId());
+            var cashier = clientCreditRepository.findAllCashierUnconfirmedCredits(client.getId());
+            client.setUnconfirmedCredit(admin + cashier);
+        }
+        return client;
     }
 
     @Override
@@ -108,11 +118,11 @@ public class ClientServiceImpl implements ClientService {
     public Page<ClientCargosProjection> getAllIncomeCargos(GetAllRequestParams requestParams) {
         var cargoStatus = String.valueOf(requestParams.getExtraParams().get("cargoStatus"));
         if (cargoStatus.equals("ACTIVE")) {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(SessionUtils.currentClient().getId(), List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page());
+            return incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page());
         } else if (cargoStatus.equals("RETURNED")) {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(SessionUtils.currentClient().getId(), List.of(RETURNED), requestParams.page());
+            return incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), List.of(RETURNED), requestParams.page());
         } else {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(SessionUtils.currentClient().getId(), List.of(ISSUED), requestParams.page());
+            return incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), List.of(ISSUED), requestParams.page());
         }
     }
 

@@ -220,6 +220,13 @@ public class ApplicationServiceImpl implements ApplicationService {
     }
 
     @Override
+    public void credit(Long applicationId) {
+        var application = applicationCargoIssueRepository.getById(applicationId);
+        application.setCredit(!application.isCredit());
+        applicationCargoIssueRepository.save(application);
+    }
+
+    @Override
     public Long createMoneyTransfer(ApplicationMoneyTransferRequest applicationRequest) {
         var entity = mapper.toEntity(applicationRequest);
         entity.setCreatedBy(SessionUtils.currentEmployee());

@@ -22,6 +22,7 @@ public interface ClientCreditService {
     void cashierApproval(Long clientCreditId);
 
     Page<ClientCreditProjection> getAll(Long clientId, GetAllRequestParams requestParams);
+    Page<ClientCreditProjection> getAll(GetAllRequestParams requestParams);
 
     List<ClientCreditHistoryProjection> getHistoryById(Long parentId);
 }

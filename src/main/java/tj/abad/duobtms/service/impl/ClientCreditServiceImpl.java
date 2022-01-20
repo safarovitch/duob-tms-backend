@@ -18,6 +18,7 @@ import tj.abad.duobtms.utils.SessionUtils;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -119,7 +120,15 @@ public class ClientCreditServiceImpl implements ClientCreditService {
 
     @Override
     public Page<ClientCreditProjection> getAll(Long clientId, GetAllRequestParams requestParams) {
+        if(SessionUtils.isEmployee(Objects.requireNonNull(SessionUtils.currentUser()))) {
+            return clientCreditRepository.findAllByClientIdAndWarehouseId(clientId, Objects.requireNonNull(SessionUtils.currentEmployee()).getWarehouse().getId(), requestParams.page());
+        }
         return clientCreditRepository.findAllByClientId(clientId, requestParams.page());
+    }
+
+    @Override
+    public Page<ClientCreditProjection> getAll(GetAllRequestParams requestParams) {
+        return clientCreditRepository.findAllByClientId(Objects.requireNonNull(SessionUtils.currentClient()).getId(), requestParams.page());
     }
 
     @Override
