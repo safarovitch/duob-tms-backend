@@ -6,6 +6,8 @@ import org.mapstruct.MappingTarget;
 import tj.abad.duobtms.database.model.Client;
 import tj.abad.duobtms.dto.ClientDto;
 
+import java.math.BigDecimal;
+
 @Mapper(componentModel = "spring")
 public interface ClientMapper {
 
@@ -27,6 +29,7 @@ public interface ClientMapper {
         clientDto.username(client.getUsername());
         clientDto.phoneNumber(client.getPhoneNumber());
         clientDto.avatar(client.getAvatar());
+        clientDto.creditBalance(client.getCreditBalance());
 
         return clientDto.build();
     }
@@ -47,6 +50,7 @@ public interface ClientMapper {
         client.phoneNumber(clientDto.getPhoneNumber());
         client.deleted(false);
         client.balance(clientDto.getBalance());
+        client.creditBalance(BigDecimal.ZERO);
 
         return client.build();
     }

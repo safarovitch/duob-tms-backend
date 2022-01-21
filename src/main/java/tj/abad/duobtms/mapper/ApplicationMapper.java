@@ -180,6 +180,7 @@ public abstract class ApplicationMapper {
             @Mapping(target = "client", expression = "java(client(application))"),
             @Mapping(target = "approvalBy", expression = "java(approvalBy(application))"),
             @Mapping(target = "cargos", expression = "java(cargos(application))"),
+            @Mapping(target = "uuid", source = "syncId")
     })
     public abstract ApplicationCargoIssueResponse toCargoDetailsIssueResponse(ApplicationCargoIssue application);
 
