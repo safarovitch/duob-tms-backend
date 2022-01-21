@@ -6,6 +6,8 @@ import tj.abad.duobtms.database.model.Employee;
 import tj.abad.duobtms.database.model.User;
 import tj.abad.duobtms.security.UserDetailsAdapter;
 
+import java.util.List;
+
 public class SessionUtils {
     public static User currentUser() {
         var authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -34,5 +36,17 @@ public class SessionUtils {
         return user.getRoles()
                 .stream()
                 .anyMatch(u -> u.getName().equals("ADMIN"));
+    }
+
+    public static boolean isEmployee(User user) {
+        return user.getRoles()
+                .stream()
+                .anyMatch(u -> List.of("MANAGER", "WAREHOUSEMAN", "CASHIER", "ENGINEER").contains(u.getName()));
+    }
+
+    public static boolean isClient(User user) {
+        return user.getRoles()
+                .stream()
+                .anyMatch(u -> u.getName().equals("CLIENT"));
     }
 }

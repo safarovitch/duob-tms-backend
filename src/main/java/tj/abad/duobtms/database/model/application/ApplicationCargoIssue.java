@@ -23,6 +23,7 @@ public class ApplicationCargoIssue extends Application {
     private String syncId;
     private Long syncDate;
     private String numberVehicle;
+    private boolean credit;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id")
@@ -32,18 +33,19 @@ public class ApplicationCargoIssue extends Application {
     private List<Cargo> cargos;
 
     @Builder(builderMethodName = "applicationCargoIssueBuilder")
-    public ApplicationCargoIssue(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
-                                 Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit, BigDecimal actualAmount,
-                                 BigDecimal totalAmount, MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount,
-                                 ApplicationStatus status, boolean adminApproval, String description, String images,
-                                 String syncId, Long syncDate, String numberVehicle, Client client) {
-        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount,
-                totalAmount, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
+    public ApplicationCargoIssue(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit,
+                                 BigDecimal actualAmount, BigDecimal totalAmount, MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount, ApplicationStatus status,
+                                 boolean adminApproval, String description, String images, String syncId, Long syncDate, String numberVehicle, boolean credit, Client client, List<Cargo> cargos) {
+        super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount, totalAmount, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
         this.syncId = syncId;
         this.syncDate = syncDate;
         this.numberVehicle = numberVehicle;
+        this.credit = credit;
         this.client = client;
+        this.cargos = cargos;
     }
+
+
 
     public void addCargo(Cargo cargo) {
         this.getCargos().add(cargo);

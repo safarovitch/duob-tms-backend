@@ -39,6 +39,7 @@ public interface ApplicationService {
     void deleteCargoIssueById(Long id);
 
     void adminApproval(Long applicationId);
+    void credit(Long applicationId);
 
     Page<ApplicationClientBalanceResponse> getAllByClientBalance(GetAllRequestParams requestParams);
 

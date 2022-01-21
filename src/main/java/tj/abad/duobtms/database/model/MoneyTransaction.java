@@ -23,6 +23,9 @@ public class MoneyTransaction extends AbstractEntity {
     @JoinColumn(name = "employee_account_id")
     private EmployeeAccount employeeAccount;
     @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "client_credit_id")
+    private ClientCredit clientCredit;
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "warehouse_id")
     private Warehouse warehouse;
     @ManyToOne(fetch = FetchType.LAZY)
@@ -51,13 +54,14 @@ public class MoneyTransaction extends AbstractEntity {
     private ExchangeTransaction exchangeTransaction;
 
     @Builder(builderMethodName = "moneyTransactionBuilder")
-    public MoneyTransaction(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate,
-                            Application application, EmployeeAccount employeeAccount, Warehouse warehouse, Client client, Employee createdBy, TransactionType type,
-                            MoneyUnit actualMoneyUnit, BigDecimal actualAmount, BigDecimal totalAmount, MoneyUnit convertMoneyUnit,
-                            BigDecimal currency, BigDecimal convertAmount, ExchangeTransaction exchangeTransaction) {
+
+    public MoneyTransaction(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Application application, EmployeeAccount employeeAccount,
+                            ClientCredit clientCredit, Warehouse warehouse, Client client, Employee createdBy, TransactionType type, MoneyUnit actualMoneyUnit, BigDecimal actualAmount,
+                            BigDecimal totalAmount, MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount, ExchangeTransaction exchangeTransaction) {
         super(id, deleted, createdDate, updatedDate);
         this.application = application;
         this.employeeAccount = employeeAccount;
+        this.clientCredit = clientCredit;
         this.warehouse = warehouse;
         this.client = client;
         this.createdBy = createdBy;

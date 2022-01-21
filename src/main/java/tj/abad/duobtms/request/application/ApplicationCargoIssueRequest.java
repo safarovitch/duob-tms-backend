@@ -16,10 +16,11 @@ public class ApplicationCargoIssueRequest {
     private BigDecimal amount;
     private String numberVehicle;
     private ApplicationStatus status;
+    private boolean credit;
 
     @Builder(builderMethodName = "applicationCargoIssueRequestBuilder")
     public ApplicationCargoIssueRequest(String id, boolean deleted, Long createdById, Long clientId, BigDecimal amount,
-                                        String numberVehicle, ApplicationStatus status) {
+                                        String numberVehicle, ApplicationStatus status, boolean credit) {
         this.id = id;
         this.deleted = deleted;
         this.createdById = createdById;
@@ -27,6 +28,7 @@ public class ApplicationCargoIssueRequest {
         this.amount = amount;
         this.numberVehicle = numberVehicle;
         this.status = status;
+        this.credit = credit;
     }
 
     @Override
