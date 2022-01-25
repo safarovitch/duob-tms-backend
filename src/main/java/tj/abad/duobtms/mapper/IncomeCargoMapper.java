@@ -95,7 +95,9 @@ public abstract class IncomeCargoMapper {
             @Mapping(target = "cargos", ignore = true),
             @Mapping(target = "deleted", source = "deleted"),
             @Mapping(target = "syncId", source = "id"),
-            @Mapping(ignore = true, target = "id")
+            @Mapping(ignore = true, target = "id"),
+            @Mapping(ignore = true, target = "createdDate"),
+            @Mapping(ignore = true, target = "updatedDate")
     })
     public abstract IncomeCargo applyIncomeCargo(IncomeCargoDto source, @MappingTarget IncomeCargo incomeCargo);
 

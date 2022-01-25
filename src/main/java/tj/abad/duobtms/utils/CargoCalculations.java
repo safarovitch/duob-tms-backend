@@ -29,20 +29,27 @@ public class CargoCalculations {
 
     private IncomeCargo getCalculationRateWeight(IncomeCargo incomeCargo) {
 
-        var tarrif = incomeCargo.getTariff();
-        double weight = incomeCargo.getWeightCargo();
-        double volume = incomeCargo.getHeightCargo() * incomeCargo.getWidthCargo() * incomeCargo.getLengthCargo();
-
+        double weight;
+        double volume;
         double discount;
         String range;
+
+        var tariff = incomeCargo.getTariff();
+        if (incomeCargo.isGroupCargo()) weight = incomeCargo.getWeightCargo();
+        else weight = incomeCargo.getWeightCargo() * incomeCargo.getQtyInGroup();
+
+        double volumeOne = incomeCargo.getHeightCargo() * incomeCargo.getWidthCargo() * incomeCargo.getLengthCargo();
+        if (incomeCargo.isGroupCargo()) volume = volumeOne;
+        else volume = volumeOne * incomeCargo.getQtyInGroup();
+
         var temp = (int) (weight / volume);
-        if (temp > 0 && temp < (int) tarrif.getBottomMassInCube()) {
+        if (temp > 0 && temp < (int) tariff.getBottomMassInCube()) {
             range = "bottom";
-            discount = tarrif.getBottomDiscount();
-        } else if (temp > (int) tarrif.getBottomMassInCube() && temp < (int) tarrif.getMiddleMassInCube()) {
+            discount = tariff.getBottomDiscount();
+        } else if (temp > (int) tariff.getBottomMassInCube() && temp < (int) tariff.getMiddleMassInCube()) {
             range = "middle";
-            discount = tarrif.getMiddleDiscount();
-        } else if (temp > (int) tarrif.getMiddleMassInCube() && temp < (int) tarrif.getTopMassInCube()) {
+            discount = tariff.getMiddleDiscount();
+        } else if (temp > (int) tariff.getMiddleMassInCube() && temp < (int) tariff.getTopMassInCube()) {
             range = "top";
             discount = 0;
         } else {
@@ -52,13 +59,13 @@ public class CargoCalculations {
 
         double plusWeight;
         if (range.equals("top")) {
-            plusWeight = weight - tarrif.getMiddleMassInCube() * volume;
+            plusWeight = weight - (tariff.getMiddleMassInCube() * volume);
         } else {
             plusWeight = 0;
         }
 
-        var sum = volume * (tarrif.getCubedPrice() - discount) + plusWeight * tarrif.getKgPrice();
-        var sumWithoutDiscount = volume * tarrif.getCubedPrice() + plusWeight * tarrif.getKgPrice();
+        var sum = volume * (tariff.getCubedPrice() - discount) + plusWeight * tariff.getKgPrice();
+        var sumWithoutDiscount = volume * tariff.getCubedPrice() + plusWeight * tariff.getKgPrice();
 
         var priceW = sum / weight;
         var priceV = sum / volume;
@@ -75,13 +82,19 @@ public class CargoCalculations {
     }
 
     private IncomeCargo getCalculationNegotiatedPrice(IncomeCargo incomeCargo) {
-        var tarrif = incomeCargo.getTariff();
+        var tariff = incomeCargo.getTariff();
 
-        double weight = incomeCargo.getWeightCargo();
+        double volume;
 
-        double volume = incomeCargo.getHeightCargo() * incomeCargo.getWidthCargo() * incomeCargo.getLengthCargo();
+        double weight;
+        if (incomeCargo.isGroupCargo()) weight = incomeCargo.getWeightCargo();
+        else weight = incomeCargo.getWeightCargo() * incomeCargo.getQtyInGroup();
 
-        var sum = weight * tarrif.getKgNegotiatedPrice();
+        double volumeOne = incomeCargo.getHeightCargo() * incomeCargo.getWidthCargo() * incomeCargo.getLengthCargo();
+        if (incomeCargo.isGroupCargo()) volume = volumeOne;
+        else volume = volumeOne * incomeCargo.getQtyInGroup();
+
+        var sum = weight * tariff.getKgNegotiatedPrice();
         var priceW = sum / weight;
         var priceV = sum / volume;
 
@@ -98,9 +111,14 @@ public class CargoCalculations {
 
     private IncomeCargo getCalculationManualPrice(IncomeCargo incomeCargo, double manualPrice) {
 
-        double weight = incomeCargo.getWeightCargo();
+        double volume;
+        double weight;
+        if (incomeCargo.isGroupCargo()) weight = incomeCargo.getWeightCargo();
+        else weight = incomeCargo.getWeightCargo() * incomeCargo.getQtyInGroup();
 
-        double volume = incomeCargo.getHeightCargo() * incomeCargo.getWidthCargo() * incomeCargo.getLengthCargo();
+        double volumeOne = incomeCargo.getHeightCargo() * incomeCargo.getWidthCargo() * incomeCargo.getLengthCargo();
+        if (incomeCargo.isGroupCargo()) volume = volumeOne;
+        else volume = volumeOne * incomeCargo.getQtyInGroup();
 
         var sum = weight * manualPrice;
         var priceW = sum / weight;

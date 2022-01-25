@@ -60,4 +60,7 @@ public interface IncomeCargoRepository extends RevisionRepository<IncomeCargo, L
 
     @Query(value = "select ic from IncomeCargo ic join ic.cargos c where c.barcode = :barcode")
     IncomeCargo getByCargoBarcode(String barcode);
+
+    @Query(value = "select ic from IncomeCargo ic where ic.id = :incomeCargoId")
+    IncomeCargo getByIncomeCargoId(Long incomeCargoId);
 }

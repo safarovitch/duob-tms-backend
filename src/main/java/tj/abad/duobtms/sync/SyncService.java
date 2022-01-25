@@ -172,7 +172,7 @@ public class SyncService {
         incomeCargoRepository.save(updated);
     }
 
-    public IncomeCargoDto getByCargoBarcode(String barcode) {
-        return incomeCargoMapper.incomeCargoToIncomeCargoDto(incomeCargoRepository.getByCargoBarcode(barcode));
+    public IncomeCargoDto getByIncomeCargoId(Long incomeCargoId) {
+        return incomeCargoMapper.incomeCargoToIncomeCargoDto(incomeCargoRepository.getByIncomeCargoId(incomeCargoId));
     }
 }

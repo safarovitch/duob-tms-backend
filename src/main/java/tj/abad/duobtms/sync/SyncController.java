@@ -132,8 +132,8 @@ public class SyncController {
         return ResponseEntity.accepted().build();
     }
 
-    @GetMapping("/income-cargos/{barcode}")
-    public ResponseEntity getByCargoBarcode(@PathVariable String barcode) {
-        return ResponseEntity.ok(service.getByCargoBarcode(barcode));
+    @GetMapping("/income-cargos/{incomeCargoId}")
+    public ResponseEntity<IncomeCargoDto> getByIncomeCargoId(@PathVariable Long incomeCargoId) {
+        return ResponseEntity.ok(service.getByIncomeCargoId(incomeCargoId));
     }
 }
