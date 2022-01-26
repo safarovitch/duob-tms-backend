@@ -125,4 +125,15 @@ public class SyncController {
         var result = service.getAllCargoStorages(lastPoint);
         return ResponseEntity.ok(result);
     }
+
+    @PutMapping("/income-cargos/{incomeCargoId}")
+    public ResponseEntity editIncomeCargo(@PathVariable Long incomeCargoId, @RequestBody IncomeCargoDto incomeCargoDto) {
+        service.editIncomeCargo(incomeCargoId, incomeCargoDto);
+        return ResponseEntity.accepted().build();
+    }
+
+    @GetMapping("/income-cargos/{incomeCargoId}")
+    public ResponseEntity<IncomeCargoDto> getByIncomeCargoId(@PathVariable Long incomeCargoId) {
+        return ResponseEntity.ok(service.getByIncomeCargoId(incomeCargoId));
+    }
 }

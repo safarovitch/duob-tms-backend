@@ -162,6 +162,7 @@ class IncomeCargoToPersistListener {
     @PreUpdate
     @PostUpdate
     public void preUpdate(IncomeCargo entity) {
+        entity.setUpdatedDate(LocalDateTime.now());
         entity.setSyncDate(Instant.now().toEpochMilli());
     }
 
