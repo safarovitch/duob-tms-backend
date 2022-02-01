@@ -3,6 +3,7 @@ package tj.abad.duobtms.response;
 import org.springframework.beans.factory.annotation.Value;
 import tj.abad.duobtms.sync.projection.CargoProjection;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface ClientCargosProjection {
@@ -14,17 +15,23 @@ public interface ClientCargosProjection {
     @Value("#{target.cargoType != null ? target.cargoType.name : null}")
     String getCargoTypeName();
 
-    Long getLengthCargo();
+    @Value("#{@roadUtils.round(target.lengthCargo, 3)}")
+    BigDecimal getLengthCargo();
 
-    Long getWidthCargo();
+    @Value("#{@roadUtils.round(target.widthCargo, 3)}")
+    BigDecimal getWidthCargo();
 
-    Long getHeightCargo();
+    @Value("#{@roadUtils.round(target.heightCargo, 3)}")
+    BigDecimal getHeightCargo();
 
-    Long getTotalVolume();
+    @Value("#{@roadUtils.round(target.totalVolume, 3)}")
+    BigDecimal getTotalVolume();
 
-    Long getTotalWeight();
+    @Value("#{@roadUtils.round(target.totalWeight, 3)}")
+    BigDecimal getTotalWeight();
 
-    Long getAmount();
+    @Value("#{@roadUtils.round(target.amount, 3)}")
+    BigDecimal getAmount();
 
     default Boolean getStatus() {
         return true;

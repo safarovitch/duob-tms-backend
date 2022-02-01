@@ -4,4 +4,5 @@ public interface ClientOptionProjection {
     Long getId();
 
     String getName();
+    String getCode();
 }
