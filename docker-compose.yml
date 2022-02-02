@@ -1,5 +1,5 @@
 version: '2'
 services:
   duob-tms-service:
-    image: 127.0.0.1:5000/duob-tms-service
+    image: duob-tms-service
     build: .
