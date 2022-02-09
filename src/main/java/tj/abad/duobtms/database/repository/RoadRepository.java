@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import tj.abad.duobtms.database.model.Road;
 import tj.abad.duobtms.database.model.RoadStatus;
 import tj.abad.duobtms.database.projection.RoadWithBalanceResponse;
+import tj.abad.duobtms.response.RoadForInvoiceProjection;
 import tj.abad.duobtms.response.RoadProjection;
 import tj.abad.duobtms.sync.projection.RoadSyncProjection;
 
@@ -26,4 +27,7 @@ public interface RoadRepository extends JpaRepository<Road, Long>, JpaSpecificat
     List<RoadSyncProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
 
     List<RoadWithBalanceResponse> findAllByStatus(RoadStatus status);
+
+    @Query("SELECT distinct r FROM Road r WHERE r.invoices.size = 0 AND r.status = :status")
+    List<RoadForInvoiceProjection> findAllWithoutInvoice(RoadStatus status);
 }

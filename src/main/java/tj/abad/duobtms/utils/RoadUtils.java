@@ -92,7 +92,7 @@ public class RoadUtils {
         var total = 0.0;
         total += refuelingOnRoad(road);
         total += refuelingOnBase(road);
-        if (road.getTruck() != null) total += road.getTruck().getResidueOfTank().doubleValue();
+        total += road.getFuelBalanceBeforeDeparture();
 
         return total;
     }
@@ -160,8 +160,8 @@ public class RoadUtils {
         if (application == null) {
             return BigDecimal.valueOf(road.getContractPriceTjs());
         } else {
-            if (application.getActualMoneyUnit() == MoneyUnit.TJS) {
-                return application.getBalanceTjs().subtract(application.getActualAmount());
+            if (application.getConvertMoneyUnit() == MoneyUnit.TJS) {
+                return application.getBalanceTjs().subtract(application.getConvertAmount());
             } else {
                 return application.getBalanceTjs();
             }
@@ -186,8 +186,8 @@ public class RoadUtils {
         if (application == null) {
             return BigDecimal.valueOf(totalContractPrice(road.getRoadCostsTjs(), road.getRoadPriceTjs(), road.getRetentionTjs(), road.getDriverPriceTjs(), refuelingOnRoadPriceTjs(road.getId())));
         } else {
-            if (application.getActualMoneyUnit() == MoneyUnit.TJS) {
-                return application.getBalanceTjs().subtract(application.getActualAmount());
+            if (application.getConvertMoneyUnit() == MoneyUnit.TJS) {
+                return application.getBalanceTjs().subtract(application.getConvertAmount());
             } else {
                 return application.getBalanceTjs();
             }

@@ -9,7 +9,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tj.abad.duobtms.database.model.Tariff;
-import tj.abad.duobtms.database.repository.CargoTypeRepository;
 import tj.abad.duobtms.database.repository.TariffRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.database.specification.TariffSpecification;
@@ -18,8 +17,8 @@ import tj.abad.duobtms.mapper.TariffMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TariffService;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
 
 @Transactional
 @Service
@@ -31,21 +30,32 @@ public class TariffServiceImpl implements TariffService {
 
     @Override
     public TariffDto save(TariffDto dto) throws DuplicateKeyException {
-        var tariff = tariffMapper.toEntity(dto);
-        tariff.setWarehouse(warehouseRepository.getById(dto.getWarehouseId()));
-        try {
-            return tariffMapper.toDto(tariffRepository.save(tariff));
-        } catch (DataIntegrityViolationException e) {
+        if (tariffRepository.getByName(dto.getName()) == null) {
+            var tariff = tariffMapper.toEntity(dto);
+            tariff.setWarehouse(warehouseRepository.getById(dto.getWarehouseId()));
+            try {
+                return tariffMapper.toDto(tariffRepository.save(tariff));
+            } catch (DataIntegrityViolationException e) {
+                throw new DuplicateKeyException(dto.getName());
+            }
+        } else {
             throw new DuplicateKeyException(dto.getName());
         }
     }
 
     @Override
     public TariffDto update(TariffDto dto) throws DuplicateKeyException {
-        var tariff = tariffMapper.toEntity(dto);
-        tariff.setWarehouse(warehouseRepository.getById(dto.getWarehouseId()));
+        var oldTariff = tariffRepository.getById(dto.getId());
+        var newTariff = tariffMapper.toEntity(dto);
+
+        newTariff.setId(null);
+        newTariff.setWarehouse(warehouseRepository.getById(dto.getWarehouseId()));
+
         try {
-            return tariffMapper.toDto(tariffRepository.save(tariff));
+            var tariff = tariffRepository.save(newTariff);
+            oldTariff.setParent(tariff);
+            tariffRepository.save(oldTariff);
+            return tariffMapper.toDto(tariff);
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateKeyException(dto.getName());
         }
@@ -85,4 +95,19 @@ public class TariffServiceImpl implements TariffService {
 
         return tariff.map(tariffMapper::toDto);
     }
+
+    @Override
+    public List<TariffDto> getTariffHistoryById(Long tariffId) {
+        var tariff = tariffRepository.getById(tariffId);
+        ArrayList<TariffDto> list = new ArrayList<>();
+        list.add(tariffMapper.toDto(tariff));
+        var child = tariffRepository.getByParent(tariff);
+        while (child != null) {
+            list.add(tariffMapper.toDto(child));
+            child = tariffRepository.getByParent(child);
+        }
+        return list;
+    }
+
+
 }

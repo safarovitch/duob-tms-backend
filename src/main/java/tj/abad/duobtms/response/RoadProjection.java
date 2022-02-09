@@ -114,7 +114,6 @@ public interface RoadProjection {
 
     //FUEL
 
-    @Value(value = "#{target.truck != null ? target.truck.residueOfTank : 0.0}")
     Double getFuelBalanceBeforeDeparture();
 
     @Value(value = "#{@roadUtils.refuelingOnBase(target)}")

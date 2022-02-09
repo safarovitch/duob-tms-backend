@@ -23,7 +23,7 @@ public class Driver extends AbstractEntity {
     private String phoneNumber;
     private String address;
     @JsonIgnore
-    @OneToOne(mappedBy = "trailer", fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "driver", fetch = FetchType.LAZY)
     private Truck truck;
 
     @Builder(builderMethodName = "driverBuilder")

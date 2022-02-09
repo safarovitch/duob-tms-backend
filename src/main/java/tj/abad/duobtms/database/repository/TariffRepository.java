@@ -16,4 +16,6 @@ public interface TariffRepository extends JpaRepository<Tariff, Long>, JpaSpecif
     List<TariffProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
 
     Tariff getByDefaultValueIsTrueAndWarehouseIs(Warehouse warehouse);
+    Tariff getByParent(Tariff parent);
+    Tariff getByName(String name);
 }

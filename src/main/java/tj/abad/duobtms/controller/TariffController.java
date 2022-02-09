@@ -9,6 +9,7 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TariffService;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -41,5 +42,10 @@ public class TariffController {
     @GetMapping("")
     public ResponseEntity<Page<TariffDto>> getAll(@Valid GetAllRequestParams requestParams) {
         return ResponseEntity.ok(tariffService.getAll(requestParams));
+    }
+
+    @GetMapping("{tariffId}/history")
+    public ResponseEntity<List<TariffDto>> getTariffHistoryById(@PathVariable Long tariffId) {
+        return ResponseEntity.ok(tariffService.getTariffHistoryById(tariffId));
     }
 }

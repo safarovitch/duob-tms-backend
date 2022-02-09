@@ -55,16 +55,19 @@ public class Road extends AbstractEntity {
     private Double roadPriceTjs;
     private Double retentionUsd;
     private Double retentionTjs;
+    private Double fuelBalanceBeforeDeparture;
 
     @OneToMany(mappedBy = "road", fetch = FetchType.LAZY)
     private List<Fuel> fuels = new ArrayList<>();
+    @OneToMany(mappedBy = "road", fetch = FetchType.LAZY)
+    private List<Invoice> invoices = new ArrayList<>();
 
     @Builder(builderMethodName = "roadBuilder")
     public Road(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck, boolean privateTruck,
                 boolean withTrailer, RoadStatus status, Date departureDate, Date arrivalDate, String road, String description, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo, Double kmArrivalWithCargo,
                 Double arrivalCargoWeight, Double departureCargoWeight, Double arrivalTrailerCargoWeight, Double departureTrailerCargoWeight, Double contractPriceUsd, Double contractPriceTjs,
                 Double driverPriceUsd, Double driverPriceTjs, Double roadCostsUsd, Double roadCostsTjs, Double roadPriceUsd, Double roadPriceTjs, Double retentionUsd,
-                Double retentionTjs) {
+                Double retentionTjs, Double fuelBalanceBeforeDeparture) {
         super(id, deleted, createdDate, updatedDate);
         this.truck = truck;
         this.privateTruck = privateTruck;
@@ -94,6 +97,7 @@ public class Road extends AbstractEntity {
         this.roadPriceTjs = roadPriceTjs;
         this.retentionUsd = retentionUsd;
         this.retentionTjs = retentionTjs;
+        this.fuelBalanceBeforeDeparture = fuelBalanceBeforeDeparture;
     }
 
     @Override

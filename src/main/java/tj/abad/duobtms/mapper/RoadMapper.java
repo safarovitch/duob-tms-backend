@@ -50,6 +50,7 @@ public abstract class RoadMapper {
     @Mapping(ignore = true, target = "roadPriceTjs")
     @Mapping(ignore = true, target = "retentionUsd")
     @Mapping(ignore = true, target = "retentionTjs")
+    @Mapping(ignore = true, target = "fuelBalanceBeforeDeparture")
     public abstract Road applyMainInfo(RoadDto roadDto, @MappingTarget Road road);
 
     @Mapping(ignore = true, target = "truck")
@@ -80,6 +81,7 @@ public abstract class RoadMapper {
     @Mapping(ignore = true, target = "roadPriceTjs")
     @Mapping(ignore = true, target = "retentionUsd")
     @Mapping(ignore = true, target = "retentionTjs")
+    @Mapping(ignore = true, target = "fuelBalanceBeforeDeparture")
     public abstract Road applyFuel(RoadDto roadDto, @MappingTarget Road road);
 
     @Mapping(ignore = true, target = "truck")
@@ -100,6 +102,7 @@ public abstract class RoadMapper {
     @Mapping(ignore = true, target = "departureCargoWeight")
     @Mapping(ignore = true, target = "arrivalTrailerCargoWeight")
     @Mapping(ignore = true, target = "departureTrailerCargoWeight")
+    @Mapping(ignore = true, target = "fuelBalanceBeforeDeparture")
     public abstract Road applyMoney(RoadDto roadDto, @MappingTarget Road road);
 
     @Mapping(ignore = true, target = "truck")
@@ -120,8 +123,10 @@ public abstract class RoadMapper {
     @Mapping(ignore = true, target = "roadPriceTjs")
     @Mapping(ignore = true, target = "retentionUsd")
     @Mapping(ignore = true, target = "retentionTjs")
+    @Mapping(ignore = true, target = "fuelBalanceBeforeDeparture")
     public abstract Road applyKm(RoadDto roadDto, @MappingTarget Road road);
 
     @Mapping(ignore = true, target = "truck")
+    @Mapping(ignore = true, target = "fuelBalanceBeforeDeparture")
     public abstract Road applyCargo(RoadDto roadDto, @MappingTarget Road road);
 }

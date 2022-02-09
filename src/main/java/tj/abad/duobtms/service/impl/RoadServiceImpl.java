@@ -34,7 +34,7 @@ public class RoadServiceImpl implements RoadService {
 
     private Road toEntity(RoadDto roadDto) {
         Road.RoadBuilder road = Road.roadBuilder();
-
+        var truck = truckRepository.findById(roadDto.getTruckId());
         road.id(roadDto.getId());
         road.createdDate(roadDto.getCreatedDate());
         road.updatedDate(roadDto.getUpdatedDate());
@@ -50,7 +50,7 @@ public class RoadServiceImpl implements RoadService {
         road.road(roadDto.getRoad());
         road.description(roadDto.getDescription());
         if (!roadDto.isPrivateTruck()) {
-            road.truck(truckRepository.findById(roadDto.getTruckId())
+            road.truck(truck
                     .orElseThrow(() -> new EntityNotFoundException("Машина " + roadDto.getTruckId() + "не найден")));
         } else {
             road.truck(null);
@@ -75,7 +75,12 @@ public class RoadServiceImpl implements RoadService {
         road.roadPriceTjs(roadDto.getRoadPriceTjs());
         road.retentionUsd(roadDto.getRetentionUsd());
         road.retentionTjs(roadDto.getRetentionTjs());
-
+        if (!roadDto.isPrivateTruck()) {
+            if (truck.isPresent() && truck.get().getResidueOfTank() != null)
+                road.fuelBalanceBeforeDeparture(truck.get().getResidueOfTank().doubleValue());
+            else
+                road.fuelBalanceBeforeDeparture(0.0);
+        }
         return road.build();
     }
 

@@ -36,6 +36,7 @@ public class CustomCode extends AbstractEntity {
     Unit unit;
     @ColumnDefault("false")
     private Boolean defaultValue;
+    double kgPerPlace;
 
     @ManyToOne
     @JoinColumn(name = "product_id")
@@ -44,7 +45,7 @@ public class CustomCode extends AbstractEntity {
     @Builder(builderMethodName = "customCodeBuilder")
     public CustomCode(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String code,
                       double price, double baseRate, double vat, double totalPrice, String description, Unit unit,
-                      Product product, boolean defaultValue) {
+                      Product product, boolean defaultValue, double kgPerPlace) {
         super(id, deleted, createdDate, updatedDate);
         this.code = code;
         this.price = price;
@@ -55,6 +56,7 @@ public class CustomCode extends AbstractEntity {
         this.unit = unit;
         this.product = product;
         this.defaultValue = defaultValue;
+        this.kgPerPlace = kgPerPlace;
     }
 
     @Override

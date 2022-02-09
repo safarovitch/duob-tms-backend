@@ -24,6 +24,7 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.WarehouseService;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -35,6 +36,14 @@ public class WarehouseServiceImpl implements WarehouseService {
     private final WarehouseMapper mapper;
     private final IncomeCargoRepository incomeCargoRepository;
     private final IncomeCargoMapper incomeCargoMapper;
+
+    public static double round(double value, int places) {
+        if (places < 0) throw new IllegalArgumentException();
+
+        BigDecimal bd = BigDecimal.valueOf(value);
+        bd = bd.setScale(places, RoundingMode.HALF_UP);
+        return bd.doubleValue();
+    }
 
     @Override
     public WarehouseDto create(WarehouseDto warehouseDto) throws DuplicateKeyException {
@@ -147,12 +156,14 @@ public class WarehouseServiceImpl implements WarehouseService {
     public Page<WarehouseStateResponse> getAllIncomeCargosFromWarehouseByStatus(GetAllRequestParams requestParams) {
         var cargos = incomeCargoRepository.findAll(WarehouseStateSpecification.findByRequestParams(requestParams), requestParams.page());
         var incDto = cargos.map(incomeCargoMapper::incomeCargoOfWarehouse);
-        var result = incDto.map(entity -> {
+        incDto.getContent().forEach(e -> {
+            e.setTotalVolume(round(e.getTotalVolume(), 3));
+        });
+        return incDto.map(entity -> {
             var cargoTemps = entity.getCargos().stream().filter(e -> e.getStatus() == CargoStatus.valueOf((String) requestParams.getExtraParams().get("status"))).collect(Collectors.toList());
             entity.setCargos(cargoTemps);
             return entity;
         });
-        return result;
     }
 }
 
