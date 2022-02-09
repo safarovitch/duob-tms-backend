@@ -12,7 +12,7 @@ import java.util.List;
 
 public interface TariffRepository extends JpaRepository<Tariff, Long>, JpaSpecificationExecutor<Tariff> {
 
-    @Query(nativeQuery = true, value = "select t.*, t.updated_date as updatedDate from tariffs t where t.updated_date>= :updated")
+    @Query(nativeQuery = true, value = "select t.*, t.updated_date as updatedDate from tariffs t where t.updated_date>= :updated and t.parent_id is null")
     List<TariffProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
 
     Tariff getByDefaultValueIsTrueAndWarehouseIs(Warehouse warehouse);
