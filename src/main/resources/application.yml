@@ -1,7 +1,7 @@
 spring:
   datasource:
-    url: jdbc:postgresql://192.168.1.225:5432/duobtms
-    username: postgres
+    url: jdbc:postgresql://duobtms.cv72caaimcoy.eu-central-1.rds.amazonaws.com:5432/duobtms
+    username: root
     password: '!Salom2020'
   jpa:
     hibernate:
@@ -30,6 +30,6 @@ abad:
 
 duob-tms:
   files:
-#    path: /documents
-    path: D:/Projects/Java/documents/documents
+    path: /documents
+#    path: D:/Projects/Java/documents/documents
     base-url: http://192.168.1.169:8080
