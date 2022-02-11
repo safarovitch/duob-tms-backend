@@ -16,7 +16,7 @@ public interface InvoiceService {
 
     InvoiceProjection update(UpdateInvoiceRequest invoiceRequest);
 
-    void getById();
+    InvoiceProjection getById(Long id);
 
     Page<InvoiceProjection> getAll(GetAllRequestParams requestParams);
 

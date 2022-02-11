@@ -30,6 +30,7 @@ public abstract class RoadMapper {
     public abstract RoadDto roadToRoadDto(Road road);
 
     @Mapping(ignore = true, target = "truck")
+    @Mapping(ignore = true, target = "status")
     @Mapping(ignore = true, target = "speedometerBefore")
     @Mapping(ignore = true, target = "speedometerAfter")
     @Mapping(ignore = true, target = "totalKmDeparture")

@@ -40,6 +40,11 @@ public class InvoiceController {
         return ResponseEntity.ok(invoiceService.getAll(requestParams));
     }
 
+    @GetMapping("{id}")
+    public ResponseEntity<InvoiceProjection> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(invoiceService.getById(id));
+    }
+
     @GetMapping("roads")
     public ResponseEntity<List<RoadForInvoiceProjection>> getAllRoads() {
         return ResponseEntity.ok(invoiceService.getAllRoadsWithoutInvoice());

@@ -14,6 +14,8 @@ public interface InvoiceProjection {
 
     String getProvider();
 
+    boolean getCopy();
+
     String getReceiver();
 
     String getNumber();
@@ -22,16 +24,22 @@ public interface InvoiceProjection {
 
     Double getCurrency();
 
+    @Value("#{@roadUtils.round(target.totalUsd, 3)}")
     Double getTotalUsd();
 
+    @Value("#{@roadUtils.round(target.totalTjs, 3)}")
     Double getTotalTjs();
 
+    @Value("#{@roadUtils.round(target.quantity, 3)}")
     Double getQuantity();
 
+    @Value("#{@roadUtils.round(target.weight, 3)}")
     Double getWeight();
 
+    @Value("#{@roadUtils.round(target.ccPriceUsd, 3)}")
     Double getCcPriceUsd();
 
+    @Value("#{@roadUtils.round(target.ccPriceTjs, 3)}")
     Double getCcPriceTjs();
 
     String getDescription();

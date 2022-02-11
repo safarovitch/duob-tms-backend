@@ -4,10 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.*;
-import tj.abad.duobtms.database.repository.CargoInvoiceRepository;
-import tj.abad.duobtms.database.repository.ExchangeRepository;
-import tj.abad.duobtms.database.repository.InvoiceRepository;
-import tj.abad.duobtms.database.repository.RoadRepository;
+import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.request.CreateInvoiceRequest;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.request.UpdateCargoInvoiceRequest;
@@ -26,6 +23,40 @@ public class InvoiceServiceImpl implements InvoiceService {
     private final CargoInvoiceRepository cargoInvoiceRepository;
     private final RoadRepository roadRepository;
     private final ExchangeRepository exchangeRepository;
+    private final CustomCodeRepository customCodeRepository;
+
+    private Invoice copyEntity(Invoice oldEntity) {
+        var invoiceBuilder = Invoice.invoiceBuilder();
+        invoiceBuilder.trailerNumber(oldEntity.getTrailerNumber());
+        invoiceBuilder.road(oldEntity.getRoad());
+        invoiceBuilder.ccPriceTjs(oldEntity.getCcPriceTjs());
+        invoiceBuilder.ccPriceUsd(oldEntity.getCcPriceUsd());
+        invoiceBuilder.weight(oldEntity.getWeight());
+        invoiceBuilder.totalTjs(oldEntity.getTotalTjs());
+        invoiceBuilder.totalUsd(oldEntity.getTotalUsd());
+        invoiceBuilder.truckNumber(oldEntity.getTruckNumber());
+        invoiceBuilder.description(oldEntity.getDescription());
+        invoiceBuilder.currency(oldEntity.getCurrency());
+        invoiceBuilder.number(oldEntity.getNumber());
+        invoiceBuilder.percent(oldEntity.getPercent());
+        invoiceBuilder.receiver(oldEntity.getReceiver());
+        invoiceBuilder.provider(oldEntity.getProvider());
+        invoiceBuilder.copy(true);
+        invoiceBuilder.quantity(oldEntity.getQuantity());
+        return invoiceBuilder.build();
+    }
+
+    private CargoInvoice copyCargoInvoiceEntity(CargoInvoice oldEntity) {
+        var cargoInvoiceBuilder = CargoInvoice.cargoInvoiceBuilder();
+        cargoInvoiceBuilder.ccPrice(oldEntity.getCcPrice());
+        cargoInvoiceBuilder.totalPrice(oldEntity.getTotalPrice());
+        cargoInvoiceBuilder.price(oldEntity.getPrice());
+        cargoInvoiceBuilder.quantity(oldEntity.getQuantity());
+        cargoInvoiceBuilder.weight(oldEntity.getWeight());
+        cargoInvoiceBuilder.customCode(oldEntity.getCustomCode());
+        return cargoInvoiceBuilder.build();
+    }
+
 
     private Invoice createInvoiceEntity(Road road, List<CargoInvoice> cargoInvoices, CreateInvoiceRequest invoiceRequest) {
         var invoiceBuilder = Invoice.invoiceBuilder();
@@ -73,7 +104,7 @@ public class InvoiceServiceImpl implements InvoiceService {
             cargoInvoiceBuilder.quantity(quantity);
             cargoInvoiceBuilder.price(price);
             cargoInvoiceBuilder.totalPrice(price * quantity);
-            cargoInvoiceBuilder.ccPrice(totalPrice * (customCode.getBaseRate() + 18));
+            cargoInvoiceBuilder.ccPrice(totalPrice * (customCode.getBaseRate() + 18) / 100);
 
             cargoInvoiceList.add(cargoInvoiceBuilder.build());
         });
@@ -98,6 +129,7 @@ public class InvoiceServiceImpl implements InvoiceService {
     private CargoInvoice updateCargoInvoice(CargoInvoice cargoInvoice, UpdateCargoInvoiceRequest cargoInvoiceRequest) {
         cargoInvoice.setQuantity(cargoInvoiceRequest.getQuantity());
         cargoInvoice.setWeight(cargoInvoiceRequest.getWeight());
+        cargoInvoice.setCustomCode(customCodeRepository.getById(cargoInvoiceRequest.getCustomCodeId()));
         cargoInvoice.setPrice(cargoInvoiceRequest.getPrice());
         cargoInvoice.setTotalPrice(cargoInvoiceRequest.getTotalPrice());
         cargoInvoice.setCcPrice(cargoInvoiceRequest.getCcPrice());
@@ -117,9 +149,13 @@ public class InvoiceServiceImpl implements InvoiceService {
     @Override
     public InvoiceProjection copy(Long invoiceId) {
         var invoice = invoiceRepository.getById(invoiceId);
-        invoice.setId(null);
-        invoice.setCopy(true);
-        var newInvoice = invoiceRepository.save(invoice);
+        var newInvoice = invoiceRepository.save(copyEntity(invoice));
+        var cargoEntities = invoice.getCargoInvoices();
+        cargoEntities.forEach(e -> {
+            var ci = copyCargoInvoiceEntity(e);
+            ci.setInvoice(newInvoice);
+            cargoInvoiceRepository.save(ci);
+        });
         return invoiceRepository.getInvoice(newInvoice.getId());
     }
 
@@ -134,14 +170,13 @@ public class InvoiceServiceImpl implements InvoiceService {
         return invoiceRepository.getInvoice(invoice.getId());
     }
 
-    @Override
-    public void getById() {
-
+    public InvoiceProjection getById(Long id) {
+        return invoiceRepository.getInvoice(id);
     }
 
     @Override
     public Page<InvoiceProjection> getAll(GetAllRequestParams requestParams) {
-        return invoiceRepository.findAllByCreatedDateBetween(requestParams.parsedFrom(), requestParams.parsedTo(), requestParams.page());
+        return invoiceRepository.findAllByCreatedDateBetweenOrderByRoadAscUpdatedDateAscCopyAsc(requestParams.parsedFrom(), requestParams.parsedTo(), requestParams.page());
     }
 
     @Override

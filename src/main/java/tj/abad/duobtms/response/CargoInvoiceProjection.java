@@ -11,6 +11,9 @@ public interface CargoInvoiceProjection {
     @Value("#{target.customCode.id}")
     Long getCustomCodeId();
 
+    @Value("#{target.customCode.product.id}")
+    Long getProductId();
+
     @Value("#{target.customCode.price}")
     Double getCustomCodePrice();
 
@@ -27,9 +30,12 @@ public interface CargoInvoiceProjection {
 
     Double getWeight();
 
+    @Value("#{@roadUtils.round(target.price, 3)}")
     Double getPrice();
 
+    @Value("#{@roadUtils.round(target.totalPrice, 3)}")
     Double getTotalPrice();
 
+    @Value("#{@roadUtils.round(target.ccPrice, 3)}")
     Double getCcPrice();
 }

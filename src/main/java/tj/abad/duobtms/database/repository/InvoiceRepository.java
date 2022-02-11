@@ -10,7 +10,7 @@ import tj.abad.duobtms.response.InvoiceProjection;
 import java.time.LocalDateTime;
 
 public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
-    Page<InvoiceProjection> findAllByCreatedDateBetween(LocalDateTime from, LocalDateTime to, Pageable pageable);
+    Page<InvoiceProjection> findAllByCreatedDateBetweenOrderByRoadAscUpdatedDateAscCopyAsc(LocalDateTime from, LocalDateTime to, Pageable pageable);
 
     @Query("SELECT i FROM Invoice i WHERE i.id = :id")
     InvoiceProjection getInvoice(Long id);

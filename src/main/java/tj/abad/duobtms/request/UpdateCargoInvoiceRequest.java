@@ -7,7 +7,7 @@ import tj.abad.duobtms.dto.AbstractDto;
 @Data
 @NoArgsConstructor
 public class UpdateCargoInvoiceRequest extends AbstractDto {
-    Long customCode;
+    Long customCodeId ;
     Double quantity;
     Double weight;
     Double price;
