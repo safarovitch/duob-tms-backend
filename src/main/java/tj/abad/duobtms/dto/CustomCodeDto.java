@@ -23,11 +23,12 @@ public class CustomCodeDto extends AbstractDto {
     private Long productId;
     private ProductDto productDto = null;
     private boolean defaultValue;
+    private double kgPerPlace;
 
     @Builder(builderMethodName = "customCodeDtoBuilder")
     public CustomCodeDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String code, double price,
                          double baseRate, double vat, double totalPrice, String description, Unit unit, Long productId,
-                         ProductDto productDto, boolean defaultValue) {
+                         ProductDto productDto, boolean defaultValue, double kgPerPlace) {
         super(id, createdDate, updatedDate);
         this.code = code;
         this.price = price;
@@ -39,5 +40,6 @@ public class CustomCodeDto extends AbstractDto {
         this.productId = productId;
         this.productDto = productDto;
         this.defaultValue = defaultValue;
+        this.kgPerPlace = kgPerPlace;
     }
 }

@@ -7,7 +7,7 @@ import org.mapstruct.Mappings;
 import tj.abad.duobtms.database.model.Tariff;
 import tj.abad.duobtms.dto.TariffDto;
 
-@Mapper(componentModel = "spring", uses = {WarehouseMapper.class, CargoTypeMapper.class},
+@Mapper(componentModel = "spring", uses = {WarehouseMapper.class, CargoTypeMapper.class, TariffMapper.class},
         injectionStrategy = InjectionStrategy.CONSTRUCTOR)
 public interface TariffMapper {
     @Mappings({
@@ -16,4 +16,5 @@ public interface TariffMapper {
     TariffDto toDto(Tariff tariff);
 
     Tariff toEntity(TariffDto tariffDto);
+
 }

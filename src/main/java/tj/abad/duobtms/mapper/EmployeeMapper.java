@@ -7,6 +7,7 @@ import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.dto.EmployeeDto;
 import tj.abad.duobtms.dto.RoleDto;
 
+import java.math.BigDecimal;
 import java.util.stream.Collectors;
 
 @Component
@@ -63,6 +64,8 @@ public class EmployeeMapper {
         employee.updatedDate(employeeDto.getUpdatedDate());
         employee.birthdate(employeeDto.getBirthdate());
         employee.address(employeeDto.getAddress());
+        employee.balanceUSD(BigDecimal.ZERO);
+        employee.secondaryBalance(BigDecimal.ZERO);
         if (employeeDto.getWarehouseId() != null)
             employee.warehouse(warehouseRepository.getById(employeeDto.getWarehouseId()));
 

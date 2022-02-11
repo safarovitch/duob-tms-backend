@@ -5,6 +5,8 @@ import org.springframework.data.domain.Page;
 import tj.abad.duobtms.dto.TariffDto;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
+import java.util.List;
+
 public interface TariffService {
     TariffDto save(TariffDto dto) throws DuplicateKeyException;
 
@@ -15,5 +17,7 @@ public interface TariffService {
     void delete(Long tariffId);
 
     Page<TariffDto> getAll(GetAllRequestParams requestParams);
+
+    List<TariffDto> getTariffHistoryById(Long tariffId);
 
 }

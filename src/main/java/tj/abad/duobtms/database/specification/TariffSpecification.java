@@ -20,10 +20,11 @@ public class TariffSpecification {
             List<Predicate> predicates = new ArrayList<>();
 
             Join<Tariff, Warehouse> warehouse = root.join(Tariff_.WAREHOUSE, JoinType.INNER);
-            predicates.add(builder.like(builder.upper(root.get("name")), "%" + requestParams.getSearch().toUpperCase() + "%"));
-            predicates.add(builder.like(builder.upper(warehouse.get("name")), "%" + requestParams.getSearch().toUpperCase() + "%"));
+            var parentP = builder.isNull(root.get(Tariff_.parent));
+            var nameP = builder.like(builder.upper(root.get("name")), "%" + requestParams.getSearch().toUpperCase() + "%");
+            var warehouseP = builder.like(builder.upper(warehouse.get("name")), "%" + requestParams.getSearch().toUpperCase() + "%");
 
-            return builder.or(predicates.toArray(new Predicate[0]));
+            return builder.and(parentP, builder.or(nameP, builder.or(warehouseP)));
         };
 
         return specification;

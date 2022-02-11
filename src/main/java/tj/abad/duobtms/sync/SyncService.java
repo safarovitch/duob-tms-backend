@@ -23,6 +23,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static tj.abad.duobtms.service.impl.WarehouseServiceImpl.round;
+
 @RequiredArgsConstructor
 @Service
 public class SyncService {
@@ -106,6 +108,7 @@ public class SyncService {
         return historyList.stream().
                 map(e -> {
                     var temp = incomeCargoMapper.toHistoryDto(e);
+                    temp.setTotalVolume(round(e.getTotalVolume(), 3));
                     temp.getCargos().addAll(incomeCargoMapper.toHistoryCargoDtos(cargoRepository.findByIncomeCargoId(e.getId())));
                     return temp;
                 }).collect(Collectors.toList());
