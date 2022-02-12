@@ -15,6 +15,7 @@ import tj.abad.duobtms.service.InvoiceService;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @RequiredArgsConstructor
 @Service
@@ -172,6 +173,11 @@ public class InvoiceServiceImpl implements InvoiceService {
 
     public InvoiceProjection getById(Long id) {
         return invoiceRepository.getInvoice(id);
+    }
+
+    @Override
+    public Optional<Invoice> findById(Long id) {
+        return invoiceRepository.findById(id);
     }
 
     @Override

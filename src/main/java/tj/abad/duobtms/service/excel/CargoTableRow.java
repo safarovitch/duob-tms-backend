@@ -9,8 +9,8 @@ public class CargoTableRow {
     private Long id;
     private String product;
     private String customsCoda;
-    private int quantity;
-    private double weight;
-    private double unitPrice;
-    private double totalPrice;
+    private Double quantity;
+    private Double weight;
+    private Double unitPrice;
+    private Double totalPrice;
 }

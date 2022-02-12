@@ -1,6 +1,7 @@
 package tj.abad.duobtms.service;
 
 import org.springframework.data.domain.Page;
+import tj.abad.duobtms.database.model.Invoice;
 import tj.abad.duobtms.request.CreateInvoiceRequest;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.request.UpdateInvoiceRequest;
@@ -8,6 +9,7 @@ import tj.abad.duobtms.response.InvoiceProjection;
 import tj.abad.duobtms.response.RoadForInvoiceProjection;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface InvoiceService {
     InvoiceProjection create(CreateInvoiceRequest invoiceRequest);
@@ -17,6 +19,8 @@ public interface InvoiceService {
     InvoiceProjection update(UpdateInvoiceRequest invoiceRequest);
 
     InvoiceProjection getById(Long id);
+
+    Optional<Invoice> findById(Long id);
 
     Page<InvoiceProjection> getAll(GetAllRequestParams requestParams);
 
