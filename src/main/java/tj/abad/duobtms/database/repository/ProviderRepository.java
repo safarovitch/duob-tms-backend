@@ -13,4 +13,6 @@ import java.util.List;
 public interface ProviderRepository extends JpaRepository<Provider, Long>, JpaSpecificationExecutor<Provider> {
     @Query(nativeQuery = true, value = "select p.*, p.updated_date as updatedDate, p.phone_number as phoneNumber  from providers p where p.updated_date>= :updated")
     List<ProviderProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
+
+    <T> List<T> findAllProjectedBy(Class<T> tClass);
 }

@@ -1,12 +1,12 @@
 package tj.abad.duobtms.dto;
 
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 public class TariffDto extends AbstractDto {
     private String name;
@@ -31,11 +31,12 @@ public class TariffDto extends AbstractDto {
     private boolean defaultValue;
 
     @Builder(builderMethodName = "tariffDtoBuilder")
-    public TariffDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String description, double cubedPrice,
-                     double kgNegotiatedPrice, double kgPrice, double bottomMassInCube, double middleMassInCube, double topMassInCube,
-                     double bottomDiscount, double middleDiscount, double kgNormInCube, double maxRoadMassInCube, double maxRoadCube, double totalMass,
-                     double totalCube, double maxRoadMass, double totalPrice, Long warehouseId, Long cargoTypeId,
-                     CargoTypeDto cargoTypeDto, WarehouseDto warehouseDto, boolean defaultValue) {
+    public TariffDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String description,
+                     double cubedPrice, double kgNegotiatedPrice, double kgPrice, double bottomMassInCube,
+                     double middleMassInCube, double topMassInCube, double bottomDiscount, double middleDiscount,
+                     double kgNormInCube, double maxRoadMassInCube, double maxRoadCube, double maxRoadMass,
+                     double totalMass, double totalCube, double totalPrice, Long warehouseId,
+                     WarehouseDto warehouseDto, boolean defaultValue) {
         super(id, createdDate, updatedDate);
         this.name = name;
         this.description = description;
@@ -50,12 +51,26 @@ public class TariffDto extends AbstractDto {
         this.kgNormInCube = kgNormInCube;
         this.maxRoadMassInCube = maxRoadMassInCube;
         this.maxRoadCube = maxRoadCube;
+        this.maxRoadMass = maxRoadMass;
         this.totalMass = totalMass;
         this.totalCube = totalCube;
-        this.maxRoadMass = maxRoadMass;
         this.totalPrice = totalPrice;
         this.warehouseId = warehouseId;
         this.warehouseDto = warehouseDto;
         this.defaultValue = defaultValue;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        TariffDto tariffDto = (TariffDto) o;
+        return Objects.equals(name, tariffDto.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), name);
     }
 }

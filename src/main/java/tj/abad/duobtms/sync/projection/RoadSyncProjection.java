@@ -9,8 +9,12 @@ import java.util.Date;
 
 public interface RoadSyncProjection extends CommonProjection {
 
+
+    @Value("#{target.privateTruck ? target.privateTruckNumber : target.truckNumber}")
     String getTruckNumber();
 
+
+    @Value("#{target.privateTruck ? target.containerNumber : target.trailerNumber}")
     String getTrailerNumber();
 
     RoadStatus getStatus();

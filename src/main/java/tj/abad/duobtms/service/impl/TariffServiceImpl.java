@@ -9,6 +9,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tj.abad.duobtms.database.model.Tariff;
+import tj.abad.duobtms.database.projection.TariffOptionProjection;
 import tj.abad.duobtms.database.repository.TariffRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.database.specification.TariffSpecification;
@@ -24,17 +25,17 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class TariffServiceImpl implements TariffService {
-    private final TariffRepository tariffRepository;
+    private final TariffRepository repository;
     private final TariffMapper tariffMapper;
     private final WarehouseRepository warehouseRepository;
 
     @Override
     public TariffDto save(TariffDto dto) throws DuplicateKeyException {
-        if (tariffRepository.getByName(dto.getName()) == null) {
+        if (repository.getByName(dto.getName()) == null) {
             var tariff = tariffMapper.toEntity(dto);
             tariff.setWarehouse(warehouseRepository.getById(dto.getWarehouseId()));
             try {
-                return tariffMapper.toDto(tariffRepository.save(tariff));
+                return tariffMapper.toDto(repository.save(tariff));
             } catch (DataIntegrityViolationException e) {
                 throw new DuplicateKeyException(dto.getName());
             }
@@ -45,16 +46,16 @@ public class TariffServiceImpl implements TariffService {
 
     @Override
     public TariffDto update(TariffDto dto) throws DuplicateKeyException {
-        var oldTariff = tariffRepository.getById(dto.getId());
+        var oldTariff = repository.getById(dto.getId());
         var newTariff = tariffMapper.toEntity(dto);
 
         newTariff.setId(null);
         newTariff.setWarehouse(warehouseRepository.getById(dto.getWarehouseId()));
 
         try {
-            var tariff = tariffRepository.save(newTariff);
+            var tariff = repository.save(newTariff);
             oldTariff.setParent(tariff);
-            tariffRepository.save(oldTariff);
+            repository.save(oldTariff);
             return tariffMapper.toDto(tariff);
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateKeyException(dto.getName());
@@ -63,24 +64,24 @@ public class TariffServiceImpl implements TariffService {
 
     @Override
     public boolean setDefault(Long tariffId) {
-        var tariff = tariffRepository.getById(tariffId);
+        var tariff = repository.getById(tariffId);
 
         var warehouse = tariff.getWarehouse();
-        var tariffTrue = tariffRepository.getByDefaultValueIsTrueAndWarehouseIs(warehouse);
+        var tariffTrue = repository.getByDefaultValueIsTrueAndWarehouseIs(warehouse);
         if (tariffTrue != null) {
             tariffTrue.setDefaultValue(false);
-            tariffRepository.save(tariffTrue);
+            repository.save(tariffTrue);
         }
 
         tariff.setDefaultValue(true);
-        tariffRepository.save(tariff);
+        repository.save(tariff);
 
         return true;
     }
 
     @Override
     public void delete(Long tariffId) {
-        tariffRepository.deleteById(tariffId);
+        repository.deleteById(tariffId);
     }
 
     @Override
@@ -90,7 +91,7 @@ public class TariffServiceImpl implements TariffService {
         var customSort = tariffTypedSort.by(Tariff::getDefaultValue).descending()
                 .and(tariffTypedSort.by((Tariff tariff2) -> tariff2.getWarehouse().getName()).ascending());
 
-        var tariff = tariffRepository.findAll(TariffSpecification.getSpecification(requestParams),
+        var tariff = repository.findAll(TariffSpecification.getSpecification(requestParams),
                 PageRequest.of(requestParams.getPage() - 1, requestParams.getSize(), customSort));
 
         return tariff.map(tariffMapper::toDto);
@@ -98,16 +99,19 @@ public class TariffServiceImpl implements TariffService {
 
     @Override
     public List<TariffDto> getTariffHistoryById(Long tariffId) {
-        var tariff = tariffRepository.getById(tariffId);
+        var tariff = repository.getById(tariffId);
         ArrayList<TariffDto> list = new ArrayList<>();
         list.add(tariffMapper.toDto(tariff));
-        var child = tariffRepository.getByParent(tariff);
+        var child = repository.getByParent(tariff);
         while (child != null) {
             list.add(tariffMapper.toDto(child));
-            child = tariffRepository.getByParent(child);
+            child = repository.getByParent(child);
         }
         return list;
     }
 
-
+    @Override
+    public List<TariffOptionProjection> getAllForOption() {
+        return repository.findAllByParentIsNull(TariffOptionProjection.class);
+    }
 }

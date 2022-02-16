@@ -14,5 +14,11 @@ public interface CustomCodeRepository extends JpaRepository<CustomCode, Long>, J
     @Query(nativeQuery = true, value = "select cc.*, cc.updated_date as updatedDate from customs_codes cc where cc.updated_date>= :updated")
     List<CustomsCodeProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
 
+    <T> List<T> findAllProjectedBy(Class<T> projection);
+
+    CustomCode findFirstByCode(String code);
+
     CustomCode getByDefaultValueIsTrueAndProductIs(Product product);
+
+
 }

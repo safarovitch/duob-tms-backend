@@ -1,14 +1,16 @@
 package tj.abad.duobtms.dto;
 
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
+import javax.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
+import java.util.Objects;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 public class ProductDto extends AbstractDto {
+    @NotBlank
     private String name;
     private boolean defaultValue;
 
@@ -17,5 +19,19 @@ public class ProductDto extends AbstractDto {
         super(id, createdDate, updatedDate);
         this.name = name;
         this.defaultValue = defaultValue;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        ProductDto that = (ProductDto) o;
+        return Objects.equals(name, that.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), name);
     }
 }

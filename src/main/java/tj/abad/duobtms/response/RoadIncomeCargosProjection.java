@@ -14,17 +14,20 @@ public interface RoadIncomeCargosProjection {
     @Value("#{target.cargoType != null ? target.cargoType.name : null}")
     String getCargoTypeName();
 
-    Long getLengthCargo();
+    @Value("#{target.client != null ? target.client.code : null}")
+    String getClientCode();
 
-    Long getWidthCargo();
+    double getLengthCargo();
 
-    Long getHeightCargo();
+    double getWidthCargo();
 
-    Long getTotalVolume();
+    double getHeightCargo();
 
-    Long getTotalWeight();
+    double getTotalVolume();
 
-    Long getAmount();
+    double getTotalWeight();
+
+    double getAmount();
 
     default RoadStatus getStatus() {
         return RoadStatus.COMPLETED;

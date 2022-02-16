@@ -2,6 +2,7 @@ package tj.abad.duobtms.service;
 
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
+import tj.abad.duobtms.database.projection.ProductOptionProjection;
 import tj.abad.duobtms.dto.ProductDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.request.GetAllRequestParams;
@@ -21,4 +22,5 @@ public interface ProductService {
 
     List<ProductDto> getAll();
 
+    List<ProductOptionProjection> getAllForOption();
 }

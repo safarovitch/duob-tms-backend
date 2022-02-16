@@ -117,6 +117,7 @@ public abstract class IncomeCargoMapper {
             @Mapping(target = "createdBy", source = "createdBy.name"),
             @Mapping(target = "productName", source = "product.name"),
             @Mapping(target = "cargoTypeName", source = "cargoType.name"),
+            @Mapping(target = "clientCode", source = "client.code"),
             @Mapping(target = "date", source = "updatedDate"),
             @Mapping(target = "cargos", ignore = true),
     })

@@ -8,8 +8,8 @@ import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.stereotype.Service;
-import tj.abad.duobtms.database.model.Road;
-import tj.abad.duobtms.database.repository.RoadRepository;
+import tj.abad.duobtms.database.model.Invoice;
+import tj.abad.duobtms.service.InvoiceService;
 
 import javax.persistence.EntityNotFoundException;
 import java.io.File;
@@ -20,18 +20,19 @@ import java.util.UUID;
 @Service
 public class ExcelFillerManager {
     public static final String EXCEL_PATH = "/tmpfiles/duobtms";
-    private final RoadRepository roadRepository;
+    //    public static final String EXCEL_PATH = "D:\\Learning\\excel";
+    private final InvoiceService invoiceService;
 
-    public ExcelFillerManager(RoadRepository roadRepository) {
-        this.roadRepository = roadRepository;
+    public ExcelFillerManager(InvoiceService invoiceService) {
+        this.invoiceService = invoiceService;
     }
 
-    public String createExcelFile(Long roadId) throws IOException {
+    public String createExcelFile(Long invoiceId) throws IOException {
         Workbook workbook = new XSSFWorkbook();
-        var road = roadRepository.findById(roadId)
-                .orElseThrow(() -> new EntityNotFoundException("Рейс " + roadId + " не найден"));
-        var fillerModel = getFillerModel(road, workbook);
-        var sheet = workbook.createSheet("INVOICE ROAD № " + UUID.randomUUID() + roadId);
+        var invoice = invoiceService.findById(invoiceId)
+                .orElseThrow(() -> new EntityNotFoundException("Инвоис " + invoiceId + " не найден"));
+        var fillerModel = getFillerModel(invoice, workbook);
+        var sheet = workbook.createSheet("INVOICE ROAD № " + UUID.randomUUID() + invoiceId);
 
         setProperties(sheet);
         mergeCells(sheet);
@@ -63,8 +64,8 @@ public class ExcelFillerManager {
         return new File(EXCEL_PATH, fileName);
     }
 
-    private FillerModel getFillerModel(Road road, Workbook workbook) {
-        return new GeneralExcelFillerModel(road, new ReportExcelStyle(workbook));
+    private FillerModel getFillerModel(Invoice invoice, Workbook workbook) {
+        return new GeneralExcelFillerModel(invoice, new ReportExcelStyle(workbook));
     }
 
     private void setProperties(Sheet sheet) {

@@ -4,10 +4,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tj.abad.duobtms.database.projection.CargoTypeOptionProjection;
 import tj.abad.duobtms.dto.CargoTypeDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.CargoTypeService;
+import tj.abad.duobtms.sync.projection.CargoTypeProjection;
 
 import javax.validation.Valid;
 import java.util.List;
@@ -49,4 +51,11 @@ public class CargoTypeController {
     public ResponseEntity<List<CargoTypeDto>> getAll() {
         return ResponseEntity.ok(service.getAll());
     }
+
+
+    @GetMapping("/option")
+    public ResponseEntity<List<CargoTypeOptionProjection>> getAllForOption() {
+        return ResponseEntity.ok(service.getAllForOption());
+    }
+
 }

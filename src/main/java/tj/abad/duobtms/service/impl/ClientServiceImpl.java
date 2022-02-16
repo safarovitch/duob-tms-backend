@@ -117,24 +117,37 @@ public class ClientServiceImpl implements ClientService {
     @Override
     public Page<ClientCargosProjection> getAllIncomeCargos(GetAllRequestParams requestParams) {
         var cargoStatus = String.valueOf(requestParams.getExtraParams().get("cargoStatus"));
+        var from = requestParams.parsedFrom();
+        var to = requestParams.parsedTo();
+        var barcode = String.valueOf(requestParams.getExtraParams().get("barcode"));
+
         if (cargoStatus.equals("ACTIVE")) {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page());
+            return barcode.equals("") ? incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), from, to, List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page())
+                    : incomeCargoRepository.findAllByClientIdAndCargoStatusAndBarcode(Objects.requireNonNull(SessionUtils.currentClient()).getId(), barcode, from, to, List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page());
         } else if (cargoStatus.equals("RETURNED")) {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), List.of(RETURNED), requestParams.page());
+            return barcode.equals("") ? incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), from, to, List.of(RETURNED), requestParams.page())
+                    : incomeCargoRepository.findAllByClientIdAndCargoStatusAndBarcode(Objects.requireNonNull(SessionUtils.currentClient()).getId(), barcode, from, to, List.of(RETURNED), requestParams.page());
         } else {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), List.of(ISSUED), requestParams.page());
+            return barcode.equals("") ? incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), from, to, List.of(ISSUED), requestParams.page())
+                    : incomeCargoRepository.findAllByClientIdAndCargoStatusAndBarcode(Objects.requireNonNull(SessionUtils.currentClient()).getId(), barcode, from, to, List.of(ISSUED), requestParams.page());
         }
     }
 
     @Override
     public Page<ClientCargosProjection> getAllIncomeCargosByClientId(Long clientId, GetAllRequestParams requestParams) {
+        var from = requestParams.parsedFrom();
+        var to = requestParams.parsedTo();
         var cargoStatus = String.valueOf(requestParams.getExtraParams().get("cargoStatus"));
+        var barcode = String.valueOf(requestParams.getExtraParams().get("barcode"));
         if (cargoStatus.equals("ACTIVE")) {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page());
+            return barcode.equals("") ? incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, from, to, List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page())
+                    : incomeCargoRepository.findAllByClientIdAndCargoStatusAndBarcode(clientId, barcode, from, to, List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page());
         } else if (cargoStatus.equals("RETURNED")) {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, List.of(RETURNED), requestParams.page());
+            return barcode.equals("") ? incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, from, to, List.of(RETURNED), requestParams.page())
+                    : incomeCargoRepository.findAllByClientIdAndCargoStatusAndBarcode(clientId, barcode, from, to, List.of(RETURNED), requestParams.page());
         } else {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, List.of(ISSUED), requestParams.page());
+            return barcode.equals("") ? incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, from, to, List.of(ISSUED), requestParams.page())
+                    : incomeCargoRepository.findAllByClientIdAndCargoStatusAndBarcode(clientId, barcode, from, to, List.of(ISSUED), requestParams.page());
         }
     }
 

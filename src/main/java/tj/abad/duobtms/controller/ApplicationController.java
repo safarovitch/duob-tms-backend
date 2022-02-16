@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.database.projection.ApplicationRoadAndDriverProjection;
+import tj.abad.duobtms.database.projection.TotalTransactionProjection;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.request.application.*;
 import tj.abad.duobtms.response.ApplicationArticleInResponse;
@@ -20,7 +21,8 @@ import tj.abad.duobtms.service.ApplicationService;
 
 import javax.validation.Valid;
 import java.net.URI;
-import java.text.ParseException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 @RequiredArgsConstructor
 @RestController
@@ -28,6 +30,18 @@ import java.text.ParseException;
 public class ApplicationController {
 
     private final ApplicationService service;
+
+    @GetMapping("{type}/total")
+    public ResponseEntity<TotalTransactionProjection> getTotalBalance(@PathVariable(value = "type") String type,
+                                                                      @RequestParam(value = "warehouseId", required = false) Long warehouseId,
+                                                                      @RequestParam(value = "from") String from, @RequestParam(value = "to") String to) {
+        var formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        var fromDate = (from == null) ? LocalDateTime.now().minusYears(10) : LocalDateTime.parse(from + " 00:00", formatter);
+        var toDate = (to == null) ? LocalDateTime.now() : LocalDateTime.parse(to + " 23:59", formatter);
+
+        var result = service.getTotalBalance(type, warehouseId, fromDate, toDate);
+        return ResponseEntity.ok(result);
+    }
 
     @PostMapping("income-client-balance")
     public ResponseEntity createClientBalance(@Valid @RequestBody ApplicationClientBalanceRequest applicationRequest) {

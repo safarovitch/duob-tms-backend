@@ -68,6 +68,12 @@ public class SyncController {
         return ResponseEntity.ok(result);
     }
 
+    @GetMapping("/roads/{id}/status")
+    public ResponseEntity<List<RoadSyncProjection>> changeStatus(@PathVariable Long id) {
+        service.changeStatus(id);
+        return ResponseEntity.ok().build();
+    }
+
     @PostMapping("/income-cargos")
     public ResponseEntity<List<IncomeCargoResponse>> incomeCargoInsert(@Valid @RequestBody List<IncomeCargoDto> icDtos) {
         var result = service.saveNewIncomeCargos(icDtos);

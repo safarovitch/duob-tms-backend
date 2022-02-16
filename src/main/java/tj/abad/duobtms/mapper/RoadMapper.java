@@ -22,7 +22,6 @@ public abstract class RoadMapper {
     @Autowired
     protected TruckRepository truckRepository;
 
-
     @Mapping(target = "truck", expression = "java(truckRepository.findById(source.getTruckId()).orElseThrow(() " +
             "-> new javax.persistence.EntityNotFoundException(\"Машина \" + source.getTruckId() + \" не найден\")))")
     public abstract Road roadDtoToRoad(RoadDto source);
@@ -52,6 +51,8 @@ public abstract class RoadMapper {
     @Mapping(ignore = true, target = "retentionUsd")
     @Mapping(ignore = true, target = "retentionTjs")
     @Mapping(ignore = true, target = "fuelBalanceBeforeDeparture")
+    @Mapping(ignore = true, target = "containerNumber")
+    @Mapping(ignore = true, target = "privateTruckNumber")
     public abstract Road applyMainInfo(RoadDto roadDto, @MappingTarget Road road);
 
     @Mapping(ignore = true, target = "truck")
@@ -83,6 +84,8 @@ public abstract class RoadMapper {
     @Mapping(ignore = true, target = "retentionUsd")
     @Mapping(ignore = true, target = "retentionTjs")
     @Mapping(ignore = true, target = "fuelBalanceBeforeDeparture")
+    @Mapping(ignore = true, target = "containerNumber")
+    @Mapping(ignore = true, target = "privateTruckNumber")
     public abstract Road applyFuel(RoadDto roadDto, @MappingTarget Road road);
 
     @Mapping(ignore = true, target = "truck")
@@ -104,6 +107,8 @@ public abstract class RoadMapper {
     @Mapping(ignore = true, target = "arrivalTrailerCargoWeight")
     @Mapping(ignore = true, target = "departureTrailerCargoWeight")
     @Mapping(ignore = true, target = "fuelBalanceBeforeDeparture")
+    @Mapping(ignore = true, target = "containerNumber")
+    @Mapping(ignore = true, target = "privateTruckNumber")
     public abstract Road applyMoney(RoadDto roadDto, @MappingTarget Road road);
 
     @Mapping(ignore = true, target = "truck")
@@ -125,6 +130,8 @@ public abstract class RoadMapper {
     @Mapping(ignore = true, target = "retentionUsd")
     @Mapping(ignore = true, target = "retentionTjs")
     @Mapping(ignore = true, target = "fuelBalanceBeforeDeparture")
+    @Mapping(ignore = true, target = "containerNumber")
+    @Mapping(ignore = true, target = "privateTruckNumber")
     public abstract Road applyKm(RoadDto roadDto, @MappingTarget Road road);
 
     @Mapping(ignore = true, target = "truck")

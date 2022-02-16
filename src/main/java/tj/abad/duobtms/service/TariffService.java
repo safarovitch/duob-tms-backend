@@ -2,6 +2,7 @@ package tj.abad.duobtms.service;
 
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
+import tj.abad.duobtms.database.projection.TariffOptionProjection;
 import tj.abad.duobtms.dto.TariffDto;
 import tj.abad.duobtms.request.GetAllRequestParams;
 
@@ -20,4 +21,5 @@ public interface TariffService {
 
     List<TariffDto> getTariffHistoryById(Long tariffId);
 
+    List<TariffOptionProjection> getAllForOption();
 }

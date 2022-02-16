@@ -4,6 +4,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.web.multipart.MultipartFile;
 import tj.abad.duobtms.database.projection.ApplicationRoadAndDriverProjection;
+import tj.abad.duobtms.database.projection.TotalTransactionProjection;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.request.application.*;
 import tj.abad.duobtms.response.ApplicationArticleInResponse;
@@ -14,6 +15,7 @@ import tj.abad.duobtms.response.application.ApplicationCargoIssueResponse;
 import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
 
 import java.text.ParseException;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface ApplicationService {
@@ -39,6 +41,7 @@ public interface ApplicationService {
     void deleteCargoIssueById(Long id);
 
     void adminApproval(Long applicationId);
+
     void credit(Long applicationId);
 
     Page<ApplicationClientBalanceResponse> getAllByClientBalance(GetAllRequestParams requestParams);
@@ -67,4 +70,5 @@ public interface ApplicationService {
 
     void deleteApplicationRoadAndDriver(Long applicationId);
 
+    TotalTransactionProjection getTotalBalance(String type, Long inWarehouse, LocalDateTime from, LocalDateTime to);
 }

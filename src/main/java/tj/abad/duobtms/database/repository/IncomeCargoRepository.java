@@ -13,6 +13,7 @@ import tj.abad.duobtms.response.ClientCargosProjection;
 import tj.abad.duobtms.response.RoadIncomeCargosProjection;
 import tj.abad.duobtms.sync.projection.IncomeCargoSyncProjection;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,13 +25,31 @@ public interface IncomeCargoRepository extends RevisionRepository<IncomeCargo, L
 
     Optional<IncomeCargo> findBySyncId(String syncId);
 
-    @Query("SELECT distinct ic FROM IncomeCargo ic LEFT JOIN  ic.cargos c where ic.client.id = :clientId and c.status in (:cargoStatuses)")
-    Page<ClientCargosProjection> findAllByClientIdAndCargoStatus(Long clientId, List<CargoStatus> cargoStatuses, Pageable pageable);
+    @Query("SELECT distinct ic FROM IncomeCargo ic LEFT JOIN  ic.cargos c " +
+            "where ic.client.id = :clientId and (ic.createdDate >= :from and ic.createdDate <=:to) and c.status in (:cargoStatuses)")
+    Page<ClientCargosProjection> findAllByClientIdAndCargoStatus(Long clientId, LocalDateTime from,
+                                                                 LocalDateTime to, List<CargoStatus> cargoStatuses, Pageable pageable);
+
+    @Query("SELECT distinct ic FROM IncomeCargo ic LEFT JOIN  ic.cargos c " +
+            "where ic.client.id = :clientId and c.barcode Like %:barcode% and (ic.createdDate >= :from and ic.createdDate <=:to) and c.status in (:cargoStatuses)")
+    Page<ClientCargosProjection> findAllByClientIdAndCargoStatusAndBarcode(Long clientId,String barcode, LocalDateTime from,
+                                                                 LocalDateTime to, List<CargoStatus> cargoStatuses, Pageable pageable);
+
 
     @Query("SELECT distinct ic  FROM IncomeCargo ic LEFT JOIN  ic.cargos c  where c.road.id = :roadId")
     Page<RoadIncomeCargosProjection> findAllByRoadId(Long roadId, Pageable pageable);
 
-    @Query(value = "select sum(t1.total_volume) as volume, sum(t1.amount) as price, sum(place) as place\n" +
+    @Query("SELECT distinct ic  FROM IncomeCargo ic LEFT JOIN  ic.cargos c  where c.road.id = :roadId and ic.client.code LIKE %:clientCode%")
+    Page<RoadIncomeCargosProjection> findAllByRoadIdAndClientCode(Long roadId, String clientCode, Pageable pageable);
+
+    @Query("SELECT distinct ic  FROM IncomeCargo ic LEFT JOIN  ic.cargos c  where c.road.id = :roadId and c.barcode LIKE %:barcode%")
+    Page<RoadIncomeCargosProjection> findAllByRoadIdAndBarcode(Long roadId, String barcode, Pageable pageable);
+
+    @Query("SELECT distinct ic  FROM IncomeCargo ic LEFT JOIN  ic.cargos c  where c.road.id = :roadId and ic.client.code LIKE %:clientCode%a and c.barcode LIKE %:barcode%")
+    Page<RoadIncomeCargosProjection> findAllByRoadIdAndClientCodeAndBarcode(Long roadId, String clientCode, String barcode, Pageable pageable);
+
+
+    @Query(value = "select sum(t1.total_weight) as weight, sum(t1.total_volume) as volume, sum(t1.amount) as price, sum(place) as place\n" +
             " from (select distinct ic.*, count(distinct c.barcode) as place\n" +
             "       from income_cargos ic\n" +
             "                join cargos c on (ic.id = c.income_cargo_id)\n" +
@@ -38,7 +57,7 @@ public interface IncomeCargoRepository extends RevisionRepository<IncomeCargo, L
             "         and c.status = :status group by ic.id) as t1", nativeQuery = true)
     WarehouseStateProjection getTotalByStatusForAllWarehouses(String status);
 
-    @Query(value = "select sum(t1.total_volume) as volume, sum(t1.amount) as price, sum(place) as place\n" +
+    @Query(value = "select sum(t1.total_weight) as weight, sum(t1.total_volume) as volume, sum(t1.amount) as price, sum(place) as place\n" +
             " from (select distinct ic.*, count(distinct c.barcode) as place\n" +
             "       from income_cargos ic\n" +
             "                join cargos c on (ic.id = c.income_cargo_id)\n" +

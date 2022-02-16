@@ -11,12 +11,13 @@ public interface InvoiceProjection {
 
     @JsonFormat(pattern = "dd.MM.yyyy")
     LocalDateTime getCreatedDate();
-
-    String getProvider();
+    @Value("#{target.provider.id}")
+    Long getProviderId();
 
     boolean getCopy();
 
-    String getReceiver();
+    @Value("#{target.receiver.id}")
+    Long getReceiverId();
 
     String getNumber();
 

@@ -22,7 +22,7 @@ import java.util.List;
 @SQLDelete(sql = "UPDATE warehouses SET deleted = true  WHERE id=?")
 @Where(clause = "deleted = false")
 public class Warehouse extends AbstractEntity {
-    @Column(unique = true)
+
     private String name;
     @Column(columnDefinition = "numeric(12, 2) default 0.00")
     private BigDecimal fuelBalance;

@@ -58,6 +58,11 @@ public class ClientController {
         return ResponseEntity.ok(service.getAll());
     }
 
+    @GetMapping("/option")
+    public ResponseEntity<List<ClientOptionProjection>> getAllForOption() {
+        return ResponseEntity.ok(service.getAll());
+    }
+
     @GetMapping("profile")
     public ResponseEntity<ClientDto> getById(@AuthenticationPrincipal UserDetailsAdapter userDetails) {
         return ResponseEntity.ok(service.getById(userDetails.getUser().getId()));

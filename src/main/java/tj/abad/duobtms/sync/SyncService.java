@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tj.abad.duobtms.database.model.IncomeCargo;
+import tj.abad.duobtms.database.model.RoadStatus;
 import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.dto.CargoDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
@@ -94,6 +95,21 @@ public class SyncService {
         return roadRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
+    public void changeStatus(Long id) {
+        var road = roadRepository.getOnlyStatusById(id).orElseThrow(
+                () -> new EntityNotFoundException("Road not found"));
+        var status = (RoadStatus) road.get("status");
+        if (status.equals(RoadStatus.LOADED)) {
+            status = RoadStatus.ACTIVE;
+
+        } else if (status.equals(RoadStatus.ACTIVE)) {
+            status = RoadStatus.LOADED;
+        } else {
+            throw new IllegalArgumentException("При этом статусе, невозможно изменить");
+        }
+        roadRepository.changeStatus(id, LocalDateTime.now(), status);
+    }
+
     public List<IncomeCargoSyncProjection> getAllIncomeCargos(Long lastPoint) {
         return incomeCargoRepository.findAllBySyncDateIsGreaterThan(lastPoint);
     }
@@ -165,11 +181,8 @@ public class SyncService {
     }
 
     public void editIncomeCargo(Long incomeCargoId, IncomeCargoDto incomeCargoDto) {
-
         var incomeCargo = incomeCargoRepository.findById(incomeCargoId).get();
-
         var result = incomeCargoMapper.applyIncomeCargo(incomeCargoDto, incomeCargo);
-
         var updated = cargoCalculations.getCargoCalculations(result, incomeCargoDto.getManualPrice());
 
         incomeCargoRepository.save(updated);

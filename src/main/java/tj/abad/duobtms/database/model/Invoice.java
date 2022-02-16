@@ -20,21 +20,25 @@ import java.util.List;
 @SQLDelete(sql = "UPDATE invoices SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Invoice extends AbstractEntity {
-    String provider;
-    String receiver;
-    Double percent;
-    String number;
-    Double currency;
-    Double totalUsd;
-    Double totalTjs;
-    Double quantity;
-    Double weight;
-    Double ccPriceUsd;
-    Double ccPriceTjs;
-    String description;
-    String truckNumber;
-    String trailerNumber;
-    boolean copy;
+    @OneToOne
+    @JoinColumn(name = "provider_id")
+    private InvoicePerson provider;
+    @OneToOne
+    @JoinColumn(name = "receiver_id")
+    private InvoicePerson receiver;
+    private Double percent;
+    private String number;
+    private Double currency;
+    private Double totalUsd;
+    private Double totalTjs;
+    private Double quantity;
+    private Double weight;
+    private Double ccPriceUsd;
+    private Double ccPriceTjs;
+    private String description;
+    private String truckNumber;
+    private String trailerNumber;
+    private boolean copy;
 
     @ManyToOne
     @JoinColumn(name = "road_id")
@@ -43,7 +47,7 @@ public class Invoice extends AbstractEntity {
     private List<CargoInvoice> cargoInvoices = new ArrayList<>();
 
     @Builder(builderMethodName = "invoiceBuilder")
-    public Invoice(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String provider, String receiver, Double percent, String number, Double currency, Double totalUsd,
+    public Invoice(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, InvoicePerson provider, InvoicePerson receiver, Double percent, String number, Double currency, Double totalUsd,
                    Double totalTjs, Double quantity, Double weight, Double ccPriceUsd, Double ccPriceTjs, String description, String truckNumber, String trailerNumber, boolean copy, Road road) {
         super(id, deleted, createdDate, updatedDate);
         this.provider = provider;

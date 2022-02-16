@@ -22,6 +22,7 @@ public class IncomeCargoHistoryDto {
     private double discount;
     private double totalWeight;
     private double amount;
+    private String clientCode;
     private double totalVolume;
     private String createdBy;
     private String updatedBy;

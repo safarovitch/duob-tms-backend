@@ -18,4 +18,6 @@ public interface TariffRepository extends JpaRepository<Tariff, Long>, JpaSpecif
     Tariff getByDefaultValueIsTrueAndWarehouseIs(Warehouse warehouse);
     Tariff getByParent(Tariff parent);
     Tariff getByName(String name);
+
+    <T> List<T> findAllByParentIsNull(Class<T> tClass);
 }
