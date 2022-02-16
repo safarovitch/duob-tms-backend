@@ -28,6 +28,7 @@ public class Road extends AbstractEntity {
     @OneToMany(mappedBy = "road", fetch = FetchType.LAZY)
     private List<Cargo> cargo = new ArrayList<>();
     private boolean privateTruck;
+    private String containerNumber;
     private boolean withTrailer;
     @Enumerated(EnumType.STRING)
     private RoadStatus status;
@@ -63,14 +64,15 @@ public class Road extends AbstractEntity {
     private List<Invoice> invoices = new ArrayList<>();
 
     @Builder(builderMethodName = "roadBuilder")
-    public Road(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck, boolean privateTruck,
-                boolean withTrailer, RoadStatus status, Date departureDate, Date arrivalDate, String road, String description, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo, Double kmArrivalWithCargo,
+    public Road(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Truck truck,
+                boolean privateTruck,String containerNumber, boolean withTrailer, RoadStatus status, Date departureDate, Date arrivalDate, String road, String description, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo, Double kmArrivalWithCargo,
                 Double arrivalCargoWeight, Double departureCargoWeight, Double arrivalTrailerCargoWeight, Double departureTrailerCargoWeight, Double contractPriceUsd, Double contractPriceTjs,
                 Double driverPriceUsd, Double driverPriceTjs, Double roadCostsUsd, Double roadCostsTjs, Double roadPriceUsd, Double roadPriceTjs, Double retentionUsd,
                 Double retentionTjs, Double fuelBalanceBeforeDeparture) {
         super(id, deleted, createdDate, updatedDate);
         this.truck = truck;
         this.privateTruck = privateTruck;
+        this.containerNumber = containerNumber;
         this.withTrailer = withTrailer;
         this.status = status;
         this.departureDate = departureDate;

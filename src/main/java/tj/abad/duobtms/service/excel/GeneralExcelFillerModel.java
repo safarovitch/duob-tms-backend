@@ -49,20 +49,18 @@ public class GeneralExcelFillerModel implements FillerModel {
             return new CellAdapter(dateFormat(invoice.getCreatedDate()), reportExcelStyle.csCBSmall);
         else if (rowIndex == 4 && columnIndex == 1)
             return new CellAdapter("           Отправитель\\ SENT BY", reportExcelStyle.csCLarge);
-        else if (rowIndex == 4 && columnIndex == 4)
-            return new CellAdapter("  WUJIAQU XINXIANG COMMERCE & TRADE CO. LTD".toUpperCase(), reportExcelStyle.csCBUnderLineSmall);
         else if (rowIndex == 5 && columnIndex == 1)
             return new CellAdapter("                   Название компании\\ Company name:  ", reportExcelStyle.csLBSmall);
         else if (rowIndex == 5 && columnIndex == 4)
-            return new CellAdapter("             WUJIAQU XINXIANG  CHINA ".toUpperCase(), reportExcelStyle.csCBUnderLineSmall);
+            return new CellAdapter(invoice.getProvider().getName().toUpperCase(), reportExcelStyle.csCBUnderLineSmall);
         else if (rowIndex == 6 && columnIndex == 2)
             return new CellAdapter("                                              Адрес/Address :", reportExcelStyle.csLBSmall);
         else if (rowIndex == 6 && columnIndex == 4)
-            return new CellAdapter(" ", reportExcelStyle.csBUnderLineMedium);
+            return new CellAdapter(invoice.getProvider().getAddress(), reportExcelStyle.csBUnderLineMedium);
         else if (rowIndex == 7 && columnIndex == 2)
             return new CellAdapter("                                              Страна/Country: ", reportExcelStyle.csLBSmall);
         else if (rowIndex == 7 && columnIndex == 4)
-            return new CellAdapter("  Китайская  Народная   Республика        ", reportExcelStyle.csBUnderLineMedium);
+            return new CellAdapter(invoice.getProvider().getCountry(), reportExcelStyle.csBUnderLineMedium);
         else if (rowIndex == 8 && columnIndex == 1)
             return new CellAdapter("           Получатель/ SENT  TO", reportExcelStyle.csCLarge);
         else if (rowIndex == 8 && columnIndex == 4)
@@ -70,19 +68,19 @@ public class GeneralExcelFillerModel implements FillerModel {
         else if (rowIndex == 9 && columnIndex == 2)
             return new CellAdapter("                                                         ИНН/", reportExcelStyle.csLBSmall);
         else if (rowIndex == 9 && columnIndex == 5)
-            return new CellAdapter(" 090007894", reportExcelStyle.csBUnderLineMedium);
+            return new CellAdapter(invoice.getReceiver().getInn(), reportExcelStyle.csBUnderLineMedium);
         else if (rowIndex == 10 && columnIndex == 2)
             return new CellAdapter("           Название компании\\ Company name:", reportExcelStyle.csLBSmall);
         else if (rowIndex == 10 && columnIndex == 4)
-            return new CellAdapter("ООО \"Транс Сервис Сохтмон\"", reportExcelStyle.csCBLargeBoldUnderLine);
+            return new CellAdapter(invoice.getReceiver().getName().toUpperCase(), reportExcelStyle.csCBLargeBoldUnderLine);
         else if (rowIndex == 11 && columnIndex == 2)
             return new CellAdapter("                                            Адрес/Address :", reportExcelStyle.csLBSmall);
         else if (rowIndex == 11 && columnIndex == 4)
-            return new CellAdapter("  г.Гисар Сообщество Навобод Посёлок Хучум ", reportExcelStyle.csBUnderLineMedium);
+            return new CellAdapter(invoice.getReceiver().getAddress(), reportExcelStyle.csBUnderLineMedium);
         else if (rowIndex == 12 && columnIndex == 2)
             return new CellAdapter("                                            Страна/Country:", reportExcelStyle.csLBSmall);
         else if (rowIndex == 12 && columnIndex == 4)
-            return new CellAdapter("    Республика    Таджикистан ", reportExcelStyle.csBUnderLineMedium);
+            return new CellAdapter(invoice.getReceiver().getCountry(), reportExcelStyle.csBUnderLineMedium);
         else if (rowIndex == 14 && columnIndex == 2)
             return new CellAdapter("                                              Телефон:", reportExcelStyle.csLBSmall);
         else if (rowIndex == 14 && columnIndex == 4)
@@ -98,7 +96,7 @@ public class GeneralExcelFillerModel implements FillerModel {
         else if (rowIndex == 17 && columnIndex == 1)
             return new CellAdapter("Общий вес  брутто /  Total Gross Weight:               ", reportExcelStyle.csLBBorderLSmall);
         else if (rowIndex == 17 && columnIndex == 6)
-            return new CellAdapter(totalGross(), reportExcelStyle.csLBSmall);
+            return new CellAdapter("", reportExcelStyle.csLBSmall);
         else if (rowIndex == 18 && columnIndex == 1)
             return new CellAdapter("Общий вес  нетто  /  Total  Net Weight   :                                                                  ___________ ", reportExcelStyle.csLBBorderLSmall);
         else if (rowIndex == 18 && columnIndex == 6)
@@ -144,11 +142,11 @@ public class GeneralExcelFillerModel implements FillerModel {
         else if (rowIndex == LAST_ROW_INDEX_PRODUCT_LIST + 4 && columnIndex == 4)
             return new CellAdapter("Ст-ть перевозки/ Freight :  ", reportExcelStyle.csLBSmallBorderTHIN);
         else if (rowIndex == LAST_ROW_INDEX_PRODUCT_LIST + 4 && columnIndex == 7)
-            return new CellAdapter("$ ", reportExcelStyle.csBUMediumBorder);
+            return new CellAdapter("", reportExcelStyle.csBUMediumBorder);
         else if (rowIndex == LAST_ROW_INDEX_PRODUCT_LIST + 5 && columnIndex == 4)
             return new CellAdapter("Ст-ть страховки/ Unsurance : ", reportExcelStyle.csLBSmallBorderTHIN);
         else if (rowIndex == LAST_ROW_INDEX_PRODUCT_LIST + 5 && columnIndex == 7)
-            return new CellAdapter("$ ", reportExcelStyle.csBUMediumBorder);
+            return new CellAdapter("", reportExcelStyle.csBUMediumBorder);
         else if (rowIndex == LAST_ROW_INDEX_PRODUCT_LIST + 6 && columnIndex == 4)
             return new CellAdapter("Общая стоимость/Total Value CIF :", reportExcelStyle.csLBSmallBorderTHIN);
         else if (rowIndex == LAST_ROW_INDEX_PRODUCT_LIST + 6 && columnIndex == 7)
@@ -156,7 +154,7 @@ public class GeneralExcelFillerModel implements FillerModel {
         else if (rowIndex == LAST_ROW_INDEX_PRODUCT_LIST + 7 && columnIndex == 1)
             return new CellAdapter("Условия поставки (Инкотермс-2010)/  Terms of Transportation  ( INCOTERMS-2010 ) :                  _______________", reportExcelStyle.csLBSmall);
         else if (rowIndex == LAST_ROW_INDEX_PRODUCT_LIST + 8 && columnIndex == 1)
-            return new CellAdapter("Регистрациоонный  номер  автомобиля/Registratsioonny car  number :                                 _______________", reportExcelStyle.csLBSmall);
+            return new CellAdapter("Регистрациоонный  номер  автомобиля/Registratsioonny car  number :                                 ", reportExcelStyle.csLBSmall);
         else if (rowIndex == LAST_ROW_INDEX_PRODUCT_LIST + 8 && columnIndex == 7)
             return new CellAdapter(truckNumber(), reportExcelStyle.csBUMedium);
         else if (rowIndex == LAST_ROW_INDEX_PRODUCT_LIST + 9 && columnIndex == 1)
@@ -230,26 +228,24 @@ public class GeneralExcelFillerModel implements FillerModel {
                 .setScale(2, RoundingMode.HALF_EVEN).doubleValue();
     }
 
-    private double totalGross() {
-        return BigDecimal.valueOf(totalWeight()).add(BigDecimal.valueOf(truckWeight()))
-                .setScale(2, RoundingMode.HALF_EVEN).doubleValue();
-    }
-
     private double totalPrice() {
         return BigDecimal.valueOf(invoice.getTotalUsd())
                 .setScale(2, RoundingMode.HALF_EVEN).doubleValue();
     }
 
     private String truckNumber() {
-        return invoice.getTruckNumber();
+        var sb = new StringBuilder();
+        if (invoice.getTruckNumber() != null) {
+            sb.append(invoice.getTruckNumber());
+        }
+        if (invoice.getTrailerNumber() != null) {
+            sb.append(" | ").append(invoice.getTrailerNumber());
+        }
+        return sb.toString();
     }
 
     private String dateFormat(LocalDateTime dateTime) {
         return dateTime.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
-    }
-
-    private Double truckWeight() {
-        return invoice.getRoad().getTruck() != null ? invoice.getRoad().getTruck().getWeight() : 0.0;
     }
 
     private double toBigDecimal(double value) {

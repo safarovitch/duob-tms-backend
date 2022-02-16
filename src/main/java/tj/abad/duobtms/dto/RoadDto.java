@@ -17,6 +17,7 @@ public class RoadDto extends AbstractDto {
     private Long truckId;
     private boolean withTrailer;
     private boolean privateTruck;
+    private String containerNumber;
     private RoadStatus status;
     @JsonFormat(pattern = "yyyy-MM-dd")
     private Date departureDate;
@@ -51,7 +52,7 @@ public class RoadDto extends AbstractDto {
 
     @Builder(builderMethodName = "roadDtoBuilder")
     public RoadDto(Long id, LocalDateTime createdDate, LocalDateTime updatedDate, Long truckId, boolean withTrailer,
-                   boolean privateTruck, RoadStatus status, Date departureDate, Date arrivalDate, String road,
+                   boolean privateTruck, String containerNumber, RoadStatus status, Date departureDate, Date arrivalDate, String road,
                    String description, Double refuelingOnWay, Double refuelingOnBase, Double speedometerBefore,
                    Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo,
                    Double kmArrivalWithCargo, Double arrivalCargoWeight, Double departureCargoWeight,
@@ -63,6 +64,7 @@ public class RoadDto extends AbstractDto {
         this.truckId = truckId;
         this.withTrailer = withTrailer;
         this.privateTruck = privateTruck;
+        this.containerNumber = containerNumber;
         this.status = status;
         this.departureDate = departureDate;
         this.arrivalDate = arrivalDate;
