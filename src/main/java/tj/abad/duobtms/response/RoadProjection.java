@@ -30,6 +30,8 @@ public interface RoadProjection {
     @Value("#{target.truck != null && target.truck.trailer != null ? target.truck.trailer : null}")
     TrailerOptionProjection getTrailer();
 
+    String getContainerNumber();
+
     @Value("#{target.truck != null && target.truck.driver != null ? target.truck.driver : null}")
     DriverOptionProjection getDriver();
 

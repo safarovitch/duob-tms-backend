@@ -32,58 +32,6 @@ public class RoadServiceImpl implements RoadService {
     private final RoadUtils roadUtils;
 
 
-    private Road toEntity(RoadDto roadDto) {
-        Road.RoadBuilder road = Road.roadBuilder();
-        var truck = truckRepository.findById(roadDto.getTruckId());
-        road.id(roadDto.getId());
-        road.createdDate(roadDto.getCreatedDate());
-        road.updatedDate(roadDto.getUpdatedDate());
-        road.privateTruck(roadDto.isPrivateTruck());
-        if (!roadDto.isPrivateTruck()) {
-            road.withTrailer(roadDto.isWithTrailer());
-        } else {
-            road.withTrailer(false);
-        }
-        road.status(RoadStatus.ACTIVE);
-        road.departureDate(roadDto.getDepartureDate());
-        road.arrivalDate(roadDto.getArrivalDate());
-        road.road(roadDto.getRoad());
-        road.description(roadDto.getDescription());
-        if (!roadDto.isPrivateTruck()) {
-            road.truck(truck
-                    .orElseThrow(() -> new EntityNotFoundException("Машина " + roadDto.getTruckId() + "не найден")));
-        } else {
-            road.truck(null);
-        }
-        road.speedometerBefore(roadDto.getSpeedometerBefore());
-        road.speedometerAfter(roadDto.getSpeedometerAfter());
-        road.totalKmDeparture(roadDto.getTotalKmDeparture());
-        road.totalKmArrival(roadDto.getTotalKmArrival());
-        road.kmDepartureWithCargo(roadDto.getKmDepartureWithCargo());
-        road.kmArrivalWithCargo(roadDto.getKmArrivalWithCargo());
-        road.arrivalCargoWeight(roadDto.getArrivalCargoWeight());
-        road.departureCargoWeight(roadDto.getDepartureCargoWeight());
-        road.arrivalTrailerCargoWeight(roadDto.getArrivalTrailerCargoWeight());
-        road.departureTrailerCargoWeight(roadDto.getDepartureTrailerCargoWeight());
-        road.contractPriceUsd(roadDto.getContractPriceUsd());
-        road.contractPriceTjs(roadDto.getContractPriceTjs());
-        road.driverPriceUsd(roadDto.getDriverPriceUsd());
-        road.driverPriceTjs(roadDto.getDriverPriceTjs());
-        road.roadCostsUsd(roadDto.getRoadCostsUsd());
-        road.roadCostsTjs(roadDto.getRoadCostsTjs());
-        road.roadPriceUsd(roadDto.getRoadPriceUsd());
-        road.roadPriceTjs(roadDto.getRoadPriceTjs());
-        road.retentionUsd(roadDto.getRetentionUsd());
-        road.retentionTjs(roadDto.getRetentionTjs());
-        if (!roadDto.isPrivateTruck()) {
-            if (truck.isPresent() && truck.get().getResidueOfTank() != null)
-                road.fuelBalanceBeforeDeparture(truck.get().getResidueOfTank().doubleValue());
-            else
-                road.fuelBalanceBeforeDeparture(0.0);
-        }
-        return road.build();
-    }
-
     @Override
     public RoadDto save(RoadDto dto) {
         var road = toEntity(dto);
@@ -159,4 +107,60 @@ public class RoadServiceImpl implements RoadService {
             throw new MoneyOrCargoBalanceOnRoadExistException("В рейсе №" + road.getId() + " есть денежный долг или активный груз");
         }
     }
+
+    private Road toEntity(RoadDto roadDto) {
+        Road.RoadBuilder road = Road.roadBuilder();
+        var truck = truckRepository.findById(roadDto.getTruckId());
+        road.id(roadDto.getId());
+        road.createdDate(roadDto.getCreatedDate());
+        road.updatedDate(roadDto.getUpdatedDate());
+        road.privateTruck(roadDto.isPrivateTruck());
+        if (!roadDto.isPrivateTruck()) {
+            road.withTrailer(roadDto.isWithTrailer());
+        } else {
+            road.withTrailer(false);
+        }
+        road.status(RoadStatus.ACTIVE);
+        road.departureDate(roadDto.getDepartureDate());
+        road.arrivalDate(roadDto.getArrivalDate());
+        road.road(roadDto.getRoad());
+        road.description(roadDto.getDescription());
+        if (!roadDto.isPrivateTruck()) {
+            road.truck(truck
+                    .orElseThrow(() -> new EntityNotFoundException("Машина " + roadDto.getTruckId() + "не найден")));
+        } else {
+            road.truck(null);
+        }
+        road.containerNumber(roadDto.getContainerNumber());
+        road.speedometerBefore(roadDto.getSpeedometerBefore());
+        road.speedometerAfter(roadDto.getSpeedometerAfter());
+        road.totalKmDeparture(roadDto.getTotalKmDeparture());
+        road.totalKmArrival(roadDto.getTotalKmArrival());
+        road.kmDepartureWithCargo(roadDto.getKmDepartureWithCargo());
+        road.kmArrivalWithCargo(roadDto.getKmArrivalWithCargo());
+        road.arrivalCargoWeight(roadDto.getArrivalCargoWeight());
+        road.departureCargoWeight(roadDto.getDepartureCargoWeight());
+        road.arrivalTrailerCargoWeight(roadDto.getArrivalTrailerCargoWeight());
+        road.departureTrailerCargoWeight(roadDto.getDepartureTrailerCargoWeight());
+        road.contractPriceUsd(roadDto.getContractPriceUsd());
+        road.contractPriceTjs(roadDto.getContractPriceTjs());
+        road.driverPriceUsd(roadDto.getDriverPriceUsd());
+        road.driverPriceTjs(roadDto.getDriverPriceTjs());
+        road.roadCostsUsd(roadDto.getRoadCostsUsd());
+        road.roadCostsTjs(roadDto.getRoadCostsTjs());
+        road.roadPriceUsd(roadDto.getRoadPriceUsd());
+        road.roadPriceTjs(roadDto.getRoadPriceTjs());
+        road.retentionUsd(roadDto.getRetentionUsd());
+        road.retentionTjs(roadDto.getRetentionTjs());
+        if (!roadDto.isPrivateTruck()) {
+            if (truck.isPresent() && truck.get().getResidueOfTank() != null)
+                road.fuelBalanceBeforeDeparture(truck.get().getResidueOfTank().doubleValue());
+            else
+                road.fuelBalanceBeforeDeparture(0.0);
+        } else {
+            road.fuelBalanceBeforeDeparture(0.0);
+        }
+        return road.build();
+    }
+
 }

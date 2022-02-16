@@ -9,17 +9,20 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 public class UpdateInvoiceRequest extends AbstractDto {
-    String provider;
-    String receiver;
-    Double percent;
-    String number;
-    Double totalUsd;
-    Double totalTjs;
-    Double quantity;
-    Double weight;
-    Double ccPriceUsd;
-    Double ccPriceTjs;
-    String description;
-    List<UpdateCargoInvoiceRequest> cargoInvoiceRequestList;
+    private Long providerId;
+    private Long receiverId;
+    private Double percent;
+    private String number;
+    private Double currency;
+    private Double totalUsd;
+    private Double totalTjs;
+    private Double quantity;
+    private Double weight;
+    private Double ccPriceUsd;
+    private Double ccPriceTjs;
+    private String description;
+    private String truckNumber;
+    private String trailerNumber;
+    private List<UpdateCargoInvoiceRequest> cargoInvoiceRequestList;
 }
 

@@ -4,9 +4,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tj.abad.duobtms.database.model.InvoicePerson;
+import tj.abad.duobtms.database.model.InvoicePersonType;
 import tj.abad.duobtms.request.CreateInvoiceRequest;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.request.UpdateInvoiceRequest;
+import tj.abad.duobtms.response.InvoicePersonProjection;
 import tj.abad.duobtms.response.InvoiceProjection;
 import tj.abad.duobtms.response.RoadForInvoiceProjection;
 import tj.abad.duobtms.service.InvoiceService;
@@ -48,5 +51,27 @@ public class InvoiceController {
     @GetMapping("roads")
     public ResponseEntity<List<RoadForInvoiceProjection>> getAllRoads() {
         return ResponseEntity.ok(invoiceService.getAllRoadsWithoutInvoice());
+    }
+
+    @PostMapping("/persons")
+    public ResponseEntity createPerson(@RequestBody InvoicePerson person) {
+        invoiceService.createPerson(person);
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("persons")
+    public ResponseEntity<Page<InvoicePerson>> getAllPersons(@Valid GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(invoiceService.getAllPersons(requestParams));
+    }
+
+    @GetMapping("/persons/all")
+    public ResponseEntity< List<InvoicePersonProjection>> getAllByType() {
+        return ResponseEntity.ok(invoiceService.findAllForOption());
+    }
+
+    @DeleteMapping("/persons/{id}")
+    public ResponseEntity deletePerson(@PathVariable Long id) {
+        invoiceService.deletePerson(id);
+        return ResponseEntity.ok().build();
     }
 }
