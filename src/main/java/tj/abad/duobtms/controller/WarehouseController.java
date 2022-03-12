@@ -6,17 +6,16 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import tj.abad.duobtms.database.projection.WarehouseStateProjection;
 import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.dto.WarehouseStateResponse;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.TotalCargoResponse;
 import tj.abad.duobtms.service.ExchangeService;
 import tj.abad.duobtms.service.WarehouseService;
 import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.validation.Valid;
-import java.math.BigDecimal;
 import java.net.URI;
 import java.util.HashMap;
 import java.util.List;
@@ -51,6 +50,11 @@ public class WarehouseController {
     @GetMapping("all")
     public ResponseEntity<List<WarehouseDto>> getAll() {
         return ResponseEntity.accepted().body(service.getAll());
+    }
+
+    @GetMapping("total")
+    public ResponseEntity<TotalCargoResponse> getTotal(GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getTotalOfCargo(requestParams));
     }
 
     @GetMapping("/{id}")
@@ -89,16 +93,6 @@ public class WarehouseController {
         object.put("secondaryMoneyUnit", warehouse.getSecondaryMoneyUnit());
         object.put("secondaryMoneyCurrency", exchangeService.getCurrency(warehouse.getSecondaryMoneyUnit()));
         return ResponseEntity.ok(object);
-    }
-
-    @GetMapping("/total")
-    public ResponseEntity<WarehouseStateProjection> getTotal(GetAllRequestParams requestParams) {
-        if (requestParams.getExtraParams().get("warehouseId") != null) {
-            return ResponseEntity.ok(service.getTotalByStatusAndWarehouse((String) requestParams.getExtraParams().get("status"),
-                    Long.parseLong((String) requestParams.getExtraParams().get("warehouseId"))));
-        } else {
-            return ResponseEntity.ok(service.getTotalByStatusForAllWarehouses((String) requestParams.getExtraParams().get("status")));
-        }
     }
 
     @GetMapping("/state")

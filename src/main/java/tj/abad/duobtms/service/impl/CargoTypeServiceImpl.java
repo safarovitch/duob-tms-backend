@@ -47,7 +47,7 @@ public class CargoTypeServiceImpl implements CargoTypeService {
         var oldCT = repository.findById(dto.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Вид груза с таким идентификатором  " + dto.getId() + " не существует"));
         var exist = repository.findFirstByName(dto.getName());
-        if (Objects.equals(oldCT.getId(), exist.getId()) || exist == null) {
+        if (exist == null || Objects.equals(oldCT.getId(), exist.getId())) {
             var updated = mapper.apply(dto, oldCT);
             return mapper.toDto(repository.save(updated));
         } else {

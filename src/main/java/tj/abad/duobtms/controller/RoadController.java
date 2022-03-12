@@ -9,6 +9,7 @@ import tj.abad.duobtms.dto.RoadDto;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.RoadIncomeCargosProjection;
 import tj.abad.duobtms.response.RoadProjection;
+import tj.abad.duobtms.response.TotalCargoResponse;
 import tj.abad.duobtms.service.RoadService;
 
 import javax.validation.Valid;
@@ -48,7 +49,12 @@ public class RoadController {
 
     @GetMapping("{id}/income-cargos")
     public ResponseEntity<Page<RoadIncomeCargosProjection>> getAllIncomeCargoById(@PathVariable Long id, GetAllRequestParams requestParams) {
-        return ResponseEntity.ok(service.getAllIncomeCargosById(id,requestParams));
+        return ResponseEntity.ok(service.getAllIncomeCargosById(id, requestParams));
+    }
+
+    @GetMapping("{id}/total-cargos")
+    public ResponseEntity<TotalCargoResponse> getTotalOfCargoById(@PathVariable Long id, GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getTotalOfCargo(id, requestParams));
     }
 
     @GetMapping("balance")

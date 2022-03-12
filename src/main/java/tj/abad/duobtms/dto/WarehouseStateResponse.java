@@ -24,6 +24,8 @@ public class WarehouseStateResponse extends AbstractDto {
     @JsonSerialize(using = DoubleContextualSerializer.class)
     @Precision(precision = 2)
     private double totalVolume;
+    @JsonSerialize(using = DoubleContextualSerializer.class)
+    @Precision(precision = 2)
     private double totalWeight;
     @JsonSerialize(using = DoubleContextualSerializer.class)
     @Precision(precision = 2)

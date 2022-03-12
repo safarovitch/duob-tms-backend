@@ -15,6 +15,7 @@ import tj.abad.duobtms.mapper.RoadMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.RoadIncomeCargosProjection;
 import tj.abad.duobtms.response.RoadProjection;
+import tj.abad.duobtms.response.TotalCargoResponse;
 import tj.abad.duobtms.service.RoadService;
 import tj.abad.duobtms.utils.RoadUtils;
 
@@ -79,18 +80,22 @@ public class RoadServiceImpl implements RoadService {
 
     @Override
     public Page<RoadIncomeCargosProjection> getAllIncomeCargosById(Long id, GetAllRequestParams requestParams) {
-        if (!String.valueOf(requestParams.getExtraParams().get("clientCode")).equals("")) {
-            return incomeCargoRepository.findAllByRoadIdAndClientCode(id,
-                    String.valueOf(requestParams.getExtraParams().get("clientCode")), requestParams.page());
-        } else if (!String.valueOf(requestParams.getExtraParams().get("barcode")).equals("")) {
-            return incomeCargoRepository.findAllByRoadIdAndBarcode(id,
-                    String.valueOf(requestParams.getExtraParams().get("barcode")), requestParams.page());
-        } else if (!String.valueOf(requestParams.getExtraParams().get("clientCode")).equals("")
-                && !String.valueOf(requestParams.getExtraParams().get("barcode")).equals("")) {
-            return incomeCargoRepository.findAllByRoadIdAndClientCodeAndBarcode(id,
-                    String.valueOf(requestParams.getExtraParams().get("clientCode")), String.valueOf(requestParams.getExtraParams().get("barcode")),
-                    requestParams.page());
+        var clientCode = String.valueOf(requestParams.getExtraParams().get("clientCode"));
+        var barcode = String.valueOf(requestParams.getExtraParams().get("barcode"));
+
+        if (clientCode != null && barcode != null && !clientCode.equals("") && !barcode.equals("")) {
+            return incomeCargoRepository.findAllByRoadIdAndClientCodeAndBarcode(id, clientCode, barcode, requestParams.page());
+        } else if (clientCode != null && !clientCode.equals("")) {
+            return incomeCargoRepository.findAllByRoadIdAndClientCode(id, clientCode, requestParams.page());
+        } else if (barcode != null && !barcode.equals("")) {
+            return incomeCargoRepository.findAllByRoadIdAndBarcode(id, barcode, requestParams.page());
         } else return incomeCargoRepository.findAllByRoadId(id, requestParams.page());
+    }
+
+    @Override
+    public TotalCargoResponse getTotalOfCargo(Long id, GetAllRequestParams requestParams) {
+        requestParams.getExtraParams().put("roadId", id);
+        return incomeCargoRepository.getTotalOfCargos(requestParams);
     }
 
     @Override

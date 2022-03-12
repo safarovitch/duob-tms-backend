@@ -50,7 +50,7 @@ public class CustomCodeServiceImpl implements CustomCodeService {
         var oldCC = repository.findById(dto.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Таможенный код с такой идентификатор  " + dto.getId() + " не существует"));
         var exist = repository.findFirstByCode(dto.getCode());
-        if (Objects.equals(oldCC.getId(), exist.getId()) || exist == null) {
+        if (exist == null || Objects.equals(oldCC.getId(), exist.getId())) {
             var newCC = mapper.apply(dto, oldCC);
             var totalPrice = BigDecimal.valueOf(((dto.getBaseRate() + dto.getVat()) * dto.getPrice()) / 100).setScale(2, RoundingMode.CEILING).doubleValue();
             newCC.setTotalPrice(totalPrice);

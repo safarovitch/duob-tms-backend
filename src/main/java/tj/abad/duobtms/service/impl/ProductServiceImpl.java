@@ -46,7 +46,7 @@ public class ProductServiceImpl implements ProductService {
         var oldProduct = repository.findById(dto.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Наименование с такой идентификатор  " + dto.getId() + " не существует"));
         var exist = repository.findFirstByName(dto.getName());
-        if (Objects.equals(oldProduct.getId(), exist.getId()) || exist == null) {
+        if (exist == null || Objects.equals(oldProduct.getId(), exist.getId())) {
             var updated = productMapper.applyProduct(dto, oldProduct);
             return productMapper.toProductDto(repository.save(updated));
         } else {

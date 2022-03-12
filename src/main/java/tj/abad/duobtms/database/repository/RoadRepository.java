@@ -28,7 +28,9 @@ public interface RoadRepository extends JpaRepository<Road, Long>, JpaSpecificat
 
     RoadProjection findRoadById(Long id);
 
-    @Query(value = "select r.* , r.private_truck as privateTruck, r.updated_date as updatedDate, t.number as truckNumber,tr.number as trailerNumber  from roads r  left join trucks t on t.id = r.truck_id\n" +
+    @Query(value = "select r.* , r.private_truck_number as privateTruckNumber, r.container_number as containerNumber," +
+            " r.private_truck as privateTruck, r.updated_date as updatedDate, t.number as truckNumber,tr.number as trailerNumber " +
+            " from roads r  left join trucks t on t.id = r.truck_id\n" +
             "left join trailers tr on tr.id = t.trailer_id where r.updated_date>= :updated", nativeQuery = true)
     List<RoadSyncProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
 

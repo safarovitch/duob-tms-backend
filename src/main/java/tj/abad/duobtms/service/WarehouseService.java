@@ -4,11 +4,11 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.Warehouse;
-import tj.abad.duobtms.database.projection.WarehouseStateProjection;
 import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.dto.WarehouseStateResponse;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.TotalCargoResponse;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -37,9 +37,7 @@ public interface WarehouseService {
 
     Warehouse findByEmployeeId(Long employeeId);
 
-    WarehouseStateProjection getTotalByStatusForAllWarehouses(String status);
-
-    WarehouseStateProjection getTotalByStatusAndWarehouse(String status, Long warehouseId);
+    TotalCargoResponse getTotalOfCargo(GetAllRequestParams requestParams);
 
     Page<WarehouseStateResponse> getAllIncomeCargosFromWarehouseByStatus(GetAllRequestParams requestParams);
 

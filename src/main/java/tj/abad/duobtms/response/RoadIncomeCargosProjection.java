@@ -1,7 +1,10 @@
 package tj.abad.duobtms.response;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import org.springframework.beans.factory.annotation.Value;
 import tj.abad.duobtms.database.model.RoadStatus;
+import tj.abad.duobtms.utils.annotations.DoubleContextualSerializer;
+import tj.abad.duobtms.utils.annotations.Precision;
 
 import java.util.List;
 
@@ -23,10 +26,16 @@ public interface RoadIncomeCargosProjection {
 
     double getHeightCargo();
 
+    @JsonSerialize(using = DoubleContextualSerializer.class)
+    @Precision(precision = 2)
     double getTotalVolume();
 
+    @JsonSerialize(using = DoubleContextualSerializer.class)
+    @Precision(precision = 2)
     double getTotalWeight();
 
+    @JsonSerialize(using = DoubleContextualSerializer.class)
+    @Precision(precision = 2)
     double getAmount();
 
     default RoadStatus getStatus() {

@@ -9,7 +9,6 @@ import tj.abad.duobtms.database.model.CargoStatus;
 import tj.abad.duobtms.database.model.MoneyUnit;
 import tj.abad.duobtms.database.model.Warehouse;
 import tj.abad.duobtms.database.model.Warehouse_;
-import tj.abad.duobtms.database.projection.WarehouseStateProjection;
 import tj.abad.duobtms.database.repository.IncomeCargoRepository;
 import tj.abad.duobtms.database.repository.WarehouseRepository;
 import tj.abad.duobtms.database.specification.WarehouseStateSpecification;
@@ -20,6 +19,7 @@ import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.mapper.IncomeCargoMapper;
 import tj.abad.duobtms.mapper.WarehouseMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
+import tj.abad.duobtms.response.TotalCargoResponse;
 import tj.abad.duobtms.service.WarehouseService;
 
 import javax.persistence.EntityNotFoundException;
@@ -37,6 +37,14 @@ public class WarehouseServiceImpl implements WarehouseService {
     private final WarehouseMapper mapper;
     private final IncomeCargoRepository incomeCargoRepository;
     private final IncomeCargoMapper incomeCargoMapper;
+
+    public static double round(double value, int places) {
+        if (places < 0) throw new IllegalArgumentException();
+
+        BigDecimal bd = BigDecimal.valueOf(value);
+        bd = bd.setScale(places, RoundingMode.HALF_UP);
+        return bd.doubleValue();
+    }
 
     @Override
     public WarehouseDto create(WarehouseDto dto) throws DuplicateKeyException {
@@ -57,7 +65,7 @@ public class WarehouseServiceImpl implements WarehouseService {
         var oW = repository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Склад с такой идентификатор  " + dto.getId() + " не существует"));
         var exist = repository.findFirstByName(dto.getName());
-        if (Objects.equals(oW.getId(), exist.getId()) || exist == null) {
+        if ( exist == null || Objects.equals(oW.getId(), exist.getId())){
             var updated = mapper.apply(dto, oW);
             return mapper.toDto(repository.save(updated));
         } else {
@@ -141,13 +149,8 @@ public class WarehouseServiceImpl implements WarehouseService {
     }
 
     @Override
-    public WarehouseStateProjection getTotalByStatusForAllWarehouses(String status) {
-        return incomeCargoRepository.getTotalByStatusForAllWarehouses(status);
-    }
-
-    @Override
-    public WarehouseStateProjection getTotalByStatusAndWarehouse(String status, Long warehouseId) {
-        return incomeCargoRepository.getTotalByStatusAndWarehouse(status, warehouseId);
+    public TotalCargoResponse getTotalOfCargo(GetAllRequestParams requestParams) {
+        return incomeCargoRepository.getTotalOfCargos(requestParams);
     }
 
     @Override
@@ -162,14 +165,6 @@ public class WarehouseServiceImpl implements WarehouseService {
             entity.setCargos(cargoTemps);
             return entity;
         });
-    }
-
-    public static double round(double value, int places) {
-        if (places < 0) throw new IllegalArgumentException();
-
-        BigDecimal bd = BigDecimal.valueOf(value);
-        bd = bd.setScale(places, RoundingMode.HALF_UP);
-        return bd.doubleValue();
     }
 }
 
