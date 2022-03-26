@@ -10,6 +10,7 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.TariffService;
 
 import javax.validation.Valid;
+import java.time.LocalDate;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -51,7 +52,12 @@ public class TariffController {
     }
 
     @GetMapping("/option")
-    public ResponseEntity<List<TariffOptionProjection>> getAll() {
-        return ResponseEntity.ok(service.getAllForOption());
+    public ResponseEntity<List<TariffOptionProjection>> getAll(@RequestParam Long tariffId) {
+        return ResponseEntity.ok(service.getAllForOption(tariffId));
+    }
+
+    @GetMapping("{id}/prev-date")
+    public ResponseEntity<LocalDate> getPrevDate(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getPrevDate(id));
     }
 }

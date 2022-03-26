@@ -27,7 +27,7 @@ public interface RoadIncomeCargosProjection {
     double getHeightCargo();
 
     @JsonSerialize(using = DoubleContextualSerializer.class)
-    @Precision(precision = 2)
+    @Precision(precision = 3)
     double getTotalVolume();
 
     @JsonSerialize(using = DoubleContextualSerializer.class)

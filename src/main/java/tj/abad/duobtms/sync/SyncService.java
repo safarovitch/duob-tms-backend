@@ -181,11 +181,12 @@ public class SyncService {
     }
 
     public void editIncomeCargo(Long incomeCargoId, IncomeCargoDto incomeCargoDto) {
-        var incomeCargo = incomeCargoRepository.findById(incomeCargoId).get();
+        var incomeCargo = incomeCargoRepository.findById(incomeCargoId)
+                .orElseThrow(() -> new EntityNotFoundException("Груз с такой идентификатор не найден"));
         var result = incomeCargoMapper.applyIncomeCargo(incomeCargoDto, incomeCargo);
-        var updated = cargoCalculations.getCargoCalculations(result, incomeCargoDto.getManualPrice());
+        cargoCalculations.cargoCalculations(result);
 
-        incomeCargoRepository.save(updated);
+        incomeCargoRepository.save(result);
     }
 
     public IncomeCargoDto getByIncomeCargoId(Long incomeCargoId) {

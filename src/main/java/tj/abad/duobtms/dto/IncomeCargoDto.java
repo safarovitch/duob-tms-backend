@@ -47,6 +47,4 @@ public class IncomeCargoDto {
     private Long cargoTypeId;
     private Long tariffId;
     private List<CargoDto> cargoDtos = new ArrayList<>();
-    private double manualPrice;
-
 }

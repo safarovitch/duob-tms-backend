@@ -55,7 +55,7 @@ public class RoadServiceImpl implements RoadService {
             return roadMapper.roadToRoadDto(roadRepository.save(roadMapper.applyKm(dto, road)));
         }
         if (part == 5) {
-            if (road.getStatus() == RoadStatus.ACTIVE)
+            if (road.getStatus() == RoadStatus.ACTIVE || road.getStatus() == RoadStatus.LOADED)
                 road.setStatus(RoadStatus.ARRIVED);
             return roadMapper.roadToRoadDto(roadRepository.save(road));
         } else {

@@ -42,7 +42,11 @@ public class CustomIncomeCargoRepositoryImpl implements CustomIncomeCargoReposit
         }
 
         if (status != null) {
-            whereClause.append("and c.status = :status ");
+            if (status.equals("ACTIVE")) {
+                whereClause.append(" and c.status in('FORMALIZED', 'ONROAD', 'ARRIVED') ");
+            } else {
+                whereClause.append(" and c.status = :status ");
+            }
         }
 
         if (barcode != null && !barcode.equals("")) {
@@ -76,7 +80,7 @@ public class CustomIncomeCargoRepositoryImpl implements CustomIncomeCargoReposit
         }
 
         if (status != null) {
-            q.setParameter("status", status);
+            if (!status.equals("ACTIVE")) q.setParameter("status", status);
         }
 
         if (barcode != null && !barcode.equals("")) {
@@ -95,15 +99,16 @@ public class CustomIncomeCargoRepositoryImpl implements CustomIncomeCargoReposit
         }
 
         Object[] result = (Object[]) q.getSingleResult();
-
         if (result[0] != null) {
+
             return TotalCargoResponse.builder()
-                    .totalVolume(BigDecimal.valueOf((Double) result[0]).setScale(2, RoundingMode.HALF_EVEN))
-                    .totalWeight(BigDecimal.valueOf((Double) result[1]).setScale(2, RoundingMode.HALF_EVEN))
-                    .amount(BigDecimal.valueOf((Double) result[2]).setScale(2, RoundingMode.HALF_EVEN))
+                    .totalVolume(((BigDecimal) result[0]).setScale(2, RoundingMode.HALF_EVEN))
+                    .totalWeight(((BigDecimal) result[1]).setScale(2, RoundingMode.HALF_EVEN))
+                    .amount(((BigDecimal) result[2]).setScale(2, RoundingMode.HALF_EVEN))
                     .totalPlace(((BigDecimal) result[3]).longValue())
                     .build();
         }
+
         return TotalCargoResponse.builder()
                 .totalVolume(BigDecimal.ZERO)
                 .totalWeight(BigDecimal.ZERO)

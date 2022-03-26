@@ -4,4 +4,6 @@ public interface CustomCodeOptionProjection {
     Long getId();
 
     String getCode();
+
+    Long getProductId();
 }

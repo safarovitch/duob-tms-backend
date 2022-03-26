@@ -11,57 +11,57 @@ import java.math.RoundingMode;
 @RequiredArgsConstructor
 public class CargoCalculations {
 
-    public IncomeCargo getCargoCalculations(IncomeCargo incomeCargo, double manualPrice) {
+    public void cargoCalculations(IncomeCargo incomeCargo) {
 
-        var cargoType = incomeCargo.getTypeCalculation();
+        var cargoType = incomeCargo.getCargoType().isManualPrice() ? "manualPrice" : (incomeCargo.getCargoType().isCalculationRateWeight() ? "calculationRateWeight" : "negotiatedPrice");
 
         switch (cargoType) {
             case "calculationRateWeight":
-                return getCalculationRateWeight(incomeCargo);
+                calculationRateWeight(incomeCargo);
+                break;
             case "negotiatedPrice":
-                return getCalculationNegotiatedPrice(incomeCargo);
+                calculationNegotiatedPrice(incomeCargo);
+                break;
             case "manualPrice":
-                return getCalculationManualPrice(incomeCargo, manualPrice);
+                calculationManualPrice(incomeCargo);
+                break;
+            default:
+                throw new IllegalArgumentException("cargo type undefined");
         }
 
-        return getCalculationRateWeight(incomeCargo);
     }
 
-    private IncomeCargo getCalculationRateWeight(IncomeCargo incomeCargo) {
-
+    private void calculationRateWeight(IncomeCargo incomeCargo) {
         double weight;
         double volume;
         double discount;
         String range;
 
         var tariff = incomeCargo.getTariff();
-        if (incomeCargo.isGroupCargo()) weight = incomeCargo.getWeightCargo();
-        else weight = incomeCargo.getWeightCargo() * incomeCargo.getQtyInGroup();
+        weight = incomeCargo.getWeightCargo();
+        volume = incomeCargo.getHeightCargo() * incomeCargo.getWidthCargo() * incomeCargo.getLengthCargo();
 
-        double volumeOne = incomeCargo.getHeightCargo() * incomeCargo.getWidthCargo() * incomeCargo.getLengthCargo();
-        if (incomeCargo.isGroupCargo()) volume = volumeOne;
-        else volume = volumeOne * incomeCargo.getQtyInGroup();
-
-        var temp = (int) (weight / volume);
-        if (temp > 0 && temp < (int) tariff.getBottomMassInCube()) {
+        var temp = (weight / volume);
+        if (temp > 0 && temp <= tariff.getBottomMassInCube()) {
             range = "bottom";
             discount = tariff.getBottomDiscount();
-        } else if (temp > (int) tariff.getBottomMassInCube() && temp < (int) tariff.getMiddleMassInCube()) {
+        } else if (temp > tariff.getBottomMassInCube() && temp <= tariff.getMiddleMassInCube()) {
             range = "middle";
             discount = tariff.getMiddleDiscount();
-        } else if (temp > (int) tariff.getMiddleMassInCube() && temp < (int) tariff.getTopMassInCube()) {
-            range = "top";
+        } else if (temp > tariff.getMiddleMassInCube() && temp <= tariff.getTopMassInCube()) {
+            range = "";
             discount = 0;
         } else {
             range = "top";
             discount = 0;
         }
 
-        double plusWeight;
-        if (range.equals("top")) {
-            plusWeight = weight - (tariff.getMiddleMassInCube() * volume);
-        } else {
-            plusWeight = 0;
+        double plusWeight = 0.0;
+        if (range.equals("top")) plusWeight = weight - tariff.getTopMassInCube() * volume;
+
+        if (plusWeight > 0 && incomeCargo.getCargoType().isNegotiatedPrice()) {
+            calculationNegotiatedPrice(incomeCargo);
+            return;
         }
 
         var sum = volume * (tariff.getCubedPrice() - discount) + plusWeight * tariff.getKgPrice();
@@ -71,68 +71,51 @@ public class CargoCalculations {
         var priceV = sum / volume;
 
         incomeCargo.setTotalVolume(volume);
+        incomeCargo.setTypeCalculation("calculationRateWeight");
         incomeCargo.setPriceOne(BigDecimal.valueOf(priceW).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
         incomeCargo.setPriceOneVolume(BigDecimal.valueOf(priceV).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
         incomeCargo.setTotalWeight(BigDecimal.valueOf(weight).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
         incomeCargo.setTotalVolume(BigDecimal.valueOf(volume).setScale(3, RoundingMode.HALF_EVEN).doubleValue());
         incomeCargo.setAmount(BigDecimal.valueOf(sum).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
         incomeCargo.setDiscount(BigDecimal.valueOf((sumWithoutDiscount - sum)).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
-
-        return incomeCargo;
     }
 
-    private IncomeCargo getCalculationNegotiatedPrice(IncomeCargo incomeCargo) {
-        var tariff = incomeCargo.getTariff();
-
+    private void calculationNegotiatedPrice(IncomeCargo incomeCargo) {
         double volume;
-
         double weight;
-        if (incomeCargo.isGroupCargo()) weight = incomeCargo.getWeightCargo();
-        else weight = incomeCargo.getWeightCargo() * incomeCargo.getQtyInGroup();
-
-        double volumeOne = incomeCargo.getHeightCargo() * incomeCargo.getWidthCargo() * incomeCargo.getLengthCargo();
-        if (incomeCargo.isGroupCargo()) volume = volumeOne;
-        else volume = volumeOne * incomeCargo.getQtyInGroup();
-
+        weight = incomeCargo.getWeightCargo();
+        volume = incomeCargo.getHeightCargo() * incomeCargo.getWidthCargo() * incomeCargo.getLengthCargo();
+        var tariff = incomeCargo.getTariff();
         var sum = weight * tariff.getKgNegotiatedPrice();
         var priceW = sum / weight;
         var priceV = sum / volume;
 
         incomeCargo.setTotalVolume(volume);
+        incomeCargo.setTypeCalculation("negotiatedPrice");
         incomeCargo.setPriceOne(BigDecimal.valueOf(priceW).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
         incomeCargo.setPriceOneVolume(BigDecimal.valueOf(priceV).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
         incomeCargo.setTotalWeight(BigDecimal.valueOf(weight).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
         incomeCargo.setTotalVolume(BigDecimal.valueOf(volume).setScale(3, RoundingMode.HALF_EVEN).doubleValue());
         incomeCargo.setAmount(BigDecimal.valueOf(sum).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
         incomeCargo.setDiscount(0);
-
-        return incomeCargo;
     }
 
-    private IncomeCargo getCalculationManualPrice(IncomeCargo incomeCargo, double manualPrice) {
-
+    private void calculationManualPrice(IncomeCargo incomeCargo) {
         double volume;
         double weight;
-        if (incomeCargo.isGroupCargo()) weight = incomeCargo.getWeightCargo();
-        else weight = incomeCargo.getWeightCargo() * incomeCargo.getQtyInGroup();
+        weight = incomeCargo.getWeightCargo();
+        volume = incomeCargo.getHeightCargo() * incomeCargo.getWidthCargo() * incomeCargo.getLengthCargo();
 
-        double volumeOne = incomeCargo.getHeightCargo() * incomeCargo.getWidthCargo() * incomeCargo.getLengthCargo();
-        if (incomeCargo.isGroupCargo()) volume = volumeOne;
-        else volume = volumeOne * incomeCargo.getQtyInGroup();
-
-        var sum = weight * manualPrice;
-        var priceW = sum / weight;
+        var sum = weight * incomeCargo.getPriceOne();
         var priceV = sum / volume;
 
         incomeCargo.setTotalVolume(volume);
-        incomeCargo.setPriceOne(BigDecimal.valueOf(priceW).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
+        incomeCargo.setTypeCalculation("manualPrice");
         incomeCargo.setPriceOneVolume(BigDecimal.valueOf(priceV).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
         incomeCargo.setTotalWeight(BigDecimal.valueOf(weight).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
         incomeCargo.setTotalVolume(BigDecimal.valueOf(volume).setScale(3, RoundingMode.HALF_EVEN).doubleValue());
         incomeCargo.setAmount(BigDecimal.valueOf(sum).setScale(2, RoundingMode.HALF_EVEN).doubleValue());
         incomeCargo.setDiscount(0);
-
-        return incomeCargo;
     }
 
 }

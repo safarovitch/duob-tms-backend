@@ -1,9 +1,11 @@
 package tj.abad.duobtms.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.io.InputStreamResource;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -15,13 +17,18 @@ import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.ClientCargosProjection;
 import tj.abad.duobtms.response.ClientReconciliationProjectionImpl;
 import tj.abad.duobtms.response.ImageResponse;
+import tj.abad.duobtms.response.TotalCargoResponse;
 import tj.abad.duobtms.security.UserDetailsAdapter;
 import tj.abad.duobtms.service.ClientService;
 import tj.abad.duobtms.service.UserService;
+import tj.abad.duobtms.service.excel.CargoVolumeReport;
 import tj.abad.duobtms.utils.SessionUtils;
 
 import javax.validation.Valid;
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.math.BigDecimal;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -31,6 +38,7 @@ import java.util.Objects;
 public class ClientController {
     private final ClientService service;
     private final UserService userService;
+    private final CargoVolumeReport volumeReport;
 
     @PostMapping("")
     public ResponseEntity<ClientDto> create(@RequestBody ClientDto clientDto) {
@@ -113,6 +121,37 @@ public class ClientController {
     @GetMapping("income-cargos/{id}")
     public ResponseEntity<Page<ClientCargosProjection>> getAllIncomeCargosById(@PathVariable Long id, GetAllRequestParams requestParams) {
         return ResponseEntity.ok(service.getAllIncomeCargosByClientId(id, requestParams));
+    }
+
+    @GetMapping("{id}/total-cargos")
+    public ResponseEntity<TotalCargoResponse> getTotalOfCargoById(@PathVariable Long id, GetAllRequestParams requestParams) {
+        return ResponseEntity.ok(service.getTotalOfCargo(id, requestParams));
+    }
+
+    @GetMapping("/total-cargos")
+    public ResponseEntity<TotalCargoResponse> getTotalOfCargoById(GetAllRequestParams requestParams) {
+        var client = SessionUtils.currentClient();
+        return ResponseEntity.ok(service.getTotalOfCargo(client.getId(), requestParams));
+    }
+
+    @GetMapping(value = "{id}/volume-report/generate")
+    public ResponseEntity<Object> generateInvoice(@PathVariable Long id, GetAllRequestParams requestParams) throws IOException {
+        var fileName = volumeReport.createExcelFile(id, requestParams);
+        return ResponseEntity.ok(Collections.singletonMap("fileName", fileName));
+    }
+
+    @GetMapping("{fileName}/volume-report/download")
+    public ResponseEntity<Resource> downloadInvoice(@PathVariable String fileName) throws IOException {
+        var file = volumeReport.downloadReport(fileName);
+        try {
+            return ResponseEntity
+                    .ok()
+                    .contentLength(file.length())
+                    .contentType(MediaType.parseMediaType("application/octet-stream"))
+                    .body(new InputStreamResource(new FileInputStream(file)));
+        } finally {
+            file.delete();
+        }
     }
 
     @GetMapping("reconciliation")

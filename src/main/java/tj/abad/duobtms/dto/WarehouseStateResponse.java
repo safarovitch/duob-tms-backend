@@ -22,7 +22,7 @@ public class WarehouseStateResponse extends AbstractDto {
     private String clientCode;
     private String providerCode;
     @JsonSerialize(using = DoubleContextualSerializer.class)
-    @Precision(precision = 2)
+    @Precision(precision = 3)
     private double totalVolume;
     @JsonSerialize(using = DoubleContextualSerializer.class)
     @Precision(precision = 2)

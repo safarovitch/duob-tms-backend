@@ -2,8 +2,6 @@ package tj.abad.duobtms.sync.projection;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import org.springframework.beans.factory.annotation.Value;
-
 import java.time.LocalDateTime;
 
 public interface CargoSyncProjection {
@@ -30,9 +28,6 @@ public interface CargoSyncProjection {
 
     @JsonProperty(value = "incomeCargoId")
     String getIncomeCargoUUID();
-
-    @Value(value = "#{target.id != null ? @cargoUtils.getDaysAfterExpiringFreeDays(target.id) : 0}")
-    Long getDueDays();
 
     String getStatus();
 

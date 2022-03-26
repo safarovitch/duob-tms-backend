@@ -1,10 +1,8 @@
 package tj.abad.duobtms.sync.projection;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import org.springframework.beans.factory.annotation.Value;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 public interface IncomeCargoSyncProjection {
 
@@ -83,7 +81,7 @@ public interface IncomeCargoSyncProjection {
     @JsonProperty(value = "cargoTypeId")
     Long getcargo_type_id();
 
-   @JsonProperty(value = "tariffId")
+    @JsonProperty(value = "tariffId")
     Long gettariff_id();
 
 }

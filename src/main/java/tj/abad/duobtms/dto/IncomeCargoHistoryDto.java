@@ -31,7 +31,7 @@ public class IncomeCargoHistoryDto {
     private double amount;
     private String clientCode;
     @JsonSerialize(using = DoubleContextualSerializer.class)
-    @Precision(precision = 2)
+    @Precision(precision = 3)
     private double totalVolume;
     private String createdBy;
     private String updatedBy;

@@ -1,5 +1,7 @@
 package tj.abad.duobtms.service;
 
+import com.github.mikesafonov.smpp.core.dto.Message;
+
 public interface SmsService {
-  boolean send(String phoneNumber, String body);
+  boolean send(Message message);
 }

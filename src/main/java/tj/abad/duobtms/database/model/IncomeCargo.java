@@ -41,24 +41,29 @@ public class IncomeCargo {
     private boolean groupCargo;
     private int qtyInGroup;
     private String typeCalculation;
+    @Column(columnDefinition = "decimal(10,2) default 0.00")
     private double priceOne;
     private double discount;
+    @Column(columnDefinition = "decimal(10,3) default 0.000")
     private double totalWeight;
+    @Column(columnDefinition = "decimal(10,2) default 0.00")
     private double amount;
+    @Column(columnDefinition = "decimal(10,2) default 0.00")
     private double priceOneVolume;
+    @Column(columnDefinition = "decimal(10,3) default 0.000")
     private double totalVolume;
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "createdBy")
-    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
+    @JoinColumn(name = "created_by")
+    @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
     private Employee createdBy;
     private String updatedBy;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id")
-    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
+    @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
     private Product product;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "custom_code_id")
-    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
+    @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
     private CustomCode customCode;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -68,23 +73,23 @@ public class IncomeCargo {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id")
-    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
+    @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
     private Client client;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "provider_id")
-    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
+    @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
     private Provider provider;
 
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cargo_type_id")
-    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
+    @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
     private CargoType cargoType;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "tariff_id")
-    @Audited( targetAuditMode = RelationTargetAuditMode.NOT_AUDITED )
+    @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
     private Tariff tariff;
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "incomeCargo")
     @NotAudited
@@ -93,10 +98,10 @@ public class IncomeCargo {
     @Builder(builderMethodName = "incomeCargoBuilder")
     public IncomeCargo(Long id, String syncId, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Long syncDate,
                        double weightCargo, double lengthCargo, double widthCargo, double heightCargo, boolean groupCargo,
-                       int qtyInGroup, String typeCalculation, double priceOne, double discount, double totalWeight, double amount,
-                       double priceOneVolume, double totalVolume, Employee createdBy, Product product, CustomCode customCode,
-                       Warehouse warehouse, Client client, Provider provider, CargoType cargoType,
-                       Tariff tariff, List<Cargo> cargos) {
+                       int qtyInGroup, String typeCalculation, double priceOne, double discount, double totalWeight,
+                       double amount, double priceOneVolume, double totalVolume, Employee createdBy,
+                       Product product, CustomCode customCode, Warehouse warehouse, Client client, Provider provider,
+                       CargoType cargoType, Tariff tariff, List<Cargo> cargos) {
         this.id = id;
         this.syncId = syncId;
         this.deleted = deleted;

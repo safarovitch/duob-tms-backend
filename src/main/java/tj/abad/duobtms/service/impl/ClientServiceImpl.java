@@ -16,9 +16,11 @@ import tj.abad.duobtms.mapper.ClientMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.ClientCargosProjection;
 import tj.abad.duobtms.response.ClientReconciliationProjectionImpl;
+import tj.abad.duobtms.response.TotalCargoResponse;
 import tj.abad.duobtms.service.ClientService;
 import tj.abad.duobtms.utils.SessionUtils;
 
+import javax.persistence.EntityNotFoundException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.ParseException;
@@ -149,6 +151,14 @@ public class ClientServiceImpl implements ClientService {
             return barcode.equals("") ? incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, from, to, List.of(ISSUED), requestParams.page())
                     : incomeCargoRepository.findAllByClientIdAndCargoStatusAndBarcode(clientId, barcode, from, to, List.of(ISSUED), requestParams.page());
         }
+    }
+
+    @Override
+    public TotalCargoResponse getTotalOfCargo(Long id, GetAllRequestParams requestParams) {
+        var client = clientRepository.findById(id).orElseThrow(() ->
+                new EntityNotFoundException("Клиент с таким идентификатор не найден"));
+        requestParams.getExtraParams().put("clientCode", client.getCode());
+        return incomeCargoRepository.getTotalOfCargos(requestParams);
     }
 
     @Override

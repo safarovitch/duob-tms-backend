@@ -7,8 +7,6 @@ import tj.abad.duobtms.database.model.Cargo;
 import tj.abad.duobtms.database.projection.ClientPhoneProjection;
 import tj.abad.duobtms.sync.projection.CargoSyncProjection;
 
-import javax.persistence.Tuple;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
@@ -19,7 +17,7 @@ public interface CargoRepository extends JpaRepository<Cargo, Long>, JpaSpecific
     @Query(nativeQuery = true, value = "select * from cargos c where c.id = :cargoId")
     Cargo getByIdNative(Long cargoId);
 
-    @Query(nativeQuery = true, value = "select t.*, ic.sync_id as incomeCargoUUID,aci.sync_id as applicationId from cargos t inner join income_cargos ic on ic.id = t.income_cargo_id left join application_cargo_issues aci on t.application_id = aci.id where t.sync_date >= :lastPoint")
+    @Query(nativeQuery = true, value = "select t.*, ic.sync_id as incomeCargoUUID, aci.sync_id as applicationId from cargos t inner join income_cargos ic on ic.id = t.income_cargo_id left join application_cargo_issues aci on t.application_id = aci.id where t.sync_date >= :lastPoint")
     List<CargoSyncProjection> findAllBySyncDateIsGreaterThan(Long lastPoint);
 
     Optional<Cargo> findBySyncId(String syncId);
