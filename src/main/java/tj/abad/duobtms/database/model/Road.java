@@ -57,7 +57,8 @@ public class Road extends AbstractEntity {
     private Double retentionUsd;
     private Double retentionTjs;
     private Double fuelBalanceBeforeDeparture;
-
+    @Column( columnDefinition = "BOOLEAN DEFAULT false")
+    private boolean archived;
     @OneToMany(mappedBy = "road", fetch = FetchType.LAZY)
     private List<Fuel> fuels = new ArrayList<>();
     @OneToMany(mappedBy = "road", fetch = FetchType.LAZY)
@@ -68,7 +69,7 @@ public class Road extends AbstractEntity {
                 boolean privateTruck, String containerNumber, String privateTruckNumber, boolean withTrailer, RoadStatus status, Date departureDate, Date arrivalDate, String road, String description, Double speedometerBefore, Double speedometerAfter, Double totalKmDeparture, Double totalKmArrival, Double kmDepartureWithCargo, Double kmArrivalWithCargo,
                 Double arrivalCargoWeight, Double departureCargoWeight, Double arrivalTrailerCargoWeight, Double departureTrailerCargoWeight, Double contractPriceUsd, Double contractPriceTjs,
                 Double driverPriceUsd, Double driverPriceTjs, Double roadCostsUsd, Double roadCostsTjs, Double roadPriceUsd, Double roadPriceTjs, Double retentionUsd,
-                Double retentionTjs, Double fuelBalanceBeforeDeparture) {
+                Double retentionTjs, Double fuelBalanceBeforeDeparture, boolean archived) {
         super(id, deleted, createdDate, updatedDate);
         this.truck = truck;
         this.privateTruck = privateTruck;
@@ -101,6 +102,7 @@ public class Road extends AbstractEntity {
         this.retentionUsd = retentionUsd;
         this.retentionTjs = retentionTjs;
         this.fuelBalanceBeforeDeparture = fuelBalanceBeforeDeparture;
+        this.archived = archived;
     }
 
     @Override

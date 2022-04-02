@@ -30,4 +30,6 @@ public interface RoadSyncProjection extends CommonProjection {
     String getRoad();
 
     String getDescription();
+
+    boolean isArchived();
 }

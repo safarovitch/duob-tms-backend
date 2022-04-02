@@ -1,8 +1,11 @@
 package tj.abad.duobtms.sync;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tj.abad.duobtms.database.model.CargoStatus;
 import tj.abad.duobtms.database.model.IncomeCargo;
 import tj.abad.duobtms.database.model.RoadStatus;
 import tj.abad.duobtms.database.repository.*;
@@ -26,9 +29,11 @@ import java.util.stream.Collectors;
 
 import static tj.abad.duobtms.service.impl.WarehouseServiceImpl.round;
 
+@Transactional
 @RequiredArgsConstructor
 @Service
 public class SyncService {
+    public static final int PAGE_SIZE_OF_CARGO = 500;
 
     private final IncomeCargoMapper incomeCargoMapper;
 
@@ -58,44 +63,55 @@ public class SyncService {
 
     private final CargoCalculations cargoCalculations;
 
+    @Transactional(readOnly = true)
     public List<CargoStorageProjection> getAllCargoStorages(Long lastPoint) {
         return cargoStorageRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
+    @Transactional(readOnly = true)
     public List<WarehouseProjection> getAllNewWarehouses(Long lastPoint) {
         return warehouseRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
+    @Transactional(readOnly = true)
     public List<ProviderProjection> getAllNewProviders(Long lastPoint) {
         return providerRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
-
+    @Transactional(readOnly = true)
     public List<ProductProjection> getAllNewProducts(Long lastPoint) {
         return productRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
+    @Transactional(readOnly = true)
     public List<CargoTypeProjection> getAllNewCargoTypes(Long lastPoint) {
         return cargoTypeRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
+    @Transactional(readOnly = true)
     public List<CustomsCodeProjection> getAllNewCustomsCodes(Long lastPoint) {
         return customCodeRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
+    @Transactional(readOnly = true)
     public List<TariffProjection> getAllNewTariffs(Long lastPoint) {
         return tariffRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
+    @Transactional(readOnly = true)
     public List<ClientProjection> getAllNewClients(Long lastPoint) {
         return clientRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
+    @Transactional(readOnly = true)
     public List<RoadSyncProjection> getAllNewRoads(Long lastPoint) {
+        if (lastPoint != null && lastPoint == 0L) {
+            roadRepository.findAllByFirstTime(convertToLocalDateTime(lastPoint));
+        }
         return roadRepository.findAllByUpdatedDateAfter(convertToLocalDateTime(lastPoint));
     }
 
-    public void changeStatus(Long id) {
+    public void changeStatusRoad(Long id) {
         var road = roadRepository.getOnlyStatusById(id).orElseThrow(
                 () -> new EntityNotFoundException("Road not found"));
         var status = (RoadStatus) road.get("status");
@@ -110,10 +126,23 @@ public class SyncService {
         roadRepository.changeStatus(id, LocalDateTime.now(), status);
     }
 
-    public List<IncomeCargoSyncProjection> getAllIncomeCargos(Long lastPoint) {
-        return incomeCargoRepository.findAllBySyncDateIsGreaterThan(lastPoint);
+    @Transactional(readOnly = true)
+    public int getCountOfIncomeCargo(Long lastPoint) {
+        var qty = incomeCargoRepository.countBySyncDateIsGreaterThan(lastPoint);
+        return (int) Math.ceil((double) qty / (double) PAGE_SIZE_OF_CARGO);
     }
 
+    @Transactional(readOnly = true)
+    public List<IncomeCargoSyncProjection> getAllIncomeCargos(Long lastPoint, int page) {
+        if (lastPoint != null && lastPoint == 0L) {
+            return incomeCargoRepository.findAllByFirstTime(lastPoint, PageRequest.of(page - 1, PAGE_SIZE_OF_CARGO, Sort.by("sync_date")))
+                    .getContent();
+        } else
+            return incomeCargoRepository.findAllBySyncDateIsGreaterThan(lastPoint, PageRequest.of(page - 1, PAGE_SIZE_OF_CARGO, Sort.by("sync_date")))
+                    .getContent();
+    }
+
+    @Transactional(readOnly = true)
     public List<IncomeCargoHistoryDto> getIncomeCargoHistory(Long id) {
         List<IncomeCargo> historyList = new ArrayList<>();
 
@@ -130,9 +159,20 @@ public class SyncService {
                 }).collect(Collectors.toList());
     }
 
+    @Transactional(readOnly = true)
+    public List<CargoSyncProjection> getAllNewCargos(Long lastPoint, int page) {
+        if (lastPoint != null && lastPoint == 0L) {
+            return cargoRepository.findAllByFirstTime(lastPoint, PageRequest.of(page - 1, PAGE_SIZE_OF_CARGO, Sort.by("sync_date")))
+                    .getContent();
+        } else
+            return cargoRepository.findAllBySyncDateIsGreaterThan(lastPoint, PageRequest.of(page - 1, PAGE_SIZE_OF_CARGO, Sort.by("sync_date")))
+                    .getContent();
+    }
 
-    public List<CargoSyncProjection> getAllNewCargos(Long lastPoint) {
-        return cargoRepository.findAllBySyncDateIsGreaterThan(lastPoint);
+    @Transactional(readOnly = true)
+    public Long getCountOfCargo(Long lastPoint) {
+        var qty = cargoRepository.countBySyncDateIsGreaterThan(lastPoint);
+        return (long) Math.ceil((double) qty / (double) PAGE_SIZE_OF_CARGO);
     }
 
     private LocalDateTime convertToLocalDateTime(Long lastPoint) {
@@ -140,37 +180,44 @@ public class SyncService {
         return localDateTime;
     }
 
-    @Transactional
-    public List<IncomeCargoResponse> saveNewIncomeCargos(List<IncomeCargoDto> icDtos) {
-        var icResponses = new ArrayList<IncomeCargoResponse>();
-        for (IncomeCargoDto icDto : icDtos) {
-            var entity = incomeCargoMapper.toEntity(icDto);
-            var tepm = incomeCargoRepository.save(entity);
-            icResponses.add(incomeCargoMapper.toDto(tepm));
-        }
-        return icResponses;
+    public Long saveNewIncomeCargos(IncomeCargoDto icDto) {
+        var entity = incomeCargoMapper.toEntity(icDto);
+        var saved = incomeCargoRepository.save(entity);
+        return saved.getId();
     }
 
-    @Transactional
     public void updateIncomeCargo(IncomeCargoDto icDto) {
         var oldIncomeCargo = incomeCargoRepository.findBySyncId(icDto.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Груз " + icDto.getId() + "не найден"));
-        incomeCargoRepository.save(incomeCargoMapper.applyIncomeCargo(icDto, oldIncomeCargo));
+        var entity = incomeCargoMapper.applyIncomeCargo(icDto, oldIncomeCargo);
+        if (entity.isDeleted()) entity.setArchived(true);
+        incomeCargoRepository.save(entity);
     }
 
-    @Transactional
     public void updateCargo(CargoDto cargoDto) {
         var oldCargo = cargoRepository.findBySyncId(cargoDto.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Груз " + cargoDto.getBarcode() + "не найден"));
-        cargoRepository.save(incomeCargoMapper.applyCargo(cargoDto, oldCargo));
+        var entity = incomeCargoMapper.applyCargo(cargoDto, oldCargo);
+        if (entity.isDeleted()) {
+            entity.setArchived(true);
+        } else if (entity.getStatus().equals(CargoStatus.RETURNED) || entity.getStatus().equals(CargoStatus.ISSUED)) {
+            if (entity.getIncomeCargo().isGroupCargo()) {
+                var iCargo = entity.getIncomeCargo();
+
+                if (iCargo.getCargos().stream().allMatch(e -> e.getStatus().equals(CargoStatus.RETURNED) || e.getStatus().equals(CargoStatus.ISSUED))) {
+                    iCargo.setArchived(true);
+                    incomeCargoRepository.save(iCargo);
+                }
+
+            } else entity.setArchived(true);
+
+        } else cargoRepository.save(entity);
     }
 
-    @Transactional
     public Long createApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest) {
         return applicationService.createCargoIssue(applicationRequest);
     }
 
-    @Transactional
     public String updateApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest) {
         return applicationService.updateApplicationCargoIssue(applicationRequest);
     }
@@ -189,6 +236,7 @@ public class SyncService {
         incomeCargoRepository.save(result);
     }
 
+    @Transactional(readOnly = true)
     public IncomeCargoDto getByIncomeCargoId(Long incomeCargoId) {
         return incomeCargoMapper.incomeCargoToIncomeCargoDto(incomeCargoRepository.getByIncomeCargoId(incomeCargoId));
     }

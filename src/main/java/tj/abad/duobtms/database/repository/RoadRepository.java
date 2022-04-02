@@ -1,6 +1,5 @@
 package tj.abad.duobtms.database.repository;
 
-import org.jetbrains.annotations.NotNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -31,8 +30,15 @@ public interface RoadRepository extends JpaRepository<Road, Long>, JpaSpecificat
     @Query(value = "select r.* , r.private_truck_number as privateTruckNumber, r.container_number as containerNumber," +
             " r.private_truck as privateTruck, r.updated_date as updatedDate, t.number as truckNumber,tr.number as trailerNumber " +
             " from roads r  left join trucks t on t.id = r.truck_id\n" +
-            "left join trailers tr on tr.id = t.trailer_id where r.updated_date>= :updated", nativeQuery = true)
+            "left join trailers tr on tr.id = t.trailer_id where r.updated_date>= :updated order by r.updated_date", nativeQuery = true)
     List<RoadSyncProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
+
+
+    @Query(value = "select r.* , r.private_truck_number as privateTruckNumber, r.container_number as containerNumber," +
+            " r.private_truck as privateTruck, r.updated_date as updatedDate, t.number as truckNumber,tr.number as trailerNumber " +
+            " from roads r  left join trucks t on t.id = r.truck_id\n" +
+            "left join trailers tr on tr.id = t.trailer_id where r.archived = false and r.updated_date>= :updated order by r.updated_date", nativeQuery = true)
+    List<RoadSyncProjection> findAllByFirstTime(LocalDateTime updated);
 
     List<RoadWithBalanceResponse> findAllByStatus(RoadStatus status);
 

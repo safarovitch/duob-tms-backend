@@ -7,7 +7,6 @@ import lombok.Setter;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 import tj.abad.duobtms.database.model.application.ApplicationCargoIssue;
-import tj.abad.duobtms.dto.CargoHistoryDto;
 
 import javax.persistence.*;
 import java.time.Instant;
@@ -63,12 +62,14 @@ public class Cargo {
     private LocalDateTime dateOfReturn;
     private String createdDate;
     private LocalDateTime updatedDate;
+    @Column( columnDefinition = "BOOLEAN DEFAULT false")
+    private boolean archived;
 
     @Builder(builderMethodName = "cargoBuilder")
     public Cargo(Long id, String syncId, boolean deleted, String barcode, Long syncDate, IncomeCargo incomeCargo,
                  Warehouse warehouse, Road road, ApplicationCargoIssue application, CargoStorage cargoStorage,
                  String description, CargoStatus status, LocalDateTime arrivalDate, LocalDateTime dateOfIssue,
-                 LocalDateTime dateOfReturn, String createdDate, LocalDateTime updatedDate) {
+                 LocalDateTime dateOfReturn, String createdDate, LocalDateTime updatedDate, boolean archived) {
         this.id = id;
         this.syncId = syncId;
         this.deleted = deleted;
@@ -86,6 +87,7 @@ public class Cargo {
         this.dateOfReturn = dateOfReturn;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
+        this.archived = archived;
     }
 
     @Override

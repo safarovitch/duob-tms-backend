@@ -11,6 +11,9 @@ public interface RoadCargoProjection {
     @Value("#{target.road != null ? target.road.id : null}")
     Long getRoadId();
 
+    @Value("#{target.warehouse != null ? target.warehouse.id : null}")
+    Long getWarehouseId();
+
     String getDescription();
 
 }

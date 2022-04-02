@@ -1,6 +1,5 @@
 package tj.abad.duobtms.service.impl;
 
-import com.github.mikesafonov.smpp.core.dto.Message;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -35,7 +34,6 @@ import java.util.List;
 @Service
 public class NotificationServiceImpl implements NotificationService {
 
-    private static final String COMPANY_NAME = "DUOB-TMS";
     private final LocalTime timeGenerate = LocalTime.of(18, 0, 0);
     private final NotificationRepository repository;
     private final ClientRepository clientRepository;
@@ -48,7 +46,7 @@ public class NotificationServiceImpl implements NotificationService {
     @Override
     public Page<NotificationPrivatedResponse> getAllForAdmin(GetAllRequestParams requestParams) {
         var startDate = LocalDateTime.of(LocalDate.parse(requestParams.getStartDate(), DateTimeFormatter.ofPattern("yyyy-MM-dd"))
-                , LocalTime.of(00, 00));
+                , LocalTime.of(0, 0));
         var endDate = LocalDateTime.of(LocalDate.parse(requestParams.getEndDate(), DateTimeFormatter.ofPattern("yyyy-MM-dd"))
                 , LocalTime.of(23, 59));
         return repository.findDistinctByCreatedDateBetween(startDate, endDate, PageRequest.of(requestParams.getPage() - 1, requestParams.getSize()));
@@ -87,13 +85,7 @@ public class NotificationServiceImpl implements NotificationService {
                     .message(textMessage)
                     .build();
 
-            var message = Message
-                    .datagram(textMessage)
-                    .messageId(messageId)
-                    .from(COMPANY_NAME)
-                    .to(client.getPhoneNumber())
-                    .build();
-            boolean sent = smsService.send(message);
+            boolean sent = smsService.send(textMessage, messageId, client.getPhoneNumber());
             notification.setReceived(sent);
 
             notifications.add(notification);
@@ -145,13 +137,7 @@ public class NotificationServiceImpl implements NotificationService {
                     .createdDate(endOneDay)
                     .build();
 
-            var message = Message
-                    .datagram(text)
-                    .messageId(messageId)
-                    .from(COMPANY_NAME)
-                    .to(client.getPhoneNumber())
-                    .build();
-            boolean sent = smsService.send(message);
+            boolean sent = smsService.send(text, messageId, client.getPhoneNumber());
             notification.setReceived(sent);
             notifications.add(notification);
 
@@ -171,13 +157,7 @@ public class NotificationServiceImpl implements NotificationService {
                     .createdDate(LocalDateTime.now())
                     .build();
 
-            var message = Message
-                    .datagram(text)
-                    .messageId(messageId)
-                    .from(COMPANY_NAME)
-                    .to(client.getPhoneNumber())
-                    .build();
-            boolean sent = smsService.send(message);
+            boolean sent = smsService.send(text, messageId, client.getPhoneNumber());
             notification.setReceived(sent);
             notifications.add(notification);
         }
@@ -196,13 +176,7 @@ public class NotificationServiceImpl implements NotificationService {
                     .createdDate(LocalDateTime.now())
                     .build();
 
-            var message = Message
-                    .datagram(text)
-                    .messageId(messageId)
-                    .from(COMPANY_NAME)
-                    .to(client.getPhoneNumber())
-                    .build();
-            boolean sent = smsService.send(message);
+            boolean sent = smsService.send(text, messageId, client.getPhoneNumber());
             notification.setReceived(sent);
             notifications.add(notification);
         }
@@ -221,13 +195,7 @@ public class NotificationServiceImpl implements NotificationService {
                     .createdDate(LocalDateTime.now())
                     .build();
 
-            var message = Message
-                    .datagram(text)
-                    .messageId(messageId)
-                    .from(COMPANY_NAME)
-                    .to(client.getPhoneNumber())
-                    .build();
-            boolean sent = smsService.send(message);
+            boolean sent = smsService.send(text, messageId, client.getPhoneNumber());
             notification.setReceived(sent);
             notifications.add(notification);
         }
@@ -254,13 +222,7 @@ public class NotificationServiceImpl implements NotificationService {
                     .createdDate(LocalDateTime.of(LocalDate.now(), timeGenerate))
                     .build();
 
-            var message = Message
-                    .datagram(request.getMessage())
-                    .messageId(messageId)
-                    .from(COMPANY_NAME)
-                    .to(client.getPhoneNumber())
-                    .build();
-            boolean sent = smsService.send(message);
+            boolean sent = smsService.send(request.getMessage(), messageId, client.getPhoneNumber());
             notification.setReceived(sent);
 
             notifications.add(notification);

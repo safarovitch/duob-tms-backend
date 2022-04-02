@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpecificationExecutor<Product> {
-    @Query(nativeQuery = true, value = "select p.*, p.updated_date as updatedDate from products p where p.updated_date>= :updated")
+    @Query(value = "select p.*, p.updated_date as updatedDate from products p where p.updated_date >= :updated order by p.updated_date", nativeQuery = true)
     List<ProductProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
 
     <T> List<T> findAllProjectedBy(Class<T> tClass);

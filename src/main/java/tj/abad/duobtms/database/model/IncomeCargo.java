@@ -30,6 +30,8 @@ public class IncomeCargo {
     @EqualsAndHashCode.Include
     private String syncId;
     private boolean deleted;
+    @Column(columnDefinition = "BOOLEAN DEFAULT false")
+    private boolean archived;
     private LocalDateTime createdDate;
     private LocalDateTime updatedDate;
     @EqualsAndHashCode.Include
@@ -96,7 +98,7 @@ public class IncomeCargo {
     private List<Cargo> cargos = new ArrayList<>();
 
     @Builder(builderMethodName = "incomeCargoBuilder")
-    public IncomeCargo(Long id, String syncId, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Long syncDate,
+    public IncomeCargo(Long id, String syncId, boolean deleted, boolean archived, LocalDateTime createdDate, LocalDateTime updatedDate, Long syncDate,
                        double weightCargo, double lengthCargo, double widthCargo, double heightCargo, boolean groupCargo,
                        int qtyInGroup, String typeCalculation, double priceOne, double discount, double totalWeight,
                        double amount, double priceOneVolume, double totalVolume, Employee createdBy,
@@ -105,6 +107,7 @@ public class IncomeCargo {
         this.id = id;
         this.syncId = syncId;
         this.deleted = deleted;
+        this.archived = archived;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
         this.syncDate = syncDate;

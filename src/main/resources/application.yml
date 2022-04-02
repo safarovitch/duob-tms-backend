@@ -1,9 +1,9 @@
 spring:
   datasource:
     url: jdbc:postgresql://duobtms.cv72caaimcoy.eu-central-1.rds.amazonaws.com:5432/duobtms
-#    url: jdbc:postgresql://192.168.1.225:5432/duobtms
+    #    url: jdbc:postgresql://192.168.1.225:5432/duobtms
     username: root
-#    username: postgres
+    #    username: postgres
     password: '!Salom2020'
   jpa:
     hibernate:
@@ -26,11 +26,14 @@ jwt:
   expiration: 180000
 
 smpp:
+  defaults:
+    maxTry: 4
+    ucs2Only: true
+    #    connectTimeout: 100000
+    #    bindTimeout: 10000
+    requestTimeout: 20
   connections:
     one:
-      maxTry: 15
-      requestTimeout: 60
-      rebindPeriod: 180
       credentials:
         host: 217.11.189.250
         username: ShRCargo

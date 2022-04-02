@@ -10,6 +10,8 @@ public interface CargoSyncProjection {
 
     boolean isDeleted();
 
+    boolean isArchived();
+
     @JsonProperty(value = "applicationId")
     String getApplicationId();
 

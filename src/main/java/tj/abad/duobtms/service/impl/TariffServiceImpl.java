@@ -54,7 +54,6 @@ public class TariffServiceImpl implements TariffService {
     }
 
     @Override
-    @Transactional
     public TariffDto update(TariffDto dto) throws DuplicateKeyException {
         var employee = SessionUtils.currentEmployee();
         var oldTariff = repository.getById(dto.getId());
@@ -103,7 +102,6 @@ public class TariffServiceImpl implements TariffService {
         return true;
     }
 
-    @Transactional
     @Override
     public void delete(Long tariffId) {
         if (incomeCargoRepository.existsByTariffId(tariffId)) {

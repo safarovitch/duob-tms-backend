@@ -158,6 +158,7 @@ public abstract class IncomeCargoMapper {
 
     @Mappings({
             @Mapping(ignore = true, target = "id"),
+            @Mapping(ignore = true, target = "archived"),
             @Mapping(target = "syncId", source = "id"),
             @Mapping(target = "warehouse", expression = "java(getWarehouse(cargoDto.getWarehouseId()))"),
             @Mapping(target = "road", expression = "java(getRoad(cargoDto.getRoadId()))"),

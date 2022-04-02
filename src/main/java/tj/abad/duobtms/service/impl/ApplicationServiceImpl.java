@@ -7,10 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-import tj.abad.duobtms.database.model.MoneyTransaction;
-import tj.abad.duobtms.database.model.MoneyUnit;
-import tj.abad.duobtms.database.model.TransactionType;
-import tj.abad.duobtms.database.model.Warehouse;
+import tj.abad.duobtms.database.model.*;
 import tj.abad.duobtms.database.model.application.ApplicationMode;
 import tj.abad.duobtms.database.model.application.ApplicationRoadAndDriver;
 import tj.abad.duobtms.database.model.application.ApplicationStatus;
@@ -165,15 +162,17 @@ public class ApplicationServiceImpl implements ApplicationService {
 
     @Override
     public String updateApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest) {
-        var entity = applicationCargoIssueRepository.findBySyncId(applicationRequest.getId())
+        var oldEntity = applicationCargoIssueRepository.findBySyncId(applicationRequest.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Заявка " + applicationRequest.getId() + " не найден"));
-        var mappedEntity = mapper.apply(applicationRequest, entity);
+        var mappedEntity = mapper.apply(applicationRequest, oldEntity);
         mappedEntity.setSyncDate(Instant.now().toEpochMilli());
+        if (mappedEntity.isDeleted() || mappedEntity.getStatus().equals(ApplicationStatus.ISSUED)) {
+            mappedEntity.setArchived(true);
+        }
         return applicationCargoIssueRepository.save(mappedEntity).getSyncId();
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Page<ApplicationCargoIssueResponse> getAllByCargoIssue(GetAllRequestParams requestParams) {
         addWarehouseId(requestParams);
         var result = applicationCargoIssueRepository.findAll(ApplicationCargoIssueSpecification.findByRequestParams(requestParams), requestParams.page());
@@ -211,7 +210,9 @@ public class ApplicationServiceImpl implements ApplicationService {
                 imagesName.forEach(fileStorageService::delete);
             }
             application.removeCargos();
-            repository.delete(application);
+            application.setDeleted(true);
+            application.setArchived(true);
+            repository.save(application);
         }
     }
 

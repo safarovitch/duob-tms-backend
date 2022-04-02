@@ -11,6 +11,8 @@ public interface IncomeCargoSyncProjection {
 
     boolean isDeleted();
 
+    boolean isArchived();
+
     @JsonProperty(value = "createdDate")
     LocalDateTime getcreated_date();
 

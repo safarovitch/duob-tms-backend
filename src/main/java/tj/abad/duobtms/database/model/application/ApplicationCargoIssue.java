@@ -31,11 +31,13 @@ public class ApplicationCargoIssue extends Application {
 
     @OneToMany(mappedBy = "application")
     private List<Cargo> cargos;
+    @Column( columnDefinition = "BOOLEAN DEFAULT false")
+    private boolean archived;
 
     @Builder(builderMethodName = "applicationCargoIssueBuilder")
     public ApplicationCargoIssue(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, Employee createdBy, Warehouse inWarehouse, MoneyUnit actualMoneyUnit,
                                  BigDecimal actualAmount, BigDecimal totalAmount, MoneyUnit convertMoneyUnit, BigDecimal currency, BigDecimal convertAmount, ApplicationStatus status,
-                                 boolean adminApproval, String description, String images, String syncId, Long syncDate, String numberVehicle, boolean credit, Client client, List<Cargo> cargos) {
+                                 boolean adminApproval, String description, String images, String syncId, Long syncDate, String numberVehicle, boolean credit, Client client, List<Cargo> cargos, boolean archived) {
         super(id, deleted, createdDate, updatedDate, createdBy, inWarehouse, actualMoneyUnit, actualAmount, totalAmount, convertMoneyUnit, currency, convertAmount, status, adminApproval, description, images);
         this.syncId = syncId;
         this.syncDate = syncDate;
@@ -43,8 +45,8 @@ public class ApplicationCargoIssue extends Application {
         this.credit = credit;
         this.client = client;
         this.cargos = cargos;
+        this.archived = archived;
     }
-
 
 
     public void addCargo(Cargo cargo) {

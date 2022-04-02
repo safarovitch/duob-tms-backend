@@ -3,6 +3,7 @@ package tj.abad.duobtms.service.impl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tj.abad.duobtms.database.model.Road;
 import tj.abad.duobtms.database.model.RoadStatus;
 import tj.abad.duobtms.database.projection.RoadWithBalanceResponse;
@@ -40,6 +41,7 @@ public class RoadServiceImpl implements RoadService {
     }
 
     @Override
+    @Transactional
     public RoadDto update(RoadDto dto, int part) {
         var road = roadRepository.getById(dto.getId());
         if (part == 1) {
@@ -65,9 +67,14 @@ public class RoadServiceImpl implements RoadService {
 
     @Override
     public void delete(Long roadId) {
-        roadRepository.deleteById(roadId);
+        var entity = roadRepository.findById(roadId)
+                .orElseThrow(() -> new EntityNotFoundException("Road with id " + roadId + " not found"));
+        entity.setArchived(true);
+        entity.setDeleted(true);
+        roadRepository.save(entity);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Page<RoadProjection> getAll(GetAllRequestParams requestParams) {
         return roadRepository.findAllRoads(requestParams.page());
@@ -78,6 +85,7 @@ public class RoadServiceImpl implements RoadService {
         return roadRepository.findRoadById(id);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Page<RoadIncomeCargosProjection> getAllIncomeCargosById(Long id, GetAllRequestParams requestParams) {
         var clientCode = String.valueOf(requestParams.getExtraParams().get("clientCode"));
@@ -92,17 +100,20 @@ public class RoadServiceImpl implements RoadService {
         } else return incomeCargoRepository.findAllByRoadId(id, requestParams.page());
     }
 
+    @Transactional(readOnly = true)
     @Override
     public TotalCargoResponse getTotalOfCargo(Long id, GetAllRequestParams requestParams) {
         requestParams.getExtraParams().put("roadId", id);
         return incomeCargoRepository.getTotalOfCargos(requestParams);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public List<RoadWithBalanceResponse> getRoadWithBalance() {
         return roadRepository.findAllByStatus(RoadStatus.ACTIVE);
     }
 
+    @Transactional
     @Override
     public void closeRoad(Long id) throws MoneyOrCargoBalanceOnRoadExistException {
         var road = roadRepository.getById(id);
@@ -118,6 +129,7 @@ public class RoadServiceImpl implements RoadService {
                 truck.setResidueOfTank(BigDecimal.valueOf(fuelBalance));
                 truckRepository.save(truck);
             }
+            road.setArchived(true);
             roadRepository.save(road);
         } else {
             throw new MoneyOrCargoBalanceOnRoadExistException("В рейсе №" + road.getId() + " есть денежный долг или активный груз");

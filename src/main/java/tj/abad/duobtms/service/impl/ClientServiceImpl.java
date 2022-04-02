@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tj.abad.duobtms.database.model.CargoStatus;
 import tj.abad.duobtms.database.projection.ClientOptionProjection;
 import tj.abad.duobtms.database.repository.*;
@@ -116,6 +117,7 @@ public class ClientServiceImpl implements ClientService {
         return clientRepository.getBalanceById(clientId).setScale(2, RoundingMode.HALF_EVEN);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Page<ClientCargosProjection> getAllIncomeCargos(GetAllRequestParams requestParams) {
         var cargoStatus = String.valueOf(requestParams.getExtraParams().get("cargoStatus"));
@@ -161,6 +163,7 @@ public class ClientServiceImpl implements ClientService {
         return incomeCargoRepository.getTotalOfCargos(requestParams);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Page<ClientReconciliationProjectionImpl> getClientReconciliation(Long clientId, GetAllRequestParams requestParams) throws DuobTmsException {
         try {

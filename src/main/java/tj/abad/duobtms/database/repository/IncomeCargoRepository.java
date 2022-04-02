@@ -27,8 +27,14 @@ public interface IncomeCargoRepository extends RevisionRepository<IncomeCargo, L
 
     List<IncomeCargo> findAllByTariffIdAndCreatedDateGreaterThanEqual(Long tariffId, LocalDateTime from);
 
+    @Query(nativeQuery = true, value = "select count(ic.id) as qty from income_cargos ic where ic.sync_date >= :lastPoint")
+    Long countBySyncDateIsGreaterThan(Long lastPoint);
+
     @Query(nativeQuery = true, value = "select ic.* from income_cargos ic where ic.sync_date >= :lastPoint")
-    List<IncomeCargoSyncProjection> findAllBySyncDateIsGreaterThan(Long lastPoint);
+    Page<IncomeCargoSyncProjection> findAllBySyncDateIsGreaterThan(Long lastPoint, Pageable pageable);
+
+    @Query(nativeQuery = true, value = "select ic.* from income_cargos ic where ic.archived = false and ic.sync_date >= :lastPoint")
+    Page<IncomeCargoSyncProjection> findAllByFirstTime(Long lastPoint, Pageable pageable);
 
     Optional<IncomeCargo> findBySyncId(String syncId);
 

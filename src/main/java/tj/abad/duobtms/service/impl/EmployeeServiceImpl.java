@@ -35,28 +35,6 @@ public class EmployeeServiceImpl implements EmployeeService {
     private final WarehouseRepository warehouseRepository;
     private final UserRepository userRepository;
 
-    Employee apply(Employee employee, EmployeeDto employeeDto) {
-        if (employeeDto == null) {
-            return null;
-        }
-        employee.setAddress(employeeDto.getAddress());
-        employee.setBirthdate(employeeDto.getBirthdate());
-        employee.setPhoneNumber(employeeDto.getPhoneNumber());
-        employee.setUsername(employeeDto.getUsername());
-        employee.setName(employeeDto.getName());
-        employee.setAccountability(employeeDto.isAccountability());
-        employee.setCreatedDate(null);
-        employee.setUpdatedDate(employeeDto.getUpdatedDate());
-        employee.setCode(employeeDto.getCode());
-        if (employeeDto.getPassword() != null) {
-            employee.setPassword(bCryptPasswordEncoder.encode(employeeDto.getPassword()));
-        }
-        if (employeeDto.getWarehouseId() != null)
-            employee.setWarehouse(warehouseRepository.getById(employeeDto.getWarehouseId()));
-
-        return employee;
-    }
-
     @Override
     public EmployeeDto save(EmployeeDto dto) throws DuplicateKeyException {
         var employee = employeeMapper.employeeDtoToEmployee(dto);
@@ -117,5 +95,27 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public EmployeeDto getById(Long employeeId) {
         return employeeMapper.employeeToEmployeeDto(employeeRepository.getById(employeeId));
+    }
+
+    Employee apply(Employee employee, EmployeeDto employeeDto) {
+        if (employeeDto == null) {
+            return null;
+        }
+        employee.setAddress(employeeDto.getAddress());
+        employee.setBirthdate(employeeDto.getBirthdate());
+        employee.setPhoneNumber(employeeDto.getPhoneNumber());
+        employee.setUsername(employeeDto.getUsername());
+        employee.setName(employeeDto.getName());
+        employee.setAccountability(employeeDto.isAccountability());
+        employee.setCreatedDate(null);
+        employee.setUpdatedDate(employeeDto.getUpdatedDate());
+        employee.setCode(employeeDto.getCode());
+        if (employeeDto.getPassword() != null) {
+            employee.setPassword(bCryptPasswordEncoder.encode(employeeDto.getPassword()));
+        }
+        if (employeeDto.getWarehouseId() != null)
+            employee.setWarehouse(warehouseRepository.getById(employeeDto.getWarehouseId()));
+
+        return employee;
     }
 }
