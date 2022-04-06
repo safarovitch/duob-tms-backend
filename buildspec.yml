@@ -1,0 +1,28 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR....
+      - aws --version
+      - REPOSITORY_URI=499552828989.dkr.ecr.eu-central-1.amazonaws.com/duobtms-backend
+  build:
+    commands:
+      - echo Build started on `date`
+      - echo genarate jarfile
+      - mvn clean install
+      - echo Building the Docker image...
+      - docker build -t duobtms-backend:latest .
+      - docker tag duobtms-backend:latest $REPOSITORY_URI:latest
+  post_build:
+    commands:
+      - echo Build completed on `date`
+      - echo Logging in to Amazon ECR...
+      - aws --version
+      - aws ecr get-login-password --region eu-central-1 | docker login --username AWS --password-stdin 499552828989.dkr.ecr.eu-central-1.amazonaws.com
+      - echo Pushing the Docker images...
+      - docker push $REPOSITORY_URI:latest
+      - echo Writing image definitions file...
+      - printf '[{"name":"'$ecs_container_name'","imageUri":"%s"}]' $REPOSITORY_URI:latest > imagedefinitions.json
+artifacts:
+  files: imagedefinitions.json
