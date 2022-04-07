@@ -10,7 +10,7 @@ phases:
     commands:
       - echo Build started on `date`
       - echo genarate jarfile
-      - mvn clean install
+      - mvn -DskipTests clean install
       - echo Building the Docker image...
       - docker build -t duobtms-backend:latest .
       - docker tag duobtms-backend:latest $REPOSITORY_URI:latest
