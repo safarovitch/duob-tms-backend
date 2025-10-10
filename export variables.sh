@@ -1,0 +1,8 @@
+export SPRING_DATASOURCE_URL=jdbc:postgresql://46.62.221.94:5432/mydb
+export SPRING_DATASOURCE_USERNAME=duobuser
+export SPRING_DATASOURCE_PASSWORD=duobpassword
+export SERVER_PORT=8080
+export SERVER_SERVLET_CONTEXT_PATH=/duobtms
+export JWT_SECRET_KEY=f69b562980b5f141f49b256f500c46028bfe55479d7cf40d7f5d3d07fbdbe286
+export DUOB_TMS_FILES_PATH=/documents
+export DUOB_TMS_FILES_BASE_URL=http://localhost:8080
