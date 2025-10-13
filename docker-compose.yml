@@ -1,5 +1,36 @@
-version: '2'
+version: "3.9"
+
 services:
-  duob-tms-service:
-    image: duob-tms-service
+  postgres:
+    image: postgres:14
+    container_name: duobtms_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: duobtms
+      POSTGRES_USER: duobuser
+      POSTGRES_PASSWORD: duobpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  duob-tams-app:
     build: .
+    container_name: duob-tams-app
+    restart: always
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/duobtms
+      SPRING_DATASOURCE_USERNAME: duobuser
+      SPRING_DATASOURCE_PASSWORD: duobpass
+      SERVER_PORT: 8080
+      SERVER_SERVLET_CONTEXT_PATH: /duobtms
+      JWT_SECRET_KEY: change_me_strong
+      DUOB_TMS_FILES_PATH: /documents
+      DUOB_TMS_FILES_BASE_URL: http://localhost:8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:

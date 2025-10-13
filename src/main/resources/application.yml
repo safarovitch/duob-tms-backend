@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://192.168.1.225:5432/duobtms
-    username: postgres
-    password: '!Salom2020'
+    url: jdbc:postgresql://postgres:5432/duobtms
+    username: duobuser
+    password: 'duobpass'
   jpa:
     hibernate:
       ddl-auto: update
@@ -22,6 +22,22 @@ server:
 jwt:
   secret-key: secret
   expiration: 180000
+
+smpp:
+  defaults:
+    maxTry: 4
+    ucs2Only: true
+    #    connectTimeout: 100000
+    #    bindTimeout: 10000
+    requestTimeout: 20
+  connections:
+    one:
+      credentials:
+        host: 217.11.189.250
+        username: ShRCargo
+        password: GbY5V4nm
+        port: 2775
+
 logging:
   level:
     org.springframework.security: INFO
@@ -30,6 +46,6 @@ abad:
 
 duob-tms:
   files:
-#    path: /documents
-    path: D:/Projects/Java/documents/documents
-    base-url: http://192.168.1.169:8080
+    path: /documents
+    #    path: D:/Projects/Java/documents/documents
+    base-url: http://localhost:8080/
