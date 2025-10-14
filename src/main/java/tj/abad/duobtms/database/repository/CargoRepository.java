@@ -3,7 +3,9 @@ package tj.abad.duobtms.database.repository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import tj.abad.duobtms.database.model.Cargo;
+import tj.abad.duobtms.database.model.CargoStatus;
 import tj.abad.duobtms.database.projection.ClientPhoneProjection;
 import tj.abad.duobtms.sync.projection.CargoSyncProjection;
 
@@ -47,4 +49,15 @@ public interface CargoRepository extends JpaRepository<Cargo, Long>, JpaSpecific
             "  and (c.arrival_date + interval '1 day' * (cs.free_time-1) >= :from and c.arrival_date + interval '1 day'* (cs.free_time-1)<= :to )\n" +
             "group by cl.id, u.code, u.name")
     List<ClientPhoneProjection> findAllByExpiredDate(LocalDateTime from, LocalDateTime to);
+
+    long countByStatusIn(Collection<CargoStatus> statuses);
+
+    @Query(value = "SELECT COUNT(*) FROM cargos c WHERE c.created_date >= :startDate AND c.created_date <= :endDate", nativeQuery = true)
+    long countByCreatedDateBetween(@Param("startDate") String startDate, @Param("endDate") String endDate);
+
+    @Query(value = "SELECT c.status, COUNT(*) as count " +
+            "FROM cargos c " +
+            "GROUP BY c.status " +
+            "ORDER BY count DESC", nativeQuery = true)
+    List<Object[]> getCargoStatusDistribution();
 }

@@ -5,6 +5,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.data.repository.history.RevisionRepository;
 import tj.abad.duobtms.database.model.CargoStatus;
 import tj.abad.duobtms.database.model.IncomeCargo;
@@ -13,6 +14,9 @@ import tj.abad.duobtms.response.ClientCargosProjection;
 import tj.abad.duobtms.response.RoadIncomeCargosProjection;
 import tj.abad.duobtms.sync.projection.IncomeCargoSyncProjection;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -63,4 +67,7 @@ public interface IncomeCargoRepository extends RevisionRepository<IncomeCargo, L
 
     @Query(value = "select ic from IncomeCargo ic where ic.id = :incomeCargoId")
     IncomeCargo getByIncomeCargoId(Long incomeCargoId);
+
+    @Query(value = "SELECT COALESCE(SUM(ic.amount), 0) FROM income_cargos ic WHERE ic.created_date BETWEEN :startDate AND :endDate", nativeQuery = true)
+    BigDecimal getTotalRevenue(@Param("startDate") LocalDateTime startDate, @Param("endDate") LocalDateTime endDate);
 }

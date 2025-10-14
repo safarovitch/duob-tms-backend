@@ -12,6 +12,7 @@ import tj.abad.duobtms.database.projection.ClientReconciliationProjection;
 import tj.abad.duobtms.sync.projection.ClientProjection;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
@@ -81,4 +82,6 @@ public interface ClientRepository extends JpaRepository<Client, Long>, JpaSpecif
             "     ) a\n" +
             "group by a.date", nativeQuery = true)
     Page<ClientReconciliationProjection> getClientReconciliation(Long clientId, Date from, Date to, Pageable pageable);
+
+    long countByCreatedDateBetween(LocalDateTime startDate, LocalDateTime endDate);
 }
