@@ -12,7 +12,6 @@ import tj.abad.duobtms.database.projection.ClientReconciliationProjection;
 import tj.abad.duobtms.sync.projection.ClientProjection;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
@@ -20,7 +19,9 @@ import java.util.Optional;
 
 public interface ClientRepository extends JpaRepository<Client, Long>, JpaSpecificationExecutor<Client> {
 
-    @Query(nativeQuery = true, value = "select  u.*, c.address, c.balance, c.birthdate,c.phone_number as phoneNumber, u.updated_date as updatedDate from clients c inner join users u on c.id = u.id where u.updated_date>= :updated")
+    @Query(value = "select u.*, c.address, c.balance, c.birthdate,c.phone_number as phoneNumber, " +
+            "u.updated_date as updatedDate from clients c inner join users u on c.id = u.id " +
+            "where u.updated_date >= :updated order by u.updated_date", nativeQuery = true)
     List<ClientProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
 
     <T> List<T> findBy(Class<T> projection);
@@ -43,29 +44,36 @@ public interface ClientRepository extends JpaRepository<Client, Long>, JpaSpecif
             "       sum(a.discountQuantity) as discountQuantity\n" +
             "FROM (\n" +
             "         SELECT distinct date(ic1.created_date) date,\n" +
-            "                         sum(amount) as     income,\n" +
-            "                         sum(qty_in_group)  incomeQuantity,\n" +
+            "                         sum(ic1.amount) as     income,\n" +
+            "                         sum(ic1.qty_in_group)  incomeQuantity,\n" +
             "                         0           as     outcome,\n" +
             "                         0           as     outcomeQuantity,\n" +
             "                0 as discount,\n" +
             "                0 as discountQuantity\n" +
-            "         FROM income_cargos ic1 \n" +
+            "         FROM (select distinct nic.* from cargos nc inner join income_cargos nic on nic.id = nc.income_cargo_id where nc.status <> 'RETURNED') ic1 \n" +
             "         WHERE client_id = :clientId and date(ic1.created_date) between :from and :to\n" +
             "         group by date(ic1.created_date)\n" +
             "         UNION\n" +
-            "         SELECT distinct date(a.created_date)    date,\n" +
+            "         SELECT distinct date(acit.created_date)    date,\n" +
             "                         0                    as income,\n" +
             "                         0                       incomeQuantity,\n" +
-            "                         sum(a.actual_amount) as outcome,\n" +
-            "                         count(c3)            as outcomeQuantity,\n" +
+            "                         sum(acit.actual_amount) as outcome,\n" +
+            "                         count(acit.cargoQuantity) as outcomeQuantity,\n" +
             "                0 as discount,\n" +
             "                0 as discountQuantity\n" +
-            "         FROM application_cargo_issues aci\n" +
-            "                  JOIN applications a on aci.id = a.id\n" +
-            "                  JOIN cargos c3 on aci.id = c3.application_id\n" +
-            "         WHERE aci.client_id = :clientId and date(a.created_date) between :from and :to\n" +
-            "           and a.status = 'ISSUED'\n" +
-            "         group by date(a.created_date)\n" +
+            "         FROM (Select a.actual_amount as actual_amount, count (c3) as cargoQuantity, a.created_date as created_date " +
+            "               FROM application_cargo_issues aci " +
+            "               JOIN applications a on aci.id = a.id " +
+            "               JOIN cargos c3 on aci.id = c3.application_id " +
+            "               WHERE aci.client_id = :clientId and date(a.created_date) between :from and :to " +
+            "               and a.status = 'ISSUED' " +
+            "               group by a.id ) acit" +
+//            "               application_cargo_issues aci\n" +
+//            "                  JOIN applications a on aci.id = a.id\n" +
+//            "                  JOIN cargos c3 on aci.id = c3.application_id\n" +
+//            "         WHERE aci.client_id = :clientId and date(a.created_date) between :from and :to\n" +
+//            "           and a.status = 'ISSUED'\n" +
+            "         group by date(acit.created_date)\n" +
             "UNION\n" +
             "         SELECT date(ic.created_date),\n" +
             "                0 as income,\n" +
@@ -82,6 +90,4 @@ public interface ClientRepository extends JpaRepository<Client, Long>, JpaSpecif
             "     ) a\n" +
             "group by a.date", nativeQuery = true)
     Page<ClientReconciliationProjection> getClientReconciliation(Long clientId, Date from, Date to, Pageable pageable);
-
-    long countByCreatedDateBetween(LocalDateTime startDate, LocalDateTime endDate);
 }

@@ -1,28 +1,12 @@
 spring:
   datasource:
-    url: jdbc:postgresql://postgres:5432/duobtms
-    username: duobuser
-    password: 'duobpass'
-    hikari:
-      maximum-pool-size: 20
-      minimum-idle: 5
-      connection-timeout: 30000
-      idle-timeout: 600000
-      max-lifetime: 1800000
-      leak-detection-threshold: 60000
+    url: jdbc:postgresql://localhost:5432/duobtms
+    username: postgres
+    password: 'postgres'
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: on
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.PostgreSQL10Dialect
-        format_sql: true
-        jdbc:
-          batch_size: 20
-        order_inserts: true
-        order_updates: true
-        batch_versioned_data: true
   servlet:
     multipart:
       max-file-size: 10MB
@@ -62,6 +46,6 @@ abad:
 
 duob-tms:
   files:
-    path: /documents
+    path: C:\duob-files
     #    path: D:/Projects/Java/documents/documents
-    base-url: http://localhost:8080/
+    base-url: http://192.168.1.169:8080

@@ -24,17 +24,17 @@ import tj.abad.duobtms.service.NotificationService;
 import tj.abad.duobtms.service.SmsService;
 import tj.abad.duobtms.utils.SessionUtils;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
+import java.time.*;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 @Slf4j
 @RequiredArgsConstructor
 @Service
 public class NotificationServiceImpl implements NotificationService {
 
-    private final LocalTime timeGenerate = LocalTime.of(17, 0, 0);
+    private final LocalTime timeGenerate = LocalTime.of(18, 0, 0);
     private final NotificationRepository repository;
     private final ClientRepository clientRepository;
     private final EmployeeRepository employeeRepository;
@@ -46,7 +46,7 @@ public class NotificationServiceImpl implements NotificationService {
     @Override
     public Page<NotificationPrivatedResponse> getAllForAdmin(GetAllRequestParams requestParams) {
         var startDate = LocalDateTime.of(LocalDate.parse(requestParams.getStartDate(), DateTimeFormatter.ofPattern("yyyy-MM-dd"))
-                , LocalTime.of(00, 00));
+                , LocalTime.of(0, 0));
         var endDate = LocalDateTime.of(LocalDate.parse(requestParams.getEndDate(), DateTimeFormatter.ofPattern("yyyy-MM-dd"))
                 , LocalTime.of(23, 59));
         return repository.findDistinctByCreatedDateBetween(startDate, endDate, PageRequest.of(requestParams.getPage() - 1, requestParams.getSize()));
@@ -58,7 +58,7 @@ public class NotificationServiceImpl implements NotificationService {
                 .map(mapper::toResponse);
     }
 
-    @Scheduled(cron = "0 0 17 * * *")
+    @Scheduled(cron = "0 30 18 * * *")
     @Override
     public void cargoArrival() {
         var sender = SessionUtils.currentEmployee();
@@ -68,8 +68,11 @@ public class NotificationServiceImpl implements NotificationService {
         var start = LocalDateTime.of(LocalDate.now().minusDays(1), timeGenerate);
         var end = LocalDateTime.of(LocalDate.now(), timeGenerate);
         var clients = cargoRepository.findAllByArrivalDateBetween(start, end);
+        List<Notification> notifications = new ArrayList<>();
+
         for (ClientPhoneProjection client : clients) {
-            var message = "Уважаемый " + client.getName() + " завтра у Вас заканчивается срок бесплатного хранения Ваших грузов. ("  + client.getCargoQty() + "  место)";
+            var textMessage = "Уважаемый " + client.getCode() + " прибыли Ваши грузы. (" + client.getCargoQty() + "  место)";
+            var messageId = String.format("%s-%d", client.getCode(), end.toEpochSecond(ZoneOffset.UTC));
 
             var notification = Notification.notificationBuilder()
                     .sender(sender)
@@ -78,60 +81,136 @@ public class NotificationServiceImpl implements NotificationService {
                     .type(NotificationType.ARRIVAL_CARGO)
                     .receiverCode(client.getCode())
                     .createdDate(end)
-                    .message(message)
+                    .messageId(messageId)
+                    .message(textMessage)
                     .build();
-            try {
-                boolean sent = smsService.send(client.getPhoneNumber(), message);
-                notification.setReceived(sent);
-            } catch (Exception exception) {
-                log.error("Message not received");
-                notification.setReceived(false);
-            }
-            repository.save(notification);
+
+            boolean sent = smsService.send(textMessage, messageId, client.getPhoneNumber());
+            notification.setReceived(sent);
+
+            notifications.add(notification);
+
         }
+        if (!notifications.isEmpty()) repository.saveAll(notifications);
     }
 
-    @Scheduled(cron = "0 0 17 * * *")
+    @Scheduled(cron = "0 0 18 * * *")
     @Override
     public void expiredCargoStorage() {
 
-        var start = LocalDateTime.of(LocalDate.now().minusDays(1), timeGenerate);
-        var end = LocalDateTime.of(LocalDate.now(), timeGenerate);
+        var startOneDay = LocalDateTime.of(LocalDate.now().minusDays(1), timeGenerate);
+        var endOneDay = LocalDateTime.of(LocalDate.now(), timeGenerate);
+
+        var startTwoDay = LocalDateTime.of(LocalDate.now().minusDays(2), timeGenerate);
+        var endTwoDay = LocalDateTime.of(LocalDate.now().minusDays(1), timeGenerate);
+
+        var startThreeDay = LocalDateTime.of(LocalDate.now().minusDays(3), timeGenerate);
+        var endThreeDay = LocalDateTime.of(LocalDate.now().minusDays(2), timeGenerate);
+
+        var startPaidDay = LocalDateTime.of(LocalDate.now(), timeGenerate);
+        var endPaidDay = LocalDateTime.of(LocalDate.now().plusDays(1), timeGenerate);
 
         var sender = SessionUtils.currentEmployee();
         if (sender == null) {
             sender = employeeRepository.findFirstWithRoleAdmin();
-            start = LocalDateTime.of(LocalDate.now().minusMonths(5), timeGenerate);
         }
-        var clients = cargoRepository.findAllByExpiredDate(start, end);
-        for (ClientPhoneProjection client : clients) {
-            var message = "Уважаемый " + client.getName() + " прибыли Ваши грузы. ("  + client.getCargoQty() + "  место)";
 
+        var oneDayClients = cargoRepository.findAllByExpiredDate(startOneDay, endOneDay);
+        var twoDayClients = cargoRepository.findAllByExpiredDate(startTwoDay, endTwoDay);
+        var threeDayClients = cargoRepository.findAllByExpiredDate(startThreeDay, endThreeDay);
+        var paidDayClients = cargoRepository.findAllByExpiredDate(startPaidDay, endPaidDay);
+
+        List<Notification> notifications = new ArrayList<>();
+
+
+        for (ClientPhoneProjection client : oneDayClients) {
+            var text = "Уважаемый " + client.getName() + " через день у Вас истекает срок бесплатного хранения ваших грузов(" + client.getCargoQty() + "  место)";
+            var messageId = String.format("%s-%d", client.getCode(), endOneDay.toEpochSecond(ZoneOffset.UTC));
             var notification = Notification.notificationBuilder()
                     .sender(sender)
                     .receiverId(client.getId())
                     .phoneNumber(client.getPhoneNumber())
                     .type(NotificationType.STORAGE_EXPIRED)
                     .receiverCode(client.getCode())
-                    .message(message)
-                    .createdDate(end)
+                    .message(text)
+                    .messageId(messageId)
+                    .createdDate(endOneDay)
                     .build();
-            try {
-                boolean sent = smsService.send(client.getPhoneNumber(), message);
-                notification.setReceived(sent);
-            } catch (Exception exception) {
-                log.error("Message not received");
-                notification.setReceived(false);
-            }
-            repository.save(notification);
+
+            boolean sent = smsService.send(text, messageId, client.getPhoneNumber());
+            notification.setReceived(sent);
+            notifications.add(notification);
+
         }
+
+        for (ClientPhoneProjection client : twoDayClients) {
+            var text = "Уважаемый " + client.getName() + " через два дня у Вас истекает срок бесплатного хранения ваших грузов(" + client.getCargoQty() + "  место)";
+            var messageId = String.format("%s-%d", client.getCode(), endTwoDay.toEpochSecond(ZoneOffset.UTC));
+            var notification = Notification.notificationBuilder()
+                    .sender(sender)
+                    .receiverId(client.getId())
+                    .phoneNumber(client.getPhoneNumber())
+                    .type(NotificationType.STORAGE_EXPIRED)
+                    .receiverCode(client.getCode())
+                    .message(text)
+                    .messageId(messageId)
+                    .createdDate(LocalDateTime.now())
+                    .build();
+
+            boolean sent = smsService.send(text, messageId, client.getPhoneNumber());
+            notification.setReceived(sent);
+            notifications.add(notification);
+        }
+
+        for (ClientPhoneProjection client : threeDayClients) {
+            var text = "Уважаемый " + client.getName() + " через три дня у Вас истекает срок бесплатного хранения ваших грузов(" + client.getCargoQty() + "  место)";
+            var messageId = String.format("%s-%d", client.getCode(), endThreeDay.toEpochSecond(ZoneOffset.UTC));
+            var notification = Notification.notificationBuilder()
+                    .sender(sender)
+                    .receiverId(client.getId())
+                    .phoneNumber(client.getPhoneNumber())
+                    .type(NotificationType.STORAGE_EXPIRED)
+                    .receiverCode(client.getCode())
+                    .message(text)
+                    .messageId(messageId)
+                    .createdDate(LocalDateTime.now())
+                    .build();
+
+            boolean sent = smsService.send(text, messageId, client.getPhoneNumber());
+            notification.setReceived(sent);
+            notifications.add(notification);
+        }
+
+        for (ClientPhoneProjection client : paidDayClients) {
+            var text = "Уважаемый " + client.getName() + " у Вас истекалься срок бесплатного хранения ваших грузов(" + client.getCargoQty() + "  место)";
+            var messageId = String.format("%s-%d", client.getCode(), endPaidDay.toEpochSecond(ZoneOffset.UTC));
+            var notification = Notification.notificationBuilder()
+                    .sender(sender)
+                    .receiverId(client.getId())
+                    .phoneNumber(client.getPhoneNumber())
+                    .type(NotificationType.STORAGE_EXPIRED)
+                    .receiverCode(client.getCode())
+                    .message(text)
+                    .messageId(messageId)
+                    .createdDate(LocalDateTime.now())
+                    .build();
+
+            boolean sent = smsService.send(text, messageId, client.getPhoneNumber());
+            notification.setReceived(sent);
+            notifications.add(notification);
+        }
+
+        if (!notifications.isEmpty()) repository.saveAll(notifications);
     }
 
     @Override
     public void privatedMessage(NotificationRequest request) {
         var sender = SessionUtils.currentEmployee();
         var clients = clientRepository.findBy(ClientPhonePrivatedProjection.class);
+        List<Notification> notifications = new ArrayList<>();
         for (ClientPhonePrivatedProjection client : clients) {
+            var messageId = String.format("%s-%d", client.getCode(), Instant.now().getEpochSecond());
+
             var notification = Notification.notificationBuilder()
                     .sender(sender)
                     .receiverId(client.getId())
@@ -139,17 +218,17 @@ public class NotificationServiceImpl implements NotificationService {
                     .type(NotificationType.CUSTOM_MESSAGE)
                     .receiverCode(client.getCode())
                     .message(request.getMessage())
+                    .messageId(messageId)
                     .createdDate(LocalDateTime.of(LocalDate.now(), timeGenerate))
                     .build();
-            try {
-                boolean sent = smsService.send(client.getPhoneNumber(), request.getMessage());
-                notification.setReceived(sent);
-            } catch (Exception exception) {
-                log.error("Message not received");
-                notification.setReceived(false);
-            }
-            repository.save(notification);
+
+            boolean sent = smsService.send(request.getMessage(), messageId, client.getPhoneNumber());
+            notification.setReceived(sent);
+
+            notifications.add(notification);
+
         }
+        repository.saveAll(notifications);
     }
 
 }

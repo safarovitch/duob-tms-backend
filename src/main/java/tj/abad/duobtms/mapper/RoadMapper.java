@@ -22,7 +22,6 @@ public abstract class RoadMapper {
     @Autowired
     protected TruckRepository truckRepository;
 
-
     @Mapping(target = "truck", expression = "java(truckRepository.findById(source.getTruckId()).orElseThrow(() " +
             "-> new javax.persistence.EntityNotFoundException(\"Машина \" + source.getTruckId() + \" не найден\")))")
     public abstract Road roadDtoToRoad(RoadDto source);
@@ -30,6 +29,7 @@ public abstract class RoadMapper {
     public abstract RoadDto roadToRoadDto(Road road);
 
     @Mapping(ignore = true, target = "truck")
+    @Mapping(ignore = true, target = "status")
     @Mapping(ignore = true, target = "speedometerBefore")
     @Mapping(ignore = true, target = "speedometerAfter")
     @Mapping(ignore = true, target = "totalKmDeparture")
@@ -50,6 +50,9 @@ public abstract class RoadMapper {
     @Mapping(ignore = true, target = "roadPriceTjs")
     @Mapping(ignore = true, target = "retentionUsd")
     @Mapping(ignore = true, target = "retentionTjs")
+    @Mapping(ignore = true, target = "fuelBalanceBeforeDeparture")
+    @Mapping(ignore = true, target = "containerNumber")
+    @Mapping(ignore = true, target = "privateTruckNumber")
     public abstract Road applyMainInfo(RoadDto roadDto, @MappingTarget Road road);
 
     @Mapping(ignore = true, target = "truck")
@@ -80,6 +83,9 @@ public abstract class RoadMapper {
     @Mapping(ignore = true, target = "roadPriceTjs")
     @Mapping(ignore = true, target = "retentionUsd")
     @Mapping(ignore = true, target = "retentionTjs")
+    @Mapping(ignore = true, target = "fuelBalanceBeforeDeparture")
+    @Mapping(ignore = true, target = "containerNumber")
+    @Mapping(ignore = true, target = "privateTruckNumber")
     public abstract Road applyFuel(RoadDto roadDto, @MappingTarget Road road);
 
     @Mapping(ignore = true, target = "truck")
@@ -100,6 +106,9 @@ public abstract class RoadMapper {
     @Mapping(ignore = true, target = "departureCargoWeight")
     @Mapping(ignore = true, target = "arrivalTrailerCargoWeight")
     @Mapping(ignore = true, target = "departureTrailerCargoWeight")
+    @Mapping(ignore = true, target = "fuelBalanceBeforeDeparture")
+    @Mapping(ignore = true, target = "containerNumber")
+    @Mapping(ignore = true, target = "privateTruckNumber")
     public abstract Road applyMoney(RoadDto roadDto, @MappingTarget Road road);
 
     @Mapping(ignore = true, target = "truck")
@@ -120,8 +129,12 @@ public abstract class RoadMapper {
     @Mapping(ignore = true, target = "roadPriceTjs")
     @Mapping(ignore = true, target = "retentionUsd")
     @Mapping(ignore = true, target = "retentionTjs")
+    @Mapping(ignore = true, target = "fuelBalanceBeforeDeparture")
+    @Mapping(ignore = true, target = "containerNumber")
+    @Mapping(ignore = true, target = "privateTruckNumber")
     public abstract Road applyKm(RoadDto roadDto, @MappingTarget Road road);
 
     @Mapping(ignore = true, target = "truck")
+    @Mapping(ignore = true, target = "fuelBalanceBeforeDeparture")
     public abstract Road applyCargo(RoadDto roadDto, @MappingTarget Road road);
 }

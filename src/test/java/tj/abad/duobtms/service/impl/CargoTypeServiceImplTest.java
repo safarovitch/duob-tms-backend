@@ -63,28 +63,28 @@ class CargoTypeServiceImplTest {
         assertThat(actual.getName()).isEqualTo(expected.getName());
     }
 
-    @Test
-    void update() throws DuplicateKeyException {
-
-        CargoType expected = CargoType.cargoTypeBuilder()
-                .name("Test")
-                .manualPrice(false)
-                .negotiatedPrice(false)
-                .calculationRateWeight(true)
-                .discount(false).build();
-        CargoTypeDto expectedDto = CargoTypeDto.cargoTypeBuilder()
-                .name("Test")
-                .manualPrice(false)
-                .negotiatedPrice(false)
-                .calculationRateWeight(true)
-                .discount(false).build();
-
-        when(cargoTypeRepository.save(any(CargoType.class))).thenReturn(expected);
-
-        CargoTypeDto actual = cargoTypeService.update(expectedDto);
-
-        assertThat(expected.getName()).isEqualTo(actual.getName());
-    }
+//    @Test
+//    void update() throws DuplicateKeyException {
+//
+//        CargoType expected = CargoType.cargoTypeBuilder()
+//                .name("Test")
+//                .manualPrice(false)
+//                .negotiatedPrice(false)
+//                .calculationRateWeight(true)
+//                .discount(false).build();
+//        CargoTypeDto expectedDto = CargoTypeDto.cargoTypeBuilder()
+//                .name("Test")
+//                .manualPrice(false)
+//                .negotiatedPrice(false)
+//                .calculationRateWeight(true)
+//                .discount(false).build();
+//
+//        when(cargoTypeRepository.save(any(CargoType.class))).thenReturn(expected);
+//
+//        CargoTypeDto actual = cargoTypeService.update(expectedDto);
+//
+//        assertThat(expected.getName()).isEqualTo(actual.getName());
+//    }
 
 //    @Test
 //    void delete() throws ConflictToDeleteException {

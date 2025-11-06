@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tj.abad.duobtms.database.projection.ProductOptionProjection;
 import tj.abad.duobtms.dto.ProductDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
 import tj.abad.duobtms.request.GetAllRequestParams;
@@ -20,7 +21,7 @@ public class ProductController {
 
     @PostMapping("")
     public ResponseEntity<ProductDto> create(@Valid @RequestBody ProductDto productDto) {
-        return ResponseEntity.accepted().body(service.save(productDto));
+        return ResponseEntity.ok(service.save(productDto));
     }
 
     @PutMapping("")
@@ -48,5 +49,10 @@ public class ProductController {
     @GetMapping("all")
     public ResponseEntity<List<ProductDto>> getAll() {
         return ResponseEntity.accepted().body(service.getAll());
+    }
+
+    @GetMapping("/option")
+    public ResponseEntity<List<ProductOptionProjection>> getAllForOption() {
+        return ResponseEntity.ok(service.getAllForOption());
     }
 }

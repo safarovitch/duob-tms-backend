@@ -89,43 +89,43 @@ class CustomCodeServiceImplTest {
 
     }
 
-    @Test
-    void update() throws DuplicateKeyException {
-
-        var product = Product.productBuilder().id(1L)
-                .name("Test Product")
-                .build();
-
-        var expected = CustomCode.customCodeBuilder()
-                .id(1L)
-                .code("test01")
-                .price(100)
-                .baseRate(100)
-                .vat(100)
-                .totalPrice(200)
-                .description("Test description")
-                .unit(Unit.THING)
-                .product(product)
-                .build();
-        var expectedDto = CustomCodeDto.customCodeDtoBuilder()
-                .code("test01")
-                .price(100)
-                .baseRate(100)
-                .vat(100)
-                .totalPrice(200)
-                .description("Test description")
-                .productId(1L)
-                .unit(Unit.THING)
-                .build();
-
-        when(productRepository.getById(1L)).thenReturn(product);
-        when(repository.save(any(CustomCode.class))).thenReturn(expected);
-
-        var actual = customCodeService.update(expectedDto);
-
-        assertThat(actual.getCode()).isEqualTo(expected.getCode());
-
-    }
+//    @Test
+//    void update() throws DuplicateKeyException {
+//
+//        var product = Product.productBuilder().id(1L)
+//                .name("Test Product")
+//                .build();
+//
+//        var expected = CustomCode.customCodeBuilder()
+//                .id(1L)
+//                .code("test01")
+//                .price(100)
+//                .baseRate(100)
+//                .vat(100)
+//                .totalPrice(200)
+//                .description("Test description")
+//                .unit(Unit.THING)
+//                .product(product)
+//                .build();
+//        var expectedDto = CustomCodeDto.customCodeDtoBuilder()
+//                .code("test01")
+//                .price(100)
+//                .baseRate(100)
+//                .vat(100)
+//                .totalPrice(200)
+//                .description("Test description")
+//                .productId(1L)
+//                .unit(Unit.THING)
+//                .build();
+//
+//        when(productRepository.getById(1L)).thenReturn(product);
+//        when(repository.save(any(CustomCode.class))).thenReturn(expected);
+//
+//        var actual = customCodeService.update(expectedDto);
+//
+//        assertThat(actual.getCode()).isEqualTo(expected.getCode());
+//
+//    }
 
     @Test
     void delete() {

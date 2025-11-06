@@ -6,6 +6,7 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import tj.abad.duobtms.database.model.Provider;
+import tj.abad.duobtms.database.projection.ProviderOptionProjection;
 import tj.abad.duobtms.database.repository.ProviderRepository;
 import tj.abad.duobtms.database.specification.ProviderSpecification;
 import tj.abad.duobtms.dto.ProviderDto;
@@ -13,20 +14,21 @@ import tj.abad.duobtms.mapper.ProviderMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ProviderService;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class ProviderServiceImpl implements ProviderService {
-    private final ProviderRepository providerRepository;
-    private final ProviderMapper providerMapper;
+    private final ProviderRepository repository;
+    private final ProviderMapper mapper;
 
     @Override
     public ProviderDto create(ProviderDto providerDto) throws DuplicateKeyException {
-        Provider provider = providerMapper.providerDtoToProvider(providerDto);
+        Provider provider = mapper.providerDtoToProvider(providerDto);
         try {
-            providerRepository.save(provider);
-            return providerMapper.providerToProviderDto(provider);
+            repository.save(provider);
+            return mapper.providerToProviderDto(provider);
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateKeyException(providerDto.getCode());
         }
@@ -35,10 +37,10 @@ public class ProviderServiceImpl implements ProviderService {
     @Override
     public Optional<ProviderDto> update(Long id, ProviderDto newProviderDto) throws DuplicateKeyException {
         try {
-            return providerRepository.findById(id)
+            return repository.findById(id)
                     .map(oldProvider -> {
-                        oldProvider.apply(providerMapper.providerDtoToProvider(newProviderDto));
-                        return providerMapper.providerToProviderDto(providerRepository.save(oldProvider));
+                        oldProvider.apply(mapper.providerDtoToProvider(newProviderDto));
+                        return mapper.providerToProviderDto(repository.save(oldProvider));
                     });
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateKeyException(newProviderDto.getCode());
@@ -47,18 +49,23 @@ public class ProviderServiceImpl implements ProviderService {
 
     @Override
     public void delete(Long id) {
-        providerRepository.deleteById(id);
+        repository.deleteById(id);
     }
 
     @Override
     public Page<ProviderDto> getAll(GetAllRequestParams requestParams) {
-        var providers = providerRepository.findAll(ProviderSpecification.getSpecification(requestParams), requestParams.page());
-        return providers.map(providerMapper::providerToProviderDto);
+        var providers = repository.findAll(ProviderSpecification.getSpecification(requestParams), requestParams.page());
+        return providers.map(mapper::providerToProviderDto);
     }
 
     @Override
     public Optional<ProviderDto> getById(Long id) {
-        return providerRepository.findById(id).map(providerMapper::providerToProviderDto);
+        return repository.findById(id).map(mapper::providerToProviderDto);
+    }
+
+    @Override
+    public List<ProviderOptionProjection> getAllForOption() {
+        return repository.findAllProjectedBy(ProviderOptionProjection.class);
     }
 
 }

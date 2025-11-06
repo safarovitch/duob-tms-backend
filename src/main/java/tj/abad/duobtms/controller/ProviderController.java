@@ -5,12 +5,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import tj.abad.duobtms.database.projection.ProviderOptionProjection;
 import tj.abad.duobtms.dto.ProviderDto;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.service.ProviderService;
 
 import javax.validation.Valid;
 import java.net.URI;
+import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -50,5 +52,9 @@ public class ProviderController {
         return ResponseEntity.of(service.getById(providerId));
     }
 
+    @GetMapping("/option")
+    public ResponseEntity<List<ProviderOptionProjection>> getAllForOption() {
+        return ResponseEntity.ok(service.getAllForOption());
+    }
 
 }

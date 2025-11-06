@@ -33,10 +33,11 @@ public class Notification {
     @JoinColumn(name = "employee_id")
     private Employee sender;
     private boolean received;
+    private String messageId;
 
     @Builder(builderMethodName = "notificationBuilder")
     public Notification(Long id, LocalDateTime createdDate, String message, Long receiverId, String receiverCode,
-                        String phoneNumber, NotificationType type, Employee sender, boolean received) {
+                        String phoneNumber, NotificationType type, Employee sender, boolean received, String messageId) {
         this.id = id;
         this.createdDate = createdDate;
         this.message = message;
@@ -46,6 +47,7 @@ public class Notification {
         this.type = type;
         this.sender = sender;
         this.received = received;
+        this.messageId = messageId;
     }
 
     @Override

@@ -21,10 +21,11 @@ public class ApplicationCargoIssueSyncResponse {
     private String numberVehicle;
     private ApplicationStatus status;
     private Long syncDate;
+    private boolean archived;
 
     @Builder(builderMethodName = "applicationCargoIssueSyncResponseBuilder")
     public ApplicationCargoIssueSyncResponse(String id, boolean deleted, Long createdById, Long clientId, BigDecimal amount,
-                                             String numberVehicle, ApplicationStatus status, Long syncDate) {
+                                             String numberVehicle, ApplicationStatus status, Long syncDate, boolean archived) {
         this.id = id;
         this.deleted = deleted;
         this.createdById = createdById;
@@ -33,6 +34,7 @@ public class ApplicationCargoIssueSyncResponse {
         this.status = status;
         this.numberVehicle = numberVehicle;
         this.syncDate = syncDate;
+        this.archived = archived;
     }
 
     @Override

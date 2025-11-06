@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import tj.abad.duobtms.database.model.RoadStatus;
 import tj.abad.duobtms.database.model.Truck;
 import tj.abad.duobtms.database.projection.TruckProjection;
+import tj.abad.duobtms.database.repository.RoadRepository;
 import tj.abad.duobtms.database.repository.TruckRepository;
 import tj.abad.duobtms.dto.TruckDto;
 import tj.abad.duobtms.exception.ConflictToDeleteException;
@@ -32,6 +33,7 @@ public class TruckServiceImpl implements TruckService {
 
     private final TruckRepository repository;
     private final TruckMapper truckMapper;
+    private final RoadRepository roadRepository;
 
     @Transactional
     @Override
@@ -112,6 +114,8 @@ public class TruckServiceImpl implements TruckService {
     }
 
     private boolean existInRoad(Truck truck) {
-        return !truck.getRoads().isEmpty() && truck.getRoads().stream().anyMatch(e -> e.getStatus() != RoadStatus.COMPLETED);
+        return roadRepository.existsByTruckIdAndStatusNotIn(truck.getId(), List.of(RoadStatus.ARRIVED, RoadStatus.COMPLETED));
+//        return !truck.getRoads().isEmpty() && truck.getRoads().stream().anyMatch(e -> e.getStatus() != RoadStatus.COMPLETED
+//                || e.getStatus() != RoadStatus.ARRIVED );
     }
 }

@@ -7,17 +7,17 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-import tj.abad.duobtms.database.model.MoneyTransaction;
-import tj.abad.duobtms.database.model.MoneyUnit;
-import tj.abad.duobtms.database.model.TransactionType;
-import tj.abad.duobtms.database.model.Warehouse;
+import tj.abad.duobtms.database.model.*;
+import tj.abad.duobtms.database.model.application.ApplicationMode;
 import tj.abad.duobtms.database.model.application.ApplicationRoadAndDriver;
 import tj.abad.duobtms.database.model.application.ApplicationStatus;
 import tj.abad.duobtms.database.model.application.ApplicationType;
 import tj.abad.duobtms.database.projection.ApplicationRoadAndDriverProjection;
+import tj.abad.duobtms.database.projection.TotalTransactionProjection;
 import tj.abad.duobtms.database.repository.*;
 import tj.abad.duobtms.database.repository.application.*;
 import tj.abad.duobtms.database.specification.*;
+import tj.abad.duobtms.dto.WarehouseDto;
 import tj.abad.duobtms.mapper.ApplicationMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.request.application.*;
@@ -35,6 +35,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -161,15 +162,17 @@ public class ApplicationServiceImpl implements ApplicationService {
 
     @Override
     public String updateApplicationCargoIssue(ApplicationCargoIssueRequest applicationRequest) {
-        var entity = applicationCargoIssueRepository.findBySyncId(applicationRequest.getId())
+        var oldEntity = applicationCargoIssueRepository.findBySyncId(applicationRequest.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Заявка " + applicationRequest.getId() + " не найден"));
-        var mappedEntity = mapper.apply(applicationRequest, entity);
+        var mappedEntity = mapper.apply(applicationRequest, oldEntity);
         mappedEntity.setSyncDate(Instant.now().toEpochMilli());
+        if (mappedEntity.isDeleted() || mappedEntity.getStatus().equals(ApplicationStatus.ISSUED)) {
+            mappedEntity.setArchived(true);
+        }
         return applicationCargoIssueRepository.save(mappedEntity).getSyncId();
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Page<ApplicationCargoIssueResponse> getAllByCargoIssue(GetAllRequestParams requestParams) {
         addWarehouseId(requestParams);
         var result = applicationCargoIssueRepository.findAll(ApplicationCargoIssueSpecification.findByRequestParams(requestParams), requestParams.page());
@@ -207,7 +210,9 @@ public class ApplicationServiceImpl implements ApplicationService {
                 imagesName.forEach(fileStorageService::delete);
             }
             application.removeCargos();
-            repository.delete(application);
+            application.setDeleted(true);
+            application.setArchived(true);
+            repository.save(application);
         }
     }
 
@@ -349,6 +354,36 @@ public class ApplicationServiceImpl implements ApplicationService {
         applicationRoadAndDriverRepository.save(application);
     }
 
+    @Override
+    public TotalTransactionProjection getTotalBalance(String type, Long inWarehouse, LocalDateTime from, LocalDateTime to) {
+        if (inWarehouse == null) {
+            var currentUser = SessionUtils.currentEmployee();
+            inWarehouse = warehouseService.findByEmployeeId(currentUser.getId()).getId();
+        }
+        var warehouse = warehouseService.getById(inWarehouse).orElseThrow(() -> new EntityNotFoundException("not found"));
+        TotalTransactionProjection result;
+        switch (ApplicationMode.valueOfPath(type)) {
+            case BALANCE_CLIENT:
+                result = applicationClientBalanceRepository.getTotalBalance(from, to, inWarehouse);
+                break;
+            case ARTICLE_INCOME:
+                result = applicationArticleRepository.getTotalBalanceIncome(from, to, inWarehouse);
+                break;
+            case ARTICLE_OUTCOME:
+                result = applicationArticleRepository.getTotalBalanceOutcome(from, to, inWarehouse);
+                break;
+            case TRANSACTION_MONEY:
+                result = applicationMoneyTransferRepository.getTotalBalance(from, to, inWarehouse);
+                break;
+            case ROAD_DRIVER:
+                result = applicationRoadAndDriverRepository.getTotalBalance(from, to, inWarehouse);
+                break;
+            default:
+                throw new IllegalArgumentException("application mode not found");
+        }
+        return (result!=null)? result : initTotalTransaction(warehouse);
+    }
+
     private void addWarehouseId(GetAllRequestParams requestParams) {
         var inWarehouse = inWarehouse();
         if (inWarehouse != null) {
@@ -363,5 +398,34 @@ public class ApplicationServiceImpl implements ApplicationService {
         var employee = employeeRepository.findById(currentUser.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Сотрудник " + currentUser.getName() + " не найден"));
         return employee.getWarehouse();
+    }
+
+    private TotalTransactionProjection initTotalTransaction(WarehouseDto warehouse) {
+        return new TotalTransactionProjection() {
+            @Override
+            public BigDecimal getActualAmountIncome() {
+                return BigDecimal.ZERO;
+            }
+
+            @Override
+            public BigDecimal getConvertAmountIncome() {
+                return BigDecimal.ZERO;
+            }
+
+            @Override
+            public BigDecimal getActualAmountOutcome() {
+                return BigDecimal.ZERO;
+            }
+
+            @Override
+            public BigDecimal getConvertAmountOutcome() {
+                return BigDecimal.ZERO;
+            }
+
+            @Override
+            public MoneyUnit getConvertMoneyUnit() {
+                return warehouse.getSecondaryMoneyUnit();
+            }
+        };
     }
 }

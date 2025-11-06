@@ -22,9 +22,9 @@ public class Employee extends User {
     private String birthdate;
     private String address;
     private boolean accountability = Boolean.FALSE;
-    @Column(columnDefinition = "numeric(12, 2) default 0.00")
+    @Column(columnDefinition = "numeric(12, 2) default '0.00'")
     private BigDecimal secondaryBalance;
-    @Column(columnDefinition = "numeric(12, 2) default 0.00")
+    @Column(columnDefinition = "numeric(12, 2) default '0.00'")
     private BigDecimal balanceUSD;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "warehouse_id")

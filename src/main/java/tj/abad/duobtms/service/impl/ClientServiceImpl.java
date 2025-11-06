@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tj.abad.duobtms.database.model.CargoStatus;
 import tj.abad.duobtms.database.projection.ClientOptionProjection;
 import tj.abad.duobtms.database.repository.*;
@@ -16,9 +17,11 @@ import tj.abad.duobtms.mapper.ClientMapper;
 import tj.abad.duobtms.request.GetAllRequestParams;
 import tj.abad.duobtms.response.ClientCargosProjection;
 import tj.abad.duobtms.response.ClientReconciliationProjectionImpl;
+import tj.abad.duobtms.response.TotalCargoResponse;
 import tj.abad.duobtms.service.ClientService;
 import tj.abad.duobtms.utils.SessionUtils;
 
+import javax.persistence.EntityNotFoundException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.ParseException;
@@ -114,30 +117,53 @@ public class ClientServiceImpl implements ClientService {
         return clientRepository.getBalanceById(clientId).setScale(2, RoundingMode.HALF_EVEN);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Page<ClientCargosProjection> getAllIncomeCargos(GetAllRequestParams requestParams) {
         var cargoStatus = String.valueOf(requestParams.getExtraParams().get("cargoStatus"));
+        var from = requestParams.parsedFrom();
+        var to = requestParams.parsedTo();
+        var barcode = String.valueOf(requestParams.getExtraParams().get("barcode"));
+
         if (cargoStatus.equals("ACTIVE")) {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page());
+            return barcode.equals("") ? incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), from, to, List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page())
+                    : incomeCargoRepository.findAllByClientIdAndCargoStatusAndBarcode(Objects.requireNonNull(SessionUtils.currentClient()).getId(), barcode, from, to, List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page());
         } else if (cargoStatus.equals("RETURNED")) {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), List.of(RETURNED), requestParams.page());
+            return barcode.equals("") ? incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), from, to, List.of(RETURNED), requestParams.page())
+                    : incomeCargoRepository.findAllByClientIdAndCargoStatusAndBarcode(Objects.requireNonNull(SessionUtils.currentClient()).getId(), barcode, from, to, List.of(RETURNED), requestParams.page());
         } else {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), List.of(ISSUED), requestParams.page());
+            return barcode.equals("") ? incomeCargoRepository.findAllByClientIdAndCargoStatus(Objects.requireNonNull(SessionUtils.currentClient()).getId(), from, to, List.of(ISSUED), requestParams.page())
+                    : incomeCargoRepository.findAllByClientIdAndCargoStatusAndBarcode(Objects.requireNonNull(SessionUtils.currentClient()).getId(), barcode, from, to, List.of(ISSUED), requestParams.page());
         }
     }
 
     @Override
     public Page<ClientCargosProjection> getAllIncomeCargosByClientId(Long clientId, GetAllRequestParams requestParams) {
+        var from = requestParams.parsedFrom();
+        var to = requestParams.parsedTo();
         var cargoStatus = String.valueOf(requestParams.getExtraParams().get("cargoStatus"));
+        var barcode = String.valueOf(requestParams.getExtraParams().get("barcode"));
         if (cargoStatus.equals("ACTIVE")) {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page());
+            return barcode.equals("") ? incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, from, to, List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page())
+                    : incomeCargoRepository.findAllByClientIdAndCargoStatusAndBarcode(clientId, barcode, from, to, List.of(ARRIVED, ONROAD, FORMALIZED), requestParams.page());
         } else if (cargoStatus.equals("RETURNED")) {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, List.of(RETURNED), requestParams.page());
+            return barcode.equals("") ? incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, from, to, List.of(RETURNED), requestParams.page())
+                    : incomeCargoRepository.findAllByClientIdAndCargoStatusAndBarcode(clientId, barcode, from, to, List.of(RETURNED), requestParams.page());
         } else {
-            return incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, List.of(ISSUED), requestParams.page());
+            return barcode.equals("") ? incomeCargoRepository.findAllByClientIdAndCargoStatus(clientId, from, to, List.of(ISSUED), requestParams.page())
+                    : incomeCargoRepository.findAllByClientIdAndCargoStatusAndBarcode(clientId, barcode, from, to, List.of(ISSUED), requestParams.page());
         }
     }
 
+    @Override
+    public TotalCargoResponse getTotalOfCargo(Long id, GetAllRequestParams requestParams) {
+        var client = clientRepository.findById(id).orElseThrow(() ->
+                new EntityNotFoundException("Клиент с таким идентификатор не найден"));
+        requestParams.getExtraParams().put("clientCode", client.getCode());
+        return incomeCargoRepository.getTotalOfCargos(requestParams);
+    }
+
+    @Transactional(readOnly = true)
     @Override
     public Page<ClientReconciliationProjectionImpl> getClientReconciliation(Long clientId, GetAllRequestParams requestParams) throws DuobTmsException {
         try {

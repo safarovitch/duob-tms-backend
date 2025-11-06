@@ -3,6 +3,7 @@ package tj.abad.duobtms.sync;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tj.abad.duobtms.dto.CargoDto;
 import tj.abad.duobtms.dto.IncomeCargoDto;
 import tj.abad.duobtms.dto.IncomeCargoHistoryDto;
@@ -11,6 +12,7 @@ import tj.abad.duobtms.response.application.ApplicationCargoIssueSyncResponse;
 import tj.abad.duobtms.sync.projection.*;
 
 import javax.validation.Valid;
+import java.util.HashMap;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -68,10 +70,20 @@ public class SyncController {
         return ResponseEntity.ok(result);
     }
 
+    @GetMapping("/roads/{id}/status")
+    public ResponseEntity changeStatusRoad(@PathVariable Long id) {
+        service.changeStatusRoad(id);
+        return ResponseEntity.accepted().build();
+    }
+
     @PostMapping("/income-cargos")
-    public ResponseEntity<List<IncomeCargoResponse>> incomeCargoInsert(@Valid @RequestBody List<IncomeCargoDto> icDtos) {
-        var result = service.saveNewIncomeCargos(icDtos);
-        return ResponseEntity.ok(result);
+    public ResponseEntity incomeCargoInsert(@Valid @RequestBody IncomeCargoDto icDto) {
+        var id = service.saveNewIncomeCargos(icDto);
+        var location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(id)
+                .toUri();
+        return ResponseEntity.created(location).build();
     }
 
     @PutMapping("income-cargos")
@@ -80,9 +92,17 @@ public class SyncController {
         return ResponseEntity.accepted().build();
     }
 
+    @GetMapping("/income-cargos/count")
+    public ResponseEntity<Object> getCountOfIncomeCargo(@RequestParam Long lastPoint) {
+        var qty = service.getCountOfIncomeCargo(lastPoint);
+        var result = new HashMap<String, Object>();
+        result.put("pages", qty);
+        return ResponseEntity.ok(result);
+    }
+
     @GetMapping("/income-cargos")
-    public ResponseEntity<List<IncomeCargoSyncProjection>> getAllIncomeCargos(@RequestParam Long lastPoint) {
-        var result = service.getAllIncomeCargos(lastPoint);
+    public ResponseEntity<List<IncomeCargoSyncProjection>> getAllIncomeCargos(@RequestParam Long lastPoint, @RequestParam int page) {
+        var result = service.getAllIncomeCargos(lastPoint, page);
         return ResponseEntity.ok(result);
     }
 
@@ -92,9 +112,17 @@ public class SyncController {
         return ResponseEntity.ok(result);
     }
 
+    @GetMapping("/cargos/count")
+    public ResponseEntity<Object> getCountOfCargos(@RequestParam Long lastPoint) {
+        var qty = service.getCountOfCargo(lastPoint);
+        var result = new HashMap<String, Object>();
+        result.put("pages", qty);
+        return ResponseEntity.ok(result);
+    }
+
     @GetMapping("/cargos")
-    public ResponseEntity<List<CargoSyncProjection>> getAllCargos(@RequestParam Long lastPoint) {
-        var result = service.getAllNewCargos(lastPoint);
+    public ResponseEntity<List<CargoSyncProjection>> getAllCargos(@RequestParam Long lastPoint, @RequestParam int page) {
+        var result = service.getAllNewCargos(lastPoint, page);
         return ResponseEntity.ok(result);
     }
 

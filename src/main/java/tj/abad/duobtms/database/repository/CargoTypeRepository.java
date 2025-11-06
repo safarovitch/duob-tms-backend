@@ -10,8 +10,13 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface CargoTypeRepository extends JpaRepository<CargoType, Long>, JpaSpecificationExecutor<CargoType> {
-    @Query(nativeQuery = true, value = "select ct.*, ct.updated_date as updatedDate from cargos_types ct where ct.updated_date>= :updated")
+    @Query(value = "select ct.*, ct.updated_date as updatedDate from cargos_types ct " +
+            "where ct.updated_date>= :updated order by ct.updated_date", nativeQuery = true)
     List<CargoTypeProjection> findAllByUpdatedDateAfter(LocalDateTime updated);
 
+    <T> List<T> findAllProjectedBy(Class<T> projection);
+
     CargoType getByDefaultValueIsTrue();
+
+    CargoType findFirstByName(String name);
 }

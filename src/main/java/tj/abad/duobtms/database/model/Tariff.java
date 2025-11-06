@@ -1,6 +1,9 @@
 package tj.abad.duobtms.database.model;
 
-import lombok.*;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
@@ -17,7 +20,6 @@ import java.util.Objects;
 @SQLDelete(sql = "UPDATE tariffs SET deleted = true WHERE id=?")
 @Where(clause = "deleted = false")
 public class Tariff extends AbstractEntity {
-    @Column(unique = true)
     private String name;
     @Column(columnDefinition = "TEXT")
     private String description;
@@ -40,15 +42,25 @@ public class Tariff extends AbstractEntity {
     @ColumnDefault("false")
     private Boolean defaultValue;
 
+    @OneToOne
+    @JoinColumn(name = "parent_id")
+    private Tariff parent;
+
     @ManyToOne
     @JoinColumn(name = "warehouse_id")
-    Warehouse warehouse;
+    private Warehouse warehouse;
+
+    @ManyToOne
+    @JoinColumn(name = "updated_by")
+    private Employee updatedBy;
 
     @Builder(builderMethodName = "tariffBuilder")
-    public Tariff(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name, String description, double cubedPrice,
-                  double kgNegotiatedPrice, double kgPrice, double bottomMassInCube, double middleMassInCube, double topMassInCube, double bottomDiscount,
-                  double middleDiscount, double kgNormInCube, double maxRoadMassInCube, double maxRoadCube, double totalMass, double totalCube,
-                  double totalPrice, double maxRoadMass, Warehouse warehouse, Boolean defaultValue) {
+    public Tariff(Long id, boolean deleted, LocalDateTime createdDate, LocalDateTime updatedDate, String name,
+                  String description, double cubedPrice, double kgNegotiatedPrice, double kgPrice, double bottomMassInCube,
+                  double middleMassInCube, double topMassInCube, double bottomDiscount, double middleDiscount,
+                  double kgNormInCube, double maxRoadMassInCube, double maxRoadCube, double maxRoadMass,
+                  double totalMass, double totalCube, double totalPrice, Boolean defaultValue, Tariff parent,
+                  Warehouse warehouse, Employee updatedBy) {
         super(id, deleted, createdDate, updatedDate);
         this.name = name;
         this.description = description;
@@ -63,12 +75,14 @@ public class Tariff extends AbstractEntity {
         this.kgNormInCube = kgNormInCube;
         this.maxRoadMassInCube = maxRoadMassInCube;
         this.maxRoadCube = maxRoadCube;
+        this.maxRoadMass = maxRoadMass;
         this.totalMass = totalMass;
         this.totalCube = totalCube;
         this.totalPrice = totalPrice;
-        this.maxRoadMass = maxRoadMass;
-        this.warehouse = warehouse;
         this.defaultValue = defaultValue;
+        this.parent = parent;
+        this.warehouse = warehouse;
+        this.updatedBy = updatedBy;
     }
 
     @Override

@@ -92,6 +92,7 @@ public abstract class ApplicationMapper {
     @Mappings({
             @Mapping(target = "createdDate", ignore = true),
             @Mapping(target = "id", ignore = true),
+            @Mapping(target = "archived", ignore = true),
             @Mapping(target = "createdBy", ignore = true),
             @Mapping(target = "client", ignore = true),
             @Mapping(target = "totalAmount", ignore = true),

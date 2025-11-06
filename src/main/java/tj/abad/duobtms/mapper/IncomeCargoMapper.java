@@ -117,6 +117,7 @@ public abstract class IncomeCargoMapper {
             @Mapping(target = "createdBy", source = "createdBy.name"),
             @Mapping(target = "productName", source = "product.name"),
             @Mapping(target = "cargoTypeName", source = "cargoType.name"),
+            @Mapping(target = "clientCode", source = "client.code"),
             @Mapping(target = "date", source = "updatedDate"),
             @Mapping(target = "cargos", ignore = true),
     })
@@ -157,6 +158,7 @@ public abstract class IncomeCargoMapper {
 
     @Mappings({
             @Mapping(ignore = true, target = "id"),
+            @Mapping(ignore = true, target = "archived"),
             @Mapping(target = "syncId", source = "id"),
             @Mapping(target = "warehouse", expression = "java(getWarehouse(cargoDto.getWarehouseId()))"),
             @Mapping(target = "road", expression = "java(getRoad(cargoDto.getRoadId()))"),

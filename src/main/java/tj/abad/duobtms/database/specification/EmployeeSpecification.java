@@ -17,7 +17,6 @@ public class EmployeeSpecification {
     public static Specification<Employee> getSpecification(GetAllRequestParams requestParams, List<Role> roles) {
 
         Specification<Employee> specification = (root, query, builder) -> {
-            List<Predicate> predicates = new ArrayList<>();
             var name = builder.like(builder.upper(root.get(Employee_.NAME)), "%" + requestParams.getSearch().toUpperCase() + "%");
             var code = builder.like(builder.upper(root.get(Employee_.CODE)), "%" + requestParams.getSearch().toUpperCase() + "%");
             var phoneNumber = builder.like(builder.upper(root.get(Employee_.PHONE_NUMBER)), "%" + requestParams.getSearch().toUpperCase() + "%");

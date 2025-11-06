@@ -50,12 +50,14 @@ public class GetAllRequestParams {
 
     public LocalDateTime parsedFrom() {
         var formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        if (startDate == null) return LocalDateTime.now().minusYears(10);
         startDate += " 00:00";
         return LocalDateTime.parse(startDate, formatter);
     }
 
     public LocalDateTime parsedTo() {
         var formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        if (endDate == null) return LocalDateTime.now();
         endDate += " 23:59";
         return LocalDateTime.parse(endDate, formatter);
     }
